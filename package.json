@@ -27,8 +27,10 @@
     "lint:examples:fix": "npm run lint:examples -- --fix",
     "pre-commit": "npm run lint && npm run test && npm run types:refresh"
   },
+
   "dependencies": {
     "form-data": "4.0.7",
+    "jsonwebtoken": "9.0.3",
     "node-forge": "1.4.4",
     "protobufjs": "8.8.1",
     "superagent": "10.4.2"

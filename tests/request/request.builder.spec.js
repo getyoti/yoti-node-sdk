@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import nock from 'nock';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { Payload, RequestBuilder } from '../../index.js';
+import { AuthTokenStrategy, Payload, RequestBuilder } from '../../index.js';
 import yotiPackage from '../../package.json' with { type: 'json' };
 
 const PEM_FILE_PATH = './tests/sample-data/keys/node-sdk-test.pem';
@@ -50,10 +50,14 @@ describe('RequestBuilder', () => {
       expect(request).toHaveHeaders(DEFAULT_HEADERS);
     });
 
-    it('should require a PEM string or file', () => {
+    it('should require a PEM or auth strategy', () => {
       expect(() => {
-        new RequestBuilder().withBaseUrl(API_BASE_URL).build();
-      }).toThrow(new Error('PEM file path or string must be provided'));
+        new RequestBuilder()
+          .withBaseUrl(API_BASE_URL)
+          .withEndpoint(API_ENDPOINT)
+          .withGet()
+          .build();
+      }).toThrow(new Error('PEM or auth strategy must be provided'));
     });
 
     it('should require a base url', () => {
@@ -171,6 +175,37 @@ describe('RequestBuilder', () => {
           .withHeader(['Invalid-Name'], 'value')
           .build();
       }).toThrow(new TypeError('Header name must be a string'));
+    });
+  });
+  describe('#withAuthStrategy', () => {
+    it('should build request with token auth strategy', () => {
+      const strategy = new AuthTokenStrategy('my-token');
+      const request = new RequestBuilder()
+        .withBaseUrl(API_BASE_URL)
+        .withEndpoint(API_ENDPOINT)
+        .withAuthStrategy(strategy)
+        .withGet()
+        .build();
+
+      expect(request.getHeaders().Authorization).toBe('Bearer my-token');
+      expect(request.getHeaders()['X-Yoti-SDK']).toBe('Node');
+      expect(request.getHeaders()['X-Yoti-Auth-Digest']).toBeUndefined();
+      expect(request.getUrl()).not.toContain('nonce=');
+      expect(request.getUrl()).not.toContain('timestamp=');
+    });
+
+    it('should prioritize explicit authStrategy over PEM', () => {
+      const strategy = new AuthTokenStrategy('my-token');
+      const request = new RequestBuilder()
+        .withBaseUrl(API_BASE_URL)
+        .withEndpoint(API_ENDPOINT)
+        .withPemString(PEM_STRING)
+        .withAuthStrategy(strategy)
+        .withGet()
+        .build();
+
+      expect(request.getHeaders().Authorization).toBe('Bearer my-token');
+      expect(request.getHeaders()['X-Yoti-Auth-Digest']).toBeUndefined();
     });
   });
 });

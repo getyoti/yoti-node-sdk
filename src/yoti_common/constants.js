@@ -1,4 +1,5 @@
 export const API_BASE_URL = 'https://api.yoti.com';
+export const AUTH_API_BASE_URL = 'https://auth.api.yoti.com';
 export const ON_PEP_LIST_ATTR = 'on_pep_list';
 export const ON_FRAUD_LIST_ATTR = 'on_fraud_list';
 export const ON_WATCH_LIST_ATTR = 'on_watch_list';
@@ -31,6 +32,7 @@ export const ATTR_APPLICATION_RECEIPT_BGCOLOR = 'application_receipt_bgcolor';
 
 export default Object.freeze({
   API_BASE_URL,
+  AUTH_API_BASE_URL,
   ON_PEP_LIST_ATTR,
   ON_FRAUD_LIST_ATTR,
   ON_WATCH_LIST_ATTR,

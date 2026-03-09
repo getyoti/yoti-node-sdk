@@ -1,4 +1,10 @@
 export {
+  AuthTokenGenerator,
+  AuthTokenStrategy,
+  CreateAuthenticationTokenResponse,
+} from './src/auth/index.js';
+
+export {
   DigitalIdentityClient,
   IDVClient,
   YotiClient as Client,

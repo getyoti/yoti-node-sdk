@@ -1,4 +1,5 @@
 import * as config from '../../config/index.js';
+import AuthTokenStrategy from '../auth/auth.token.strategy.js';
 import { IDVService } from '../idv_service/index.js';
 
 /**
@@ -10,16 +11,28 @@ import { IDVService } from '../idv_service/index.js';
  */
 class IDVClient {
   /**
-   * @param {string} sdkId
-   * @param {string|Buffer} pem
-   * @param {{apiUrl?: string}} options
+   * @param {?string} sdkId
+   * @param {?(string|Buffer)} pem
+   * @param {{apiUrl?: string, authToken?: string}} options
    */
-  constructor(sdkId, pem, { apiUrl } = {}) {
-    const options = {
-      apiUrl: apiUrl || config.yoti.idvApi,
-    };
-    /** @private */
-    this.idvService = new IDVService(sdkId, pem, options);
+  constructor(sdkId, pem, { apiUrl, authToken } = {}) {
+    if (authToken) {
+      if (sdkId || pem) {
+        throw new Error(
+          'Must not supply sdkId or PEM when using an authentication token',
+        );
+      }
+      /** @private */
+      this.idvService = new IDVService(null, null, {
+        apiUrl: apiUrl || config.yoti.idvApi,
+        authStrategy: new AuthTokenStrategy(authToken),
+      });
+    } else {
+      /** @private */
+      this.idvService = new IDVService(sdkId, pem, {
+        apiUrl: apiUrl || config.yoti.idvApi,
+      });
+    }
   }
 
   /**
