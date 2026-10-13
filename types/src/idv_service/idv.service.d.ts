@@ -113,6 +113,77 @@ declare class IDVService {
      * @returns {Promise<Media>}
      */
     createSessionOverviewPdf(sessionId: string, createSessionOverviewPdfPayload: CreateSessionOverviewPdfPayload): Promise<Media>;
+    /**
+     * Uses the supplied session specification to create a session
+     *
+     * @param {ApplicantDescription} applicantDescription
+     *
+     * @returns {Promise<CreateApplicantResult>}
+     */
+    createApplicant(applicantDescription: ApplicantDescription): Promise<CreateApplicantResult>;
+    /**
+     *
+     * @param {string} applicantId
+     *
+     * @returns {Promise<GetApplicantResult>}
+     */
+    getApplicant(applicantId: string): Promise<GetApplicantResult>;
+    /**
+     * Uses the supplied session specification to create a session
+     *
+     * @param {string} applicantId
+     *
+     * @returns {Promise<void>}
+     */
+    deleteApplicant(applicantId: string): Promise<void>;
+    /**
+     *
+     * @param {string} applicantId
+     * @param {ApplicantFace} applicantFace
+     *
+     * @returns {Promise<AddApplicantFaceResult>}
+     */
+    addApplicantFace(applicantId: string, applicantFace: ApplicantFace): Promise<AddApplicantFaceResult>;
+    /**
+     *
+     * @param {string} applicantId
+     * @param {string} faceId
+     *
+     * @returns {Promise<void>}
+     */
+    removeApplicantFace(applicantId: string, faceId: string): Promise<void>;
+    /**
+     * Uses the supplied session specification to create a session
+     *
+     * @param {PoolDescription} poolDescription
+     *
+     * @returns {Promise<CreatePoolResult>}
+     */
+    createPool(poolDescription: PoolDescription): Promise<CreatePoolResult>;
+    /**
+     *
+     * @param {string} poolId
+     *
+     * @returns {Promise<void>}
+     */
+    deletePool(poolId: string): Promise<void>;
+    getPool(poolId: any): Promise<any>;
+    /**
+     *
+     * @param {string} poolId
+     * @param {string} applicantId
+     *
+     * @returns {Promise<void>}
+     */
+    addApplicantToPool(poolId: string, applicantId: string): Promise<void>;
+    /**
+     *
+     * @param {string} poolId
+     * @param {string} applicantId
+     *
+     * @returns {Promise<void>}
+     */
+    removeApplicantFromPool(poolId: string, applicantId: string): Promise<void>;
 }
 import SessionSpecification from './session/create/session.specification.js';
 import CreateSessionResult from './session/create/create.session.result.js';
@@ -125,3 +196,10 @@ import UploadFaceCaptureImagePayload from './session/create/face_capture/upload.
 import SessionConfigurationResponse from './session/retrieve/configuration/session.configuration.response.js';
 import SessionTrackedDevicesResponse from './session/retrieve/devices/session.tracked.devices.response.js';
 import CreateSessionOverviewPdfPayload from './session/create/pdf/create.session.overview.pdf.payload.js';
+import ApplicantDescription from './applicant/create/applicant.description.js';
+import CreateApplicantResult from './applicant/create/create.applicant.result.js';
+import GetApplicantResult from './applicant/retrieve/get.applicant.result.js';
+import ApplicantFace from './applicant/create/applicant.face.js';
+import AddApplicantFaceResult from './applicant/create/add.applicant.face.result.js';
+import PoolDescription from './applicant/create/pool.description.js';
+import CreatePoolResult from './applicant/create/create.pool.result.js';

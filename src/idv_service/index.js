@@ -1,3 +1,7 @@
+export { default as ApplicantDescriptionBuilder } from './applicant/create/applicant.description.builder.js';
+export { default as ApplicantFaceBuilder } from './applicant/create/applicant.face.builder.js';
+export { default as ApplicantFaceSourceBuilder } from './applicant/create/applicant.face.source.builder.js';
+export { default as PoolDescriptionBuilder } from './applicant/create/pool.description.builder.js';
 export { default as IDVConstants } from './idv.constants.js';
 export { default as IDVError } from './idv.error.js';
 export { default as IDVService } from './idv.service.js';
@@ -6,6 +10,7 @@ export { default as RequestedDocumentAuthenticityCheckBuilder } from './session/
 export { default as RequestedExactMatchingStrategyBuilder } from './session/create/check/requested.exact.matching.strategy.builder.js';
 export { default as RequestedFaceComparisonCheckBuilder } from './session/create/check/requested.face.comparison.check.builder.js';
 export { default as RequestedFaceMatchCheckBuilder } from './session/create/check/requested.face.match.check.builder.js';
+export { default as RequestedFamiliarFaceSearchCheckBuilder } from './session/create/check/requested.familiar.face.search.check.builder.js';
 export { default as RequestedFuzzyMatchingStrategyBuilder } from './session/create/check/requested.fuzzy.matching.strategy.builder.js';
 export { default as RequestedIdDocumentComparisonCheckBuilder } from './session/create/check/requested.id.document.comparison.check.builder.js';
 export { default as RequestedLivenessCheckBuilder } from './session/create/check/requested.liveness.check.builder.js';
