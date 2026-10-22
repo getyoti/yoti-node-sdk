@@ -6,30 +6,24 @@ export default IDVService;
  */
 declare class IDVService {
     /**
-     * @param {?string} sdkId
-     * @param {?(string|Buffer)} pem
-     * @param {{apiUrl?: string, authStrategy?: Object}} options
+     *
+     * @param {string} sdkId
+     * @param {string|Buffer|AuthStrategy} auth PEM or AuthStrategy
+     * @param {{apiUrl?: string}} options
      */
-    constructor(sdkId: string | null, pem: (string | Buffer) | null, { apiUrl, authStrategy }?: {
+    constructor(sdkId: string, auth: string | Buffer | AuthStrategy, { apiUrl }?: {
         apiUrl?: string;
-        authStrategy?: any;
     });
     /** @private */
-    private authStrategy;
-    /** @private */
     private sdkId;
-    /** @private */
-    private pem;
+    authStrategy: Buffer<ArrayBufferLike> | AuthStrategy;
     /** @private */
     private apiUrl;
     /**
-     * Applies authentication to a request builder.
-     *
-     * @param {RequestBuilder} builder
-     * @returns {RequestBuilder}
+     * @returns {Promise<RequestBuilder>}
      * @private
      */
-    private applyAuthToBuilder;
+    private getRequestBuilder;
     /**
      * Uses the supplied session specification to create a session
      *
@@ -125,6 +119,7 @@ declare class IDVService {
      */
     createSessionOverviewPdf(sessionId: string, createSessionOverviewPdfPayload: CreateSessionOverviewPdfPayload): Promise<Media>;
 }
+import AuthStrategy from '../auth/auth.strategy.js';
 import SessionSpecification from './session/create/session.specification.js';
 import CreateSessionResult from './session/create/create.session.result.js';
 import GetSessionResult from './session/retrieve/get.session.result.js';

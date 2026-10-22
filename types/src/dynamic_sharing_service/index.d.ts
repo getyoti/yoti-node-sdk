@@ -28,6 +28,8 @@ export default class DynamicShareService {
     private pem;
     /** @private */
     private apiUrl;
+    /** @private */
+    private authStrategy;
     createShareUrl(dynamicScenario: any): Promise<any>;
 }
 export function createShareUrl(dynamicScenario: DynamicScenario, pem: string, sdkId: string): Promise<any>;

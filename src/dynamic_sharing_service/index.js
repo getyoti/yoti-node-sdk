@@ -1,4 +1,5 @@
 import * as config from '../../config/index.js';
+import { SignedRequestStrategy } from '../auth/index.js';
 import Payload from '../request/payload.js';
 import RequestBuilder from '../request/request.builder.js';
 import Validation from '../yoti_common/validation.js';
@@ -40,6 +41,8 @@ export default class DynamicShareService {
     this.pem = pem;
     /** @private */
     this.apiUrl = apiUrl;
+    /** @private */
+    this.authStrategy = new SignedRequestStrategy(this.pem);
   }
 
   createShareUrl(dynamicScenario) {
@@ -47,16 +50,14 @@ export default class DynamicShareService {
 
     const payload = new Payload(dynamicScenario);
 
-    const requestBuilder = new RequestBuilder()
+    const request = new RequestBuilder()
       .withBaseUrl(this.apiUrl)
-      .withPemString(this.pem.toString())
+      .withAuthStrategy(this.authStrategy)
       .withEndpoint(`/qrcodes/apps/${this.sdkId}`)
       .withQueryParam('appId', this.sdkId)
-      .withMethod('POST');
-
-    requestBuilder.withPayload(payload);
-
-    const request = requestBuilder.build();
+      .withMethod('POST')
+      .withPayload(payload)
+      .build();
 
     return new Promise((resolve, reject) => {
       request

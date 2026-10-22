@@ -27,6 +27,8 @@ declare class RequestBuilder {
      * @param {string} pem
      *
      * @returns {RequestBuilder}
+     *
+     * @deprecated Use .withAuthStrategy() with SignedRequestStrategy
      */
     withPemString(pem: string): RequestBuilder;
     pem: string;
@@ -34,6 +36,8 @@ declare class RequestBuilder {
      * @param {string} filePath
      *
      * @returns {RequestBuilder}
+     *
+     * @deprecated
      */
     withPemFilePath(filePath: string): RequestBuilder;
     /**
@@ -69,6 +73,10 @@ declare class RequestBuilder {
      * @returns {RequestBuilder}
      */
     withPut(): RequestBuilder;
+    /**
+     * @returns {RequestBuilder}
+     */
+    withDelete(): RequestBuilder;
     /**
      * @param {import('./payload.js').default} payload
      *

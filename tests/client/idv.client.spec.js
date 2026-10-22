@@ -407,27 +407,177 @@ describe.each([
 );
 
 describe('IDVClient constructor', () => {
-  describe('mutual exclusivity', () => {
-    it('should throw when authToken and sdkId are both provided', () => {
+  describe('legacy signature - (sdkId, authOrPem, options) with authOrPem as PEM', () => {
+    it('should succeed when passing correct parameters (pem as string)', () => {
       expect(
-        () => new IDVClient('some-sdk-id', null, { authToken: 'some-token' }),
-      ).toThrow(
-        'Must not supply sdkId or PEM when using an authentication token',
-      );
-    });
-
-    it('should throw when authToken and pem are both provided', () => {
-      expect(
-        () => new IDVClient(null, PEM_STRING, { authToken: 'some-token' }),
-      ).toThrow(
-        'Must not supply sdkId or PEM when using an authentication token',
-      );
-    });
-
-    it('should accept authToken without sdkId or pem', () => {
-      expect(
-        () => new IDVClient(null, null, { authToken: 'some-token' }),
+        () => new IDVClient('some-sdk-id', 'some-pem', { apiUrl: 'some-url' }),
       ).not.toThrow();
+    });
+
+    it('should succeed when passing correct parameters (pem as Buffer)', () => {
+      expect(
+        () =>
+          new IDVClient('some-sdk-id', Buffer.from('some-pem'), {
+            apiUrl: 'some-url',
+          }),
+      ).not.toThrow();
+    });
+
+    it('should throw when "authOrPem" is not provided', () => {
+      expect(
+        () => new IDVClient('some-sdk-id', null, { apiUrl: 'some-url' }),
+      ).toThrow('authOrPem cannot be null or empty');
+    });
+  });
+  describe('updated signature (sdkId, authOrPem, options) with authOrPem as auth', () => {
+    describe('with auth of type SIGNED_REQUEST', () => {
+      it('should succeed with auth.pem as string', () => {
+        expect(
+          () =>
+            new IDVClient(
+              'some-sdk-id',
+              { type: 'SIGNED_REQUEST', pem: 'some-pem' },
+              { apiUrl: 'some-url' },
+            ),
+        ).not.toThrow();
+      });
+
+      it('should succeed with auth.pem as Buffer', () => {
+        expect(
+          () =>
+            new IDVClient(
+              'some-sdk-id',
+              { type: 'SIGNED_REQUEST', pem: Buffer.from('some-pem') },
+              { apiUrl: 'some-url' },
+            ),
+        ).not.toThrow();
+      });
+
+      it('should throw with auth.pem invalid', () => {
+        expect(
+          () =>
+            new IDVClient(
+              'some-sdk-id',
+              { type: 'SIGNED_REQUEST', pem: 123 },
+              { apiUrl: 'some-url' },
+            ),
+        ).toThrow('auth.pem must be a string');
+      });
+
+      it('should throw with auth.pem missing', () => {
+        expect(
+          () =>
+            new IDVClient(
+              'some-sdk-id',
+              { type: 'SIGNED_REQUEST' },
+              { apiUrl: 'some-url' },
+            ),
+        ).toThrow('auth.pem cannot be null or empty');
+      });
+    });
+    describe('with auth of type OAUTH_TOKEN', () => {
+      it('should succeed with auth.pem as string', () => {
+        expect(
+          () =>
+            new IDVClient(
+              'some-sdk-id',
+              { type: 'OAUTH_TOKEN', pem: 'some-pem' },
+              { apiUrl: 'some-url' },
+            ),
+        ).not.toThrow();
+      });
+
+      it('should succeed with auth.pem as Buffer', () => {
+        expect(
+          () =>
+            new IDVClient(
+              'some-sdk-id',
+              { type: 'OAUTH_TOKEN', pem: Buffer.from('some-pem') },
+              { apiUrl: 'some-url' },
+            ),
+        ).not.toThrow();
+      });
+
+      it('should throw with auth.pem invalid', () => {
+        expect(
+          () =>
+            new IDVClient(
+              'some-sdk-id',
+              { type: 'OAUTH_TOKEN', pem: 123 },
+              { apiUrl: 'some-url' },
+            ),
+        ).toThrow('auth.pem must be a string');
+      });
+
+      it('should throw with auth.pem missing', () => {
+        expect(
+          () =>
+            new IDVClient(
+              'some-sdk-id',
+              { type: 'OAUTH_TOKEN' },
+              { apiUrl: 'some-url' },
+            ),
+        ).toThrow('auth.pem cannot be null or empty');
+      });
+    });
+    describe('with auth of type SINGLE_TOKEN', () => {
+      it('should succeed with auth.token as string', () => {
+        expect(
+          () =>
+            new IDVClient(
+              'some-sdk-id',
+              { type: 'SINGLE_TOKEN', token: 'some-token' },
+              { apiUrl: 'some-url' },
+            ),
+        ).not.toThrow();
+      });
+
+      it('should throw with auth.pem invalid', () => {
+        expect(
+          () =>
+            new IDVClient(
+              'some-sdk-id',
+              { type: 'SINGLE_TOKEN', token: 123 },
+              { apiUrl: 'some-url' },
+            ),
+        ).toThrow('auth.token must be a string');
+      });
+
+      it('should throw with auth.pem missing', () => {
+        expect(
+          () =>
+            new IDVClient(
+              'some-sdk-id',
+              { type: 'SINGLE_TOKEN' },
+              { apiUrl: 'some-url' },
+            ),
+        ).toThrow('auth.token cannot be null or empty');
+      });
+    });
+    describe('with invalid auth', () => {
+      it('should throw with auth is not an object', () => {
+        expect(
+          () => new IDVClient('some-sdk-id', true, { apiUrl: 'some-url' }),
+        ).toThrow('auth must be a plain object');
+      });
+
+      it('should throw with auth.type missing', () => {
+        expect(
+          () =>
+            new IDVClient('some-sdk-id', { pem: 123 }, { apiUrl: 'some-url' }),
+        ).toThrow('auth.type must be a string');
+      });
+
+      it('should throw with auth.type invalid', () => {
+        expect(
+          () =>
+            new IDVClient(
+              'some-sdk-id',
+              { type: 'SOMETHING', pem: 123 },
+              { apiUrl: 'some-url' },
+            ),
+        ).toThrow('auth.type is not an accepted value');
+      });
     });
   });
 });

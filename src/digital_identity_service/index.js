@@ -1,4 +1,5 @@
 import * as config from '../../config/index.js';
+import { SignedRequestStrategy } from '../auth/index.js';
 import Payload from '../request/payload.js';
 import RequestBuilder from '../request/request.builder.js';
 import Validation from '../yoti_common/validation.js';
@@ -60,6 +61,19 @@ class DigitalIdentityService {
     this.pem = pem;
     /** @private */
     this.apiUrl = apiUrl;
+    /** @private */
+    this.authStrategy = new SignedRequestStrategy(this.pem);
+  }
+
+  /**
+   * @returns {RequestBuilder}
+   * @private
+   */
+  getRequestBuilder() {
+    return new RequestBuilder()
+      .withBaseUrl(this.apiUrl)
+      .withHeader('X-Yoti-Auth-Id', this.sdkId)
+      .withAuthStrategy(this.authStrategy);
   }
 
   /**
@@ -76,15 +90,11 @@ class DigitalIdentityService {
 
     const payload = new Payload(shareSessionConfig);
 
-    const requestBuilder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
-      .withHeader('X-Yoti-Auth-Id', this.sdkId)
-      .withPemString(this.pem.toString())
+    const request = this.getRequestBuilder()
       .withEndpoint('/v2/sessions')
       .withMethod('POST')
-      .withPayload(payload);
-
-    const request = requestBuilder.build();
+      .withPayload(payload)
+      .build();
 
     let response;
 
@@ -114,14 +124,10 @@ class DigitalIdentityService {
   async getShareSession(sessionId) {
     Validation.isString(sessionId, 'sessionId');
 
-    const requestBuilder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
-      .withHeader('X-Yoti-Auth-Id', this.sdkId)
-      .withPemString(this.pem.toString())
+    const request = this.getRequestBuilder()
       .withEndpoint(`/v2/sessions/${sessionId}`)
-      .withMethod('GET');
-
-    const request = requestBuilder.build();
+      .withMethod('GET')
+      .build();
 
     let response;
 
@@ -154,15 +160,11 @@ class DigitalIdentityService {
 
     const payload = new Payload({});
 
-    const requestBuilder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
-      .withHeader('X-Yoti-Auth-Id', this.sdkId)
-      .withPemString(this.pem.toString())
+    const request = this.getRequestBuilder()
       .withEndpoint(`/v2/sessions/${sessionId}/qr-codes`)
       .withMethod('POST')
-      .withPayload(payload);
-
-    const request = requestBuilder.build();
+      .withPayload(payload)
+      .build();
 
     let response;
 
@@ -192,14 +194,10 @@ class DigitalIdentityService {
   async getShareQrCode(qrCodeId) {
     Validation.isString(qrCodeId, 'qrCodeId');
 
-    const requestBuilder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
-      .withHeader('X-Yoti-Auth-Id', this.sdkId)
-      .withPemString(this.pem.toString())
+    const request = this.getRequestBuilder()
       .withEndpoint(`/v2/qr-codes/${qrCodeId}`)
-      .withMethod('GET');
-
-    const request = requestBuilder.build();
+      .withMethod('GET')
+      .build();
 
     let response;
 
@@ -229,10 +227,7 @@ class DigitalIdentityService {
   async fetchReceipt(receiptId) {
     const receiptIdUrl = Buffer.from(receiptId, 'base64').toString('base64url');
 
-    const request = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
-      .withHeader('X-Yoti-Auth-Id', this.sdkId)
-      .withPemString(this.pem.toString())
+    const request = this.getRequestBuilder()
       .withEndpoint(`/v2/receipts/${receiptIdUrl}`)
       .withMethod('GET')
       .build();
@@ -253,10 +248,7 @@ class DigitalIdentityService {
    * @returns {Promise<ReceiptItemKeyResponse>}
    */
   async fetchReceiptItemKey(receiptItemKeyId) {
-    const request = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
-      .withHeader('X-Yoti-Auth-Id', this.sdkId)
-      .withPemString(this.pem.toString())
+    const request = this.getRequestBuilder()
       .withEndpoint(`/v2/wrapped-item-keys/${receiptItemKeyId}`)
       .withMethod('GET')
       .build();

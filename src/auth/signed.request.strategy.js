@@ -2,19 +2,23 @@ import { randomUUID } from 'node:crypto';
 import { getRSASignatureForMessage } from '../yoti_common/index.js';
 import Validation from '../yoti_common/validation.js';
 
+import AuthStrategy from './auth.strategy.js';
+
 /**
  * Signed request authentication strategy.
  *
  * @class SignedRequestStrategy
  */
-class SignedRequestStrategy {
+class SignedRequestStrategy extends AuthStrategy {
   /**
-   * @param {string} pem
+   * @param {string|Buffer} pem
    */
   constructor(pem) {
+    super();
     Validation.notNullOrEmpty(pem, 'pem');
-    /** @private */
-    this.pem = pem;
+    /** @private {string} */
+    this.pem = pem.toString();
+    Validation.notNullOrEmpty(pem, 'pem');
   }
 
   /**

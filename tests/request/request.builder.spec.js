@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import nock from 'nock';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { AuthTokenStrategy, Payload, RequestBuilder } from '../../index.js';
+import { Payload, RequestBuilder, SingleTokenStrategy } from '../../index.js';
 import yotiPackage from '../../package.json' with { type: 'json' };
 
 const PEM_FILE_PATH = './tests/sample-data/keys/node-sdk-test.pem';
@@ -178,8 +178,8 @@ describe('RequestBuilder', () => {
     });
   });
   describe('#withAuthStrategy', () => {
-    it('should build request with token auth strategy', () => {
-      const strategy = new AuthTokenStrategy('my-token');
+    it('should build request with single token auth strategy', () => {
+      const strategy = new SingleTokenStrategy('my-token');
       const request = new RequestBuilder()
         .withBaseUrl(API_BASE_URL)
         .withEndpoint(API_ENDPOINT)
@@ -195,7 +195,7 @@ describe('RequestBuilder', () => {
     });
 
     it('should prioritize explicit authStrategy over PEM', () => {
-      const strategy = new AuthTokenStrategy('my-token');
+      const strategy = new SingleTokenStrategy('my-token');
       const request = new RequestBuilder()
         .withBaseUrl(API_BASE_URL)
         .withEndpoint(API_ENDPOINT)

@@ -4,12 +4,12 @@ export default SignedRequestStrategy;
  *
  * @class SignedRequestStrategy
  */
-declare class SignedRequestStrategy {
+declare class SignedRequestStrategy extends AuthStrategy {
     /**
-     * @param {string} pem
+     * @param {string|Buffer} pem
      */
-    constructor(pem: string);
-    /** @private */
+    constructor(pem: string | Buffer);
+    /** @private {string} */
     private pem;
     /**
      * @param {string} method
@@ -28,3 +28,4 @@ declare class SignedRequestStrategy {
         [x: string]: string | number;
     };
 }
+import AuthStrategy from './auth.strategy.js';

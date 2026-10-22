@@ -1,6 +1,16 @@
 import * as config from '../../config/index.js';
-import AuthTokenStrategy from '../auth/auth.token.strategy.js';
+import {
+  AuthTokenGenerator,
+  OAuthTokenStrategy,
+  SignedRequestStrategy,
+  SingleTokenStrategy,
+} from '../auth/index.js';
 import { IDVService } from '../idv_service/index.js';
+import Validation from '../yoti_common/validation.js';
+
+const OAUTH_TOKEN = 'OAUTH_TOKEN';
+const SINGLE_TOKEN = 'SINGLE_TOKEN';
+const SIGNED_REQUEST = 'SIGNED_REQUEST';
 
 /**
  * Client used for communication with the Yoti IDV service
@@ -11,28 +21,74 @@ import { IDVService } from '../idv_service/index.js';
  */
 class IDVClient {
   /**
-   * @param {?string} sdkId
-   * @param {?(string|Buffer)} pem
-   * @param {{apiUrl?: string, authToken?: string}} options
+   * @typedef {{pem:string|Buffer, type: OAUTH_TOKEN}} OAuthTokenAuth
+   * @typedef {{token:string, type: SINGLE_TOKEN}} SingleTokenAuth
+   * @typedef {{pem:string|Buffer, type: SIGNED_REQUEST}} SignRequestAuth
+   *
+   * @param {string} sdkId
+   * @param {string|Buffer|OAuthTokenAuth|SingleTokenAuth|SignRequestAuth} authOrPem PEM or auth config
+   * @param {{apiUrl?: string}} options
    */
-  constructor(sdkId, pem, { apiUrl, authToken } = {}) {
-    if (authToken) {
-      if (sdkId || pem) {
-        throw new Error(
-          'Must not supply sdkId or PEM when using an authentication token',
-        );
-      }
-      /** @private */
-      this.idvService = new IDVService(null, null, {
-        apiUrl: apiUrl || config.yoti.idvApi,
-        authStrategy: new AuthTokenStrategy(authToken),
-      });
+  constructor(sdkId, authOrPem, { apiUrl } = {}) {
+    Validation.isString(sdkId, 'sdkId');
+    Validation.notNullOrEmpty(sdkId, 'sdkId');
+    /** @private */
+    this.sdkId = sdkId;
+
+    Validation.notNullOrEmpty(authOrPem, 'authOrPem');
+
+    if (authOrPem instanceof Buffer || typeof authOrPem === 'string') {
+      /** @private {SignedRequestStrategy|SingleTokenStrategy|OAuthTokenStrategy}*/
+      this.authStrategy = new SignedRequestStrategy(authOrPem);
     } else {
-      /** @private */
-      this.idvService = new IDVService(sdkId, pem, {
-        apiUrl: apiUrl || config.yoti.idvApi,
-      });
+      const auth =
+        /** @type {OAuthTokenAuth|SingleTokenAuth|SignRequestAuth} */ (
+          authOrPem
+        );
+
+      Validation.isPlainObject(auth, 'auth');
+      Validation.isString(auth.type, 'auth.type');
+      Validation.oneOf(
+        auth.type,
+        [OAUTH_TOKEN, SINGLE_TOKEN, SIGNED_REQUEST],
+        'auth.type',
+      );
+
+      switch (auth.type) {
+        case SIGNED_REQUEST:
+        case OAUTH_TOKEN: {
+          Validation.notNullOrEmpty(auth.pem, 'auth.pem');
+          const pemIsBuffer = auth.pem instanceof Buffer;
+          if (!pemIsBuffer) {
+            Validation.isString(auth.pem, 'auth.pem');
+          }
+          this.authStrategy =
+            auth.type === OAUTH_TOKEN
+              ? new OAuthTokenStrategy(
+                  new AuthTokenGenerator(this.sdkId, auth.pem),
+                  ['idv'],
+                )
+              : new SignedRequestStrategy(auth.pem);
+          break;
+        }
+        case SINGLE_TOKEN:
+          Validation.notNullOrEmpty(auth.token, 'auth.token');
+          Validation.isString(auth.token, 'auth.token');
+          this.authStrategy = new SingleTokenStrategy(auth.token);
+          break;
+
+        default:
+          throw new Error('Unhandled case, auth not supported.');
+      }
     }
+
+    /** @private */
+    this.apiUrl = apiUrl || config.yoti.idvApi;
+
+    /** @private */
+    this.idvService = new IDVService(this.sdkId, this.authStrategy, {
+      apiUrl: this.apiUrl,
+    });
   }
 
   /**

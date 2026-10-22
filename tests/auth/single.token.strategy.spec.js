@@ -1,27 +1,25 @@
-'use strict';
-
 import { describe, expect, it } from 'vitest';
 
-import AuthTokenStrategy from '../../src/auth/auth.token.strategy.js';
+import SingleTokenStrategy from '../../src/auth/single.token.strategy.js';
 
-describe('AuthTokenStrategy', () => {
+describe('SingleTokenStrategy', () => {
   describe('constructor', () => {
     it('should throw if token is not a string', () => {
-      expect(() => new AuthTokenStrategy(123)).toThrow(TypeError);
+      expect(() => new SingleTokenStrategy(123)).toThrow(TypeError);
     });
 
     it('should throw if token is undefined', () => {
-      expect(() => new AuthTokenStrategy()).toThrow(TypeError);
+      expect(() => new SingleTokenStrategy()).toThrow(TypeError);
     });
 
     it('should accept a valid string token', () => {
-      expect(() => new AuthTokenStrategy('some-token')).not.toThrow();
+      expect(() => new SingleTokenStrategy('some-token')).not.toThrow();
     });
   });
 
   describe('#createAuthHeaders', () => {
     it('should return Authorization Bearer header', () => {
-      const strategy = new AuthTokenStrategy('my-access-token');
+      const strategy = new SingleTokenStrategy('my-access-token');
       const headers = strategy.createAuthHeaders();
 
       expect(headers).toEqual({
@@ -32,7 +30,7 @@ describe('AuthTokenStrategy', () => {
 
   describe('#createQueryParams', () => {
     it('should return empty object', () => {
-      const strategy = new AuthTokenStrategy('my-access-token');
+      const strategy = new SingleTokenStrategy('my-access-token');
       const params = strategy.createQueryParams();
 
       expect(params).toEqual({});

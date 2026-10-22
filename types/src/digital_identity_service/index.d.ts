@@ -38,6 +38,13 @@ declare class DigitalIdentityService {
     private pem;
     /** @private */
     private apiUrl;
+    /** @private */
+    private authStrategy;
+    /**
+     * @returns {RequestBuilder}
+     * @private
+     */
+    private getRequestBuilder;
     /**
      * @param {ShareSessionConfiguration} shareSessionConfig
      *

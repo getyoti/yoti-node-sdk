@@ -8,14 +8,32 @@ export default IDVClient;
  */
 declare class IDVClient {
     /**
-     * @param {?string} sdkId
-     * @param {?(string|Buffer)} pem
-     * @param {{apiUrl?: string, authToken?: string}} options
+     * @typedef {{pem:string|Buffer, type: OAUTH_TOKEN}} OAuthTokenAuth
+     * @typedef {{token:string, type: SINGLE_TOKEN}} SingleTokenAuth
+     * @typedef {{pem:string|Buffer, type: SIGNED_REQUEST}} SignRequestAuth
+     *
+     * @param {string} sdkId
+     * @param {string|Buffer|OAuthTokenAuth|SingleTokenAuth|SignRequestAuth} authOrPem PEM or auth config
+     * @param {{apiUrl?: string}} options
      */
-    constructor(sdkId: string | null, pem: (string | Buffer) | null, { apiUrl, authToken }?: {
+    constructor(sdkId: string, authOrPem: string | Buffer | {
+        pem: string | Buffer;
+        type: "OAUTH_TOKEN";
+    } | {
+        token: string;
+        type: "SINGLE_TOKEN";
+    } | {
+        pem: string | Buffer;
+        type: "SIGNED_REQUEST";
+    }, { apiUrl }?: {
         apiUrl?: string;
-        authToken?: string;
     });
+    /** @private */
+    private sdkId;
+    /** @private {SignedRequestStrategy|SingleTokenStrategy|OAuthTokenStrategy}*/
+    private authStrategy;
+    /** @private */
+    private apiUrl;
     /** @private */
     private idvService;
     /**

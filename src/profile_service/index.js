@@ -1,4 +1,5 @@
 import * as config from '../../config/index.js';
+import { SignedRequestStrategy } from '../auth/index.js';
 import RequestBuilder from '../request/request.builder.js';
 import {
   decryptApplicationProfile,
@@ -32,22 +33,19 @@ class ProfileService {
     this.pem = pem;
     /** @private */
     this.apiUrl = apiUrl;
+    /** @private */
+    this.authStrategy = new SignedRequestStrategy(this.pem);
   }
 
   getReceipt(token) {
-    const requestBuilder = new RequestBuilder()
+    const request = new RequestBuilder()
       .withBaseUrl(this.apiUrl)
-      .withPemString(this.pem.toString())
+      .withAuthStrategy(this.authStrategy)
       .withEndpoint(`/profile/${token}`)
       .withQueryParam('appId', this.sdkId)
-      .withMethod('GET');
-
-    requestBuilder.withHeader(
-      'X-Yoti-Auth-Key',
-      getAuthKeyFromPem(this.pem.toString()),
-    );
-
-    const request = requestBuilder.build();
+      .withMethod('GET')
+      .withHeader('X-Yoti-Auth-Key', getAuthKeyFromPem(this.pem.toString()))
+      .build();
 
     return new Promise((resolve, reject) => {
       request

@@ -1,4 +1,6 @@
 import * as config from '../../config/index.js';
+import AuthStrategy from '../auth/auth.strategy.js';
+import { OAuthTokenStrategy, SignedRequestStrategy } from '../auth/index.js';
 import Media from '../data_type/media.js';
 import { ContentType } from '../request/constants.js';
 import Payload from '../request/payload.js';
@@ -41,40 +43,51 @@ const mediaContentPath = (sessionId, mediaId) =>
  */
 class IDVService {
   /**
-   * @param {?string} sdkId
-   * @param {?(string|Buffer)} pem
-   * @param {{apiUrl?: string, authStrategy?: Object}} options
+   *
+   * @param {string} sdkId
+   * @param {string|Buffer|AuthStrategy} auth PEM or AuthStrategy
+   * @param {{apiUrl?: string}} options
    */
-  constructor(sdkId, pem, { apiUrl = DEFAULT_API_URL, authStrategy } = {}) {
-    if (authStrategy) {
+  constructor(sdkId, auth, { apiUrl = DEFAULT_API_URL } = {}) {
+    Validation.isString(sdkId, 'sdkId');
+    Validation.notNullOrEmpty(sdkId, 'sdkId');
+    /** @private */
+    this.sdkId = sdkId;
+
+    if (auth instanceof Buffer || typeof auth === 'string') {
+      this.authStrategy = new SignedRequestStrategy(auth);
+    } else if (auth) {
+      Validation.instanceOf(auth, AuthStrategy, 'auth');
       /** @private */
-      this.authStrategy = authStrategy;
+      this.authStrategy = auth;
     } else {
-      Validation.isString(sdkId, 'sdkId');
-      Validation.notNullOrEmpty(pem, 'pem');
-      /** @private */
-      this.sdkId = sdkId;
-      /** @private */
-      this.pem = pem;
+      throw new Error('Missing auth strategy');
     }
+
     /** @private */
     this.apiUrl = apiUrl;
   }
 
   /**
-   * Applies authentication to a request builder.
-   *
-   * @param {RequestBuilder} builder
-   * @returns {RequestBuilder}
+   * @returns {Promise<RequestBuilder>}
    * @private
    */
-  applyAuthToBuilder(builder) {
-    if (this.authStrategy) {
-      return builder.withAuthStrategy(this.authStrategy);
+  async getRequestBuilder() {
+    if (this.authStrategy instanceof OAuthTokenStrategy) {
+      const ready = await this.authStrategy.hasToken();
+      if (!ready) {
+        throw new Error('OAuthTokenStrategy not ready');
+      }
     }
-    return builder
-      .withPemString(this.pem.toString())
-      .withQueryParam('sdkId', this.sdkId);
+
+    const requestBuilder = new RequestBuilder()
+      .withBaseUrl(this.apiUrl)
+      .withAuthStrategy(this.authStrategy);
+
+    if (this.authStrategy instanceof SignedRequestStrategy) {
+      requestBuilder.withQueryParam('sdkId', this.sdkId);
+    }
+    return requestBuilder;
   }
 
   /**
@@ -84,21 +97,19 @@ class IDVService {
    *
    * @returns {Promise<CreateSessionResult>}
    */
-  createSession(sessionSpecification) {
+  async createSession(sessionSpecification) {
     Validation.instanceOf(
       sessionSpecification,
       SessionSpecification,
       'sessionSpecification',
     );
 
-    const builder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
+    const request = (await this.getRequestBuilder())
       .withEndpoint('/sessions')
       .withPost()
       .withPayload(new Payload(sessionSpecification))
-      .withHeader('Content-Type', 'application/json');
-
-    const request = this.applyAuthToBuilder(builder).build();
+      .withHeader('Content-Type', 'application/json')
+      .build();
 
     return new Promise((resolve, reject) => {
       request
@@ -123,15 +134,13 @@ class IDVService {
    *
    * @returns {Promise<GetSessionResult>}
    */
-  getSession(sessionId) {
+  async getSession(sessionId) {
     Validation.isString(sessionId, 'sessionId');
 
-    const builder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
+    const request = (await this.getRequestBuilder())
       .withEndpoint(sessionPath(sessionId))
-      .withGet();
-
-    const request = this.applyAuthToBuilder(builder).build();
+      .withGet()
+      .build();
 
     return new Promise((resolve, reject) => {
       request
@@ -154,15 +163,13 @@ class IDVService {
    *
    * @returns {Promise}
    */
-  deleteSession(sessionId) {
+  async deleteSession(sessionId) {
     Validation.isString(sessionId, 'sessionId');
 
-    const builder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
+    const request = (await this.getRequestBuilder())
       .withEndpoint(sessionPath(sessionId))
-      .withMethod('DELETE');
-
-    const request = this.applyAuthToBuilder(builder).build();
+      .withMethod('DELETE')
+      .build();
 
     return new Promise((resolve, reject) => {
       request
@@ -180,16 +187,14 @@ class IDVService {
    *
    * @returns {Promise<Media | null>}
    */
-  getMediaContent(sessionId, mediaId) {
+  async getMediaContent(sessionId, mediaId) {
     Validation.isString(sessionId, 'sessionId');
     Validation.isString(mediaId, 'mediaId');
 
-    const builder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
+    const request = (await this.getRequestBuilder())
       .withEndpoint(mediaContentPath(sessionId, mediaId))
-      .withGet();
-
-    const request = this.applyAuthToBuilder(builder).build();
+      .withGet()
+      .build();
 
     return new Promise((resolve, reject) => {
       request
@@ -225,16 +230,14 @@ class IDVService {
    *
    * @returns {Promise}
    */
-  deleteMediaContent(sessionId, mediaId) {
+  async deleteMediaContent(sessionId, mediaId) {
     Validation.isString(sessionId, 'sessionId');
     Validation.isString(mediaId, 'mediaId');
 
-    const builder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
+    const request = (await this.getRequestBuilder())
       .withEndpoint(mediaContentPath(sessionId, mediaId))
-      .withMethod('DELETE');
-
-    const request = this.applyAuthToBuilder(builder).build();
+      .withMethod('DELETE')
+      .build();
 
     return new Promise((resolve, reject) => {
       request
@@ -251,9 +254,8 @@ class IDVService {
    *
    * @returns {Promise<SupportedDocumentsResponse>}
    */
-  getSupportedDocuments(includeNonLatin) {
-    const builder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
+  async getSupportedDocuments(includeNonLatin) {
+    const builder = (await this.getRequestBuilder())
       .withEndpoint('/supported-documents')
       .withGet();
 
@@ -261,7 +263,7 @@ class IDVService {
       builder.withQueryParam('includeNonLatin', true);
     }
 
-    const request = this.applyAuthToBuilder(builder).build();
+    const request = builder.build();
 
     return new Promise((resolve, reject) => {
       request
@@ -280,7 +282,7 @@ class IDVService {
    *
    * @returns {Promise<CreateFaceCaptureResourceResponse>}
    */
-  createFaceCaptureResource(sessionId, createFaceCaptureResourcePayload) {
+  async createFaceCaptureResource(sessionId, createFaceCaptureResourcePayload) {
     Validation.isString(sessionId, 'sessionId');
     Validation.instanceOf(
       createFaceCaptureResourcePayload,
@@ -288,13 +290,11 @@ class IDVService {
       'createFaceCaptureResourcePayload',
     );
 
-    const builder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
+    const request = (await this.getRequestBuilder())
       .withEndpoint(`sessions/${sessionId}/resources/face-capture`)
       .withPost()
-      .withPayload(new Payload(createFaceCaptureResourcePayload));
-
-    const request = this.applyAuthToBuilder(builder).build();
+      .withPayload(new Payload(createFaceCaptureResourcePayload))
+      .build();
 
     return new Promise((resolve, reject) => {
       request
@@ -321,7 +321,11 @@ class IDVService {
    * @param {UploadFaceCaptureImagePayload} uploadFaceCaptureImagePayload
    *
    */
-  uploadFaceCaptureImage(sessionId, resourceId, uploadFaceCaptureImagePayload) {
+  async uploadFaceCaptureImage(
+    sessionId,
+    resourceId,
+    uploadFaceCaptureImagePayload,
+  ) {
     Validation.isString(sessionId, 'sessionId');
     Validation.isString(resourceId, 'resourceId');
     Validation.instanceOf(
@@ -330,17 +334,15 @@ class IDVService {
       'uploadFaceCaptureImagePayload',
     );
 
-    const builder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
+    const request = (await this.getRequestBuilder())
       .withEndpoint(
         `/sessions/${sessionId}/resources/face-capture/${resourceId}/image`,
       )
       .withPut()
       .withPayload(
         new Payload(uploadFaceCaptureImagePayload, ContentType.FORM_DATA),
-      );
-
-    const request = this.applyAuthToBuilder(builder).build();
+      )
+      .build();
 
     return new Promise((resolve, reject) => {
       request
@@ -355,15 +357,13 @@ class IDVService {
    *
    * @returns {Promise<SessionConfigurationResponse>}
    */
-  getSessionConfiguration(sessionId) {
+  async getSessionConfiguration(sessionId) {
     Validation.isString(sessionId, 'sessionId');
 
-    const builder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
+    const request = (await this.getRequestBuilder())
       .withEndpoint(`/sessions/${sessionId}/configuration`)
-      .withGet();
-
-    const request = this.applyAuthToBuilder(builder).build();
+      .withGet()
+      .build();
 
     return new Promise((resolve, reject) => {
       request
@@ -382,15 +382,13 @@ class IDVService {
    *
    * @returns {Promise<SessionTrackedDevicesResponse>}
    */
-  getSessionTrackedDevices(sessionId) {
+  async getSessionTrackedDevices(sessionId) {
     Validation.isString(sessionId, 'sessionId');
 
-    const builder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
+    const request = (await this.getRequestBuilder())
       .withEndpoint(`/sessions/${sessionId}/tracked-devices`)
-      .withGet();
-
-    const request = this.applyAuthToBuilder(builder).build();
+      .withGet()
+      .build();
 
     return new Promise((resolve, reject) => {
       request
@@ -411,15 +409,13 @@ class IDVService {
    *
    * @returns {Promise}
    */
-  deleteSessionTrackedDevices(sessionId) {
+  async deleteSessionTrackedDevices(sessionId) {
     Validation.isString(sessionId, 'sessionId');
 
-    const builder = new RequestBuilder()
-      .withBaseUrl(this.apiUrl)
+    const request = (await this.getRequestBuilder())
       .withEndpoint(`/sessions/${sessionId}/tracked-devices`)
-      .withMethod('DELETE');
-
-    const request = this.applyAuthToBuilder(builder).build();
+      .withDelete()
+      .build();
 
     return new Promise((resolve, reject) => {
       request
@@ -436,7 +432,7 @@ class IDVService {
    *
    * @returns {Promise<Media>}
    */
-  createSessionOverviewPdf(sessionId, createSessionOverviewPdfPayload) {
+  async createSessionOverviewPdf(sessionId, createSessionOverviewPdfPayload) {
     Validation.isString(sessionId, 'sessionId');
     Validation.instanceOf(
       createSessionOverviewPdfPayload,
@@ -444,15 +440,12 @@ class IDVService {
       'createSessionOverviewPdfPayload',
     );
 
-    const builder = new RequestBuilder()
-      .withPemString(this.pem.toString())
-      .withBaseUrl(this.apiUrl)
+    const request = (await this.getRequestBuilder())
       .withEndpoint(`sessions/${sessionId}/pdf`)
       .withQueryParam('sdkId', this.sdkId)
       .withPost()
-      .withPayload(new Payload(createSessionOverviewPdfPayload));
-
-    const request = this.applyAuthToBuilder(builder).build();
+      .withPayload(new Payload(createSessionOverviewPdfPayload))
+      .build();
 
     return new Promise((resolve, reject) => {
       request

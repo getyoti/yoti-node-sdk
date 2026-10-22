@@ -3,7 +3,6 @@ import jwt from 'jsonwebtoken';
 import superagent from 'superagent';
 import { yoti } from '../../config/index.js';
 import Validation from '../yoti_common/validation.js';
-
 import CreateAuthenticationTokenResponse from './create.authentication.token.response.js';
 
 /**
@@ -43,18 +42,26 @@ class AuthTokenGenerator {
 
     const assertion = this.createAssertion();
 
-    const response = await superagent
-      .post(this.authUrl)
-      .type('form')
-      .send({
-        grant_type: 'client_credentials',
-        client_assertion_type:
-          'urn:ietf:params:oauth:client-assertion-type:jwt-bearer',
-        client_assertion: assertion,
-        scope: scopes.join(' '),
-      });
+    try {
+      const response = await superagent
+        .post(this.authUrl)
+        .type('form')
+        .send({
+          grant_type: 'client_credentials',
+          client_assertion_type:
+            'urn:ietf:params:oauth:client-assertion-type:jwt-bearer',
+          client_assertion: assertion,
+          scope: scopes.join(' '),
+        });
 
-    return new CreateAuthenticationTokenResponse(response.body);
+      return new CreateAuthenticationTokenResponse(response.body);
+    } catch (e) {
+      console.log(`>>>>`, e, `<<<< e`);
+      const { status, message, response } = e;
+      throw new Error(
+        JSON.stringify({ status, message, error: response.error }),
+      );
+    }
   }
 
   /**

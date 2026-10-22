@@ -1,7 +1,9 @@
 export {
   AuthTokenGenerator,
-  AuthTokenStrategy,
   CreateAuthenticationTokenResponse,
+  OAuthTokenStrategy,
+  SignedRequestStrategy,
+  SingleTokenStrategy,
 } from './src/auth/index.js';
 
 export {

@@ -1,20 +1,25 @@
 import Validation from '../yoti_common/validation.js';
+import AuthStrategy from './auth.strategy.js';
 
 /**
  * Bearer token authentication strategy.
  *
- * @class AuthTokenStrategy
+ * @class SingleTokenStrategy
  */
-class AuthTokenStrategy {
+class SingleTokenStrategy extends AuthStrategy {
   /**
    * @param {string} token
    */
   constructor(token) {
+    super();
     Validation.isString(token, 'token');
-    /** @private */
+    /** @protected */
     this.token = token;
   }
 
+  /**
+   * @returns {{Authorization: string}}
+   */
   createAuthHeaders() {
     return { Authorization: `Bearer ${this.token}` };
   }
@@ -25,4 +30,4 @@ class AuthTokenStrategy {
   }
 }
 
-export default AuthTokenStrategy;
+export default SingleTokenStrategy;

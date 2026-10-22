@@ -62,6 +62,8 @@ class RequestBuilder {
    * @param {string} pem
    *
    * @returns {RequestBuilder}
+   *
+   * @deprecated Use .withAuthStrategy() with SignedRequestStrategy
    */
   withPemString(pem) {
     this.pem = pem;
@@ -72,6 +74,8 @@ class RequestBuilder {
    * @param {string} filePath
    *
    * @returns {RequestBuilder}
+   *
+   * @deprecated
    */
   withPemFilePath(filePath) {
     return this.withPemString(readFileSync(filePath, 'utf8'));
@@ -130,6 +134,13 @@ class RequestBuilder {
    */
   withPut() {
     return this.withMethod('PUT');
+  }
+
+  /**
+   * @returns {RequestBuilder}
+   */
+  withDelete() {
+    return this.withMethod('DELETE');
   }
 
   /**

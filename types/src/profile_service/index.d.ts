@@ -20,5 +20,7 @@ declare class ProfileService {
     private pem;
     /** @private */
     private apiUrl;
+    /** @private */
+    private authStrategy;
     getReceipt(token: any): Promise<any>;
 }
