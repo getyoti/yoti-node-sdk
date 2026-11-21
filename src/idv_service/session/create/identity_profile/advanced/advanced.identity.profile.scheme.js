@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../../../yoti_common/validation');
-const AdvancedIdentityProfileSchemeConfig = require('./advanced.identity.profile.scheme.config');
+import Validation from '../../../../../yoti_common/validation.js';
+import AdvancedIdentityProfileSchemeConfig from './advanced.identity.profile.scheme.config.js';
 
 class AdvancedIdentityProfileScheme {
   /**
@@ -15,13 +13,19 @@ class AdvancedIdentityProfileScheme {
     this.type = type;
 
     Validation.isString(objective, 'objective', true);
-    if (objective) this.objective = objective;
+    if (objective) {
+      this.objective = objective;
+    }
 
     Validation.isString(label, 'label');
     this.label = label;
 
     if (config) {
-      Validation.instanceOf(config, AdvancedIdentityProfileSchemeConfig, 'config');
+      Validation.instanceOf(
+        config,
+        AdvancedIdentityProfileSchemeConfig,
+        'config',
+      );
       this.config = config;
     }
   }
@@ -36,4 +40,4 @@ class AdvancedIdentityProfileScheme {
   }
 }
 
-module.exports = AdvancedIdentityProfileScheme;
+export default AdvancedIdentityProfileScheme;

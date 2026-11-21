@@ -1,25 +1,31 @@
-const fs = require('node:fs');
-const {
-  ATTR_SELFIE,
-  ATTR_GENDER,
-  ATTR_DATE_OF_BIRTH,
-  ATTR_POSTAL_ADDRESS,
-  ATTR_STRUCTURED_POSTAL_ADDRESS,
+import fs from 'node:fs';
+import { beforeEach, describe, expect, it } from 'vitest';
+import AgeVerification from '../../src/data_type/age.verification.js';
+import YotiAnchor from '../../src/data_type/anchor.js';
+import Attribute from '../../src/data_type/attribute.js';
+import Profile from '../../src/profile_service/profile.js';
+import {
   ATTR_AGE_OVER,
   ATTR_AGE_UNDER,
+  ATTR_DATE_OF_BIRTH,
   ATTR_DOCUMENT_IMAGES,
+  ATTR_GENDER,
   ATTR_IDENTITY_PROFILE_REPORT,
-} = require('../../src/yoti_common/constants');
-const { Profile } = require('../../src/profile_service/profile');
-const { Attribute } = require('../../src/data_type/attribute');
-const { YotiAnchor } = require('../../src/data_type/anchor');
-const { AgeVerification } = require('../../src/data_type/age.verification');
+  ATTR_POSTAL_ADDRESS,
+  ATTR_SELFIE,
+  ATTR_STRUCTURED_POSTAL_ADDRESS,
+} from '../../src/yoti_common/constants.js';
 
 const buildYotiAnchorFromJsonAnchor = (jsonAnchor) => {
-  const {
-    type, value, subType, signedTimeStamp, originServerCerts,
-  } = jsonAnchor;
-  return new YotiAnchor(type, value, subType, signedTimeStamp, originServerCerts);
+  const { type, value, subType, signedTimeStamp, originServerCerts } =
+    jsonAnchor;
+  return new YotiAnchor(
+    type,
+    value,
+    subType,
+    signedTimeStamp,
+    originServerCerts,
+  );
 };
 
 /**
@@ -29,35 +35,48 @@ const buildYotiAnchorFromJsonAnchor = (jsonAnchor) => {
  */
 const loadProfileContent = () => {
   const profileContentPath = './tests/sample-data/profile-service/profile.json';
-  const profileContent = JSON.parse(fs.readFileSync(profileContentPath, 'utf8'));
+  const profileContent = JSON.parse(
+    fs.readFileSync(profileContentPath, 'utf8'),
+  );
   return profileContent.map((attribute) => {
     const refinedAttribute = { ...attribute };
     ['sources', 'verifiers'].forEach((anchorKey) => {
       const rawAnchors = attribute[anchorKey];
       if (rawAnchors.length > 0) {
-        refinedAttribute[anchorKey] = JSON.parse(JSON.stringify(rawAnchors))
-          .map(buildYotiAnchorFromJsonAnchor);
+        refinedAttribute[anchorKey] = JSON.parse(
+          JSON.stringify(rawAnchors),
+        ).map(buildYotiAnchorFromJsonAnchor);
       }
     });
     if (attribute.name === ATTR_DATE_OF_BIRTH) {
       refinedAttribute.value = new Date(attribute.value);
-    } else if (AgeVerification.isAttributeNameMatchingAgeVerification(attribute.name)) {
-      refinedAttribute.value = new AgeVerification(attribute.name, attribute.value);
+    } else if (
+      AgeVerification.isAttributeNameMatchingAgeVerification(attribute.name)
+    ) {
+      refinedAttribute.value = new AgeVerification(
+        attribute.name,
+        attribute.value,
+      );
     }
     return refinedAttribute;
   });
 };
 
 const profileContentSingle = loadProfileContent();
-const profileContentRepeatedAttributes = [...profileContentSingle, ...profileContentSingle]
-  .map((attr, index) => {
-    if ([ATTR_SELFIE, ATTR_DOCUMENT_IMAGES].includes(attr.name)) {
-      return Object.assign({}, attr, { id: `${attr.name}-${index}` });
-    }
-    return attr;
-  });
+const profileContentRepeatedAttributes = [
+  ...profileContentSingle,
+  ...profileContentSingle,
+].map((attr, index) => {
+  if ([ATTR_SELFIE, ATTR_DOCUMENT_IMAGES].includes(attr.name)) {
+    return { ...attr, id: `${attr.name}-${index}` };
+  }
+  return attr;
+});
 
-const anyPostalAddressAttributesName = [ATTR_POSTAL_ADDRESS, ATTR_STRUCTURED_POSTAL_ADDRESS];
+const anyPostalAddressAttributesName = [
+  ATTR_POSTAL_ADDRESS,
+  ATTR_STRUCTURED_POSTAL_ADDRESS,
+];
 
 describe('Profile', () => {
   [
@@ -73,10 +92,12 @@ describe('Profile', () => {
     },
   ].forEach(({ description, profileContent, hasMultipleAttributeByName }) => {
     describe(description, () => {
-      const profileContentWithoutPostalAddress = profileContent
-        .filter((attribute) => attribute.name !== ATTR_POSTAL_ADDRESS);
-      const profileContentWithoutAnyPostalAddress = profileContent
-        .filter((attribute) => !anyPostalAddressAttributesName.includes(attribute.name));
+      const profileContentWithoutPostalAddress = profileContent.filter(
+        (attribute) => attribute.name !== ATTR_POSTAL_ADDRESS,
+      );
+      const profileContentWithoutAnyPostalAddress = profileContent.filter(
+        (attribute) => !anyPostalAddressAttributesName.includes(attribute.name),
+      );
 
       let profile;
       let profileWithoutPostalAddress;
@@ -84,8 +105,12 @@ describe('Profile', () => {
 
       beforeEach(() => {
         profile = new Profile(profileContent);
-        profileWithoutPostalAddress = new Profile(profileContentWithoutPostalAddress);
-        profileWithoutAnyPostalAddress = new Profile(profileContentWithoutAnyPostalAddress);
+        profileWithoutPostalAddress = new Profile(
+          profileContentWithoutPostalAddress,
+        );
+        profileWithoutAnyPostalAddress = new Profile(
+          profileContentWithoutAnyPostalAddress,
+        );
       });
 
       describe('#getFullName', () => {
@@ -127,7 +152,9 @@ describe('Profile', () => {
         const expectedValue = '2080-09-11T00:00:00.000Z';
         it('should return gender value', () => {
           expect(profile.getDateOfBirth().getValue()).toBeInstanceOf(Date);
-          expect(profile.getDateOfBirth().getValue().toISOString()).toBe(expectedValue);
+          expect(profile.getDateOfBirth().getValue().toISOString()).toBe(
+            expectedValue,
+          );
         });
       });
 
@@ -149,7 +176,10 @@ describe('Profile', () => {
       describe('#getFullName#getVerifiers#getValue', () => {
         it('should return full_name first verifier value', () => {
           const expectedValue = 'YOTI_ADMIN';
-          const verifierValue = profile.getFullName().getVerifiers()[0].getValue();
+          const verifierValue = profile
+            .getFullName()
+            .getVerifiers()[0]
+            .getValue();
           expect(verifierValue).toBe(expectedValue);
         });
       });
@@ -164,11 +194,14 @@ describe('Profile', () => {
         describe('when postal address is null', () => {
           it('should return formatted address with structured address anchors', () => {
             const testedProfile = profileWithoutPostalAddress;
-            const structuredPostalAddressAttribute = testedProfile.getStructuredPostalAddress();
+            const structuredPostalAddressAttribute =
+              testedProfile.getStructuredPostalAddress();
             const expectedName = ATTR_POSTAL_ADDRESS;
-            const { formatted_address: expectedValue } = structuredPostalAddressAttribute.value;
+            const { formatted_address: expectedValue } =
+              structuredPostalAddressAttribute.value;
             const expectedSources = structuredPostalAddressAttribute.sources;
-            const expectedVerifiers = structuredPostalAddressAttribute.verifiers;
+            const expectedVerifiers =
+              structuredPostalAddressAttribute.verifiers;
 
             const postalAddressAttr = testedProfile.getPostalAddress();
             expect(postalAddressAttr.getName()).toBe(expectedName);
@@ -179,28 +212,34 @@ describe('Profile', () => {
         });
         describe('when both postal address and structured address are null', () => {
           it('should return null', () => {
-            expect(profileWithoutAnyPostalAddress.getPostalAddress()).toBe(null);
+            expect(profileWithoutAnyPostalAddress.getPostalAddress()).toBe(
+              null,
+            );
           });
         });
       });
 
       describe('#getStructuredPostalAddress', () => {
         it('should return structured_postal_address value', () => {
-          const matchingAttribute = profileContent
-            .find((attribute) => attribute.name === ATTR_STRUCTURED_POSTAL_ADDRESS);
+          const matchingAttribute = profileContent.find(
+            (attribute) => attribute.name === ATTR_STRUCTURED_POSTAL_ADDRESS,
+          );
           const expectedValue = matchingAttribute.value;
-          expect(profile.getStructuredPostalAddress().getValue())
-            .toStrictEqual(expectedValue);
+          expect(profile.getStructuredPostalAddress().getValue()).toStrictEqual(
+            expectedValue,
+          );
         });
       });
 
       describe('#getDocumentImages', () => {
         it('should return document_images value', () => {
-          const matchingAttribute = profileContent
-            .find((attribute) => attribute.name === ATTR_DOCUMENT_IMAGES);
+          const matchingAttribute = profileContent.find(
+            (attribute) => attribute.name === ATTR_DOCUMENT_IMAGES,
+          );
           const expectedValue = matchingAttribute.value;
-          expect(profile.getDocumentImages().getValue())
-            .toStrictEqual(expectedValue);
+          expect(profile.getDocumentImages().getValue()).toStrictEqual(
+            expectedValue,
+          );
         });
       });
 
@@ -217,8 +256,9 @@ describe('Profile', () => {
 
       describe('#getAttributesByName', () => {
         it('should return all attributes with that name as an array', () => {
-          const matchingAttribute = profileContent
-            .find((attribute) => attribute.name === ATTR_GENDER);
+          const matchingAttribute = profileContent.find(
+            (attribute) => attribute.name === ATTR_GENDER,
+          );
           const allGenderAttributes = profile.getAttributesByName(ATTR_GENDER);
 
           if (!hasMultipleAttributeByName) {
@@ -254,15 +294,19 @@ describe('Profile', () => {
             const value = attribute.getValue();
             expect(value).toBeInstanceOf(AgeVerification);
 
-            ageVerificationAttributesPrint.push([
-              attribute.getName(),
-              value.getCheckType(),
-              value.getAge(),
-              value.getResult(),
-            ].join('-'));
+            ageVerificationAttributesPrint.push(
+              [
+                attribute.getName(),
+                value.getCheckType(),
+                value.getAge(),
+                value.getResult(),
+              ].join('-'),
+            );
           });
 
-          expect(ageVerificationAttributesPrint).toEqual(expectedAgeVerificationAttributesPrint);
+          expect(ageVerificationAttributesPrint).toEqual(
+            expectedAgeVerificationAttributesPrint,
+          );
         });
 
         it('should return an empty array when there are no age verifications', () => {
@@ -338,10 +382,12 @@ describe('Profile', () => {
 
       describe('#getIdentityProfileReport', () => {
         it('should return identity_profile_report value', () => {
-          const matchingAttribute = profileContent
-            .find((item) => item.name === ATTR_IDENTITY_PROFILE_REPORT);
-          expect(profile.getIdentityProfileReport().getValue())
-            .toEqual(matchingAttribute.value);
+          const matchingAttribute = profileContent.find(
+            (item) => item.name === ATTR_IDENTITY_PROFILE_REPORT,
+          );
+          expect(profile.getIdentityProfileReport().getValue()).toEqual(
+            matchingAttribute.value,
+          );
         });
       });
 
@@ -351,14 +397,25 @@ describe('Profile', () => {
             const selfies = profile.getAttributesByName('selfie');
             expect(selfies).toHaveLength(2);
             expect(selfies[0].getId()).not.toBe(selfies[1].getId());
-            expect(profile.getAttributeById(selfies[0].getId())).toBe(selfies[0]);
-            expect(profile.getAttributeById(selfies[1].getId())).toBe(selfies[1]);
+            expect(profile.getAttributeById(selfies[0].getId())).toBe(
+              selfies[0],
+            );
+            expect(profile.getAttributeById(selfies[1].getId())).toBe(
+              selfies[1],
+            );
 
-            const documentImages = profile.getAttributesByName(ATTR_DOCUMENT_IMAGES);
+            const documentImages =
+              profile.getAttributesByName(ATTR_DOCUMENT_IMAGES);
             expect(documentImages).toHaveLength(2);
-            expect(documentImages[0].getId()).not.toBe(documentImages[1].getId());
-            expect(profile.getAttributeById(documentImages[0].getId())).toBe(documentImages[0]);
-            expect(profile.getAttributeById(documentImages[1].getId())).toBe(documentImages[1]);
+            expect(documentImages[0].getId()).not.toBe(
+              documentImages[1].getId(),
+            );
+            expect(profile.getAttributeById(documentImages[0].getId())).toBe(
+              documentImages[0],
+            );
+            expect(profile.getAttributeById(documentImages[1].getId())).toBe(
+              documentImages[1],
+            );
           }
         });
       });

@@ -1,6 +1,4 @@
-'use strict';
-
-const Media = require('./media');
+import Media from './media.js';
 
 /**
  * Abstract Image class.
@@ -12,10 +10,12 @@ class Image extends Media {
    */
   constructor(content, mimeType) {
     if (new.target === Image) {
-      throw TypeError('Image is an abstract class, so cannot be instantiated');
+      throw new TypeError(
+        'Image is an abstract class, so cannot be instantiated',
+      );
     }
     super(content, mimeType);
   }
 }
 
-module.exports = Image;
+export default Image;

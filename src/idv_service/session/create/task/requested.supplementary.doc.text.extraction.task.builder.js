@@ -1,9 +1,7 @@
-'use strict';
-
-const IDVConstants = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
-const RequestedSupplementaryDocTextExtractionTask = require('./requested.supplementary.doc.text.extraction.task');
-const RequestedSupplementaryDocTextExtractionConfig = require('./requested.supplementary.doc.text.extraction.config');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import RequestedSupplementaryDocTextExtractionConfig from './requested.supplementary.doc.text.extraction.config.js';
+import RequestedSupplementaryDocTextExtractionTask from './requested.supplementary.doc.text.extraction.task.js';
 
 /**
  * Builder to assist creation of {@link RequestedSupplementaryDocTextExtractionTask}.
@@ -50,9 +48,11 @@ class RequestedSupplementaryDocTextExtractionTaskBuilder {
   build() {
     Validation.notNullOrEmpty(this.manualCheck, 'manualCheck');
 
-    const config = new RequestedSupplementaryDocTextExtractionConfig(this.manualCheck);
+    const config = new RequestedSupplementaryDocTextExtractionConfig(
+      this.manualCheck,
+    );
     return new RequestedSupplementaryDocTextExtractionTask(config);
   }
 }
 
-module.exports = RequestedSupplementaryDocTextExtractionTaskBuilder;
+export default RequestedSupplementaryDocTextExtractionTaskBuilder;

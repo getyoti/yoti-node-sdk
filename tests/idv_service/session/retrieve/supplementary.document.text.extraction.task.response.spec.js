@@ -1,8 +1,9 @@
-const TaskResponse = require('../../../../src/idv_service/session/retrieve/task.response');
-const GeneratedMedia = require('../../../../src/idv_service/session/retrieve/generated.media');
-const GeneratedSupplementaryDocumentTextDataCheckResponse = require('../../../../src/idv_service/session/retrieve/generated.supplementary.document.text.data.check.response');
-const SupplementaryDocumentTextExtractionTaskResponse = require('../../../../src/idv_service/session/retrieve/supplementary.document.text.extraction.task.response');
-const GeneratedCheckResponse = require('../../../../src/idv_service/session/retrieve/generated.check.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import GeneratedCheckResponse from '../../../../src/idv_service/session/retrieve/generated.check.response.js';
+import GeneratedMedia from '../../../../src/idv_service/session/retrieve/generated.media.js';
+import GeneratedSupplementaryDocumentTextDataCheckResponse from '../../../../src/idv_service/session/retrieve/generated.supplementary.document.text.data.check.response.js';
+import SupplementaryDocumentTextExtractionTaskResponse from '../../../../src/idv_service/session/retrieve/supplementary.document.text.extraction.task.response.js';
+import TaskResponse from '../../../../src/idv_service/session/retrieve/task.response.js';
 
 describe('SupplementaryDocumentTextExtractionTaskResponse', () => {
   let taskResponse;
@@ -20,10 +21,7 @@ describe('SupplementaryDocumentTextExtractionTaskResponse', () => {
           id: 'some-id',
         },
       ],
-      generated_media: [
-        {},
-        {},
-      ],
+      generated_media: [{}, {}],
     });
   });
 
@@ -51,15 +49,17 @@ describe('SupplementaryDocumentTextExtractionTaskResponse', () => {
 
   describe('#getCreated', () => {
     it('should return created', () => {
-      expect(taskResponse.getCreated().getMicrosecondTimestamp())
-        .toBe('2006-01-02T22:04:05.123000Z');
+      expect(taskResponse.getCreated().getMicrosecondTimestamp()).toBe(
+        '2006-01-02T22:04:05.123000Z',
+      );
     });
   });
 
   describe('#getLastUpdated', () => {
     it('should return last updated', () => {
-      expect(taskResponse.getLastUpdated().getMicrosecondTimestamp())
-        .toBe('2006-02-02T22:04:05.123000Z');
+      expect(taskResponse.getLastUpdated().getMicrosecondTimestamp()).toBe(
+        '2006-02-02T22:04:05.123000Z',
+      );
     });
   });
 
@@ -77,7 +77,9 @@ describe('SupplementaryDocumentTextExtractionTaskResponse', () => {
       const checks = taskResponse.getGeneratedTextDataChecks();
       expect(checks).toHaveLength(1);
       checks.forEach((check) => {
-        expect(check).toBeInstanceOf(GeneratedSupplementaryDocumentTextDataCheckResponse);
+        expect(check).toBeInstanceOf(
+          GeneratedSupplementaryDocumentTextDataCheckResponse,
+        );
       });
     });
   });

@@ -1,5 +1,9 @@
-export = DynamicScenarioBuilder;
-declare class DynamicScenarioBuilder {
+/**
+ * Builder for DynamicScenario.
+ *
+ * @class DynamicScenarioBuilder
+ */
+export default class DynamicScenarioBuilder {
     /** @private */
     private extensions;
     /**
@@ -8,17 +12,17 @@ declare class DynamicScenarioBuilder {
     withCallbackEndpoint(callbackEndpoint: string): this;
     callbackEndpoint: string;
     /**
-     * @typedef {import('./policy/dynamic.policy.js')} DynamicPolicy
+     * @typedef {import('./policy/dynamic.policy.js').default} DynamicPolicy
      * @param {DynamicPolicy} dynamicPolicy
      */
-    withPolicy(dynamicPolicy: import("./policy/dynamic.policy.js")): this;
-    dynamicPolicy: import("./policy/dynamic.policy.js");
+    withPolicy(dynamicPolicy: import("./policy/dynamic.policy.js").default): this;
+    dynamicPolicy: import("./policy/dynamic.policy.js").default;
     /**
-     * @typedef {import('./extension/extension.js')} Extension
+     * @typedef {import('./extension/extension.js').default} Extension
      *
      * @param {Extension} extension
      */
-    withExtension(extension: import("./extension/extension.js")): this;
+    withExtension(extension: import("./extension/extension.js").default): this;
     /**
      * @param {Object} subject
      */
@@ -29,4 +33,4 @@ declare class DynamicScenarioBuilder {
      */
     build(): DynamicScenario;
 }
-import DynamicScenario = require("./dynamic.scenario");
+import DynamicScenario from './dynamic.scenario.js';

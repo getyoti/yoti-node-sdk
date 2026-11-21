@@ -1,14 +1,12 @@
-'use strict';
-
-const Validation = require('../../yoti_common/validation');
-const Constraints = require('./constraints');
+import Validation from '../../yoti_common/validation.js';
+import Constraints from './constraints.js';
 
 /**
  * Defines the wanted attribute name and derivation.
  *
  * @class WantedAttribute
  */
-module.exports = class WantedAttribute {
+export default class WantedAttribute {
   /**
    * @param {string} name
    * @param {string|null} derivation
@@ -18,7 +16,14 @@ module.exports = class WantedAttribute {
    * @param {boolean|null} optional
    */
 
-  constructor(name, derivation = null, acceptSelfAsserted = null, constraints = null, alternativeNames = null, optional = null) {
+  constructor(
+    name,
+    derivation = null,
+    acceptSelfAsserted = null,
+    constraints = null,
+    alternativeNames = null,
+    optional = null,
+  ) {
     Validation.isString(name, 'name');
     Validation.notNullOrEmpty(name, 'name');
     /** @private */
@@ -133,7 +138,7 @@ module.exports = class WantedAttribute {
       json.constraints = this.getConstraints();
     }
 
-    if ((typeof this.getAcceptSelfAsserted()) === 'boolean') {
+    if (typeof this.getAcceptSelfAsserted() === 'boolean') {
       json.accept_self_asserted = this.getAcceptSelfAsserted();
     }
 
@@ -147,4 +152,4 @@ module.exports = class WantedAttribute {
 
     return json;
   }
-};
+}

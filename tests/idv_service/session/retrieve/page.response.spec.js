@@ -1,6 +1,7 @@
-const FrameResponse = require('../../../../src/idv_service/session/retrieve/frame.response');
-const PageResponse = require('../../../../src/idv_service/session/retrieve/page.response');
-const MediaResponse = require('../../../../src/idv_service/session/retrieve/media.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import FrameResponse from '../../../../src/idv_service/session/retrieve/frame.response.js';
+import MediaResponse from '../../../../src/idv_service/session/retrieve/media.response.js';
+import PageResponse from '../../../../src/idv_service/session/retrieve/page.response.js';
 
 describe('PageResponse', () => {
   let pageResponse;
@@ -56,7 +57,9 @@ describe('PageResponse', () => {
           extraction_image_ids: extractionImageIds,
         });
         expect(pageResponse.getExtractionImageIds()).toHaveLength(2);
-        expect(pageResponse.getExtractionImageIds()).toEqual(extractionImageIds);
+        expect(pageResponse.getExtractionImageIds()).toEqual(
+          extractionImageIds,
+        );
       });
     });
     describe('when extraction image IDs are not available', () => {

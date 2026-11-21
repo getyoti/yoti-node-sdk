@@ -1,4 +1,4 @@
-export = AdvancedIdentityProfileTrustFrameworkResponse;
+export default AdvancedIdentityProfileTrustFrameworkResponse;
 declare class AdvancedIdentityProfileTrustFrameworkResponse {
     constructor(trustFrameworkCompliance: any);
     /** @private {string} */
@@ -14,4 +14,4 @@ declare class AdvancedIdentityProfileTrustFrameworkResponse {
      */
     getSchemesCompliance(): AdvancedIdentityProfileSchemeComplianceResponse[];
 }
-import AdvancedIdentityProfileSchemeComplianceResponse = require("./advanced.identity.profile.report.scheme.compliance.response");
+import AdvancedIdentityProfileSchemeComplianceResponse from './advanced.identity.profile.report.scheme.compliance.response.js';

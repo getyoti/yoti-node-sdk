@@ -1,9 +1,34 @@
+export namespace Builders {
+    export { LocationConstraintExtensionBuilder };
+    export { TransactionalFlowExtensionBuilder };
+    export { ThirdPartyAttributeExtensionBuilder };
+    export { ExtensionBuilder };
+    export { WantedAnchorBuilder };
+    export { SourceConstraintBuilder };
+    export { ConstraintsBuilder };
+    export { WantedAttributeBuilder };
+    export { PolicyBuilder };
+    export { ShareSessionConfigurationBuilder };
+    export { ShareSessionNotificationBuilder };
+}
+export default DigitalIdentityService;
+import LocationConstraintExtensionBuilder from './extension/location.constraint.extension.builder.js';
+import TransactionalFlowExtensionBuilder from './extension/transactional.flow.extension.builder.js';
+import ThirdPartyAttributeExtensionBuilder from './extension/third.party.attribute.extension.builder.js';
+import ExtensionBuilder from './extension/extension.builder.js';
+import WantedAnchorBuilder from './policy/wanted.anchor.builder.js';
+import SourceConstraintBuilder from './policy/source.constraint.builder.js';
+import ConstraintsBuilder from './policy/constraints.builder.js';
+import WantedAttributeBuilder from './policy/wanted.attribute.builder.js';
+import PolicyBuilder from './policy/policy.builder.js';
+import ShareSessionConfigurationBuilder from './share.session.configuration.builder.js';
+import ShareSessionNotificationBuilder from './share.session.notification.builder.js';
 /**
  * Defines the Digital Identity Service.
  *
  * @class DigitalIdentityService
  */
-export class DigitalIdentityService {
+declare class DigitalIdentityService {
     constructor(sdkId: any, pem: any, { apiUrl }?: {
         apiUrl?: string;
     });
@@ -56,35 +81,11 @@ export class DigitalIdentityService {
      */
     getShareReceipt(receiptId: string): Promise<GetShareReceiptResult>;
 }
-import LocationConstraintExtensionBuilder = require("./extension/location.constraint.extension.builder");
-import TransactionalFlowExtensionBuilder = require("./extension/transactional.flow.extension.builder");
-import ThirdPartyAttributeExtensionBuilder = require("./extension/third.party.attribute.extension.builder");
-import ExtensionBuilder = require("./extension/extension.builder");
-import WantedAnchorBuilder = require("./policy/wanted.anchor.builder");
-import SourceConstraintBuilder = require("./policy/source.constraint.builder");
-import ConstraintsBuilder = require("./policy/constraints.builder");
-import WantedAttributeBuilder = require("./policy/wanted.attribute.builder");
-import PolicyBuilder = require("./policy/policy.builder");
-import ShareSessionConfigurationBuilder = require("./share.session.configuration.builder");
-import ShareSessionNotificationBuilder = require("./share.session.notification.builder");
-import ShareSessionConfiguration = require("./share.session.configuration");
-import CreateShareSessionResult = require("./create.share.session.result");
-import GetShareSessionResult = require("./get.share.session.result");
-import CreateShareQrCodeResult = require("./create.share.qr.code.result");
-import GetShareQrCodeResult = require("./get.share.qr.code.result");
-import ReceiptResponse = require("./receipts/receipt.response");
-import ReceiptItemKeyResponse = require("./receipts/receipt.item.key.response");
-import GetShareReceiptResult = require("./get.share.receipt.result");
-export declare namespace DigitalIdentityBuilders {
-    export { LocationConstraintExtensionBuilder };
-    export { TransactionalFlowExtensionBuilder };
-    export { ThirdPartyAttributeExtensionBuilder };
-    export { ExtensionBuilder };
-    export { WantedAnchorBuilder };
-    export { SourceConstraintBuilder };
-    export { ConstraintsBuilder };
-    export { WantedAttributeBuilder };
-    export { PolicyBuilder };
-    export { ShareSessionConfigurationBuilder };
-    export { ShareSessionNotificationBuilder };
-}
+import ShareSessionConfiguration from './share.session.configuration.js';
+import CreateShareSessionResult from './create.share.session.result.js';
+import GetShareSessionResult from './get.share.session.result.js';
+import CreateShareQrCodeResult from './create.share.qr.code.result.js';
+import GetShareQrCodeResult from './get.share.qr.code.result.js';
+import ReceiptResponse from './receipts/receipt.response.js';
+import ReceiptItemKeyResponse from './receipts/receipt.item.key.response.js';
+import GetShareReceiptResult from './get.share.receipt.result.js';

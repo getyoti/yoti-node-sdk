@@ -90,7 +90,8 @@ const displayAttributesMapping = {
   [ATTR_DOCUMENT_IMAGES]: {
     label: 'Document Images',
     icon: 'yoti-icon-document',
-    toDisplayableValue: (value) => value.map((image) => image.getBase64Content()),
+    toDisplayableValue: (value) =>
+      value.map((image) => image.getBase64Content()),
   },
   [ATTR_AGE_OVER]: {
     label: 'Age Over',
@@ -127,7 +128,7 @@ function extractAttributesFromProfile(profile) {
     profile.getStructuredPostalAddress(),
     profile.getDocumentDetails(),
     profile.getDocumentImages(),
-    ...(profile.getAgeVerifications()),
+    ...profile.getAgeVerifications(),
   ].filter((attribute) => !!attribute);
 }
 
@@ -165,7 +166,8 @@ function toDisplayableAttribute(attribute) {
 
 function renderProfile(profile, res) {
   const attributes = extractAttributesFromProfile(profile);
-  const displayableAttributes = attributes.map(toDisplayableAttribute)
+  const displayableAttributes = attributes
+    .map(toDisplayableAttribute)
     .filter((attribute) => !!attribute);
 
   res.render('pages/profile', {
@@ -195,15 +197,17 @@ function renderProfileWithIdentity(profile, res) {
     // Document images (if any)
     documentImagesAttributes = documents
 
-      .map(({ document_images_attribute_id: documentImagesAttributeId }) => (documentImagesAttributeId
-        ? (profile && profile.getAttributeById(documentImagesAttributeId))
-        : null))
+      .map(({ document_images_attribute_id: documentImagesAttributeId }) =>
+        documentImagesAttributeId
+          ? profile && profile.getAttributeById(documentImagesAttributeId)
+          : null,
+      )
       .filter((documentImagesAttribute) => documentImagesAttribute);
 
     // Selfie image (if any)
     const { selfie_attribute_id: selfieAttributeId } = face;
     selfieAttribute = selfieAttributeId
-      ? (profile && profile.getAttributeById(selfieAttributeId))
+      ? profile && profile.getAttributeById(selfieAttributeId)
       : null;
   } else if (verificationReports.length > 0) {
     // Document images (if any)
@@ -213,8 +217,11 @@ function renderProfileWithIdentity(profile, res) {
 
       return documents
 
-        .map(({ document_images_attribute_id: documentImagesAttributeId }) => (documentImagesAttributeId
-          ? (profile && profile.getAttributeById(documentImagesAttributeId)) : null))
+        .map(({ document_images_attribute_id: documentImagesAttributeId }) =>
+          documentImagesAttributeId
+            ? profile && profile.getAttributeById(documentImagesAttributeId)
+            : null,
+        )
         .filter((documentImagesAttribute) => documentImagesAttribute);
     });
     documentImagesAttributes = documentImagesAttributesArray.flat();
@@ -226,7 +233,7 @@ function renderProfileWithIdentity(profile, res) {
       const { selfie_attribute_id: selfieAttributeId } = face;
 
       return selfieAttributeId
-        ? (profile && profile.getAttributeById(selfieAttributeId))
+        ? profile && profile.getAttributeById(selfieAttributeId)
         : null;
     });
     // eslint-disable-next-line prefer-destructuring
@@ -249,7 +256,9 @@ module.exports = async (req, res) => {
   try {
     const { sessionId, receiptId: receiptIdFromQuery } = req.query;
     if (!sessionId && !receiptIdFromQuery) {
-      throw new Error('One of "sessionId" or "receiptId" must be passed as query params.');
+      throw new Error(
+        'One of "sessionId" or "receiptId" must be passed as query params.',
+      );
     }
 
     let receiptId = receiptIdFromQuery;
@@ -267,14 +276,18 @@ module.exports = async (req, res) => {
     const receiptError = receipt.getError();
     const receiptErrorReason = receipt.getErrorReason();
     if (receiptError) {
-      throw new Error(receiptErrorReason
-        ? `${receiptError}\nError reason: ${JSON.stringify(receiptErrorReason, null, 2)}`
-        : `${receiptError}`);
+      throw new Error(
+        receiptErrorReason
+          ? `${receiptError}\nError reason: ${JSON.stringify(receiptErrorReason, null, 2)}`
+          : `${receiptError}`,
+      );
     }
 
     const profile = receipt.getProfile();
     if (!profile) {
-      throw new Error('The receipt was fetched correctly, yet it does not contain any user profile!');
+      throw new Error(
+        'The receipt was fetched correctly, yet it does not contain any user profile!',
+      );
     }
 
     const hasIdentityProfile = Boolean(profile.getIdentityProfileReport());

@@ -1,8 +1,6 @@
-'use strict';
-
-const RequiredSupplementaryDocument = require('./required.supplementary.document');
-const Validation = require('../../../../yoti_common/validation');
-const Objective = require('../objective/objective');
+import Validation from '../../../../yoti_common/validation.js';
+import Objective from '../objective/objective.js';
+import RequiredSupplementaryDocument from './required.supplementary.document.js';
 
 class RequiredSupplementaryDocumentBuilder {
   /**
@@ -45,9 +43,9 @@ class RequiredSupplementaryDocumentBuilder {
     return new RequiredSupplementaryDocument(
       this.objective,
       this.documentTypes,
-      this.countryCodes
+      this.countryCodes,
     );
   }
 }
 
-module.exports = RequiredSupplementaryDocumentBuilder;
+export default RequiredSupplementaryDocumentBuilder;

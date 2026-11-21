@@ -1,8 +1,9 @@
-const { YotiRequest } = require('../../src/request/request');
-const requestHandler = require('../../src/request/request.handler');
-const { Payload } = require('../../src/request/payload');
+import { describe, expect, it, vi } from 'vitest';
+import Payload from '../../src/request/payload.js';
+import { execute } from '../../src/request/request.handler.js';
+import YotiRequest from '../../src/request/request.js';
 
-jest.mock('../../src/request/request.handler');
+vi.mock('../../src/request/request.handler');
 
 const SOME_URL = 'https://api.example.com/some-endpoint';
 const SOME_METHOD = 'POST';
@@ -10,21 +11,26 @@ const SOME_PAYLOAD = new Payload('some payload');
 const SOME_HEADERS = {
   some: 'header',
 };
-const SOME_REQUEST = new YotiRequest(SOME_METHOD, SOME_URL, SOME_HEADERS, SOME_PAYLOAD);
+const SOME_REQUEST = new YotiRequest(
+  SOME_METHOD,
+  SOME_URL,
+  SOME_HEADERS,
+  SOME_PAYLOAD,
+);
 
 describe('YotiRequest', () => {
   describe('#execute', () => {
     it('should execute the request handler', () => {
       SOME_REQUEST.execute();
-      expect(requestHandler.execute).toHaveBeenCalledWith(SOME_REQUEST, false);
+      expect(execute).toHaveBeenCalledWith(SOME_REQUEST, false);
     });
     it('should execute the request handler with buffer disabled', () => {
       SOME_REQUEST.execute(false);
-      expect(requestHandler.execute).toHaveBeenCalledWith(SOME_REQUEST, false);
+      expect(execute).toHaveBeenCalledWith(SOME_REQUEST, false);
     });
     it('should execute the request handler with buffer enabled', () => {
       SOME_REQUEST.execute(true);
-      expect(requestHandler.execute).toHaveBeenCalledWith(SOME_REQUEST, true);
+      expect(execute).toHaveBeenCalledWith(SOME_REQUEST, true);
     });
   });
   describe('#getUrl', () => {
@@ -50,20 +56,31 @@ describe('YotiRequest', () => {
   describe('#constructor', () => {
     describe('When provided non-string URL', () => {
       it('should throw TypeError', () => {
-        expect(() => new YotiRequest(SOME_METHOD, ['invalid'], SOME_HEADERS, SOME_PAYLOAD))
-          .toThrow(new TypeError('url must be a string'));
+        expect(
+          () =>
+            new YotiRequest(
+              SOME_METHOD,
+              ['invalid'],
+              SOME_HEADERS,
+              SOME_PAYLOAD,
+            ),
+        ).toThrow(new TypeError('url must be a string'));
       });
     });
     describe('When provided invalid payload', () => {
       it('should throw TypeError', () => {
-        expect(() => new YotiRequest(SOME_METHOD, SOME_URL, SOME_HEADERS, ['invalid']))
-          .toThrow(new TypeError('payload must be instance of Payload'));
+        expect(
+          () =>
+            new YotiRequest(SOME_METHOD, SOME_URL, SOME_HEADERS, ['invalid']),
+        ).toThrow(new TypeError('payload must be instance of Payload'));
       });
     });
     describe('When provided invalid method', () => {
       it('should throw Error', () => {
-        expect(() => new YotiRequest('INVALID', SOME_URL, SOME_HEADERS, SOME_PAYLOAD))
-          .toThrow(new Error('HTTP method INVALID is not supported'));
+        expect(
+          () =>
+            new YotiRequest('INVALID', SOME_URL, SOME_HEADERS, SOME_PAYLOAD),
+        ).toThrow(new Error('HTTP method INVALID is not supported'));
       });
     });
     describe('When provided invalid headers', () => {
@@ -73,8 +90,10 @@ describe('YotiRequest', () => {
             invalid: 'header',
           },
         };
-        expect(() => new YotiRequest(SOME_METHOD, SOME_URL, invalidHeader, SOME_PAYLOAD))
-          .toThrow(new TypeError('all values in headers must be a string'));
+        expect(
+          () =>
+            new YotiRequest(SOME_METHOD, SOME_URL, invalidHeader, SOME_PAYLOAD),
+        ).toThrow(new TypeError('all values in headers must be a string'));
       });
     });
   });

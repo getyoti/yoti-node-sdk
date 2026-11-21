@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../yoti_common/validation');
+import Validation from '../yoti_common/validation.js';
 
 /**
  * Formats date part padded with leading zeros.
@@ -23,7 +21,9 @@ function formatDatePart(part, length) {
  * @returns {number}
  */
 function extractMicrosecondsFromDateString(dateString) {
-  const secondsFractionMatch = dateString.match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.(\d+)[Z|+|-]/);
+  const secondsFractionMatch = dateString.match(
+    /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.(\d+)[Z|+|-]/,
+  );
 
   if (secondsFractionMatch === null) {
     return 0;
@@ -44,7 +44,7 @@ function extractMicrosecondsFromDateString(dateString) {
  *   Seconds with microseconds in format `{SS}.{mmmmmm}`
  */
 function formatSecondsWithMicroseconds(seconds, microseconds) {
-  const secondsWithMicroseconds = (seconds + (microseconds / 1000000));
+  const secondsWithMicroseconds = seconds + microseconds / 1000000;
   return formatDatePart(secondsWithMicroseconds.toFixed(6), 9);
 }
 
@@ -105,7 +105,7 @@ class YotiDate extends Date {
     const minutes = formatDatePart(this.getUTCMinutes(), 2);
     const secondsMicroseconds = formatSecondsWithMicroseconds(
       this.getUTCSeconds(),
-      this.getMicroseconds()
+      this.getMicroseconds(),
     );
     return `${hours}:${minutes}:${secondsMicroseconds}`;
   }
@@ -161,6 +161,4 @@ class YotiDate extends Date {
   }
 }
 
-module.exports = {
-  YotiDate,
-};
+export default YotiDate;

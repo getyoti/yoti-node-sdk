@@ -1,6 +1,4 @@
-'use strict';
-
-const { Attribute } = require('../data_type/attribute');
+import Attribute from '../data_type/attribute.js';
 
 class BaseProfile {
   /**
@@ -30,7 +28,7 @@ class BaseProfile {
    */
   getAttribute(attrName) {
     const attributes = this.getAttributesByName(attrName);
-    if ((attributes instanceof Array) && attributes.length > 0) {
+    if (attributes instanceof Array && attributes.length > 0) {
       return attributes[0];
     }
     return null;
@@ -77,6 +75,4 @@ class BaseProfile {
   }
 }
 
-module.exports = {
-  BaseProfile,
-};
+export default BaseProfile;

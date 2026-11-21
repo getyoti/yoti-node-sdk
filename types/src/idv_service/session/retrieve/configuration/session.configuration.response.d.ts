@@ -1,4 +1,4 @@
-export = SessionConfigurationResponse;
+export default SessionConfigurationResponse;
 declare class SessionConfigurationResponse {
     constructor(payload: any);
     /** @private */
@@ -37,4 +37,4 @@ declare class SessionConfigurationResponse {
      */
     getCapture(): CaptureResponse | null;
 }
-import CaptureResponse = require("./capture/capture.response");
+import CaptureResponse from './capture/capture.response.js';

@@ -1,12 +1,10 @@
-'use strict';
+import { describe, expect, it, vi } from 'vitest';
+import ExtraData from '../../../src/digital_identity_service/receipts/extra.data.js';
+import UserContent from '../../../src/digital_identity_service/receipts/user.content.js';
+import UserProfile from '../../../src/digital_identity_service/receipts/user.profile.js';
 
-jest.mock('../../../src/digital_identity_service/receipts/user.profile');
-jest.mock('../../../src/digital_identity_service/receipts/extra.data');
-
-const UserContent = require('../../../src/digital_identity_service/receipts/user.content');
-const UserProfile = require('../../../src/digital_identity_service/receipts/user.profile');
-const ExtraData = require('../../../src/digital_identity_service/receipts/extra.data');
-
+vi.mock('../../../src/digital_identity_service/receipts/user.profile');
+vi.mock('../../../src/digital_identity_service/receipts/extra.data');
 describe('UserContent', () => {
   describe('#constructing new UserContent', () => {
     it('should create an instance property UserProfile and extraData', () => {

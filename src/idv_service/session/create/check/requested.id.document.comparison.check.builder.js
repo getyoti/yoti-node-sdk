@@ -1,18 +1,18 @@
-'use strict';
-
-const RequestedIdDocumentComparisonCheck = require('./requested.id.document.comparison.check');
-const RequestedIdDocumentComparisonConfig = require('./requested.id.document.comparison.config');
+import RequestedIdDocumentComparisonCheck from './requested.id.document.comparison.check.js';
+import RequestedIdDocumentComparisonConfig from './requested.id.document.comparison.config.js';
 
 /**
  * Builder to assist the creation of {@link RequestedIdDocumentComparisonCheck}.
  *
  * @class RequestedIdDocumentComparisonCheckBuilder
  */
-/* eslint class-methods-use-this: ["error", { "exceptMethods": ["build"] }] */
 class RequestedIdDocumentComparisonCheckBuilder {
+  // biome-ignore lint/style/useThisInClassMethods: acceptable
   build() {
-    return new RequestedIdDocumentComparisonCheck(new RequestedIdDocumentComparisonConfig());
+    return new RequestedIdDocumentComparisonCheck(
+      new RequestedIdDocumentComparisonConfig(),
+    );
   }
 }
 
-module.exports = RequestedIdDocumentComparisonCheckBuilder;
+export default RequestedIdDocumentComparisonCheckBuilder;

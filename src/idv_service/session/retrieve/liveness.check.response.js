@@ -1,8 +1,5 @@
-'use strict';
+import CheckResponse from './check.response.js';
 
-const CheckResponse = require('./check.response');
+class LivenessCheckResponse extends CheckResponse {}
 
-class LivenessCheckResponse extends CheckResponse {
-}
-
-module.exports = LivenessCheckResponse;
+export default LivenessCheckResponse;

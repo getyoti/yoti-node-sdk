@@ -1,8 +1,9 @@
-const TaskResponse = require('../../../../src/idv_service/session/retrieve/task.response');
-const TextExtractionTaskResponse = require('../../../../src/idv_service/session/retrieve/text.extraction.task.response');
-const GeneratedMedia = require('../../../../src/idv_service/session/retrieve/generated.media');
-const GeneratedTextDataCheckResponse = require('../../../../src/idv_service/session/retrieve/generated.text.data.check.response');
-const GeneratedCheckResponse = require('../../../../src/idv_service/session/retrieve/generated.check.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import GeneratedCheckResponse from '../../../../src/idv_service/session/retrieve/generated.check.response.js';
+import GeneratedMedia from '../../../../src/idv_service/session/retrieve/generated.media.js';
+import GeneratedTextDataCheckResponse from '../../../../src/idv_service/session/retrieve/generated.text.data.check.response.js';
+import TaskResponse from '../../../../src/idv_service/session/retrieve/task.response.js';
+import TextExtractionTaskResponse from '../../../../src/idv_service/session/retrieve/text.extraction.task.response.js';
 
 describe('TextExtractionTaskResponse', () => {
   let taskResponse;
@@ -20,10 +21,7 @@ describe('TextExtractionTaskResponse', () => {
           id: 'some-id',
         },
       ],
-      generated_media: [
-        {},
-        {},
-      ],
+      generated_media: [{}, {}],
     });
   });
 
@@ -51,15 +49,17 @@ describe('TextExtractionTaskResponse', () => {
 
   describe('#getCreated', () => {
     it('should return created', () => {
-      expect(taskResponse.getCreated().getMicrosecondTimestamp())
-        .toBe('2006-01-02T22:04:05.123000Z');
+      expect(taskResponse.getCreated().getMicrosecondTimestamp()).toBe(
+        '2006-01-02T22:04:05.123000Z',
+      );
     });
   });
 
   describe('#getLastUpdated', () => {
     it('should return last updated', () => {
-      expect(taskResponse.getLastUpdated().getMicrosecondTimestamp())
-        .toBe('2006-02-02T22:04:05.123000Z');
+      expect(taskResponse.getLastUpdated().getMicrosecondTimestamp()).toBe(
+        '2006-02-02T22:04:05.123000Z',
+      );
     });
   });
 

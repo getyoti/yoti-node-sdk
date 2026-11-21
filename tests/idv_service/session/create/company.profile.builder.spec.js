@@ -1,6 +1,5 @@
-const {
-  CompanyProfileBuilder,
-} = require('../../../../src/idv_service');
+import { describe, expect, it } from 'vitest';
+import { CompanyProfileBuilder } from '../../../../src/idv_service/index.js';
 
 describe('CompanyProfileBuilder', () => {
   it('should build CompanyProfile (with options)', () => {

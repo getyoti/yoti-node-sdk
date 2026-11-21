@@ -1,4 +1,4 @@
-export = DigitalIdShareResponse;
+export default DigitalIdShareResponse;
 declare class DigitalIdShareResponse {
     constructor(response: any);
     /** @private */
@@ -49,5 +49,5 @@ declare class DigitalIdShareResponse {
      */
     getError(): DigitalIdShareErrorResponse | undefined;
 }
-import DigitalIdShareErrorResponse = require("./digital.id.share.error.response");
-import { YotiDate } from "../../../data_type/date";
+import DigitalIdShareErrorResponse from './digital.id.share.error.response.js';
+import YotiDate from '../../../data_type/date.js';

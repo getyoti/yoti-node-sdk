@@ -1,5 +1,5 @@
-const CheckResponse = require('./check.response');
-const GeneratedProfileResponse = require('./generated.profile.response');
+import CheckResponse from './check.response.js';
+import GeneratedProfileResponse from './generated.profile.response.js';
 
 class ProfileCheckResponse extends CheckResponse {
   constructor(check) {
@@ -7,7 +7,9 @@ class ProfileCheckResponse extends CheckResponse {
 
     if (check.generated_profile) {
       /** @private */
-      this.generatedProfile = new GeneratedProfileResponse(check.generated_profile);
+      this.generatedProfile = new GeneratedProfileResponse(
+        check.generated_profile,
+      );
     }
   }
 
@@ -19,4 +21,4 @@ class ProfileCheckResponse extends CheckResponse {
   }
 }
 
-module.exports = ProfileCheckResponse;
+export default ProfileCheckResponse;

@@ -1,18 +1,18 @@
-'use strict';
-
-const RequestedThirdPartyIdentityCheck = require('./requested.third.party.identity.check');
-const RequestedThirdPartyIdentityConfig = require('./requested.third.party.identity.config');
+import RequestedThirdPartyIdentityCheck from './requested.third.party.identity.check.js';
+import RequestedThirdPartyIdentityConfig from './requested.third.party.identity.config.js';
 
 /**
  * Builder to assist the creation of {@link RequestedThirdPartyIdentityCheck}.
  *
  * @class RequestedThirdPartyIdentityCheckBuilder
  */
-/* eslint class-methods-use-this: ["error", { "exceptMethods": ["build"] }] */
 class RequestedThirdPartyIdentityCheckBuilder {
+  // biome-ignore lint/style/useThisInClassMethods: acceptable
   build() {
-    return new RequestedThirdPartyIdentityCheck(new RequestedThirdPartyIdentityConfig());
+    return new RequestedThirdPartyIdentityCheck(
+      new RequestedThirdPartyIdentityConfig(),
+    );
   }
 }
 
-module.exports = RequestedThirdPartyIdentityCheckBuilder;
+export default RequestedThirdPartyIdentityCheckBuilder;

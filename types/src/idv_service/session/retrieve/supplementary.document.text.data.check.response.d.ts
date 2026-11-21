@@ -1,4 +1,4 @@
-export = SupplementaryDocumentTextDataCheckResponse;
+export default SupplementaryDocumentTextDataCheckResponse;
 declare class SupplementaryDocumentTextDataCheckResponse extends CheckResponse {
 }
-import CheckResponse = require("./check.response");
+import CheckResponse from './check.response.js';

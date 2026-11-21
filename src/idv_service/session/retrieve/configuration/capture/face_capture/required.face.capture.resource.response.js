@@ -1,8 +1,5 @@
-'use strict';
+import RequiredResourceResponse from '../required.resource.response.js';
 
-const RequiredResourceResponse = require('../required.resource.response');
+class RequiredFaceCaptureResourceResponse extends RequiredResourceResponse {}
 
-class RequiredFaceCaptureResourceResponse extends RequiredResourceResponse {
-}
-
-module.exports = RequiredFaceCaptureResourceResponse;
+export default RequiredFaceCaptureResourceResponse;

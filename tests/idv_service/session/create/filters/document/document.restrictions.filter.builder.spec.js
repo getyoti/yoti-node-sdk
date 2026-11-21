@@ -1,8 +1,9 @@
-const {
-  DocumentRestrictionsFilterBuilder,
-  DocumentRestrictionBuilder,
+import { describe, expect, it } from 'vitest';
+import {
   AllowedProviderBuilder,
-} = require('../../../../../..');
+  DocumentRestrictionBuilder,
+  DocumentRestrictionsFilterBuilder,
+} from '../../../../../..';
 
 const SOME_DOCUMENT_TYPE = 'some-document-type';
 const SOME_OTHER_DOCUMENT_TYPE = 'some-other-document-type';
@@ -15,12 +16,13 @@ describe('DocumentRestrictionsFilterBuilder', () => {
       .forWhitelist()
       .build();
 
-    expect(JSON.stringify(documentRestrictionsFilter))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(documentRestrictionsFilter)).toBe(
+      JSON.stringify({
         type: 'DOCUMENT_RESTRICTIONS',
         inclusion: 'WHITELIST',
         documents: [],
-      }));
+      }),
+    );
   });
 
   it('should build DocumentRestrictionsFilter for blacklist', () => {
@@ -28,12 +30,13 @@ describe('DocumentRestrictionsFilterBuilder', () => {
       .forBlacklist()
       .build();
 
-    expect(JSON.stringify(documentRestrictionsFilter))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(documentRestrictionsFilter)).toBe(
+      JSON.stringify({
         type: 'DOCUMENT_RESTRICTIONS',
         inclusion: 'BLACKLIST',
         documents: [],
-      }));
+      }),
+    );
   });
 
   it('should build DocumentRestrictionsFilter with document restriction', () => {
@@ -46,18 +49,17 @@ describe('DocumentRestrictionsFilterBuilder', () => {
       .withDocumentRestriction(documentRestriction)
       .build();
 
-    expect(JSON.stringify(documentRestrictionsFilter))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(documentRestrictionsFilter)).toBe(
+      JSON.stringify({
         type: 'DOCUMENT_RESTRICTIONS',
         inclusion: 'WHITELIST',
         documents: [
           {
-            document_types: [
-              SOME_DOCUMENT_TYPE,
-            ],
+            document_types: [SOME_DOCUMENT_TYPE],
           },
         ],
-      }));
+      }),
+    );
   });
 
   it('should build DocumentRestrictionsFilter with multiple document restrictions', () => {
@@ -77,29 +79,22 @@ describe('DocumentRestrictionsFilterBuilder', () => {
       .withDocumentRestriction(someOtherRestriction)
       .build();
 
-    expect(JSON.stringify(documentRestrictionsFilter))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(documentRestrictionsFilter)).toBe(
+      JSON.stringify({
         type: 'DOCUMENT_RESTRICTIONS',
         inclusion: 'WHITELIST',
         documents: [
           {
-            document_types: [
-              SOME_DOCUMENT_TYPE,
-            ],
-            country_codes: [
-              SOME_COUNTRY_CODE,
-            ],
+            document_types: [SOME_DOCUMENT_TYPE],
+            country_codes: [SOME_COUNTRY_CODE],
           },
           {
-            document_types: [
-              SOME_OTHER_DOCUMENT_TYPE,
-            ],
-            country_codes: [
-              SOME_OTHER_COUNTRY_CODE,
-            ],
+            document_types: [SOME_OTHER_DOCUMENT_TYPE],
+            country_codes: [SOME_OTHER_COUNTRY_CODE],
           },
         ],
-      }));
+      }),
+    );
   });
 
   it('should build DocumentRestrictionsFilter with expired documents not allowed', () => {
@@ -108,13 +103,14 @@ describe('DocumentRestrictionsFilterBuilder', () => {
       .withAllowExpiredDocuments(true)
       .build();
 
-    expect(JSON.stringify(documentRestrictionsFilter))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(documentRestrictionsFilter)).toBe(
+      JSON.stringify({
         type: 'DOCUMENT_RESTRICTIONS',
         inclusion: 'WHITELIST',
         documents: [],
         allow_expired_documents: true,
-      }));
+      }),
+    );
   });
 
   it('should build DocumentRestrictionsFilter with non latin documents allowed', () => {
@@ -123,13 +119,14 @@ describe('DocumentRestrictionsFilterBuilder', () => {
       .withAllowNonLatinDocuments(true)
       .build();
 
-    expect(JSON.stringify(documentRestrictionsFilter))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(documentRestrictionsFilter)).toBe(
+      JSON.stringify({
         type: 'DOCUMENT_RESTRICTIONS',
         inclusion: 'WHITELIST',
         documents: [],
         allow_non_latin_documents: true,
-      }));
+      }),
+    );
   });
 
   it('should build DocumentRestrictionsFilter with allowed Digital IDs', () => {
@@ -138,13 +135,14 @@ describe('DocumentRestrictionsFilterBuilder', () => {
       .withAllowDigitalIds(true)
       .build();
 
-    expect(JSON.stringify(documentRestrictionsFilter))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(documentRestrictionsFilter)).toBe(
+      JSON.stringify({
         type: 'DOCUMENT_RESTRICTIONS',
         inclusion: 'WHITELIST',
         documents: [],
         allow_digital_ids: true,
-      }));
+      }),
+    );
   });
 
   it('should build DocumentRestrictionsFilter with allowed providers', () => {
@@ -156,12 +154,13 @@ describe('DocumentRestrictionsFilterBuilder', () => {
       ])
       .build();
 
-    expect(JSON.stringify(documentRestrictionsFilter))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(documentRestrictionsFilter)).toBe(
+      JSON.stringify({
         type: 'DOCUMENT_RESTRICTIONS',
         inclusion: 'WHITELIST',
         documents: [],
         allowed_providers: [{ name: 'provider1' }, { name: 'provider2' }],
-      }));
+      }),
+    );
   });
 });

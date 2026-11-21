@@ -1,14 +1,12 @@
-'use strict';
-
-const SessionSpecification = require('./session.specification');
-const NotificationConfig = require('./notification.config');
-const RequestedTask = require('./task/requested.task');
-const RequestedCheck = require('./check/requested.check');
-const SdkConfig = require('./sdk.config');
-const RequiredDocument = require('./filters/required.document');
-const Validation = require('../../../yoti_common/validation');
-const AdvancedIdentityProfileRequirements = require('./identity_profile/advanced/advanced.identity.profile.requirements');
-const CompanyProfile = require('./company.profile');
+import Validation from '../../../yoti_common/validation.js';
+import RequestedCheck from './check/requested.check.js';
+import CompanyProfile from './company.profile.js';
+import RequiredDocument from './filters/required.document.js';
+import AdvancedIdentityProfileRequirements from './identity_profile/advanced/advanced.identity.profile.requirements.js';
+import NotificationConfig from './notification.config.js';
+import SdkConfig from './sdk.config.js';
+import SessionSpecification from './session.specification.js';
+import RequestedTask from './task/requested.task.js';
 
 /**
  * Builder to assist the creation of {@link SessionSpecification}.
@@ -141,7 +139,11 @@ class SessionSpecificationBuilder {
    * @returns {this}
    */
   withRequiredDocument(requiredDocument) {
-    Validation.instanceOf(requiredDocument, RequiredDocument, 'requiredDocument');
+    Validation.instanceOf(
+      requiredDocument,
+      RequiredDocument,
+      'requiredDocument',
+    );
     this.requiredDocuments.push(requiredDocument);
     return this;
   }
@@ -166,14 +168,22 @@ class SessionSpecificationBuilder {
   }
 
   withIdentityProfileRequirements(identityProfileRequirements) {
-    Validation.isPlainObject(identityProfileRequirements, 'identityProfileRequirementsConfig');
+    Validation.isPlainObject(
+      identityProfileRequirements,
+      'identityProfileRequirementsConfig',
+    );
     this.identityProfileRequirements = identityProfileRequirements;
     return this;
   }
 
   withAdvancedIdentityProfileRequirements(advancedIdentityProfileRequirements) {
-    Validation.instanceOf(advancedIdentityProfileRequirements, AdvancedIdentityProfileRequirements, 'advancedIdentityProfileRequirements');
-    this.advancedIdentityProfileRequirements = advancedIdentityProfileRequirements;
+    Validation.instanceOf(
+      advancedIdentityProfileRequirements,
+      AdvancedIdentityProfileRequirements,
+      'advancedIdentityProfileRequirements',
+    );
+    this.advancedIdentityProfileRequirements =
+      advancedIdentityProfileRequirements;
     return this;
   }
 
@@ -209,9 +219,9 @@ class SessionSpecificationBuilder {
       this.identityProfileRequirements,
       this.subject,
       this.advancedIdentityProfileRequirements,
-      this.companyProfile
+      this.companyProfile,
     );
   }
 }
 
-module.exports = SessionSpecificationBuilder;
+export default SessionSpecificationBuilder;

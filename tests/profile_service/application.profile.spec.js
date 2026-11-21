@@ -1,8 +1,12 @@
-const fs = require('node:fs');
-const { ApplicationProfile } = require('../../src/profile_service/application.profile');
-const { Attribute } = require('../../src/data_type/attribute');
+import fs from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import Attribute from '../../src/data_type/attribute.js';
+import ApplicationProfile from '../../src/profile_service/application.profile.js';
 
-const profileContentJSON = fs.readFileSync('./tests/sample-data/profile-service/application.profile.json', 'utf8');
+const profileContentJSON = fs.readFileSync(
+  './tests/sample-data/profile-service/application.profile.json',
+  'utf8',
+);
 const profileContent = JSON.parse(profileContentJSON);
 
 describe('ApplicationProfile', () => {
@@ -25,7 +29,9 @@ describe('ApplicationProfile', () => {
   describe('#getReceiptBgColor', () => {
     it('should return application_receipt_bgcolor value', () => {
       const expectedValue = '#ffffff';
-      expect(applicationProfile.getReceiptBgColor().getValue()).toBe(expectedValue);
+      expect(applicationProfile.getReceiptBgColor().getValue()).toBe(
+        expectedValue,
+      );
     });
   });
 

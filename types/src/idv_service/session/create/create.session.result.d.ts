@@ -1,4 +1,4 @@
-export = CreateSessionResult;
+export default CreateSessionResult;
 /**
  * The response to a successful CreateSession call
  *

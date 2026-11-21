@@ -1,3 +1,1 @@
-'use strict';
-
-module.exports.yoti = require('./yoti');
+export { default as yoti } from "./yoti.js";

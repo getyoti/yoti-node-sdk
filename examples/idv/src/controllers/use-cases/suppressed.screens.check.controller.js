@@ -12,10 +12,7 @@ const config = require('../../../config');
  * Create an IDV session.
  */
 async function createSession() {
-  const idvClient = new IDVClient(
-    config.YOTI_CLIENT_SDK_ID,
-    config.YOTI_PEM
-  );
+  const idvClient = new IDVClient(config.YOTI_CLIENT_SDK_ID, config.YOTI_PEM);
 
   const sessionSpec = new SessionSpecificationBuilder()
     .withClientSessionTokenTtl(600) // 10 minutes
@@ -24,14 +21,14 @@ async function createSession() {
     .withRequestedCheck(
       new RequestedDocumentAuthenticityCheckBuilder()
         .withManualCheckFallback()
-        .build()
+        .build(),
     )
     .withRequestedTask(
       new RequestedTextExtractionTaskBuilder()
         .withManualCheckFallback()
         .withChipDataDesired()
         .withCreateExpandedDocumentFields(true) // default is false
-        .build()
+        .build(),
     )
     .withSdkConfig(
       new SdkConfigBuilder()
@@ -50,11 +47,9 @@ async function createSession() {
           'ID_DOCUMENT_EDUCATION',
           'ID_DOCUMENT_REQUIREMENTS',
         ])
-        .build()
+        .build(),
     )
-    .withRequiredDocument(
-      (new RequiredIdDocumentBuilder()).build()
-    )
+    .withRequiredDocument(new RequiredIdDocumentBuilder().build())
     .build();
 
   return idvClient.createSession(sessionSpec);

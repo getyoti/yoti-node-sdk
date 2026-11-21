@@ -1,8 +1,6 @@
-'use strict';
-
-const Validation = require('../../../../../../yoti_common/validation');
-const ObjectiveResponse = require('./objective.response');
-const RequiredDocumentResourceResponse = require('./required.document.resource.response');
+import Validation from '../../../../../../yoti_common/validation.js';
+import ObjectiveResponse from './objective.response.js';
+import RequiredDocumentResourceResponse from './required.document.resource.response.js';
 
 class RequiredSupplementaryDocumentResourceResponse extends RequiredDocumentResourceResponse {
   /**
@@ -11,11 +9,17 @@ class RequiredSupplementaryDocumentResourceResponse extends RequiredDocumentReso
   constructor(requiredResource) {
     super(requiredResource);
 
-    Validation.isArrayOfStrings(requiredResource.document_types, 'document_types');
+    Validation.isArrayOfStrings(
+      requiredResource.document_types,
+      'document_types',
+    );
     /** @private */
     this.documentTypes = requiredResource.document_types;
 
-    Validation.isArrayOfStrings(requiredResource.country_codes, 'country_codes');
+    Validation.isArrayOfStrings(
+      requiredResource.country_codes,
+      'country_codes',
+    );
     /** @private */
     this.countryCodes = requiredResource.country_codes;
 
@@ -55,4 +59,4 @@ class RequiredSupplementaryDocumentResourceResponse extends RequiredDocumentReso
   }
 }
 
-module.exports = RequiredSupplementaryDocumentResourceResponse;
+export default RequiredSupplementaryDocumentResourceResponse;

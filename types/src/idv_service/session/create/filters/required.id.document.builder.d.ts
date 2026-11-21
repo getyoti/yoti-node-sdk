@@ -1,4 +1,4 @@
-export = RequiredIdDocumentBuilder;
+export default RequiredIdDocumentBuilder;
 declare class RequiredIdDocumentBuilder {
     /**
      * @param {DocumentFilter} filter
@@ -12,5 +12,5 @@ declare class RequiredIdDocumentBuilder {
      */
     build(): RequiredIdDocument;
 }
-import DocumentFilter = require("./document.filter");
-import RequiredIdDocument = require("./required.id.document");
+import DocumentFilter from './document.filter.js';
+import RequiredIdDocument from './required.id.document.js';

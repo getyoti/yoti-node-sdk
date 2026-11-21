@@ -1,4 +1,4 @@
-export = AdvancedIdentityProfileResponse;
+export default AdvancedIdentityProfileResponse;
 declare class AdvancedIdentityProfileResponse {
     constructor(response: any);
     /** @private {string} */
@@ -26,5 +26,5 @@ declare class AdvancedIdentityProfileResponse {
      */
     getIdentityProfileReport(): AdvancedIdentityProfileReportResponse | undefined;
 }
-import IdentityProfileFailureReasonResponse = require("../identity.profile.failure.reason.response");
-import AdvancedIdentityProfileReportResponse = require("./advanced.identity.profile.report.response");
+import IdentityProfileFailureReasonResponse from '../identity.profile.failure.reason.response.js';
+import AdvancedIdentityProfileReportResponse from './advanced.identity.profile.report.response.js';

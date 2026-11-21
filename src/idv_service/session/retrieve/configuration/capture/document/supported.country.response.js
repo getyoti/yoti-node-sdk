@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../../../../yoti_common/validation');
-const SupportedDocumentResponse = require('./supported.document.response');
+import Validation from '../../../../../../yoti_common/validation.js';
+import SupportedDocumentResponse from './supported.document.response.js';
 
 class SupportedCountryResponse {
   /**
@@ -13,10 +11,13 @@ class SupportedCountryResponse {
     this.code = supportedCountry.code;
 
     if (supportedCountry.supported_documents) {
-      Validation.isArray(supportedCountry.supported_documents, 'supported_documents');
+      Validation.isArray(
+        supportedCountry.supported_documents,
+        'supported_documents',
+      );
       /** @private */
       this.supportedDocuments = supportedCountry.supported_documents.map(
-        (supportedDocument) => new SupportedDocumentResponse(supportedDocument)
+        (supportedDocument) => new SupportedDocumentResponse(supportedDocument),
       );
     }
   }
@@ -40,4 +41,4 @@ class SupportedCountryResponse {
   }
 }
 
-module.exports = SupportedCountryResponse;
+export default SupportedCountryResponse;

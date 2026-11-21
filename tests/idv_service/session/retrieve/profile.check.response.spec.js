@@ -1,7 +1,8 @@
-const ProfileCheckResponse = require('../../../../src/idv_service/session/retrieve/profile.check.response');
-const GeneratedMedia = require('../../../../src/idv_service/session/retrieve/generated.media');
-const GeneratedProfileResponse = require('../../../../src/idv_service/session/retrieve/generated.profile.response');
-const ReportResponse = require('../../../../src/idv_service/session/retrieve/report.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import GeneratedMedia from '../../../../src/idv_service/session/retrieve/generated.media.js';
+import GeneratedProfileResponse from '../../../../src/idv_service/session/retrieve/generated.profile.response.js';
+import ProfileCheckResponse from '../../../../src/idv_service/session/retrieve/profile.check.response.js';
+import ReportResponse from '../../../../src/idv_service/session/retrieve/report.response.js';
 
 describe('ProfileCheckResponse', () => {
   let profileCheckResponse;
@@ -13,14 +14,8 @@ describe('ProfileCheckResponse', () => {
       state: 'some-state',
       created: '2006-01-02T22:04:05.123Z',
       last_updated: '2006-02-02T22:04:05.123Z',
-      resources_used: [
-        'some-resource',
-        'some-other-resource',
-      ],
-      generated_media: [
-        {},
-        {},
-      ],
+      resources_used: ['some-resource', 'some-other-resource'],
+      generated_media: [{}, {}],
       report: {},
       generated_profile: {},
     });
@@ -46,15 +41,17 @@ describe('ProfileCheckResponse', () => {
 
   describe('#getCreated', () => {
     it('should return created', () => {
-      expect(profileCheckResponse.getCreated().getMicrosecondTimestamp())
-        .toBe('2006-01-02T22:04:05.123000Z');
+      expect(profileCheckResponse.getCreated().getMicrosecondTimestamp()).toBe(
+        '2006-01-02T22:04:05.123000Z',
+      );
     });
   });
 
   describe('#getLastUpdated', () => {
     it('should return last updated', () => {
-      expect(profileCheckResponse.getLastUpdated().getMicrosecondTimestamp())
-        .toBe('2006-02-02T22:04:05.123000Z');
+      expect(
+        profileCheckResponse.getLastUpdated().getMicrosecondTimestamp(),
+      ).toBe('2006-02-02T22:04:05.123000Z');
     });
   });
 

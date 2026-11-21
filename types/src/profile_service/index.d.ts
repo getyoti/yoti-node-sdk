@@ -1,10 +1,11 @@
 export function getReceipt(token: any, pem: any, sdkId: any): Promise<any>;
+export default ProfileService;
 /**
  * Service Class to handle interactions with the profile API
  *
  * @class ProfileService
  */
-export class ProfileService {
+declare class ProfileService {
     /**
      * @param {string} sdkId
      * @param {string|Buffer} pem

@@ -1,11 +1,14 @@
-const FormData = require('form-data');
-const { Payload } = require('../..');
-const { ContentType } = require('../../src/request/constants');
+import FormData from 'form-data';
+import { afterAll, describe, expect, it, vi } from 'vitest';
+import { ContentType } from '../../src/request/constants.js';
+import Payload from '../../src/request/payload.js';
 
 describe('Payload', () => {
   describe('when content type not supported', () => {
     it('should throw an error', () => {
-      expect(() => new Payload({}, 'random')).toThrow('Payload content type must be specified and one of [application/json,multipart/form-data]');
+      expect(() => new Payload({}, 'random')).toThrow(
+        'Payload content type must be specified and one of [application/json,multipart/form-data]',
+      );
     });
   });
 
@@ -38,20 +41,25 @@ describe('Payload', () => {
 
   describe('when content type is data form', () => {
     const payloadDataForDataForm = {
-      getFormDataFields: () => [{
-        name: 'one',
-        value: 'two',
-      }],
+      getFormDataFields: () => [
+        {
+          name: 'one',
+          value: 'two',
+        },
+      ],
     };
 
     const FORM_DATA_BOUNDARY = '----boundary';
-    const expectedBase64DataFormPayload = 'LS0tLS0tYm91bmRhcnkNCkNvbnRlbnQtRGlzcG9zaXRpb246IGZvcm0tZGF0YTsgbmFtZT0ib25lIg0KDQp0d28NCi0tLS0tLWJvdW5kYXJ5LS0NCg==';
+    const expectedBase64DataFormPayload =
+      'LS0tLS0tYm91bmRhcnkNCkNvbnRlbnQtRGlzcG9zaXRpb246IGZvcm0tZGF0YTsgbmFtZT0ib25lIg0KDQp0d28NCi0tLS0tLWJvdW5kYXJ5LS0NCg==';
 
-    jest.spyOn(FormData.prototype, 'getBoundary').mockReturnValue(FORM_DATA_BOUNDARY);
+    vi.spyOn(FormData.prototype, 'getBoundary').mockReturnValue(
+      FORM_DATA_BOUNDARY,
+    );
     const payload = new Payload(payloadDataForDataForm, ContentType.FORM_DATA);
 
     afterAll(() => {
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     describe('#getContentType', () => {
@@ -65,7 +73,9 @@ describe('Payload', () => {
       it('should return the payload data as a buffer', () => {
         const payloadData = payload.getPayloadData();
 
-        expect(payloadData.toString('base64')).toBe(expectedBase64DataFormPayload);
+        expect(payloadData.toString('base64')).toBe(
+          expectedBase64DataFormPayload,
+        );
       });
     });
 

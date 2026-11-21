@@ -1,6 +1,7 @@
-const ReportResponse = require('../../../../src/idv_service/session/retrieve/report.response');
-const RecommendationResponse = require('../../../../src/idv_service/session/retrieve/recommendation.response');
-const BreakdownResponse = require('../../../../src/idv_service/session/retrieve/breakdown.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import BreakdownResponse from '../../../../src/idv_service/session/retrieve/breakdown.response.js';
+import RecommendationResponse from '../../../../src/idv_service/session/retrieve/recommendation.response.js';
+import ReportResponse from '../../../../src/idv_service/session/retrieve/report.response.js';
 
 describe('ReportResponse', () => {
   let reportResponse;
@@ -8,16 +9,15 @@ describe('ReportResponse', () => {
   beforeEach(() => {
     reportResponse = new ReportResponse({
       recommendation: {},
-      breakdown: [
-        {},
-        {},
-      ],
+      breakdown: [{}, {}],
     });
   });
 
   describe('#getRecommendation', () => {
     it('should return recommendation', () => {
-      expect(reportResponse.getRecommendation()).toBeInstanceOf(RecommendationResponse);
+      expect(reportResponse.getRecommendation()).toBeInstanceOf(
+        RecommendationResponse,
+      );
     });
   });
 

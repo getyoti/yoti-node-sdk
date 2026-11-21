@@ -1,6 +1,7 @@
-const IdentityProfileReportResponse = require('../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.report.response');
-const IdentityProfileReportSchemesComplianceResponse = require('../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.report.schemes.compliance.response');
-const MediaResponse = require('../../../../../src/idv_service/session/retrieve/media.response');
+import { beforeAll, describe, expect, it } from 'vitest';
+import IdentityProfileReportResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.report.response';
+import IdentityProfileReportSchemesComplianceResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.report.schemes.compliance.response';
+import MediaResponse from '../../../../../src/idv_service/session/retrieve/media.response';
 
 describe('IdentityProfileResponseReport', () => {
   let identityProfileReportResponse;
@@ -29,21 +30,29 @@ describe('IdentityProfileResponseReport', () => {
 
   describe('#getTrustFramework', () => {
     it('Should return getTrustFramework string', () => {
-      expect(identityProfileReportResponse.getTrustFramework()).toBe('UK_TFIDA');
+      expect(identityProfileReportResponse.getTrustFramework()).toBe(
+        'UK_TFIDA',
+      );
     });
   });
 
   describe('#getSchemesCompliance', () => {
     it('Should return instance of IdentityProfileReportSchemesComplianceResponse', () => {
-      const schemesCompliance = identityProfileReportResponse.getSchemesCompliance();
-      schemesCompliance.forEach((schemeCompliance) => expect(schemeCompliance)
-        .toBeInstanceOf(IdentityProfileReportSchemesComplianceResponse));
+      const schemesCompliance =
+        identityProfileReportResponse.getSchemesCompliance();
+      schemesCompliance.forEach((schemeCompliance) => {
+        expect(schemeCompliance).toBeInstanceOf(
+          IdentityProfileReportSchemesComplianceResponse,
+        );
+      });
     });
   });
 
   describe('#getMedia', () => {
     it('Should return instance of MediaResponse', () => {
-      expect(identityProfileReportResponse.getMedia()).toBeInstanceOf(MediaResponse);
+      expect(identityProfileReportResponse.getMedia()).toBeInstanceOf(
+        MediaResponse,
+      );
     });
   });
 });

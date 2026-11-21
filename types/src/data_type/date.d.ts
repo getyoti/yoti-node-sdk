@@ -1,9 +1,10 @@
+export default YotiDate;
 /**
  * Date object with microsecond accuracy.
  *
  * @class YotiDate
  */
-export class YotiDate extends Date {
+declare class YotiDate extends Date {
     /**
      * @param {string} dateString
      */

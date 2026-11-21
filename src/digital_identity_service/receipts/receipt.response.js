@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../yoti_common/validation');
+import Validation from '../../yoti_common/validation.js';
 
 /**
  * @typedef {Object} RequirementsNotMetDetail
@@ -60,9 +58,11 @@ class ReceiptResponse {
       /** @private */
       this.errorReason = response.errorReason;
 
-      const { requirements_not_met_details: rawRequirementsNotMetDetails } = response.errorReason;
+      const { requirements_not_met_details: rawRequirementsNotMetDetails } =
+        response.errorReason;
       if (Array.isArray(rawRequirementsNotMetDetails)) {
-        this.errorReason.requirementsNotMetDetails = rawRequirementsNotMetDetails.map(parseRequirementsNotMetDetail);
+        this.errorReason.requirementsNotMetDetails =
+          rawRequirementsNotMetDetails.map(parseRequirementsNotMetDetail);
         delete this.errorReason.requirements_not_met_details;
       }
     }
@@ -86,7 +86,10 @@ class ReceiptResponse {
     }
 
     if (response.otherPartyContent) {
-      Validation.isPlainObject(response.otherPartyContent, 'Other Party Content');
+      Validation.isPlainObject(
+        response.otherPartyContent,
+        'Other Party Content',
+      );
       /** @private */
       this.otherPartyContent = response.otherPartyContent;
     }
@@ -207,4 +210,4 @@ class ReceiptResponse {
   }
 }
 
-module.exports = ReceiptResponse;
+export default ReceiptResponse;

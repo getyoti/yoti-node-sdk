@@ -1,9 +1,5 @@
 [
-  { "name": "gender",
-    "value": "TEST MALE",
-    "sources": [],
-    "verifiers": []
-  },
+  { "name": "gender", "value": "TEST MALE", "sources": [], "verifiers": [] },
   {
     "name": "nationality",
     "value": "GBR",
@@ -31,24 +27,28 @@
   {
     "name": "full_name",
     "value": "TEST FULL_NAME",
-    "sources": [{
-      "value":"PASSPORT",
-      "artifactSignature":"",
-      "subType":"OCR",
-      "signature":"",
-      "signedTimeStamp":"",
-      "originServerCerts":[],
-      "associatedSource":""
-    }],
-    "verifiers": [{
-      "value":"YOTI_ADMIN",
-      "artifactSignature":"",
-      "subType":"",
-      "signature":"",
-      "signedTimeStamp":"",
-      "originServerCerts":[],
-      "associatedSource":""
-    }]
+    "sources": [
+      {
+        "value": "PASSPORT",
+        "artifactSignature": "",
+        "subType": "OCR",
+        "signature": "",
+        "signedTimeStamp": "",
+        "originServerCerts": [],
+        "associatedSource": ""
+      }
+    ],
+    "verifiers": [
+      {
+        "value": "YOTI_ADMIN",
+        "artifactSignature": "",
+        "subType": "",
+        "signature": "",
+        "signedTimeStamp": "",
+        "originServerCerts": [],
+        "associatedSource": ""
+      }
+    ]
   },
   {
     "name": "postal_address",
@@ -71,24 +71,28 @@
       "country": "United Kingdom",
       "formatted_address": "123 TEST ADDRESS\nLONDON\nAB1 2CD\nUnited Kingdom"
     },
-    "sources": [{
-      "value":"PASSPORT",
-      "artifactSignature":"",
-      "subType":"OCR",
-      "signature":"",
-      "signedTimeStamp":"",
-      "originServerCerts":[],
-      "associatedSource":""
-    }],
-    "verifiers": [{
-      "value":"YOTI_ADMIN",
-      "artifactSignature":"",
-      "subType":"",
-      "signature":"",
-      "signedTimeStamp":"",
-      "originServerCerts":[],
-      "associatedSource":""
-    }]
+    "sources": [
+      {
+        "value": "PASSPORT",
+        "artifactSignature": "",
+        "subType": "OCR",
+        "signature": "",
+        "signedTimeStamp": "",
+        "originServerCerts": [],
+        "associatedSource": ""
+      }
+    ],
+    "verifiers": [
+      {
+        "value": "YOTI_ADMIN",
+        "artifactSignature": "",
+        "subType": "",
+        "signature": "",
+        "signedTimeStamp": "",
+        "originServerCerts": [],
+        "associatedSource": ""
+      }
+    ]
   },
   {
     "name": "family_name",
@@ -134,10 +138,7 @@
   },
   {
     "name": "document_images",
-    "value": [
-      "value_1",
-      "value_2"
-    ],
+    "value": ["value_1", "value_2"],
     "sources": [],
     "verifiers": []
   },
@@ -175,16 +176,12 @@
             {
               "type": "EVIDENCE_STRENGTH",
               "classification": "4",
-              "evidence_links": [
-                "41960172-ca91-487c-8bb3-2c547f80fe54"
-              ]
+              "evidence_links": ["41960172-ca91-487c-8bb3-2c547f80fe54"]
             },
             {
               "type": "EVIDENCE_VALIDITY",
               "classification": "3",
-              "evidence_links": [
-                "41960172-ca91-487c-8bb3-2c547f80fe54"
-              ]
+              "evidence_links": ["41960172-ca91-487c-8bb3-2c547f80fe54"]
             },
             {
               "type": "VERIFICATION",
@@ -233,9 +230,7 @@
                 }
               ],
               "verifying_org": "Yoti Ltd.",
-              "user_activity_ids": [
-                "d4764f67-2992-4a69-9ff4-55b0e77cb3d0"
-              ],
+              "user_activity_ids": ["d4764f67-2992-4a69-9ff4-55b0e77cb3d0"],
               "document_images_attribute_id": "f253c8ab-f07b-4aeb-9dd0-50e670c7ebaf"
             }
           ],
@@ -246,9 +241,7 @@
               "timestamp": "2022-01-02T15:04:05Z"
             },
             "verifying_org": "Yoti Ltd.",
-            "user_activity_ids": [
-              "a8e41187-7f5b-4e83-83d5-dc471452f1a8"
-            ],
+            "user_activity_ids": ["a8e41187-7f5b-4e83-83d5-dc471452f1a8"],
             "selfie_attribute_id": "cc507f84-f1aa-476a-877b-850e949e0fc8"
           }
         }

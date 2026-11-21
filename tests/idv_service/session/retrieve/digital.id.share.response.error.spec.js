@@ -1,4 +1,5 @@
-const DigitalIdShareErrorResponse = require('../../../../src/idv_service/session/retrieve/digital.id.share.error.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import DigitalIdShareErrorResponse from '../../../../src/idv_service/session/retrieve/digital.id.share.error.response.js';
 
 describe('DigitalIdShareErrorResponse', () => {
   const rawResponse = {
@@ -20,7 +21,9 @@ describe('DigitalIdShareErrorResponse', () => {
 
   describe('#getDescription', () => {
     it('should return description', () => {
-      expect(digitalIdShareErrorResponse.getDescription()).toBe('The share failed...');
+      expect(digitalIdShareErrorResponse.getDescription()).toBe(
+        'The share failed...',
+      );
     });
   });
 });

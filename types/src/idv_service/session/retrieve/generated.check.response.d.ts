@@ -1,4 +1,4 @@
-export = GeneratedCheckResponse;
+export default GeneratedCheckResponse;
 declare class GeneratedCheckResponse {
     constructor(check: any);
     /** @private */

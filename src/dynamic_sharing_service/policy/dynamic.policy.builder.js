@@ -1,18 +1,15 @@
-'use strict';
-
-const crypto = require('node:crypto');
-
-const DynamicPolicy = require('./dynamic.policy');
-const WantedAttributeBuilder = require('./wanted.attribute.builder');
-const WantedAttribute = require('./wanted.attribute');
-const constants = require('../../yoti_common/constants');
-const Validation = require('../../yoti_common/validation');
+import { createHash } from 'node:crypto';
+import Constants from '../../yoti_common/constants.js';
+import Validation from '../../yoti_common/validation.js';
+import DynamicPolicy from './dynamic.policy.js';
+import WantedAttributeBuilder from './wanted.attribute.builder.js';
+import WantedAttribute from './wanted.attribute.js';
 
 const SELFIE_AUTH_TYPE = 1;
 const PIN_AUTH_TYPE = 2;
 
 /**
- * @typedef {import('./constraints')} Constraints
+ * @typedef {import('./constraints.js').default} Constraints
  */
 
 /**
@@ -20,7 +17,7 @@ const PIN_AUTH_TYPE = 2;
  *
  * @class DynamicPolicyBuilder
  */
-module.exports = class DynamicPolicyBuilder {
+export default class DynamicPolicyBuilder {
   constructor() {
     /** @private */
     this.wantedAttributes = {};
@@ -39,8 +36,7 @@ module.exports = class DynamicPolicyBuilder {
       key = wantedAttribute.getDerivation();
     }
     if (wantedAttribute.getConstraints()) {
-      const hash = crypto
-        .createHash('sha256')
+      const hash = createHash('sha256')
         .update(JSON.stringify(wantedAttribute.getConstraints()), 'utf8')
         .digest('hex');
 
@@ -57,9 +53,12 @@ module.exports = class DynamicPolicyBuilder {
    * @param {Constraints} constraints
    * @param {boolean|null} acceptSelfAsserted
    */
-  withWantedAttributeByName(name, constraints = null, acceptSelfAsserted = null) {
-    const wantedAttributeBuilder = new WantedAttributeBuilder()
-      .withName(name);
+  withWantedAttributeByName(
+    name,
+    constraints = null,
+    acceptSelfAsserted = null,
+  ) {
+    const wantedAttributeBuilder = new WantedAttributeBuilder().withName(name);
 
     if (constraints !== null) {
       wantedAttributeBuilder.withConstraints(constraints);
@@ -78,9 +77,9 @@ module.exports = class DynamicPolicyBuilder {
    */
   withFamilyName(constraints = null, acceptSelfAsserted = null) {
     return this.withWantedAttributeByName(
-      constants.ATTR_FAMILY_NAME,
+      Constants.ATTR_FAMILY_NAME,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -90,9 +89,9 @@ module.exports = class DynamicPolicyBuilder {
    */
   withGivenNames(constraints = null, acceptSelfAsserted = null) {
     return this.withWantedAttributeByName(
-      constants.ATTR_GIVEN_NAMES,
+      Constants.ATTR_GIVEN_NAMES,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -102,9 +101,9 @@ module.exports = class DynamicPolicyBuilder {
    */
   withFullName(constraints = null, acceptSelfAsserted = null) {
     return this.withWantedAttributeByName(
-      constants.ATTR_FULL_NAME,
+      Constants.ATTR_FULL_NAME,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -114,9 +113,9 @@ module.exports = class DynamicPolicyBuilder {
    */
   withDateOfBirth(constraints = null, acceptSelfAsserted = null) {
     return this.withWantedAttributeByName(
-      constants.ATTR_DATE_OF_BIRTH,
+      Constants.ATTR_DATE_OF_BIRTH,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -128,9 +127,9 @@ module.exports = class DynamicPolicyBuilder {
   withAgeOver(age, constraints = null, acceptSelfAsserted = null) {
     Validation.isInteger(age, 'age');
     return this.withAgeDerivedAttribute(
-      constants.ATTR_AGE_OVER + age,
+      Constants.ATTR_AGE_OVER + age,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -142,9 +141,9 @@ module.exports = class DynamicPolicyBuilder {
   withAgeUnder(age, constraints = null, acceptSelfAsserted = null) {
     Validation.isInteger(age, 'age');
     return this.withAgeDerivedAttribute(
-      constants.ATTR_AGE_UNDER + age,
+      Constants.ATTR_AGE_UNDER + age,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -153,9 +152,13 @@ module.exports = class DynamicPolicyBuilder {
    * @param {Constraints} constraints
    * @param {boolean} acceptSelfAsserted
    */
-  withAgeDerivedAttribute(derivation, constraints = null, acceptSelfAsserted = null) {
+  withAgeDerivedAttribute(
+    derivation,
+    constraints = null,
+    acceptSelfAsserted = null,
+  ) {
     const wantedAttributeBuilder = new WantedAttributeBuilder()
-      .withName(constants.ATTR_DATE_OF_BIRTH)
+      .withName(Constants.ATTR_DATE_OF_BIRTH)
       .withDerivation(derivation)
       .withAcceptSelfAsserted(acceptSelfAsserted);
 
@@ -172,9 +175,9 @@ module.exports = class DynamicPolicyBuilder {
    */
   withGender(constraints = null, acceptSelfAsserted = null) {
     return this.withWantedAttributeByName(
-      constants.ATTR_GENDER,
+      Constants.ATTR_GENDER,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -184,9 +187,9 @@ module.exports = class DynamicPolicyBuilder {
    */
   withPostalAddress(constraints = null, acceptSelfAsserted = null) {
     return this.withWantedAttributeByName(
-      constants.ATTR_POSTAL_ADDRESS,
+      Constants.ATTR_POSTAL_ADDRESS,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -196,9 +199,9 @@ module.exports = class DynamicPolicyBuilder {
    */
   withStructuredPostalAddress(constraints = null, acceptSelfAsserted = null) {
     return this.withWantedAttributeByName(
-      constants.ATTR_STRUCTURED_POSTAL_ADDRESS,
+      Constants.ATTR_STRUCTURED_POSTAL_ADDRESS,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -208,9 +211,9 @@ module.exports = class DynamicPolicyBuilder {
    */
   withNationality(constraints = null, acceptSelfAsserted = null) {
     return this.withWantedAttributeByName(
-      constants.ATTR_NATIONALITY,
+      Constants.ATTR_NATIONALITY,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -220,9 +223,9 @@ module.exports = class DynamicPolicyBuilder {
    */
   withPhoneNumber(constraints = null, acceptSelfAsserted = null) {
     return this.withWantedAttributeByName(
-      constants.ATTR_PHONE_NUMBER,
+      Constants.ATTR_PHONE_NUMBER,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -232,9 +235,9 @@ module.exports = class DynamicPolicyBuilder {
    */
   withSelfie(constraints = null, acceptSelfAsserted = null) {
     return this.withWantedAttributeByName(
-      constants.ATTR_SELFIE,
+      Constants.ATTR_SELFIE,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -244,9 +247,9 @@ module.exports = class DynamicPolicyBuilder {
    */
   withDocumentDetails(constraints = null, acceptSelfAsserted = null) {
     return this.withWantedAttributeByName(
-      constants.ATTR_DOCUMENT_DETAILS,
+      Constants.ATTR_DOCUMENT_DETAILS,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -256,9 +259,9 @@ module.exports = class DynamicPolicyBuilder {
    */
   withDocumentImages(constraints = null, acceptSelfAsserted = null) {
     return this.withWantedAttributeByName(
-      constants.ATTR_DOCUMENT_IMAGES,
+      Constants.ATTR_DOCUMENT_IMAGES,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -268,9 +271,9 @@ module.exports = class DynamicPolicyBuilder {
    */
   withEmail(constraints = null, acceptSelfAsserted = null) {
     return this.withWantedAttributeByName(
-      constants.ATTR_EMAIL_ADDRESS,
+      Constants.ATTR_EMAIL_ADDRESS,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -296,7 +299,9 @@ module.exports = class DynamicPolicyBuilder {
     if (enabled) {
       this.wantedAuthTypes.push(wantedAuthType);
     } else {
-      this.wantedAuthTypes = this.wantedAuthTypes.filter((value) => value !== wantedAuthType);
+      this.wantedAuthTypes = this.wantedAuthTypes.filter(
+        (value) => value !== wantedAuthType,
+      );
     }
 
     return this;
@@ -338,7 +343,8 @@ module.exports = class DynamicPolicyBuilder {
    * @param {Array<AdvancedProfileRequirements>} advancedIdentityProfileRequirements.profiles
    */
   withAdvancedIdentityProfileRequirements(advancedIdentityProfileRequirements) {
-    this.advancedIdentityProfileRequirements = advancedIdentityProfileRequirements;
+    this.advancedIdentityProfileRequirements =
+      advancedIdentityProfileRequirements;
     return this;
   }
 
@@ -348,10 +354,12 @@ module.exports = class DynamicPolicyBuilder {
   build() {
     return new DynamicPolicy(
       Object.keys(this.wantedAttributes).map((k) => this.wantedAttributes[k]),
-      this.wantedAuthTypes.filter((value, index, self) => self.indexOf(value) === index),
+      this.wantedAuthTypes.filter(
+        (value, index, self) => self.indexOf(value) === index,
+      ),
       this.wantedRememberMe,
       this.identityProfileRequirements,
-      this.advancedIdentityProfileRequirements
+      this.advancedIdentityProfileRequirements,
     );
   }
-};
+}

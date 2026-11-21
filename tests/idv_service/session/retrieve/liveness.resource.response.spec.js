@@ -1,6 +1,7 @@
-const LivenessResourceResponse = require('../../../../src/idv_service/session/retrieve/liveness.resource.response');
-const TaskResponse = require('../../../../src/idv_service/session/retrieve/task.response');
-const TextExtractionTaskResponse = require('../../../../src/idv_service/session/retrieve/text.extraction.task.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import LivenessResourceResponse from '../../../../src/idv_service/session/retrieve/liveness.resource.response.js';
+import TaskResponse from '../../../../src/idv_service/session/retrieve/task.response.js';
+import TextExtractionTaskResponse from '../../../../src/idv_service/session/retrieve/text.extraction.task.response.js';
 
 describe('LivenessResourceResponse', () => {
   let resourceResponse;

@@ -1,6 +1,5 @@
-const {
-  SdkConfigBuilder,
-} = require('../../../../src/idv_service');
+import { describe, expect, it } from 'vitest';
+import { SdkConfigBuilder } from '../../../../src/idv_service/index.js';
 
 describe('SdkConfigBuilder', () => {
   it('should build SdkConfig (with options)', () => {
@@ -86,9 +85,7 @@ describe('SdkConfigBuilder', () => {
   });
 
   it('should build SdkConfig with allows camera', () => {
-    const sdkConfig = new SdkConfigBuilder()
-      .withAllowsCamera()
-      .build();
+    const sdkConfig = new SdkConfigBuilder().withAllowsCamera().build();
 
     const expectedJson = JSON.stringify({
       allowed_capture_methods: 'CAMERA',
@@ -122,9 +119,7 @@ describe('SdkConfigBuilder', () => {
   });
 
   it('should build SdkConfig with dark mode on', () => {
-    const sdkConfig = new SdkConfigBuilder()
-      .withDarkModeOn()
-      .build();
+    const sdkConfig = new SdkConfigBuilder().withDarkModeOn().build();
 
     const expectedJson = JSON.stringify({
       dark_mode: 'ON',
@@ -134,9 +129,7 @@ describe('SdkConfigBuilder', () => {
   });
 
   it('should build SdkConfig with dark mode off', () => {
-    const sdkConfig = new SdkConfigBuilder()
-      .withDarkModeOff()
-      .build();
+    const sdkConfig = new SdkConfigBuilder().withDarkModeOff().build();
 
     const expectedJson = JSON.stringify({
       dark_mode: 'OFF',
@@ -146,9 +139,7 @@ describe('SdkConfigBuilder', () => {
   });
 
   it('should build SdkConfig with dark mode auto', () => {
-    const sdkConfig = new SdkConfigBuilder()
-      .withDarkModeAuto()
-      .build();
+    const sdkConfig = new SdkConfigBuilder().withDarkModeAuto().build();
 
     const expectedJson = JSON.stringify({
       dark_mode: 'AUTO',

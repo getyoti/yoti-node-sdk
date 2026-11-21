@@ -1,18 +1,18 @@
-export function requestCanSendPayload(httpMethod: string): boolean;
-export function getRSASignatureForMessage(message: string, pem: string): string;
-export function getAuthKeyFromPem(pem: string): string;
-export function decryptUserProfile(receipt: any, pem: string): {
+export function requestCanSendPayload(httpMethod: any): boolean;
+export function getRSASignatureForMessage(message: any, pem: any): string;
+export function getAuthKeyFromPem(pem: any): any;
+export function decryptUserProfile(receipt: any, pem: any): {
     attributes: any[];
 };
-export function decryptApplicationProfile(receipt: any, pem: string): {
+export function decryptApplicationProfile(receipt: any, pem: any): {
     attributes: any[];
 };
-export function parseExtraData(receipt: any, pem: string): (AttributeIssuanceDetails | undefined)[];
-export function decryptAESGCM(cipherText: Buffer, tag: Buffer, iv: Buffer, secret: Buffer): Buffer;
-export function decryptAESCBC(cipherText: Buffer, iv: Buffer, secret: Buffer): Buffer;
-export function decryptAsymmetric(cipherText: Buffer, pem: Buffer): Buffer;
-export function decomposeAESGCMCipherText(secret: Buffer, tagSize?: number): {
-    cipherText: Buffer;
-    tag: Buffer;
+export function parseExtraData(receipt: any, pem: any): import("./../data_type/attribute.issuance.details.js").default[];
+export function decryptAESGCM(cipherText: any, tag: any, iv: any, secret: any): Buffer<ArrayBuffer>;
+export function decryptAESCBC(cipherText: any, iv: any, secret: any): Buffer<ArrayBuffer>;
+export function decryptAsymmetric(cipherText: any, pem: any): Buffer<ArrayBuffer>;
+export function decomposeAESGCMCipherText(secret: any, tagSize?: number): {
+    cipherText: any;
+    tag: any;
 };
-export type AttributeIssuanceDetails = import('./../data_type/attribute.issuance.details');
+export type AttributeIssuanceDetails = import("./../data_type/attribute.issuance.details.js").default;

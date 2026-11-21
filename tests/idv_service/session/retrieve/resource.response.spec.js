@@ -1,6 +1,7 @@
-const ResourceResponse = require('../../../../src/idv_service/session/retrieve/resource.response');
-const TaskResponse = require('../../../../src/idv_service/session/retrieve/task.response');
-const TextExtractionTaskResponse = require('../../../../src/idv_service/session/retrieve/text.extraction.task.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import ResourceResponse from '../../../../src/idv_service/session/retrieve/resource.response.js';
+import TaskResponse from '../../../../src/idv_service/session/retrieve/task.response.js';
+import TextExtractionTaskResponse from '../../../../src/idv_service/session/retrieve/text.extraction.task.response.js';
 
 const ID_DOCUMENT_TEXT_DATA_EXTRACTION = 'ID_DOCUMENT_TEXT_DATA_EXTRACTION';
 const SOME_UNKNOWN_TASK = 'SOME_UNKNOWN_TASK';

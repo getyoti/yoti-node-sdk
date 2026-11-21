@@ -1,5 +1,10 @@
-export = DynamicScenario;
-declare class DynamicScenario {
+/**
+ * Defines the Dynamic Scenario callback endpoint, policy
+ * and extensions.
+ *
+ * @class DynamicScenario
+ */
+export default class DynamicScenario {
     /**
      * @param {string} callbackEndpoint
      *   The device's callback endpoint. Must be a URL relative to the Application
@@ -41,5 +46,5 @@ declare class DynamicScenario {
      */
     toJSON(): any;
 }
-import DynamicPolicy = require("./policy/dynamic.policy");
-import Extension = require("./extension/extension");
+import DynamicPolicy from './policy/dynamic.policy.js';
+import Extension from './extension/extension.js';

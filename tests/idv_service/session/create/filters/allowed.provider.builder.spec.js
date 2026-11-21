@@ -1,8 +1,6 @@
-const {
-  AllowedProviderBuilder,
-} = require('../../../../..');
-
-const AllowedProvider = require('../../../../../src/idv_service/session/create/filters/allowed.provider');
+import { describe, expect, it } from 'vitest';
+import { AllowedProviderBuilder } from '../../../../..';
+import AllowedProvider from '../../../../../src/idv_service/session/create/filters/allowed.provider';
 
 describe('AllowedProviderBuilder', () => {
   it('builds instance of AllowedProvider (when name is specified)', () => {
@@ -12,10 +10,11 @@ describe('AllowedProviderBuilder', () => {
 
     expect(allowedProvider).toBeInstanceOf(AllowedProvider);
 
-    expect(JSON.stringify(allowedProvider))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(allowedProvider)).toBe(
+      JSON.stringify({
         name: 'some-provider',
-      }));
+      }),
+    );
   });
 
   it('throws when name is NOT specified', () => {

@@ -1,32 +1,34 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
-const ResourceContainer = require('./resource.container');
-const CheckResponse = require('./check.response');
-const AuthenticityCheckResponse = require('./authenticity.check.response');
-const FaceMatchCheckResponse = require('./face.match.check.response');
-const TextDataCheckResponse = require('./text.data.check.response');
-const SupplementaryDocumentTextDataCheckResponse = require('./supplementary.document.text.data.check.response');
-const LivenessCheckResponse = require('./liveness.check.response');
-const IdDocumentComparisonCheckResponse = require('./id.document.comparison.check.response');
-const ThirdPartyIdentityCheckResponse = require('./third.party.identity.check.response');
-const WatchlistScreeningCheckResponse = require('./watchlist.screening.check.response');
-const WatchlistAdvancedCaCheckResponse = require('./watchlist.advanced.ca.check.response');
-const ThirdPartyIdentityFraud1CheckResponse = require('./third.party.identity.fraud.1.check.response');
-const FaceComparisonCheckResponse = require('./face.comparison.check.response');
-const IdentityProfileResponse = require('./identity_profile/identity.profile.response');
-const AdvancedIdentityProfileResponse = require('./identity_profile/advanced/advanced.identity.profile.response');
-const CompanyProfileResponse = require('./company.profile.response');
-const IDVConstants = require('../../idv.constants');
-const { YotiDate } = require('../../../data_type/date');
-const DigitalIdShareResponse = require('./digital.id.share.response');
+import YotiDate from '../../../data_type/date.js';
+import Validation from '../../../yoti_common/validation.js';
+import IDVConstants from '../../idv.constants.js';
+import AuthenticityCheckResponse from './authenticity.check.response.js';
+import CheckResponse from './check.response.js';
+import CompanyProfileResponse from './company.profile.response.js';
+import DigitalIdShareResponse from './digital.id.share.response.js';
+import FaceComparisonCheckResponse from './face.comparison.check.response.js';
+import FaceMatchCheckResponse from './face.match.check.response.js';
+import IdDocumentComparisonCheckResponse from './id.document.comparison.check.response.js';
+import AdvancedIdentityProfileResponse from './identity_profile/advanced/advanced.identity.profile.response.js';
+import IdentityProfileResponse from './identity_profile/identity.profile.response.js';
+import LivenessCheckResponse from './liveness.check.response.js';
+import ResourceContainer from './resource.container.js';
+import SupplementaryDocumentTextDataCheckResponse from './supplementary.document.text.data.check.response.js';
+import TextDataCheckResponse from './text.data.check.response.js';
+import ThirdPartyIdentityCheckResponse from './third.party.identity.check.response.js';
+import ThirdPartyIdentityFraud1CheckResponse from './third.party.identity.fraud.1.check.response.js';
+import WatchlistAdvancedCaCheckResponse from './watchlist.advanced.ca.check.response.js';
+import WatchlistScreeningCheckResponse from './watchlist.screening.check.response.js';
 
 class GetSessionResult {
   constructor(response) {
     /** @private */
     this.rawResponse = response;
 
-    Validation.isInteger(response.client_session_token_ttl, 'client_session_token_ttl', true);
+    Validation.isInteger(
+      response.client_session_token_ttl,
+      'client_session_token_ttl',
+      true,
+    );
     /** @private */
     this.clientSessionTokenTtl = response.client_session_token_ttl;
 
@@ -42,43 +44,45 @@ class GetSessionResult {
     /** @private */
     this.state = response.state;
 
-    Validation.isString(response.client_session_token, 'client_session_token', true);
+    Validation.isString(
+      response.client_session_token,
+      'client_session_token',
+      true,
+    );
     /** @private */
     this.clientSessionToken = response.client_session_token;
 
     if (response.checks) {
       Validation.isArray(response.checks, 'checks');
       /** @private */
-      this.checks = response
-        .checks
-        .map((check) => {
-          switch (check.type) {
-            case IDVConstants.ID_DOCUMENT_AUTHENTICITY:
-              return new AuthenticityCheckResponse(check);
-            case IDVConstants.ID_DOCUMENT_COMPARISON:
-              return new IdDocumentComparisonCheckResponse(check);
-            case IDVConstants.THIRD_PARTY_IDENTITY:
-              return new ThirdPartyIdentityCheckResponse(check);
-            case IDVConstants.WATCHLIST_SCREENING:
-              return new WatchlistScreeningCheckResponse(check);
-            case IDVConstants.WATCHLIST_ADVANCED_CA:
-              return new WatchlistAdvancedCaCheckResponse(check);
-            case IDVConstants.ID_DOCUMENT_FACE_MATCH:
-              return new FaceMatchCheckResponse(check);
-            case IDVConstants.ID_DOCUMENT_TEXT_DATA_CHECK:
-              return new TextDataCheckResponse(check);
-            case IDVConstants.SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK:
-              return new SupplementaryDocumentTextDataCheckResponse(check);
-            case IDVConstants.LIVENESS:
-              return new LivenessCheckResponse(check);
-            case IDVConstants.THIRD_PARTY_IDENTITY_FRAUD_1:
-              return new ThirdPartyIdentityFraud1CheckResponse(check);
-            case IDVConstants.FACE_COMPARISON:
-              return new FaceComparisonCheckResponse(check);
-            default:
-              return new CheckResponse(check);
-          }
-        });
+      this.checks = response.checks.map((check) => {
+        switch (check.type) {
+          case IDVConstants.ID_DOCUMENT_AUTHENTICITY:
+            return new AuthenticityCheckResponse(check);
+          case IDVConstants.ID_DOCUMENT_COMPARISON:
+            return new IdDocumentComparisonCheckResponse(check);
+          case IDVConstants.THIRD_PARTY_IDENTITY:
+            return new ThirdPartyIdentityCheckResponse(check);
+          case IDVConstants.WATCHLIST_SCREENING:
+            return new WatchlistScreeningCheckResponse(check);
+          case IDVConstants.WATCHLIST_ADVANCED_CA:
+            return new WatchlistAdvancedCaCheckResponse(check);
+          case IDVConstants.ID_DOCUMENT_FACE_MATCH:
+            return new FaceMatchCheckResponse(check);
+          case IDVConstants.ID_DOCUMENT_TEXT_DATA_CHECK:
+            return new TextDataCheckResponse(check);
+          case IDVConstants.SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK:
+            return new SupplementaryDocumentTextDataCheckResponse(check);
+          case IDVConstants.LIVENESS:
+            return new LivenessCheckResponse(check);
+          case IDVConstants.THIRD_PARTY_IDENTITY_FRAUD_1:
+            return new ThirdPartyIdentityFraud1CheckResponse(check);
+          case IDVConstants.FACE_COMPARISON:
+            return new FaceComparisonCheckResponse(check);
+          default:
+            return new CheckResponse(check);
+        }
+      });
     } else {
       /** @private */
       this.checks = [];
@@ -92,25 +96,37 @@ class GetSessionResult {
 
     if (response.biometric_consent) {
       /** @private */
-      this.biometricConsent = YotiDate.fromDateString(response.biometric_consent);
+      this.biometricConsent = YotiDate.fromDateString(
+        response.biometric_consent,
+      );
     }
 
     if (response.identity_profile) {
       Validation.isPlainObject(response.identity_profile, 'identity_profile');
       /** @private */
-      this.identityProfile = new IdentityProfileResponse(response.identity_profile);
+      this.identityProfile = new IdentityProfileResponse(
+        response.identity_profile,
+      );
     }
 
     if (response.advanced_identity_profile) {
-      Validation.isPlainObject(response.advanced_identity_profile, 'advanced_identity_profile');
+      Validation.isPlainObject(
+        response.advanced_identity_profile,
+        'advanced_identity_profile',
+      );
       /** @private */
-      this.advancedIdentityProfile = new AdvancedIdentityProfileResponse(response.advanced_identity_profile);
+      this.advancedIdentityProfile = new AdvancedIdentityProfileResponse(
+        response.advanced_identity_profile,
+      );
     }
 
     if (response.digital_id_shares) {
       Validation.isArray(response.digital_id_shares, 'digital_id_shares');
       /** @private */
-      this.digitalIdShares = response.digital_id_shares.map((didShareResponseData) => new DigitalIdShareResponse(didShareResponseData));
+      this.digitalIdShares = response.digital_id_shares.map(
+        (didShareResponseData) =>
+          new DigitalIdShareResponse(didShareResponseData),
+      );
     }
 
     if (response.organisation_name) {
@@ -122,7 +138,9 @@ class GetSessionResult {
     if (response.company_profile) {
       Validation.isPlainObject(response.company_profile, 'company_profile');
       /** @private */
-      this.companyProfile = new CompanyProfileResponse(response.company_profile);
+      this.companyProfile = new CompanyProfileResponse(
+        response.company_profile,
+      );
     }
   }
 
@@ -172,21 +190,27 @@ class GetSessionResult {
    * @returns {AuthenticityCheckResponse[]}
    */
   getAuthenticityChecks() {
-    return this.getChecks().filter((check) => check instanceof AuthenticityCheckResponse);
+    return this.getChecks().filter(
+      (check) => check instanceof AuthenticityCheckResponse,
+    );
   }
 
   /**
    * @returns {FaceMatchCheckResponse[]}
    */
   getFaceMatchChecks() {
-    return this.getChecks().filter((check) => check instanceof FaceMatchCheckResponse);
+    return this.getChecks().filter(
+      (check) => check instanceof FaceMatchCheckResponse,
+    );
   }
 
   /**
    * @returns {TextDataCheckResponse[]}
    */
   getIdDocumentTextDataChecks() {
-    return this.getChecks().filter((check) => check instanceof TextDataCheckResponse);
+    return this.getChecks().filter(
+      (check) => check instanceof TextDataCheckResponse,
+    );
   }
 
   /**
@@ -202,63 +226,82 @@ class GetSessionResult {
    * @returns {SupplementaryDocumentTextDataCheckResponse[]}
    */
   getSupplementaryDocumentTextDataChecks() {
-    return this
-      .getChecks()
-      .filter((check) => check instanceof SupplementaryDocumentTextDataCheckResponse);
+    return this.getChecks().filter(
+      (check) => check instanceof SupplementaryDocumentTextDataCheckResponse,
+    );
   }
 
   /**
    * @returns {LivenessCheckResponse[]}
    */
   getLivenessChecks() {
-    return this.getChecks().filter((check) => check instanceof LivenessCheckResponse);
+    return this.getChecks().filter(
+      (check) => check instanceof LivenessCheckResponse,
+    );
   }
 
   /**
    * @returns {IdDocumentComparisonCheckResponse[]}
    */
   getIdDocumentComparisonChecks() {
-    return this.getChecks().filter((check) => check instanceof IdDocumentComparisonCheckResponse);
+    return this.getChecks().filter(
+      (check) => check instanceof IdDocumentComparisonCheckResponse,
+    );
   }
 
   /**
    * @returns {ThirdPartyIdentityCheckResponse[]}
    */
   getThirdPartyIdentityChecks() {
-    return /** @type ThirdPartyIdentityCheckResponse[] */ (this.getChecks()
-      .filter((check) => check instanceof ThirdPartyIdentityCheckResponse));
+    return /** @type ThirdPartyIdentityCheckResponse[] */ (
+      this.getChecks().filter(
+        (check) => check instanceof ThirdPartyIdentityCheckResponse,
+      )
+    );
   }
 
   /**
    * @returns {WatchlistScreeningCheckResponse[]}
    */
   getWatchlistScreeningChecks() {
-    return /** @type WatchlistScreeningCheckResponse[] */ (this.getChecks()
-      .filter((check) => check instanceof WatchlistScreeningCheckResponse));
+    return /** @type WatchlistScreeningCheckResponse[] */ (
+      this.getChecks().filter(
+        (check) => check instanceof WatchlistScreeningCheckResponse,
+      )
+    );
   }
 
   /**
    * @returns {WatchlistAdvancedCaCheckResponse[]}
    */
   getWatchlistAdvancedCaChecks() {
-    return /** @type WatchlistAdvancedCaCheckResponse[] */ (this.getChecks()
-      .filter((check) => check instanceof WatchlistAdvancedCaCheckResponse));
+    return /** @type WatchlistAdvancedCaCheckResponse[] */ (
+      this.getChecks().filter(
+        (check) => check instanceof WatchlistAdvancedCaCheckResponse,
+      )
+    );
   }
 
   /**
    * @returns {ThirdPartyIdentityFraud1CheckResponse[]}
    */
   getThirdPartyIdentityFraud1Checks() {
-    return /** @type ThirdPartyIdentityFraud1CheckResponse[] */ (this.getChecks()
-      .filter((check) => check instanceof ThirdPartyIdentityFraud1CheckResponse));
+    return /** @type ThirdPartyIdentityFraud1CheckResponse[] */ (
+      this.getChecks().filter(
+        (check) => check instanceof ThirdPartyIdentityFraud1CheckResponse,
+      )
+    );
   }
 
   /**
    * @returns {FaceComparisonCheckResponse[]}
    */
   getFaceComparisonChecks() {
-    return /** @type FaceComparisonCheckResponse[] */ (this.getChecks()
-      .filter((check) => check instanceof FaceComparisonCheckResponse));
+    return /** @type FaceComparisonCheckResponse[] */ (
+      this.getChecks().filter(
+        (check) => check instanceof FaceComparisonCheckResponse,
+      )
+    );
   }
 
   /**
@@ -308,7 +351,9 @@ class GetSessionResult {
    * @returns {ResourceContainer}
    */
   getResourcesForCheck(checkId) {
-    const checkResponse = this.checks.find((check) => check.getId() === checkId);
+    const checkResponse = this.checks.find(
+      (check) => check.getId() === checkId,
+    );
     if (!checkResponse) {
       throw new Error(`Check not found (${checkId})`);
     }
@@ -334,4 +379,4 @@ class GetSessionResult {
   }
 }
 
-module.exports = GetSessionResult;
+export default GetSessionResult;

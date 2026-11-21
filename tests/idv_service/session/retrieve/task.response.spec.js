@@ -1,11 +1,13 @@
-const TaskResponse = require('../../../../src/idv_service/session/retrieve/task.response');
-const GeneratedCheckResponse = require('../../../../src/idv_service/session/retrieve/generated.check.response');
-const GeneratedTextDataCheckResponse = require('../../../../src/idv_service/session/retrieve/generated.text.data.check.response');
-const GeneratedMedia = require('../../../../src/idv_service/session/retrieve/generated.media');
-const GeneratedSupplementaryDocumentTextDataCheckResponse = require('../../../../src/idv_service/session/retrieve/generated.supplementary.document.text.data.check.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import GeneratedCheckResponse from '../../../../src/idv_service/session/retrieve/generated.check.response.js';
+import GeneratedMedia from '../../../../src/idv_service/session/retrieve/generated.media.js';
+import GeneratedSupplementaryDocumentTextDataCheckResponse from '../../../../src/idv_service/session/retrieve/generated.supplementary.document.text.data.check.response.js';
+import GeneratedTextDataCheckResponse from '../../../../src/idv_service/session/retrieve/generated.text.data.check.response.js';
+import TaskResponse from '../../../../src/idv_service/session/retrieve/task.response.js';
 
 const ID_DOCUMENT_TEXT_DATA_CHECK = 'ID_DOCUMENT_TEXT_DATA_CHECK';
-const SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK = 'SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK';
+const SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK =
+  'SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK';
 const SOME_UNKNOWN_TYPE = 'SOME_UNKNOWN_TYPE';
 
 describe('TaskResponse', () => {
@@ -31,10 +33,7 @@ describe('TaskResponse', () => {
           id: 'some-id',
         },
       ],
-      generated_media: [
-        {},
-        {},
-      ],
+      generated_media: [{}, {}],
     });
   });
 
@@ -58,15 +57,17 @@ describe('TaskResponse', () => {
 
   describe('#getCreated', () => {
     it('should return created', () => {
-      expect(taskResponse.getCreated().getMicrosecondTimestamp())
-        .toBe('2006-01-02T22:04:05.123000Z');
+      expect(taskResponse.getCreated().getMicrosecondTimestamp()).toBe(
+        '2006-01-02T22:04:05.123000Z',
+      );
     });
   });
 
   describe('#getLastUpdated', () => {
     it('should return last updated', () => {
-      expect(taskResponse.getLastUpdated().getMicrosecondTimestamp())
-        .toBe('2006-02-02T22:04:05.123000Z');
+      expect(taskResponse.getLastUpdated().getMicrosecondTimestamp()).toBe(
+        '2006-02-02T22:04:05.123000Z',
+      );
     });
   });
 
@@ -83,8 +84,12 @@ describe('TaskResponse', () => {
         expect(checks[1]).toBeInstanceOf(GeneratedCheckResponse);
         expect(checks[1].getType()).toBe(SOME_UNKNOWN_TYPE);
 
-        expect(checks[2]).toBeInstanceOf(GeneratedSupplementaryDocumentTextDataCheckResponse);
-        expect(checks[2].getType()).toBe(SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK);
+        expect(checks[2]).toBeInstanceOf(
+          GeneratedSupplementaryDocumentTextDataCheckResponse,
+        );
+        expect(checks[2].getType()).toBe(
+          SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK,
+        );
       });
     });
     describe('when checks are not available', () => {

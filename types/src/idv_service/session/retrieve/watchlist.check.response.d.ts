@@ -1,4 +1,4 @@
-export = WatchlistCheckResponse;
+export default WatchlistCheckResponse;
 declare class WatchlistCheckResponse extends ProfileCheckResponse {
 }
-import ProfileCheckResponse = require("./profile.check.response");
+import ProfileCheckResponse from './profile.check.response.js';

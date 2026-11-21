@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
 
 class RequiredDocument {
   /**
@@ -8,7 +6,7 @@ class RequiredDocument {
    */
   constructor(type) {
     if (new.target === RequiredDocument) {
-      throw TypeError('RequiredDocument cannot be instantiated');
+      throw new TypeError('RequiredDocument cannot be instantiated');
     }
 
     Validation.isString(type, 'type');
@@ -23,4 +21,4 @@ class RequiredDocument {
   }
 }
 
-module.exports = RequiredDocument;
+export default RequiredDocument;

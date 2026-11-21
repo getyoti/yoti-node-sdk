@@ -1,14 +1,12 @@
-'use strict';
-
-const WantedAttribute = require('./wanted.attribute');
-const Validation = require('../../yoti_common/validation');
+import Validation from '../../yoti_common/validation.js';
+import WantedAttribute from './wanted.attribute.js';
 
 /**
  * Defines the list of wanted attributes.
  *
  * @class DynamicPolicy
  */
-module.exports = class DynamicPolicy {
+export default class DynamicPolicy {
   /**
    * @param {WantedAttribute[]} wantedAttributes - array of attributes to be requested.
    * @param {number[]} wantedAuthTypes - auth types represents the authentication type to be used.
@@ -21,9 +19,13 @@ module.exports = class DynamicPolicy {
     wantedAuthTypes,
     wantedRememberMe = false,
     identityProfileRequirements = null,
-    advancedIdentityProfileRequirements = null
+    advancedIdentityProfileRequirements = null,
   ) {
-    Validation.isArrayOfType(wantedAttributes, WantedAttribute, 'wantedAttribute');
+    Validation.isArrayOfType(
+      wantedAttributes,
+      WantedAttribute,
+      'wantedAttribute',
+    );
     /** @private */
     this.wantedAttributes = wantedAttributes;
 
@@ -41,14 +43,21 @@ module.exports = class DynamicPolicy {
     this.wantedRememberMe = wantedRememberMe;
 
     if (identityProfileRequirements) {
-      Validation.isPlainObject(identityProfileRequirements, 'identityProfileRequirements');
+      Validation.isPlainObject(
+        identityProfileRequirements,
+        'identityProfileRequirements',
+      );
       /** @private */
       this.identityProfileRequirements = identityProfileRequirements;
     }
 
     if (advancedIdentityProfileRequirements) {
-      Validation.isPlainObject(advancedIdentityProfileRequirements, 'advancedIdentityProfileRequirements');
-      this.advancedIdentityProfileRequirements = advancedIdentityProfileRequirements;
+      Validation.isPlainObject(
+        advancedIdentityProfileRequirements,
+        'advancedIdentityProfileRequirements',
+      );
+      this.advancedIdentityProfileRequirements =
+        advancedIdentityProfileRequirements;
     }
   }
 
@@ -98,15 +107,19 @@ module.exports = class DynamicPolicy {
       wanted_remember_me_optional: false,
     };
     const identityProfileRequirements = this.getIdentityProfileRequirements();
-    const advancedIdentityProfileRequirements = this.getAdvancedIdentityProfileRequirements();
+    const advancedIdentityProfileRequirements =
+      this.getAdvancedIdentityProfileRequirements();
     if (advancedIdentityProfileRequirements) {
       return Object.assign(base, {
-        advanced_identity_profile_requirements: advancedIdentityProfileRequirements,
+        advanced_identity_profile_requirements:
+          advancedIdentityProfileRequirements,
       });
     }
     if (identityProfileRequirements) {
-      return Object.assign(base, { identity_profile_requirements: identityProfileRequirements });
+      return Object.assign(base, {
+        identity_profile_requirements: identityProfileRequirements,
+      });
     }
     return base;
   }
-};
+}

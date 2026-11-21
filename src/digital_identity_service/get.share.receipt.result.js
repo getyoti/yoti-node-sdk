@@ -1,17 +1,15 @@
-'use strict';
-
-const UserContent = require('./receipts/user.content');
-const ApplicationContent = require('./receipts/application.content');
-const Validation = require('../yoti_common/validation');
+import Validation from '../yoti_common/validation.js';
+import ApplicationContent from './receipts/application.content.js';
+import UserContent from './receipts/user.content.js';
 
 /**
  * Receipt of a Digital Identity Share.
  *
  * @class GetShareReceiptResult
  */
-module.exports = class GetShareReceiptResult {
+export default class GetShareReceiptResult {
   /**
-   * @param {import ('./receipts/receipt.response')} receiptResponse
+   * @param {import ('./receipts/receipt.response.js').default} receiptResponse
    *   Parsed ReceiptResponse.
    * @param {UserContent} userContent
    *   The user content, including profile and extra data
@@ -21,7 +19,7 @@ module.exports = class GetShareReceiptResult {
   constructor(
     receiptResponse,
     userContent = new UserContent(),
-    applicationContent = new ApplicationContent()
+    applicationContent = new ApplicationContent(),
   ) {
     /** @private */
     this.sessionId = receiptResponse.getSessionId();
@@ -38,8 +36,16 @@ module.exports = class GetShareReceiptResult {
     /** @private */
     this.id = receiptResponse.getId();
 
-    if (userContent) Validation.instanceOf(userContent, UserContent, 'userContent');
-    if (applicationContent) Validation.instanceOf(applicationContent, ApplicationContent, 'applicationContent');
+    if (userContent) {
+      Validation.instanceOf(userContent, UserContent, 'userContent');
+    }
+    if (applicationContent) {
+      Validation.instanceOf(
+        applicationContent,
+        ApplicationContent,
+        'applicationContent',
+      );
+    }
 
     /** @private */
     this.userContent = userContent;
@@ -104,7 +110,7 @@ module.exports = class GetShareReceiptResult {
    * The user profile with shared attributes and anchor information, returned
    * by Yoti if the request was successful.
    *
-   * @returns {import('./receipts/user.profile')}
+   * @returns {import('./receipts/user.profile.js').default}
    */
   getProfile() {
     return this.userContent && this.userContent.getProfile();
@@ -113,7 +119,7 @@ module.exports = class GetShareReceiptResult {
   /**
    * Extra data associated with the user content
    *
-   * @typedef {import('./receipts/extra.data')} ExtraData
+   * @typedef {import('./receipts/extra.data.js').default} ExtraData
    * @returns {ExtraData}
    */
   getExtraData() {
@@ -150,4 +156,4 @@ module.exports = class GetShareReceiptResult {
   getErrorReason() {
     return this.errorReason;
   }
-};
+}

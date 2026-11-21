@@ -1,7 +1,8 @@
-const IdentityProfileFailureReasonResponse = require('../../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.failure.reason.response');
-const IdentityProfileRequirementsNotMetDetailResponse = require('../../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.requirements.not.met.detail.response');
-const AdvancedIdentityProfileReportResponse = require('../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.report.response');
-const AdvancedIdentityProfileResponse = require('../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import AdvancedIdentityProfileReportResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.report.response';
+import AdvancedIdentityProfileResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.response';
+import IdentityProfileFailureReasonResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.failure.reason.response';
+import IdentityProfileRequirementsNotMetDetailResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.requirements.not.met.detail.response';
 
 const reportResponse = {
   compliance: [
@@ -81,20 +82,27 @@ describe('AdvancedIdentityProfileResponse', () => {
   let advancedIdentityProfileResponse;
 
   beforeEach(() => {
-    advancedIdentityProfileResponse = new AdvancedIdentityProfileResponse(response);
+    advancedIdentityProfileResponse = new AdvancedIdentityProfileResponse(
+      response,
+    );
   });
 
   describe('#getSubjectId', () => {
     it('Should return ID', () => {
-      expect(advancedIdentityProfileResponse.getSubjectId()).toBe('some-subject');
+      expect(advancedIdentityProfileResponse.getSubjectId()).toBe(
+        'some-subject',
+      );
     });
 
     describe('with a non existing "subject_id"', () => {
       it('should still parse the response and return empty string for #getSubjectId', () => {
         const responseWithoutSubjectId = { ...response };
+        // biome-ignore lint/performance/noDelete: for the test
         delete responseWithoutSubjectId.subject_id;
 
-        advancedIdentityProfileResponse = new AdvancedIdentityProfileResponse(responseWithoutSubjectId);
+        advancedIdentityProfileResponse = new AdvancedIdentityProfileResponse(
+          responseWithoutSubjectId,
+        );
         expect(advancedIdentityProfileResponse.getSubjectId()).toBe('');
       });
     });
@@ -109,28 +117,40 @@ describe('AdvancedIdentityProfileResponse', () => {
   describe('#getFailureReason', () => {
     it('Should return failureReason object', () => {
       const failureReason = advancedIdentityProfileResponse.getFailureReason();
-      expect(failureReason)
-        .toBeInstanceOf(IdentityProfileFailureReasonResponse);
+      expect(failureReason).toBeInstanceOf(
+        IdentityProfileFailureReasonResponse,
+      );
 
-      expect(failureReason.getReasonCode()).toBe('MANDATORY_DOCUMENT_NOT_PROVIDED');
+      expect(failureReason.getReasonCode()).toBe(
+        'MANDATORY_DOCUMENT_NOT_PROVIDED',
+      );
       expect(failureReason.getRequirementsNotMetDetails()).toHaveLength(2);
-      const [firstDetail, secondDetail] = failureReason.getRequirementsNotMetDetails();
-      expect(firstDetail).toBeInstanceOf(IdentityProfileRequirementsNotMetDetailResponse);
-      expect(firstDetail).toEqual(expect.objectContaining({
-        failureType: 'ID_DOCUMENT_EXTRACTION',
-        documentType: 'PASSPORT',
-        documentCountryIsoCode: 'GBR',
-        auditId: 'audit-123',
-        details: 'something not right',
-      }));
-      expect(firstDetail).toBeInstanceOf(IdentityProfileRequirementsNotMetDetailResponse);
-      expect(secondDetail).toEqual(expect.objectContaining({
-        failureType: 'ID_DOCUMENT_AUTHENTICITY',
-        documentType: 'PASSPORT',
-        documentCountryIsoCode: 'GBR',
-        auditId: 'audit-456',
-        details: 'something still not right',
-      }));
+      const [firstDetail, secondDetail] =
+        failureReason.getRequirementsNotMetDetails();
+      expect(firstDetail).toBeInstanceOf(
+        IdentityProfileRequirementsNotMetDetailResponse,
+      );
+      expect(firstDetail).toEqual(
+        expect.objectContaining({
+          failureType: 'ID_DOCUMENT_EXTRACTION',
+          documentType: 'PASSPORT',
+          documentCountryIsoCode: 'GBR',
+          auditId: 'audit-123',
+          details: 'something not right',
+        }),
+      );
+      expect(firstDetail).toBeInstanceOf(
+        IdentityProfileRequirementsNotMetDetailResponse,
+      );
+      expect(secondDetail).toEqual(
+        expect.objectContaining({
+          failureType: 'ID_DOCUMENT_AUTHENTICITY',
+          documentType: 'PASSPORT',
+          documentCountryIsoCode: 'GBR',
+          auditId: 'audit-456',
+          details: 'something still not right',
+        }),
+      );
     });
   });
 

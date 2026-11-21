@@ -1,7 +1,5 @@
-'use strict';
-
 /**
- * @typedef {import("./../data_type/signed.timestamp").YotiSignedTimeStamp} YotiSignedTimeStamp
+ * @typedef {import("./../data_type/signed.timestamp.js").default} YotiSignedTimeStamp
  */
 
 /**
@@ -42,7 +40,9 @@ class YotiAnchor {
    *
    * @returns {string}
    */
-  getType() { return this.type; }
+  getType() {
+    return this.type;
+  }
 
   /**
    * Gets the value of the given anchor.
@@ -56,7 +56,9 @@ class YotiAnchor {
    *
    * @returns {string}
    */
-  getValue() { return this.value; }
+  getValue() {
+    return this.value;
+  }
 
   /**
    * SubType is an indicator of any specific processing method, or subcategory,
@@ -68,14 +70,18 @@ class YotiAnchor {
    *
    * @returns {string}
    */
-  getSubType() { return this.subType; }
+  getSubType() {
+    return this.subType;
+  }
 
   /**
    * Timestamp applied at the time of Anchor creation.
    *
    * @returns {YotiSignedTimeStamp}
    */
-  getSignedTimeStamp() { return this.signedTimeStamp; }
+  getSignedTimeStamp() {
+    return this.signedTimeStamp;
+  }
 
   /**
    * Certificate chain generated when this Anchor was created (attribute value was
@@ -83,9 +89,9 @@ class YotiAnchor {
    *
    * @returns {Object[]}
    */
-  getOriginServerCerts() { return this.originServerCerts; }
+  getOriginServerCerts() {
+    return this.originServerCerts;
+  }
 }
 
-module.exports = {
-  YotiAnchor,
-};
+export default YotiAnchor;

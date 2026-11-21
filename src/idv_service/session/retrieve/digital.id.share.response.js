@@ -1,8 +1,6 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
-const DigitalIdShareErrorResponse = require('./digital.id.share.error.response');
-const { YotiDate } = require('../../../data_type/date');
+import YotiDate from '../../../data_type/date.js';
+import Validation from '../../../yoti_common/validation.js';
+import DigitalIdShareErrorResponse from './digital.id.share.error.response.js';
 
 class DigitalIdShareResponse {
   constructor(response) {
@@ -96,4 +94,4 @@ class DigitalIdShareResponse {
   }
 }
 
-module.exports = DigitalIdShareResponse;
+export default DigitalIdShareResponse;

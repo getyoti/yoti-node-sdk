@@ -1,7 +1,11 @@
-const forge = require('node-forge');
-const { promisify } = require('node:util');
-const { messages } = require('../../../src/proto');
-const { unwrapReceiptKey, decryptReceiptContent } = require('../../../src/digital_identity_service/receipts/decryption.utils');
+import { promisify } from 'node:util';
+import forge from 'node-forge';
+import { describe, expect, it } from 'vitest';
+import {
+  decryptReceiptContent,
+  unwrapReceiptKey,
+} from '../../../src/digital_identity_service/receipts/decryption.utils.js';
+import { Messages } from '../../../src/proto/index.js';
 
 const generateRSAKeyPair = promisify(forge.pki.rsa.generateKeyPair);
 
@@ -37,7 +41,7 @@ describe('Decryption utils', () => {
         wrappedReceiptKey.toString('base64'),
         Buffer.from(encryptedItemKey, 'binary').toString('base64'),
         Buffer.from(itemKeyIv, 'binary').toString('base64'),
-        pem
+        pem,
       );
 
       expect(unwrapReceiptKeyResult.toString()).toEqual(receiptKey);
@@ -64,12 +68,10 @@ describe('Decryption utils', () => {
         cipherText: Buffer.from(encrypted.toHex(), 'hex').toString('base64'),
         iv: Buffer.from(iv, 'binary').toString('base64'),
       };
-      const contentAsEncryptedDataMessage = messages.encodeEncryptedData(contentAsEncryptedData);
+      const contentAsEncryptedDataMessage =
+        Messages.EncryptedData.encodeEncryptedData(contentAsEncryptedData);
 
-      const result = decryptReceiptContent(
-        contentAsEncryptedDataMessage,
-        key
-      );
+      const result = decryptReceiptContent(contentAsEncryptedDataMessage, key);
       //
       expect(Buffer.from(result).toString()).toEqual(content);
     });

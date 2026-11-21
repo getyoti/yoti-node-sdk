@@ -1,22 +1,20 @@
-'use strict';
-
-const SessionSpecification = require('./session/create/session.specification');
-const CreateSessionResult = require('./session/create/create.session.result');
-const GetSessionResult = require('./session/retrieve/get.session.result');
-const { RequestBuilder } = require('../request/request.builder');
-const { Payload } = require('../request/payload');
-const { ContentType } = require('../request/constants');
-const Validation = require('../yoti_common/validation');
-const config = require('../../config');
-const Media = require('../data_type/media');
-const IDVError = require('./idv.error');
-const SupportedDocumentsResponse = require('./support/supported.documents.response');
-const CreateFaceCaptureResourceResponse = require('./session/retrieve/create.face.capture.resource.response');
-const CreateFaceCaptureResourcePayload = require('./session/create/face_capture/create.face.capture.resource.payload');
-const UploadFaceCaptureImagePayload = require('./session/create/face_capture/upload.face.capture.image.payload');
-const SessionConfigurationResponse = require('./session/retrieve/configuration/session.configuration.response');
-const SessionTrackedDevicesResponse = require('./session/retrieve/devices/session.tracked.devices.response');
-const CreateSessionOverviewPdfPayload = require('./session/create/pdf/create.session.overview.pdf.payload');
+import * as config from '../../config/index.js';
+import Media from '../data_type/media.js';
+import { ContentType } from '../request/constants.js';
+import Payload from '../request/payload.js';
+import RequestBuilder from '../request/request.builder.js';
+import Validation from '../yoti_common/validation.js';
+import IDVError from './idv.error.js';
+import CreateSessionResult from './session/create/create.session.result.js';
+import CreateFaceCaptureResourcePayload from './session/create/face_capture/create.face.capture.resource.payload.js';
+import UploadFaceCaptureImagePayload from './session/create/face_capture/upload.face.capture.image.payload.js';
+import CreateSessionOverviewPdfPayload from './session/create/pdf/create.session.overview.pdf.payload.js';
+import SessionSpecification from './session/create/session.specification.js';
+import SessionConfigurationResponse from './session/retrieve/configuration/session.configuration.response.js';
+import CreateFaceCaptureResourceResponse from './session/retrieve/create.face.capture.resource.response.js';
+import SessionTrackedDevicesResponse from './session/retrieve/devices/session.tracked.devices.response.js';
+import GetSessionResult from './session/retrieve/get.session.result.js';
+import SupportedDocumentsResponse from './support/supported.documents.response.js';
 
 const DEFAULT_API_URL = config.yoti.idvApi;
 
@@ -33,7 +31,8 @@ const sessionPath = (sessionId) => `/sessions/${sessionId}`;
  *
  * @returns {string}
  */
-const mediaContentPath = (sessionId, mediaId) => `${sessionPath(sessionId)}/media/${mediaId}/content`;
+const mediaContentPath = (sessionId, mediaId) =>
+  `${sessionPath(sessionId)}/media/${mediaId}/content`;
 
 /**
  * Service Class to handle interactions with the IDV API
@@ -66,7 +65,11 @@ class IDVService {
    * @returns {Promise<CreateSessionResult>}
    */
   createSession(sessionSpecification) {
-    Validation.instanceOf(sessionSpecification, SessionSpecification, 'sessionSpecification');
+    Validation.instanceOf(
+      sessionSpecification,
+      SessionSpecification,
+      'sessionSpecification',
+    );
 
     const request = new RequestBuilder()
       .withPemString(this.pem.toString())
@@ -79,10 +82,13 @@ class IDVService {
       .build();
 
     return new Promise((resolve, reject) => {
-      request.execute()
+      request
+        .execute()
         .then((response) => {
           try {
-            return resolve(new CreateSessionResult(response.getParsedResponse()));
+            return resolve(
+              new CreateSessionResult(response.getParsedResponse()),
+            );
           } catch (err) {
             return reject(new IDVError(err));
           }
@@ -110,7 +116,8 @@ class IDVService {
       .build();
 
     return new Promise((resolve, reject) => {
-      request.execute()
+      request
+        .execute()
         .then((response) => {
           try {
             return resolve(new GetSessionResult(response.getParsedResponse()));
@@ -141,7 +148,8 @@ class IDVService {
       .build();
 
     return new Promise((resolve, reject) => {
-      request.execute()
+      request
+        .execute()
         .then(() => resolve())
         .catch((err) => reject(new IDVError(err)));
     });
@@ -168,10 +176,13 @@ class IDVService {
       .build();
 
     return new Promise((resolve, reject) => {
-      request.execute(true)
+      request
+        .execute(true)
         .then((response) => {
           try {
-            if (response.statusCode === 204) return resolve(null);
+            if (response.statusCode === 204) {
+              return resolve(null);
+            }
 
             const contentType = response.getHeaders()['content-type'];
             const mimeType = contentType ? contentType.split(';')[0] : '';
@@ -211,7 +222,8 @@ class IDVService {
       .build();
 
     return new Promise((resolve, reject) => {
-      request.execute(true)
+      request
+        .execute(true)
         .then(() => resolve())
         .catch((err) => reject(new IDVError(err)));
     });
@@ -238,8 +250,11 @@ class IDVService {
     const request = requestBuilder.build();
 
     return new Promise((resolve, reject) => {
-      request.execute()
-        .then((response) => resolve(new SupportedDocumentsResponse(response.getParsedResponse())))
+      request
+        .execute()
+        .then((response) =>
+          resolve(new SupportedDocumentsResponse(response.getParsedResponse())),
+        )
         .catch((err) => reject(new IDVError(err)));
     });
   }
@@ -253,7 +268,11 @@ class IDVService {
    */
   createFaceCaptureResource(sessionId, createFaceCaptureResourcePayload) {
     Validation.isString(sessionId, 'sessionId');
-    Validation.instanceOf(createFaceCaptureResourcePayload, CreateFaceCaptureResourcePayload, 'createFaceCaptureResourcePayload');
+    Validation.instanceOf(
+      createFaceCaptureResourcePayload,
+      CreateFaceCaptureResourcePayload,
+      'createFaceCaptureResourcePayload',
+    );
 
     const request = new RequestBuilder()
       .withPemString(this.pem.toString())
@@ -265,10 +284,15 @@ class IDVService {
       .build();
 
     return new Promise((resolve, reject) => {
-      request.execute()
+      request
+        .execute()
         .then((response) => {
           try {
-            return resolve(new CreateFaceCaptureResourceResponse(response.getParsedResponse()));
+            return resolve(
+              new CreateFaceCaptureResourceResponse(
+                response.getParsedResponse(),
+              ),
+            );
           } catch (err) {
             return reject(new IDVError(err));
           }
@@ -287,19 +311,28 @@ class IDVService {
   uploadFaceCaptureImage(sessionId, resourceId, uploadFaceCaptureImagePayload) {
     Validation.isString(sessionId, 'sessionId');
     Validation.isString(resourceId, 'resourceId');
-    Validation.instanceOf(uploadFaceCaptureImagePayload, UploadFaceCaptureImagePayload, 'uploadFaceCaptureImagePayload');
+    Validation.instanceOf(
+      uploadFaceCaptureImagePayload,
+      UploadFaceCaptureImagePayload,
+      'uploadFaceCaptureImagePayload',
+    );
 
     const request = new RequestBuilder()
       .withPemString(this.pem.toString())
       .withBaseUrl(this.apiUrl)
-      .withEndpoint(`/sessions/${sessionId}/resources/face-capture/${resourceId}/image`)
+      .withEndpoint(
+        `/sessions/${sessionId}/resources/face-capture/${resourceId}/image`,
+      )
       .withQueryParam('sdkId', this.sdkId)
       .withPut()
-      .withPayload(new Payload(uploadFaceCaptureImagePayload, ContentType.FORM_DATA))
+      .withPayload(
+        new Payload(uploadFaceCaptureImagePayload, ContentType.FORM_DATA),
+      )
       .build();
 
     return new Promise((resolve, reject) => {
-      request.execute()
+      request
+        .execute()
         .then(resolve)
         .catch((err) => reject(new IDVError(err)));
     });
@@ -322,8 +355,13 @@ class IDVService {
       .build();
 
     return new Promise((resolve, reject) => {
-      request.execute()
-        .then((response) => resolve(new SessionConfigurationResponse(response.getParsedResponse())))
+      request
+        .execute()
+        .then((response) =>
+          resolve(
+            new SessionConfigurationResponse(response.getParsedResponse()),
+          ),
+        )
         .catch((err) => reject(new IDVError(err)));
     });
   }
@@ -345,8 +383,13 @@ class IDVService {
       .build();
 
     return new Promise((resolve, reject) => {
-      request.execute()
-        .then((response) => resolve(new SessionTrackedDevicesResponse(response.getParsedResponse())))
+      request
+        .execute()
+        .then((response) =>
+          resolve(
+            new SessionTrackedDevicesResponse(response.getParsedResponse()),
+          ),
+        )
         .catch((err) => reject(new IDVError(err)));
     });
   }
@@ -370,7 +413,8 @@ class IDVService {
       .build();
 
     return new Promise((resolve, reject) => {
-      request.execute(true)
+      request
+        .execute(true)
         .then(() => resolve())
         .catch((err) => reject(new IDVError(err)));
     });
@@ -385,7 +429,11 @@ class IDVService {
    */
   createSessionOverviewPdf(sessionId, createSessionOverviewPdfPayload) {
     Validation.isString(sessionId, 'sessionId');
-    Validation.instanceOf(createSessionOverviewPdfPayload, CreateSessionOverviewPdfPayload, 'createSessionOverviewPdfPayload');
+    Validation.instanceOf(
+      createSessionOverviewPdfPayload,
+      CreateSessionOverviewPdfPayload,
+      'createSessionOverviewPdfPayload',
+    );
 
     const request = new RequestBuilder()
       .withPemString(this.pem.toString())
@@ -397,7 +445,8 @@ class IDVService {
       .build();
 
     return new Promise((resolve, reject) => {
-      request.execute(true)
+      request
+        .execute(true)
         .then((response) => {
           const contentType = response.getHeaders()['content-type'];
           const mimeType = contentType ? contentType.split(';')[0] : '';
@@ -414,4 +463,4 @@ class IDVService {
   }
 }
 
-module.exports = IDVService;
+export default IDVService;

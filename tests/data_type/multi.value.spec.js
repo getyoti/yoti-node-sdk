@@ -1,6 +1,7 @@
-const MultiValue = require('../../src/data_type/multi.value');
-const ImageJpeg = require('../../src/data_type/image.jpeg');
-const ImagePng = require('../../src/data_type/image.png');
+import { describe, expect, it } from 'vitest';
+import ImageJpeg from '../../src/data_type/image.jpeg.js';
+import ImagePng from '../../src/data_type/image.png.js';
+import MultiValue from '../../src/data_type/multi.value.js';
 
 const getTestValues = () => [
   new ImageJpeg(Buffer.from('image_1')),
@@ -37,9 +38,7 @@ describe('MultiValue', () => {
       expect(multiValue.getItems()).toHaveLength(6);
 
       // Apply filters.
-      multiValue
-        .allowInstance(ImageJpeg)
-        .allowInstance(MultiValue);
+      multiValue.allowInstance(ImageJpeg).allowInstance(MultiValue);
 
       // First level.
       expect(multiValue.getItems()).toHaveLength(2);
@@ -96,9 +95,7 @@ describe('MultiValue', () => {
       const multiValue = new MultiValue(getTestValues());
       expect(multiValue.getItems()).toEqual(getTestValues());
 
-      multiValue
-        .allowType('String')
-        .allowType('Object');
+      multiValue.allowType('String').allowType('Object');
       expect(multiValue.getItems()).toHaveLength(2);
       expect(multiValue.getItems()[0]).toBe('test string');
       expect(multiValue.getItems()[1]).toEqual({ name: 'test object' });

@@ -1,6 +1,4 @@
-'use strict';
-
-const MediaResponse = require('./media.response');
+import MediaResponse from './media.response.js';
 
 class GeneratedProfileResponse {
   constructor(generatedProfile) {
@@ -18,4 +16,4 @@ class GeneratedProfileResponse {
   }
 }
 
-module.exports = GeneratedProfileResponse;
+export default GeneratedProfileResponse;

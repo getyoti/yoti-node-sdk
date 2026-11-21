@@ -1,4 +1,4 @@
-export = AdvancedIdentityProfileSchemeComplianceResponse;
+export default AdvancedIdentityProfileSchemeComplianceResponse;
 declare class AdvancedIdentityProfileSchemeComplianceResponse {
     constructor(schemesCompliance: any);
     /** @private {AdvancedIdentityProfileSchemeResponse} */
@@ -21,4 +21,4 @@ declare class AdvancedIdentityProfileSchemeComplianceResponse {
      */
     getRequirementsNotMetInfo(): string | undefined;
 }
-import AdvancedIdentityProfileSchemeResponse = require("./advanced.identity.profile.scheme.response");
+import AdvancedIdentityProfileSchemeResponse from './advanced.identity.profile.scheme.response.js';

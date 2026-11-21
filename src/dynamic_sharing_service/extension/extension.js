@@ -1,13 +1,11 @@
-'use strict';
-
-const Validation = require('../../yoti_common/validation');
+import Validation from '../../yoti_common/validation.js';
 
 /**
  * Defines Extension for Dynamic Scenario.
  *
  * @class Extension
  */
-module.exports = class Extension {
+export default class Extension {
   /**
    * @param {string} type
    * @param {*} content
@@ -45,4 +43,4 @@ module.exports = class Extension {
       content: this.getContent(),
     };
   }
-};
+}

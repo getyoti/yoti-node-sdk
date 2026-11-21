@@ -1,13 +1,16 @@
-const fs = require('node:fs');
+import fs from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import ImageJpeg from '../../../src/data_type/image.jpeg.js';
+import ImagePng from '../../../src/data_type/image.png.js';
+import MultiValue from '../../../src/data_type/multi.value.js';
+import { Types } from '../../../src/proto/index.js';
+import Constants from '../../../src/yoti_common/constants.js';
+import { AttributeConverter } from '../../../src/yoti_common/converters/attribute.converter.js';
 
-const { AttributeConverter } = require('../../../src/yoti_common/converters/attribute.converter');
-const { types } = require('../../../src/proto');
-const ImageJpeg = require('../../../src/data_type/image.jpeg');
-const ImagePng = require('../../../src/data_type/image.png');
-const MultiValue = require('../../../src/data_type/multi.value');
-const constants = require('../../../src/yoti_common/constants');
-
-const sampleMultiValueAttribute = fs.readFileSync('./tests/sample-data/fixtures/attributes/multi-value.txt', 'utf8');
+const sampleMultiValueAttribute = fs.readFileSync(
+  './tests/sample-data/fixtures/attributes/multi-value.txt',
+  'utf8',
+);
 
 const CONTENT_TYPE_UNDEFINED = 0;
 const CONTENT_TYPE_STRING = 1;
@@ -24,11 +27,13 @@ const CONTENT_TYPE_INT = 7;
  * @returns {MultiValue}
  */
 const convertSampleMultiValue = () => {
-  const protoAttribute = types.Attribute.decode(Buffer.from(sampleMultiValueAttribute, 'base64'));
+  const protoAttribute = Types.Attribute.decode(
+    Buffer.from(sampleMultiValueAttribute, 'base64'),
+  );
 
   return AttributeConverter.convertValueBasedOnContentType(
     protoAttribute.value,
-    CONTENT_TYPE_MULTI_VALUE
+    CONTENT_TYPE_MULTI_VALUE,
   );
 };
 
@@ -39,12 +44,14 @@ const convertSampleMultiValue = () => {
  * @param {String} value
  */
 const createTestMultiValueValue = (contentType, value) => {
-  const multiValueValue = types.MultiValue.Value;
+  const multiValueValue = Types.MultiValue.Value;
 
-  const encoded = multiValueValue.encode({
-    contentType,
-    data: Buffer.from(value, 'utf8'),
-  }).finish();
+  const encoded = multiValueValue
+    .encode({
+      contentType,
+      data: Buffer.from(value, 'utf8'),
+    })
+    .finish();
 
   return multiValueValue.decode(encoded);
 };
@@ -55,7 +62,8 @@ const createTestMultiValueValue = (contentType, value) => {
  * @returns {Uint8Array}
  */
 const createTestMultiValue = (multiValueItems) => {
-  const nestedProtoMultiValue = types.MultiValue.encode(multiValueItems).finish();
+  const nestedProtoMultiValue =
+    Types.MultiValue.encode(multiValueItems).finish();
 
   // Add a nested MultiValue attribute.
   multiValueItems.values.push({
@@ -63,7 +71,7 @@ const createTestMultiValue = (multiValueItems) => {
     data: nestedProtoMultiValue,
   });
 
-  return types.MultiValue.encode(multiValueItems).finish();
+  return Types.MultiValue.encode(multiValueItems).finish();
 };
 
 /**
@@ -85,12 +93,12 @@ const nonStringContentTypes = [
  * @param {String} value
  */
 const createTestAttribute = (contentType, value) => {
-  const encoded = types.Attribute.encode({
+  const encoded = Types.Attribute.encode({
     contentType,
     value: Buffer.from(value, 'utf8'),
   }).finish();
 
-  return types.Attribute.decode(encoded);
+  return Types.Attribute.decode(encoded);
 };
 
 /**
@@ -113,8 +121,16 @@ describe('AttributeConverter', () => {
       const multiValue = convertSampleMultiValue();
       expect(multiValue.getItems()).toHaveLength(2);
       expect(multiValue).toBeInstanceOf(MultiValue);
-      assertIsExpectedImage(multiValue.getItems()[0], 'image/jpeg', 'vWgD//2Q==');
-      assertIsExpectedImage(multiValue.getItems()[1], 'image/jpeg', '38TVEH/9k=');
+      assertIsExpectedImage(
+        multiValue.getItems()[0],
+        'image/jpeg',
+        'vWgD//2Q==',
+      );
+      assertIsExpectedImage(
+        multiValue.getItems()[1],
+        'image/jpeg',
+        '38TVEH/9k=',
+      );
     });
     it('should include all content types for multi value', () => {
       const multiValue = AttributeConverter.convertValueBasedOnContentType(
@@ -125,7 +141,7 @@ describe('AttributeConverter', () => {
             createTestMultiValueValue(CONTENT_TYPE_STRING, 'string 1'),
           ],
         }),
-        CONTENT_TYPE_MULTI_VALUE
+        CONTENT_TYPE_MULTI_VALUE,
       );
       // Check top-level items.
       const items = multiValue.getItems();
@@ -144,7 +160,7 @@ describe('AttributeConverter', () => {
       const protoAttr = createTestAttribute(CONTENT_TYPE_STRING, '');
       const value = AttributeConverter.convertValueBasedOnContentType(
         protoAttr.value,
-        CONTENT_TYPE_STRING
+        CONTENT_TYPE_STRING,
       );
       expect(value).toBe('');
     });
@@ -152,15 +168,18 @@ describe('AttributeConverter', () => {
       const protoAttr = createTestAttribute(CONTENT_TYPE_STRING, 'test string');
       const value = AttributeConverter.convertValueBasedOnContentType(
         protoAttr.value,
-        CONTENT_TYPE_STRING
+        CONTENT_TYPE_STRING,
       );
       expect(value).toBe('test string');
     });
     it('should return UTF-8 encoded strings for undefined content type', () => {
-      const protoAttr = createTestAttribute(CONTENT_TYPE_UNDEFINED, 'test undefined string');
+      const protoAttr = createTestAttribute(
+        CONTENT_TYPE_UNDEFINED,
+        'test undefined string',
+      );
       const value = AttributeConverter.convertValueBasedOnContentType(
         protoAttr.value,
-        CONTENT_TYPE_UNDEFINED
+        CONTENT_TYPE_UNDEFINED,
       );
       expect(value).toBe('test undefined string');
     });
@@ -168,16 +187,19 @@ describe('AttributeConverter', () => {
       const protoAttr = createTestAttribute(100, 'test unknown string');
       const value = AttributeConverter.convertValueBasedOnContentType(
         protoAttr.value,
-        100
+        100,
       );
       expect(value).toBe('test unknown string');
     });
     it('should return an object as representation of a JSON type', () => {
       const jsonSample = { some: 'json', with: { nested: [1, 2, 3] } };
-      const protoAttr = createTestAttribute(CONTENT_TYPE_JSON, JSON.stringify(jsonSample));
+      const protoAttr = createTestAttribute(
+        CONTENT_TYPE_JSON,
+        JSON.stringify(jsonSample),
+      );
       const value = AttributeConverter.convertValueBasedOnContentType(
         protoAttr.value,
-        CONTENT_TYPE_JSON
+        CONTENT_TYPE_JSON,
       );
       expect(value).toStrictEqual(jsonSample);
     });
@@ -188,21 +210,27 @@ describe('AttributeConverter', () => {
         try {
           AttributeConverter.convertValueBasedOnContentType(
             protoAttr.value,
-            contentType
+            contentType,
           );
         } catch (err) {
           errMessage = err.message;
         }
-        expect(errMessage).toBe('Warning: value is NULL', `Content Type: ${contentType}`);
+        expect(errMessage).toBe(
+          'Warning: value is NULL',
+          `Content Type: ${contentType}`,
+        );
       });
     });
     it('should return integer values', () => {
       const integers = [0, 1, 123, -10, -1];
       integers.forEach((integer) => {
-        const protoAttr = createTestAttribute(CONTENT_TYPE_INT, integer.toString(10));
+        const protoAttr = createTestAttribute(
+          CONTENT_TYPE_INT,
+          integer.toString(10),
+        );
         const value = AttributeConverter.convertValueBasedOnContentType(
           protoAttr.value,
-          CONTENT_TYPE_INT
+          CONTENT_TYPE_INT,
         );
         expect(value).toBe(integer);
       });
@@ -215,7 +243,7 @@ describe('AttributeConverter', () => {
             createTestMultiValueValue(CONTENT_TYPE_PNG, 'image_2'),
           ],
         }),
-        CONTENT_TYPE_MULTI_VALUE
+        CONTENT_TYPE_MULTI_VALUE,
       );
       expect(multiValue.getItems()[0]).toBe('');
       expect(multiValue.getItems()[1]).toBeInstanceOf(ImagePng);
@@ -231,16 +259,22 @@ describe('AttributeConverter', () => {
                 createTestMultiValueValue(CONTENT_TYPE_PNG, 'image_2'),
               ],
             }),
-            CONTENT_TYPE_MULTI_VALUE
+            CONTENT_TYPE_MULTI_VALUE,
           );
         } catch (err) {
           errMessage = err.message;
         }
-        expect(errMessage).toBe('Warning: value is NULL', `Content Type: ${contentType}`);
+        expect(errMessage).toBe(
+          'Warning: value is NULL',
+          `Content Type: ${contentType}`,
+        );
       });
     });
     it('should return Date values', () => {
-      const converted = AttributeConverter.convertValueBasedOnContentType('1979-01-01', CONTENT_TYPE_DATE);
+      const converted = AttributeConverter.convertValueBasedOnContentType(
+        '1979-01-01',
+        CONTENT_TYPE_DATE,
+      );
       const expectedYear = 1979;
       const expectedMonth = 0;
       const expectedDay = 1;
@@ -252,10 +286,10 @@ describe('AttributeConverter', () => {
   });
   describe('#convertValueBasedOnAttributeName', () => {
     it('should return array of image objects', () => {
-      const documentImages = AttributeConverter
-        .convertValueBasedOnAttributeName(
+      const documentImages =
+        AttributeConverter.convertValueBasedOnAttributeName(
           convertSampleMultiValue(),
-          constants.ATTR_DOCUMENT_IMAGES
+          Constants.ATTR_DOCUMENT_IMAGES,
         );
 
       expect(documentImages).toHaveLength(2);
@@ -270,11 +304,10 @@ describe('AttributeConverter', () => {
       let exceptionMessage = null;
       let documentImages = null;
       try {
-        documentImages = AttributeConverter
-          .convertValueBasedOnAttributeName(
-            {},
-            constants.ATTR_DOCUMENT_IMAGES
-          );
+        documentImages = AttributeConverter.convertValueBasedOnAttributeName(
+          {},
+          Constants.ATTR_DOCUMENT_IMAGES,
+        );
       } catch (err) {
         exceptionMessage = err.message;
       }
@@ -285,14 +318,15 @@ describe('AttributeConverter', () => {
   });
   describe('Document Images', () => {
     it('should be immutable', () => {
-      const documentImages = AttributeConverter
-        .convertValueBasedOnAttributeName(
+      const documentImages =
+        AttributeConverter.convertValueBasedOnAttributeName(
           convertSampleMultiValue(),
-          constants.ATTR_DOCUMENT_IMAGES
+          Constants.ATTR_DOCUMENT_IMAGES,
         );
-
       // Attempt to change a document image.
-      documentImages[0] = 'not allowed';
+      expect(() => {
+        documentImages[0] = 'not allowed';
+      }).toThrow();
 
       expect(documentImages).toHaveLength(2);
       expect(documentImages[0]).toBeInstanceOf(ImageJpeg);

@@ -1,4 +1,4 @@
-export = FuzzyMatchingStrategyResponse;
+export default FuzzyMatchingStrategyResponse;
 declare class FuzzyMatchingStrategyResponse extends CaMatchingStrategyResponse {
     /** @private */
     private fuzziness;
@@ -8,4 +8,4 @@ declare class FuzzyMatchingStrategyResponse extends CaMatchingStrategyResponse {
      */
     getFuzziness(): number;
 }
-import CaMatchingStrategyResponse = require("./ca.matching.strategy.response");
+import CaMatchingStrategyResponse from './ca.matching.strategy.response.js';

@@ -1,6 +1,7 @@
-export = DocumentRestrictionsFilterBuilder;
+export default DocumentRestrictionsFilterBuilder;
+export type AllowedProvider = import("./../allowed.provider.js").default;
 /**
- * @typedef {import('./../allowed.provider')} AllowedProvider
+ * @typedef {import('./../allowed.provider.js').default} AllowedProvider
  */
 declare class DocumentRestrictionsFilterBuilder {
     /** @private */
@@ -9,7 +10,7 @@ declare class DocumentRestrictionsFilterBuilder {
      * @returns {this}
      */
     forWhitelist(): this;
-    inclusion: "WHITELIST" | "BLACKLIST";
+    inclusion: string;
     /**
      * @returns {this}
      */
@@ -47,15 +48,11 @@ declare class DocumentRestrictionsFilterBuilder {
      * @returns {this}
      */
     withAllowedProviders(allowedProviders: AllowedProvider[]): this;
-    allowedProviders: import("./../allowed.provider")[];
+    allowedProviders: import("./../allowed.provider.js").default[];
     /**
      * @returns {DocumentRestrictionsFilter}
      */
     build(): DocumentRestrictionsFilter;
 }
-declare namespace DocumentRestrictionsFilterBuilder {
-    export { AllowedProvider };
-}
-import DocumentRestriction = require("./document.restriction");
-import DocumentRestrictionsFilter = require("./document.restrictions.filter");
-type AllowedProvider = import('./../allowed.provider');
+import DocumentRestriction from './document.restriction.js';
+import DocumentRestrictionsFilter from './document.restrictions.filter.js';

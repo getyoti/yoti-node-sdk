@@ -1,4 +1,4 @@
-export = TypeRestriction;
+export default TypeRestriction;
 declare class TypeRestriction {
     /**
      * @param {string} inclusion

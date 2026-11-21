@@ -1,4 +1,4 @@
-export = RequiredIdDocument;
+export default RequiredIdDocument;
 declare class RequiredIdDocument extends RequiredDocument {
     /**
      * @param {DocumentFilter} filter
@@ -7,5 +7,5 @@ declare class RequiredIdDocument extends RequiredDocument {
     /** @private */
     private filter;
 }
-import RequiredDocument = require("./required.document");
-import DocumentFilter = require("./document.filter");
+import RequiredDocument from './required.document.js';
+import DocumentFilter from './document.filter.js';

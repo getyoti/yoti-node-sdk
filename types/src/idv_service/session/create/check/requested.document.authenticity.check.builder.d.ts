@@ -1,4 +1,4 @@
-export = RequestedDocumentAuthenticityCheckBuilder;
+export default RequestedDocumentAuthenticityCheckBuilder;
 /**
  * Builder to assist the creation of {@link RequestedDocumentAuthenticityCheck}.
  *
@@ -11,7 +11,7 @@ declare class RequestedDocumentAuthenticityCheckBuilder {
      * @returns {this}
      */
     withManualCheckAlways(): this;
-    manualCheck: "ALWAYS" | "FALLBACK" | "NEVER";
+    manualCheck: string;
     /**
      * Requires that a manual follow-up check is performed only on failed Checks,
      * and those with a low level of confidence
@@ -33,4 +33,4 @@ declare class RequestedDocumentAuthenticityCheckBuilder {
      */
     build(): RequestedDocumentAuthenticityCheck;
 }
-import RequestedDocumentAuthenticityCheck = require("./requested.document.authenticity.check");
+import RequestedDocumentAuthenticityCheck from './requested.document.authenticity.check.js';

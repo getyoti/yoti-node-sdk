@@ -1,13 +1,11 @@
-'use strict';
-
-const ShareSessionNotification = require('./share.session.notification');
+import ShareSessionNotification from './share.session.notification.js';
 
 /**
  * Builder for Share session notifications.
  *
  * @class ShareSessionNotificationBuilder
  */
-module.exports = class ShareSessionNotificationBuilder {
+export default class ShareSessionNotificationBuilder {
   constructor() {
     /** @private */
     this.headers = {};
@@ -51,7 +49,7 @@ module.exports = class ShareSessionNotificationBuilder {
       this.url,
       this.method,
       this.headers,
-      this.verifyTls
+      this.verifyTls,
     );
   }
-};
+}

@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../../../../yoti_common/validation');
+import Validation from '../../../../../../yoti_common/validation.js';
 
 class SupportedDocumentResponse {
   /**
@@ -37,4 +35,4 @@ class SupportedDocumentResponse {
   }
 }
 
-module.exports = SupportedDocumentResponse;
+export default SupportedDocumentResponse;

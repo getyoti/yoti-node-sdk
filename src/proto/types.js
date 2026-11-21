@@ -1,4 +1,4 @@
-const root = require('./root');
+import root from './root.js';
 
 const ATTRIBUTE_PUB = 'attrpubapi_v1';
 const COMMON_PUB = 'compubapi_v1';
@@ -16,22 +16,24 @@ const DATA_ENTRY_PATH = `${SHARE_PUB}.DataEntry`;
 const EXTRA_DATA_PATH = `${SHARE_PUB}.ExtraData`;
 const THIRD_PARTY_ATTRIBUTE_PATH = `${SHARE_PUB}.ThirdPartyAttribute`;
 
-const types = {
-  Anchor: root.lookupType(ANCHOR_PATH),
-  Attribute: root.lookupType(ATTRIBUTE_PATH),
-  AttributeList: root.lookupType(ATTRIBUTE_LIST_PATH),
-  MultiValue: root.lookupType(MULTI_VALUE_PATH),
-  EncryptedData: root.lookupType(ENCRYPTED_DATA_PATH),
-  DataEntry: root.lookupType(DATA_ENTRY_PATH),
-  ExtraData: root.lookupType(EXTRA_DATA_PATH),
-  ThirdPartyAttribute: root.lookupType(THIRD_PARTY_ATTRIBUTE_PATH),
-  SignedTimestamp: root.lookupType(SIGNED_TIMESTAMP_PATH),
+export const Anchor = root.lookupType(ANCHOR_PATH);
+export const Attribute = root.lookupType(ATTRIBUTE_PATH);
+export const AttributeList = root.lookupType(ATTRIBUTE_LIST_PATH);
+export const MultiValue = root.lookupType(MULTI_VALUE_PATH);
+export const EncryptedData = root.lookupType(ENCRYPTED_DATA_PATH);
+export const DataEntry = root.lookupType(DATA_ENTRY_PATH);
+export const ExtraData = root.lookupType(EXTRA_DATA_PATH);
+export const ThirdPartyAttribute = root.lookupType(THIRD_PARTY_ATTRIBUTE_PATH);
+export const SignedTimestamp = root.lookupType(SIGNED_TIMESTAMP_PATH);
+
+export default {
+  Anchor,
+  Attribute,
+  AttributeList,
+  MultiValue,
+  EncryptedData,
+  DataEntry,
+  ExtraData,
+  ThirdPartyAttribute,
+  SignedTimestamp,
 };
-
-Object.entries(types).forEach(([typeName, typeValue]) => {
-  if (!typeValue) {
-    console.warn(`Proto definition for '${typeName}' not found!`);
-  }
-});
-
-module.exports = types;

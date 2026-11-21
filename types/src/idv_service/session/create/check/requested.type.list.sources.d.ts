@@ -1,4 +1,4 @@
-export = RequestedTypeListSources;
+export default RequestedTypeListSources;
 /**
  *
  * @class RequestedSearchProfileSources
@@ -16,4 +16,4 @@ declare class RequestedTypeListSources extends RequestedCaSources {
      */
     toJSON(): any;
 }
-import RequestedCaSources = require("./requested.ca.sources");
+import RequestedCaSources from './requested.ca.sources.js';

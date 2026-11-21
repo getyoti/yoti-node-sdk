@@ -1,6 +1,7 @@
-const DigitalIdShareResponse = require('../../../../src/idv_service/session/retrieve/digital.id.share.response');
-const DigitalIdShareErrorResponse = require('../../../../src/idv_service/session/retrieve/digital.id.share.error.response');
-const { YotiDate } = require('../../../../src/data_type/date');
+import { beforeEach, describe, expect, it } from 'vitest';
+import YotiDate from '../../../../src/data_type/date.js';
+import DigitalIdShareErrorResponse from '../../../../src/idv_service/session/retrieve/digital.id.share.error.response.js';
+import DigitalIdShareResponse from '../../../../src/idv_service/session/retrieve/digital.id.share.response.js';
 
 describe('DigitalIdShareResponse', () => {
   const rawResponse = {
@@ -13,7 +14,6 @@ describe('DigitalIdShareResponse', () => {
     resource_id: 'a159072f-22b9-4fb0-8098-aa5bc8eb7615',
   };
 
-  // eslint-disable-next-line camelcase
   const { resource_id: _resource_id, ...rest } = rawResponse;
   const rawResponseWithError = {
     ...rest,
@@ -31,7 +31,9 @@ describe('DigitalIdShareResponse', () => {
 
   describe('#getId', () => {
     it('should return id', () => {
-      expect(digitalIdShareResponse.getId()).toBe('fffe3bcf-ccd4-4704-ac85-3cdae5bd9eaf');
+      expect(digitalIdShareResponse.getId()).toBe(
+        'fffe3bcf-ccd4-4704-ac85-3cdae5bd9eaf',
+      );
     });
   });
 
@@ -56,20 +58,26 @@ describe('DigitalIdShareResponse', () => {
   describe('#getCreatedAt', () => {
     it('should return created at date', () => {
       expect(digitalIdShareResponse.getCreatedAt()).toBeInstanceOf(YotiDate);
-      expect(digitalIdShareResponse.getCreatedAt().toISOString()).toBe('2026-06-29T10:00:50.000Z');
+      expect(digitalIdShareResponse.getCreatedAt().toISOString()).toBe(
+        '2026-06-29T10:00:50.000Z',
+      );
     });
   });
 
   describe('#getLastUpdated', () => {
     it('should return created at date', () => {
       expect(digitalIdShareResponse.getLastUpdated()).toBeInstanceOf(YotiDate);
-      expect(digitalIdShareResponse.getLastUpdated().toISOString()).toBe('2026-06-29T10:01:01.000Z');
+      expect(digitalIdShareResponse.getLastUpdated().toISOString()).toBe(
+        '2026-06-29T10:01:01.000Z',
+      );
     });
   });
 
   describe('#getResourceId', () => {
     it('should return resource id', () => {
-      expect(digitalIdShareResponse.getResourceId()).toBe('a159072f-22b9-4fb0-8098-aa5bc8eb7615');
+      expect(digitalIdShareResponse.getResourceId()).toBe(
+        'a159072f-22b9-4fb0-8098-aa5bc8eb7615',
+      );
     });
   });
 
@@ -80,16 +88,22 @@ describe('DigitalIdShareResponse', () => {
 
     it('should return error if present', () => {
       digitalIdShareResponse = new DigitalIdShareResponse(rawResponseWithError);
-      expect(digitalIdShareResponse.getError()).toBeInstanceOf(DigitalIdShareErrorResponse);
+      expect(digitalIdShareResponse.getError()).toBeInstanceOf(
+        DigitalIdShareErrorResponse,
+      );
 
       const digitalIdShareErrorResponse = digitalIdShareResponse.getError();
       expect(digitalIdShareErrorResponse.getCode()).toBe('BAD_SHARE');
-      expect(digitalIdShareErrorResponse.getDescription()).toBe('This is a really bad share');
+      expect(digitalIdShareErrorResponse.getDescription()).toBe(
+        'This is a really bad share',
+      );
     });
 
     it('should return undefined for #getResourceId when missing', () => {
       digitalIdShareResponse = new DigitalIdShareResponse(rawResponseWithError);
-      expect(digitalIdShareResponse.getError()).toBeInstanceOf(DigitalIdShareErrorResponse);
+      expect(digitalIdShareResponse.getError()).toBeInstanceOf(
+        DigitalIdShareErrorResponse,
+      );
       expect(digitalIdShareResponse.getResourceId()).toBeUndefined();
     });
   });

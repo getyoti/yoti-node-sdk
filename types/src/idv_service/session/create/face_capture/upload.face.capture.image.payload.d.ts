@@ -1,4 +1,4 @@
-export = UploadFaceCaptureImagePayload;
+export default UploadFaceCaptureImagePayload;
 /**
  *
  * @class UploadFaceCaptureImagePayload
@@ -20,7 +20,7 @@ declare class UploadFaceCaptureImagePayload {
     /**
      * @return Buffer
      */
-    getImageContents(): Buffer;
+    getImageContents(): Buffer<ArrayBufferLike>;
     /**
      * @return {Array<{
      *  name: string,

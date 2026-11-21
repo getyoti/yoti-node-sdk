@@ -1,4 +1,4 @@
-export = CountryRestriction;
+export default CountryRestriction;
 declare class CountryRestriction {
     /**
      * @param {string} inclusion

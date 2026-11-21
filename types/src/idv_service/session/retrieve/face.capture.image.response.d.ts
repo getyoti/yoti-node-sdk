@@ -1,4 +1,4 @@
-export = FaceCaptureImageResponse;
+export default FaceCaptureImageResponse;
 declare class FaceCaptureImageResponse {
     constructor(image: any);
     /** @private */
@@ -8,4 +8,4 @@ declare class FaceCaptureImageResponse {
      */
     getMedia(): MediaResponse;
 }
-import MediaResponse = require("./media.response");
+import MediaResponse from './media.response.js';

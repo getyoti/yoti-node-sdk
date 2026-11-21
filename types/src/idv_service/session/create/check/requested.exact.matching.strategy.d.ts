@@ -1,4 +1,4 @@
-export = RequestedExactMatchingStrategy;
+export default RequestedExactMatchingStrategy;
 /**
  *
  * @class RequestedExactMatchingStrategy
@@ -10,4 +10,4 @@ declare class RequestedExactMatchingStrategy extends RequestedCaMatchingStrategy
      */
     toJSON(): any;
 }
-import RequestedCaMatchingStrategy = require("./requested.ca.matching.strategy");
+import RequestedCaMatchingStrategy from './requested.ca.matching.strategy.js';

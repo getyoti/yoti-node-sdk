@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
 
 class DigitalIdShareErrorResponse {
   constructor(errorResponse) {
@@ -22,4 +20,4 @@ class DigitalIdShareErrorResponse {
   }
 }
 
-module.exports = DigitalIdShareErrorResponse;
+export default DigitalIdShareErrorResponse;

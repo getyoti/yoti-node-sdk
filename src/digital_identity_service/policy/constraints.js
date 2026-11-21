@@ -1,14 +1,12 @@
-'use strict';
-
-const Validation = require('../../yoti_common/validation');
-const SourceConstraint = require('./source.constraint');
+import Validation from '../../yoti_common/validation.js';
+import SourceConstraint from './source.constraint.js';
 
 /**
  * List of constraints to apply to a wanted attribute.
  *
  * @class Constraints
  */
-module.exports = class Constraints {
+export default class Constraints {
   /**
    * Set default properties.
    */
@@ -24,4 +22,4 @@ module.exports = class Constraints {
   toJSON() {
     return this.constraints;
   }
-};
+}

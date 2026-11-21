@@ -1,7 +1,5 @@
-'use strict';
-
-const { EXACT } = require('../../../idv.constants');
-const RequestedCaMatchingStrategy = require('./requested.ca.matching.strategy');
+import { EXACT } from '../../../idv.constants.js';
+import RequestedCaMatchingStrategy from './requested.ca.matching.strategy.js';
 
 /**
  *
@@ -22,4 +20,4 @@ class RequestedExactMatchingStrategy extends RequestedCaMatchingStrategy {
   }
 }
 
-module.exports = RequestedExactMatchingStrategy;
+export default RequestedExactMatchingStrategy;

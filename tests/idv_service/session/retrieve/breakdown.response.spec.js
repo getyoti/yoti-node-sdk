@@ -1,5 +1,6 @@
-const BreakdownResponse = require('../../../../src/idv_service/session/retrieve/breakdown.response');
-const DetailsResponse = require('../../../../src/idv_service/session/retrieve/details.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import BreakdownResponse from '../../../../src/idv_service/session/retrieve/breakdown.response.js';
+import DetailsResponse from '../../../../src/idv_service/session/retrieve/details.response.js';
 
 describe('BreakdownResponse', () => {
   let breakdownResponse;

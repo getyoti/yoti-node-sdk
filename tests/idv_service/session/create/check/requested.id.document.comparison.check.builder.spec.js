@@ -1,4 +1,5 @@
-const { RequestedIdDocumentComparisonCheckBuilder } = require('../../../../..');
+import { describe, expect, it } from 'vitest';
+import { RequestedIdDocumentComparisonCheckBuilder } from '../../../../..';
 
 describe('RequestedIdDocumentComparisonCheckBuilder', () => {
   it('should build RequestedIdDocumentComparisonCheck', () => {

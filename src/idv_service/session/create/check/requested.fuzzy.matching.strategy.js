@@ -1,8 +1,6 @@
-'use strict';
-
-const { FUZZY } = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
-const RequestedCaMatchingStrategy = require('./requested.ca.matching.strategy');
+import Validation from '../../../../yoti_common/validation.js';
+import { FUZZY } from '../../../idv.constants.js';
+import RequestedCaMatchingStrategy from './requested.ca.matching.strategy.js';
 
 /**
  *
@@ -28,4 +26,4 @@ class RequestedFuzzyMatchingStrategy extends RequestedCaMatchingStrategy {
   }
 }
 
-module.exports = RequestedFuzzyMatchingStrategy;
+export default RequestedFuzzyMatchingStrategy;

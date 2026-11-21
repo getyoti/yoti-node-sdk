@@ -1,4 +1,4 @@
-const ProfileCheckResponse = require('./profile.check.response');
+import ProfileCheckResponse from './profile.check.response.js';
 
 class WatchlistCheckResponse extends ProfileCheckResponse {
   constructor(check) {
@@ -10,4 +10,4 @@ class WatchlistCheckResponse extends ProfileCheckResponse {
   }
 }
 
-module.exports = WatchlistCheckResponse;
+export default WatchlistCheckResponse;

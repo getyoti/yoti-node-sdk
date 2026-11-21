@@ -1,4 +1,4 @@
-export = RequiredZoomLivenessResourceResponse;
+export default RequiredZoomLivenessResourceResponse;
 declare class RequiredZoomLivenessResourceResponse extends RequiredLivenessResourceResponse {
 }
-import RequiredLivenessResourceResponse = require("./required.liveness.resource.response");
+import RequiredLivenessResourceResponse from './required.liveness.resource.response.js';

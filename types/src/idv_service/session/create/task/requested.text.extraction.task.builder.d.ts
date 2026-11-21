@@ -1,4 +1,4 @@
-export = RequestedTextExtractionTaskBuilder;
+export default RequestedTextExtractionTaskBuilder;
 /**
  * Builder to assist creation of {@link RequestedTextExtractionTask}.
  *
@@ -11,7 +11,7 @@ declare class RequestedTextExtractionTaskBuilder {
      * @returns {this}
      */
     withManualCheckAlways(): this;
-    manualCheck: "ALWAYS" | "FALLBACK" | "NEVER";
+    manualCheck: string;
     /**
      * Requires that only failed Tasks are followed by a manual TextDataCheck
      *
@@ -28,7 +28,7 @@ declare class RequestedTextExtractionTaskBuilder {
      * @returns {this}
      */
     withChipDataDesired(): this;
-    chipData: "DESIRED" | "IGNORE";
+    chipData: string;
     /**
      * @returns {this}
      */
@@ -46,4 +46,4 @@ declare class RequestedTextExtractionTaskBuilder {
      */
     build(): RequestedTextExtractionTask;
 }
-import RequestedTextExtractionTask = require("./requested.text.extraction.task");
+import RequestedTextExtractionTask from './requested.text.extraction.task.js';

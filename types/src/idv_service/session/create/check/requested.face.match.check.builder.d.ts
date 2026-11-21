@@ -1,4 +1,4 @@
-export = RequestedFaceMatchCheckBuilder;
+export default RequestedFaceMatchCheckBuilder;
 /**
  * Builder to assist creation of {@link RequestedFaceMatchCheck}.
  *
@@ -11,7 +11,7 @@ declare class RequestedFaceMatchCheckBuilder {
      * @returns {this}
      */
     withManualCheckAlways(): this;
-    manualCheck: "ALWAYS" | "FALLBACK" | "NEVER";
+    manualCheck: string;
     /**
      * Requires that a manual follow-up check is performed only on failed Checks,
      * and those with a low level of confidence
@@ -33,4 +33,4 @@ declare class RequestedFaceMatchCheckBuilder {
      */
     build(): RequestedFaceMatchCheck;
 }
-import RequestedFaceMatchCheck = require("./requested.face.match.check");
+import RequestedFaceMatchCheck from './requested.face.match.check.js';

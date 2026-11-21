@@ -1,4 +1,4 @@
-export = ThirdPartyAttributeExtensionContent;
+export default ThirdPartyAttributeExtensionContent;
 declare class ThirdPartyAttributeExtensionContent {
     constructor(expiryDate: any, definitions: any);
     /** @private */

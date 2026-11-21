@@ -1,7 +1,5 @@
-'use strict';
-
-const WatchlistAdvancedCaSearchConfigResponse = require('./watchlist.advanced.ca.search.config.response');
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
+import WatchlistAdvancedCaSearchConfigResponse from './watchlist.advanced.ca.search.config.response.js';
 
 class CustomAccountWatchlistCaSearchConfigResponse extends WatchlistAdvancedCaSearchConfigResponse {
   constructor(searchConfig) {
@@ -63,4 +61,4 @@ class CustomAccountWatchlistCaSearchConfigResponse extends WatchlistAdvancedCaSe
   }
 }
 
-module.exports = CustomAccountWatchlistCaSearchConfigResponse;
+export default CustomAccountWatchlistCaSearchConfigResponse;

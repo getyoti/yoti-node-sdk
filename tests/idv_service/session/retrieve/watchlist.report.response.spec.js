@@ -1,5 +1,6 @@
-const ReportResponse = require('../../../../src/idv_service/session/retrieve/report.response');
-const WatchlistReportResponse = require('../../../../src/idv_service/session/retrieve/watchlist.report.response');
+import { describe, expect, it } from 'vitest';
+import ReportResponse from '../../../../src/idv_service/session/retrieve/report.response.js';
+import WatchlistReportResponse from '../../../../src/idv_service/session/retrieve/watchlist.report.response.js';
 
 describe('WatchlistReportResponse', () => {
   it('is class that extends ReportResponse', () => {
@@ -9,8 +10,7 @@ describe('WatchlistReportResponse', () => {
   describe('is an abstract class', () => {
     it('should not be instantiable', () => {
       expect(() => {
-        // eslint-disable-next-line no-new
-        new WatchlistReportResponse();
+        const _instance = new WatchlistReportResponse();
       }).toThrow('WatchlistReportResponse can not be instantiated');
     });
   });

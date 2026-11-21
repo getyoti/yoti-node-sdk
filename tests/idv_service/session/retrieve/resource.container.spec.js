@@ -1,14 +1,15 @@
-const ResourceContainer = require('../../../../src/idv_service/session/retrieve/resource.container');
-const IdDocumentResourceResponse = require('../../../../src/idv_service/session/retrieve/id.document.resource.response');
-const ZoomLivenessResourceResponse = require('../../../../src/idv_service/session/retrieve/zoom.liveness.resource.response');
-const LivenessResourceResponse = require('../../../../src/idv_service/session/retrieve/liveness.resource.response');
-const SupplementaryDocumentResourceResponse = require('../../../../src/idv_service/session/retrieve/supplementary.document.resource.response');
-const StaticLivenessResourceResponse = require('../../../../src/idv_service/session/retrieve/static.liveness.resource.response');
-const FaceCaptureResourceResponse = require('../../../../src/idv_service/session/retrieve/face.capture.resource.response');
-const FaceCaptureImageResponse = require('../../../../src/idv_service/session/retrieve/face.capture.image.response');
-const AuthenticityCheckResponse = require('../../../../src/idv_service/session/retrieve/authenticity.check.response');
-const IdDocumentComparisonCheckResponse = require('../../../../src/idv_service/session/retrieve/id.document.comparison.check.response');
-const SupplementaryDocumentTextDataCheckResponse = require('../../../../src/idv_service/session/retrieve/supplementary.document.text.data.check.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import AuthenticityCheckResponse from '../../../../src/idv_service/session/retrieve/authenticity.check.response.js';
+import FaceCaptureImageResponse from '../../../../src/idv_service/session/retrieve/face.capture.image.response.js';
+import FaceCaptureResourceResponse from '../../../../src/idv_service/session/retrieve/face.capture.resource.response.js';
+import IdDocumentComparisonCheckResponse from '../../../../src/idv_service/session/retrieve/id.document.comparison.check.response.js';
+import IdDocumentResourceResponse from '../../../../src/idv_service/session/retrieve/id.document.resource.response.js';
+import LivenessResourceResponse from '../../../../src/idv_service/session/retrieve/liveness.resource.response.js';
+import ResourceContainer from '../../../../src/idv_service/session/retrieve/resource.container.js';
+import StaticLivenessResourceResponse from '../../../../src/idv_service/session/retrieve/static.liveness.resource.response.js';
+import SupplementaryDocumentResourceResponse from '../../../../src/idv_service/session/retrieve/supplementary.document.resource.response.js';
+import SupplementaryDocumentTextDataCheckResponse from '../../../../src/idv_service/session/retrieve/supplementary.document.text.data.check.response.js';
+import ZoomLivenessResourceResponse from '../../../../src/idv_service/session/retrieve/zoom.liveness.resource.response.js';
 
 const ZOOM = 'ZOOM';
 const STATIC = 'STATIC';
@@ -22,14 +23,8 @@ describe('ResourceContainer', () => {
 
   beforeEach(() => {
     resourceContainer = new ResourceContainer({
-      id_documents: [
-        {},
-        {},
-      ],
-      supplementary_documents: [
-        {},
-        {},
-      ],
+      id_documents: [{}, {}],
+      supplementary_documents: [{}, {}],
       liveness_capture: [
         {
           liveness_type: ZOOM,
@@ -75,7 +70,9 @@ describe('ResourceContainer', () => {
         const resourceDocuments = resourceContainer.getSupplementaryDocuments();
         expect(resourceDocuments).toHaveLength(2);
         resourceDocuments.forEach((resourceDocument) => {
-          expect(resourceDocument).toBeInstanceOf(SupplementaryDocumentResourceResponse);
+          expect(resourceDocument).toBeInstanceOf(
+            SupplementaryDocumentResourceResponse,
+          );
         });
       });
     });
@@ -107,14 +104,18 @@ describe('ResourceContainer', () => {
 
       it('should return static liveness resource response', () => {
         const livenessCapture = resourceContainer.getLivenessCapture();
-        expect(livenessCapture[1]).toBeInstanceOf(StaticLivenessResourceResponse);
+        expect(livenessCapture[1]).toBeInstanceOf(
+          StaticLivenessResourceResponse,
+        );
         expect(livenessCapture[1].getLivenessType()).toBe(STATIC);
       });
 
       it('should return unknown liveness resource response', () => {
         const livenessCapture = resourceContainer.getLivenessCapture();
         expect(livenessCapture[2]).toBeInstanceOf(LivenessResourceResponse);
-        expect(livenessCapture[2].getLivenessType()).toBe(SOME_UNKNOWN_LIVENESS_TYPE);
+        expect(livenessCapture[2].getLivenessType()).toBe(
+          SOME_UNKNOWN_LIVENESS_TYPE,
+        );
       });
     });
     describe('when liveness capture is not available', () => {
@@ -162,7 +163,8 @@ describe('ResourceContainer', () => {
 
   describe('#filterForCheck', () => {
     const idDocumentResource = '79d333b7-7cee-45e1-a942-5e7b2b5d60b9';
-    const supplementaryDocumentResource = '80032d85-28c2-4e7c-a4cd-b16b47e348ee';
+    const supplementaryDocumentResource =
+      '80032d85-28c2-4e7c-a4cd-b16b47e348ee';
 
     const resources = {
       id_documents: [
@@ -205,44 +207,43 @@ describe('ResourceContainer', () => {
       created: '2020-10-06T16:31:24Z',
       last_updated: '2020-10-06T16:32:59Z',
     });
-    const idDocumentComparisonCheckResponse = new IdDocumentComparisonCheckResponse({
-      type: 'ID_DOCUMENT_COMPARISON',
-      id: '2e8abd68-e083-462e-b31d-70f2872afc71',
-      state: 'DONE',
-      resources_used: [
-        supplementaryDocumentResource,
-        idDocumentResource,
-      ],
-      generated_media: [],
-      report: {
-        recommendation: {
-          value: 'APPROVE',
+    const idDocumentComparisonCheckResponse =
+      new IdDocumentComparisonCheckResponse({
+        type: 'ID_DOCUMENT_COMPARISON',
+        id: '2e8abd68-e083-462e-b31d-70f2872afc71',
+        state: 'DONE',
+        resources_used: [supplementaryDocumentResource, idDocumentResource],
+        generated_media: [],
+        report: {
+          recommendation: {
+            value: 'APPROVE',
+          },
+          breakdown: [],
         },
-        breakdown: [],
-      },
-      created: '2020-10-06T16:31:24Z',
-      last_updated: '2020-10-06T16:35:36Z',
-    });
-    const supplementaryDocumentTextDataCheckResponse = new SupplementaryDocumentTextDataCheckResponse({
-      type: 'SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK',
-      id: '9a4275da-77f6-4034-a9d1-38c3fdf3b29c',
-      state: 'DONE',
-      resources_used: [supplementaryDocumentResource],
-      generated_media: [
-        {
-          id: '634f40e8-eb15-4eb2-aa55-40d814e9131b',
-          type: 'JSON',
+        created: '2020-10-06T16:31:24Z',
+        last_updated: '2020-10-06T16:35:36Z',
+      });
+    const supplementaryDocumentTextDataCheckResponse =
+      new SupplementaryDocumentTextDataCheckResponse({
+        type: 'SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK',
+        id: '9a4275da-77f6-4034-a9d1-38c3fdf3b29c',
+        state: 'DONE',
+        resources_used: [supplementaryDocumentResource],
+        generated_media: [
+          {
+            id: '634f40e8-eb15-4eb2-aa55-40d814e9131b',
+            type: 'JSON',
+          },
+        ],
+        report: {
+          recommendation: {
+            value: 'APPROVE',
+          },
+          breakdown: [],
         },
-      ],
-      report: {
-        recommendation: {
-          value: 'APPROVE',
-        },
-        breakdown: [],
-      },
-      created: '2020-10-06T16:31:24Z',
-      last_updated: '2020-10-06T16:35:35Z',
-    });
+        created: '2020-10-06T16:31:24Z',
+        last_updated: '2020-10-06T16:35:35Z',
+      });
 
     beforeEach(() => {
       resourceContainer = new ResourceContainer(resources);
@@ -256,20 +257,28 @@ describe('ResourceContainer', () => {
       expect(r1.getShareCodeResources()).toHaveLength(0);
       expect(r1.getIdDocuments()[0].getId()).toBe(idDocumentResource);
 
-      const r2 = resourceContainer.filterForCheck(idDocumentComparisonCheckResponse);
+      const r2 = resourceContainer.filterForCheck(
+        idDocumentComparisonCheckResponse,
+      );
       expect(r2.getIdDocuments()).toHaveLength(1);
       expect(r2.getSupplementaryDocuments()).toHaveLength(1);
       expect(r2.getLivenessCapture()).toHaveLength(0);
       expect(r2.getShareCodeResources()).toHaveLength(0);
       expect(r2.getIdDocuments()[0].getId()).toBe(idDocumentResource);
-      expect(r2.getSupplementaryDocuments()[0].getId()).toBe(supplementaryDocumentResource);
+      expect(r2.getSupplementaryDocuments()[0].getId()).toBe(
+        supplementaryDocumentResource,
+      );
 
-      const r3 = resourceContainer.filterForCheck(supplementaryDocumentTextDataCheckResponse);
+      const r3 = resourceContainer.filterForCheck(
+        supplementaryDocumentTextDataCheckResponse,
+      );
       expect(r3.getIdDocuments()).toHaveLength(0);
       expect(r3.getSupplementaryDocuments()).toHaveLength(1);
       expect(r3.getLivenessCapture()).toHaveLength(0);
       expect(r3.getShareCodeResources()).toHaveLength(0);
-      expect(r3.getSupplementaryDocuments()[0].getId()).toBe(supplementaryDocumentResource);
+      expect(r3.getSupplementaryDocuments()[0].getId()).toBe(
+        supplementaryDocumentResource,
+      );
     });
   });
 });

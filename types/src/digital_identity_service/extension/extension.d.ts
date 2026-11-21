@@ -1,5 +1,9 @@
-export = Extension;
-declare class Extension {
+/**
+ * Defines Extension for Share session.
+ *
+ * @class Extension
+ */
+export default class Extension {
     /**
      * @param {string} type
      * @param {*} content

@@ -1,8 +1,8 @@
-const nock = require('nock');
-const fs = require('node:fs');
-
-const { RequestBuilder, Payload } = require('../..');
-const yotiPackage = require('../../package.json');
+import fs from 'node:fs';
+import nock from 'nock';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { Payload, RequestBuilder } from '../../index.js';
+import yotiPackage from '../../package.json' with { type: 'json' };
 
 const PEM_FILE_PATH = './tests/sample-data/keys/node-sdk-test.pem';
 const PEM_STRING = fs.readFileSync(PEM_FILE_PATH, 'utf8');
@@ -19,13 +19,12 @@ const DEFAULT_HEADERS = {
 const SOME_PAYLOAD = new Payload({ some: 'data' });
 
 describe('RequestBuilder', () => {
-  beforeEach((done) => {
+  beforeEach(() => {
     nock(API_BASE_URL)
       .get(new RegExp(`^${API_ENDPOINT}?`))
       .reply(function requestDetails() {
         return { headers: this.req.headers };
       });
-    done();
   });
   describe('#build', () => {
     it('should build a Request with pem string', () => {
@@ -53,17 +52,13 @@ describe('RequestBuilder', () => {
 
     it('should require a PEM string or file', () => {
       expect(() => {
-        new RequestBuilder()
-          .withBaseUrl(API_BASE_URL)
-          .build();
+        new RequestBuilder().withBaseUrl(API_BASE_URL).build();
       }).toThrow(new Error('PEM file path or string must be provided'));
     });
 
     it('should require a base url', () => {
       expect(() => {
-        new RequestBuilder()
-          .withPemFilePath(PEM_FILE_PATH)
-          .build();
+        new RequestBuilder().withPemFilePath(PEM_FILE_PATH).build();
       }).toThrow(new Error('Base URL must be specified'));
     });
 
@@ -85,21 +80,20 @@ describe('RequestBuilder', () => {
     });
   });
   describe('#withEndpoint', () => {
-    [
-      `///${API_ENDPOINT}`,
-      API_ENDPOINT.replace(/^\/+/, ''),
-    ].forEach((endpoint) => {
-      it(`should ensure "${endpoint}" has one leading slash`, () => {
-        const request = new RequestBuilder()
-          .withBaseUrl(`${API_BASE_URL}`)
-          .withPemFilePath(PEM_FILE_PATH)
-          .withEndpoint(endpoint)
-          .withGet()
-          .build();
+    [`///${API_ENDPOINT}`, API_ENDPOINT.replace(/^\/+/, '')].forEach(
+      (endpoint) => {
+        it(`should ensure "${endpoint}" has one leading slash`, () => {
+          const request = new RequestBuilder()
+            .withBaseUrl(`${API_BASE_URL}`)
+            .withPemFilePath(PEM_FILE_PATH)
+            .withEndpoint(endpoint)
+            .withGet()
+            .build();
 
-        expect(request).toHaveHeaders(DEFAULT_HEADERS);
-      });
-    });
+          expect(request).toHaveHeaders(DEFAULT_HEADERS);
+        });
+      },
+    );
   });
   describe('#withBaseUrl', () => {
     it('should remove trailing slashes', () => {
@@ -125,7 +119,9 @@ describe('RequestBuilder', () => {
 
       expect(request.getPayload()).toStrictEqual(SOME_PAYLOAD);
       expect(request).toHaveHeaders(DEFAULT_HEADERS);
-      expect(request.getHeaders()[CONTENT_TYPE_HEADER_NAME]).toBe(CONTENT_TYPE_JSON);
+      expect(request.getHeaders()[CONTENT_TYPE_HEADER_NAME]).toBe(
+        CONTENT_TYPE_JSON,
+      );
     });
   });
   describe('#withGet', () => {

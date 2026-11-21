@@ -1,10 +1,11 @@
-const CaptureResponse = require('../../../../../../src/idv_service/session/retrieve/configuration/capture/capture.response');
-const RequiredDocumentResourceResponse = require('../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.document.resource.response');
-const RequiredIdDocumentResourceResponse = require('../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.id.document.resource.response');
-const RequiredSupplementaryDocumentResourceResponse = require('../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.supplementary.document.resource.response');
-const RequiredFaceCaptureResourceResponse = require('../../../../../../src/idv_service/session/retrieve/configuration/capture/face_capture/required.face.capture.resource.response');
-const RequiredLivenessResourceResponse = require('../../../../../../src/idv_service/session/retrieve/configuration/capture/liveness/required.liveness.resource.response');
-const RequiredZoomLivenessResourceResponse = require('../../../../../../src/idv_service/session/retrieve/configuration/capture/liveness/required.zoom.liveness.resource.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import CaptureResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/capture.response';
+import RequiredDocumentResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.document.resource.response';
+import RequiredIdDocumentResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.id.document.resource.response';
+import RequiredSupplementaryDocumentResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.supplementary.document.resource.response';
+import RequiredFaceCaptureResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/face_capture/required.face.capture.resource.response';
+import RequiredLivenessResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/liveness/required.liveness.resource.response';
+import RequiredZoomLivenessResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/liveness/required.zoom.liveness.resource.response';
 
 describe('CaptureResponse', () => {
   let captureResponse;
@@ -24,12 +25,8 @@ describe('CaptureResponse', () => {
           type: 'SUPPLEMENTARY_DOCUMENT',
           id: '',
           state: '',
-          document_types: [
-            '',
-          ],
-          country_codes: [
-            '',
-          ],
+          document_types: [''],
+          country_codes: [''],
         },
         {
           type: 'LIVENESS',
@@ -66,25 +63,29 @@ describe('CaptureResponse', () => {
     it('should return required document resources', () => {
       expect(captureResponse.getDocumentResourceRequirements()).toHaveLength(2);
       expect(
-        captureResponse.getDocumentResourceRequirements()[0]
+        captureResponse.getDocumentResourceRequirements()[0],
       ).toBeInstanceOf(RequiredDocumentResourceResponse);
     });
   });
 
   describe('#getIdDocumentResourceRequirements', () => {
     it('should return required id document resources', () => {
-      expect(captureResponse.getIdDocumentResourceRequirements()).toHaveLength(1);
+      expect(captureResponse.getIdDocumentResourceRequirements()).toHaveLength(
+        1,
+      );
       expect(
-        captureResponse.getIdDocumentResourceRequirements()[0]
+        captureResponse.getIdDocumentResourceRequirements()[0],
       ).toBeInstanceOf(RequiredIdDocumentResourceResponse);
     });
   });
 
   describe('#getSupplementaryResourceRequirements', () => {
     it('should return required supplementary document resources', () => {
-      expect(captureResponse.getSupplementaryResourceRequirements()).toHaveLength(1);
       expect(
-        captureResponse.getSupplementaryResourceRequirements()[0]
+        captureResponse.getSupplementaryResourceRequirements(),
+      ).toHaveLength(1);
+      expect(
+        captureResponse.getSupplementaryResourceRequirements()[0],
       ).toBeInstanceOf(RequiredSupplementaryDocumentResourceResponse);
     });
   });
@@ -93,25 +94,29 @@ describe('CaptureResponse', () => {
     it('should return required liveness resources', () => {
       expect(captureResponse.getLivenessResourceRequirements()).toHaveLength(1);
       expect(
-        captureResponse.getLivenessResourceRequirements()[0]
+        captureResponse.getLivenessResourceRequirements()[0],
       ).toBeInstanceOf(RequiredLivenessResourceResponse);
     });
   });
 
   describe('#getZoomLivenessResourceRequirements', () => {
     it('should return required zoom liveness resources', () => {
-      expect(captureResponse.getZoomLivenessResourceRequirements()).toHaveLength(1);
       expect(
-        captureResponse.getZoomLivenessResourceRequirements()[0]
+        captureResponse.getZoomLivenessResourceRequirements(),
+      ).toHaveLength(1);
+      expect(
+        captureResponse.getZoomLivenessResourceRequirements()[0],
       ).toBeInstanceOf(RequiredZoomLivenessResourceResponse);
     });
   });
 
   describe('#getFaceCaptureResourceRequirements', () => {
     it('should return required face capture resources', () => {
-      expect(captureResponse.getFaceCaptureResourceRequirements()).toHaveLength(1);
+      expect(captureResponse.getFaceCaptureResourceRequirements()).toHaveLength(
+        1,
+      );
       expect(
-        captureResponse.getFaceCaptureResourceRequirements()[0]
+        captureResponse.getFaceCaptureResourceRequirements()[0],
       ).toBeInstanceOf(RequiredFaceCaptureResourceResponse);
     });
   });

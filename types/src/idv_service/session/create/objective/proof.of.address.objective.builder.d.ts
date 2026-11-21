@@ -1,5 +1,5 @@
-export = ProofOfAddressObjectiveBuilder;
+export default ProofOfAddressObjectiveBuilder;
 declare class ProofOfAddressObjectiveBuilder {
     build(): ProofOfAddressObjective;
 }
-import ProofOfAddressObjective = require("./proof.of.address.objective");
+import ProofOfAddressObjective from './proof.of.address.objective.js';

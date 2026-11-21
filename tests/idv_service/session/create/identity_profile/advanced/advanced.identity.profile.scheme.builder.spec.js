@@ -1,17 +1,21 @@
-const AdvancedIdentityProfileSchemeBuilder = require('../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.builder');
-const AdvancedIdentityProfileScheme = require('../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme');
-const AdvancedIdentityProfileSchemeConfigBuilder = require('../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.config.builder');
-const OrthogonalRestrictionsFilterBuilder = require('../../../../../../src/idv_service/session/create/filters/orthogonal/orthogonal.restrictions.filter.builder');
+import { describe, expect, it } from 'vitest';
+import OrthogonalRestrictionsFilterBuilder from '../../../../../../src/idv_service/session/create/filters/orthogonal/orthogonal.restrictions.filter.builder';
+import AdvancedIdentityProfileScheme from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme';
+import AdvancedIdentityProfileSchemeBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.builder';
+import AdvancedIdentityProfileSchemeConfigBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.config.builder';
 
 describe('AdvancedIdentityProfileSchemeBuilder', () => {
   it('should build AdvancedIdentityProfileScheme (without config)', () => {
-    const advancedIdentityProfileScheme = new AdvancedIdentityProfileSchemeBuilder()
-      .withType('DBS')
-      .withObjective('STANDARD')
-      .withLabel('dbs-standard')
-      .build();
+    const advancedIdentityProfileScheme =
+      new AdvancedIdentityProfileSchemeBuilder()
+        .withType('DBS')
+        .withObjective('STANDARD')
+        .withLabel('dbs-standard')
+        .build();
 
-    expect(advancedIdentityProfileScheme).toBeInstanceOf(AdvancedIdentityProfileScheme);
+    expect(advancedIdentityProfileScheme).toBeInstanceOf(
+      AdvancedIdentityProfileScheme,
+    );
 
     const expectedJson = JSON.stringify({
       type: 'DBS',
@@ -22,12 +26,15 @@ describe('AdvancedIdentityProfileSchemeBuilder', () => {
     expect(JSON.stringify(advancedIdentityProfileScheme)).toBe(expectedJson);
   });
   it('should build AdvancedIdentityProfileScheme (without config, nor objective, nor label)', () => {
-    const advancedIdentityProfileScheme = new AdvancedIdentityProfileSchemeBuilder()
-      .withType('RTW')
-      .withLabel('some-rtw')
-      .build();
+    const advancedIdentityProfileScheme =
+      new AdvancedIdentityProfileSchemeBuilder()
+        .withType('RTW')
+        .withLabel('some-rtw')
+        .build();
 
-    expect(advancedIdentityProfileScheme).toBeInstanceOf(AdvancedIdentityProfileScheme);
+    expect(advancedIdentityProfileScheme).toBeInstanceOf(
+      AdvancedIdentityProfileScheme,
+    );
 
     const expectedJson = JSON.stringify({
       type: 'RTW',
@@ -42,18 +49,22 @@ describe('AdvancedIdentityProfileSchemeBuilder', () => {
       .withAllowNonLatinDocuments(true)
       .build();
 
-    const advancedIdentityProfileSchemeConfig = new AdvancedIdentityProfileSchemeConfigBuilder()
-      .withFilter(documentFilter)
-      .build();
+    const advancedIdentityProfileSchemeConfig =
+      new AdvancedIdentityProfileSchemeConfigBuilder()
+        .withFilter(documentFilter)
+        .build();
 
-    const advancedIdentityProfileScheme = new AdvancedIdentityProfileSchemeBuilder()
-      .withType('DBS')
-      .withObjective('STANDARD')
-      .withLabel('dbs-standard')
-      .withConfig(advancedIdentityProfileSchemeConfig)
-      .build();
+    const advancedIdentityProfileScheme =
+      new AdvancedIdentityProfileSchemeBuilder()
+        .withType('DBS')
+        .withObjective('STANDARD')
+        .withLabel('dbs-standard')
+        .withConfig(advancedIdentityProfileSchemeConfig)
+        .build();
 
-    expect(advancedIdentityProfileScheme).toBeInstanceOf(AdvancedIdentityProfileScheme);
+    expect(advancedIdentityProfileScheme).toBeInstanceOf(
+      AdvancedIdentityProfileScheme,
+    );
 
     const expectedJson = JSON.stringify({
       type: 'DBS',
@@ -67,32 +78,28 @@ describe('AdvancedIdentityProfileSchemeBuilder', () => {
   describe('#withType', () => {
     it('should error when called with incorrect argument type', () => {
       expect(() => {
-        new AdvancedIdentityProfileSchemeBuilder()
-          .withType(123);
+        new AdvancedIdentityProfileSchemeBuilder().withType(123);
       }).toThrow(TypeError);
     });
   });
   describe('#withLabel', () => {
     it('should error when called with incorrect argument type', () => {
       expect(() => {
-        new AdvancedIdentityProfileSchemeBuilder()
-          .withLabel(123);
+        new AdvancedIdentityProfileSchemeBuilder().withLabel(123);
       }).toThrow(TypeError);
     });
   });
   describe('#withObjective', () => {
     it('should error when called with incorrect argument type', () => {
       expect(() => {
-        new AdvancedIdentityProfileSchemeBuilder()
-          .withObjective(123);
+        new AdvancedIdentityProfileSchemeBuilder().withObjective(123);
       }).toThrow(TypeError);
     });
   });
   describe('#withConfig', () => {
     it('should error when called with incorrect argument type', () => {
       expect(() => {
-        new AdvancedIdentityProfileSchemeBuilder()
-          .withConfig(123);
+        new AdvancedIdentityProfileSchemeBuilder().withConfig(123);
       }).toThrow(TypeError);
     });
   });

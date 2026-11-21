@@ -1,4 +1,5 @@
-const CreateFaceCaptureResourceResponse = require('../../../../src/idv_service/session/retrieve/create.face.capture.resource.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import CreateFaceCaptureResourceResponse from '../../../../src/idv_service/session/retrieve/create.face.capture.resource.response.js';
 
 describe('CreateFaceCaptureResourceResponse', () => {
   let faceCaptureResourceResponse;

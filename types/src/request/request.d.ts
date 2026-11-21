@@ -1,9 +1,10 @@
+export default YotiRequest;
 /**
  * Represents a HTTP request message.
  *
  * @class YotiRequest
  */
-export class YotiRequest {
+declare class YotiRequest {
     constructor(method: any, url: any, headers: any, payload?: any);
     /** @private */
     private method;
@@ -22,9 +23,9 @@ export class YotiRequest {
      */
     getUrl(): string;
     /**
-     * @returns {import('./payload').Payload|null}
+     * @returns {import('./payload.js')|null}
      */
-    getPayload(): import('./payload').Payload | null;
+    getPayload(): typeof import("./payload.js") | null;
     /**
      * @returns {Object.<string, string>}
      */

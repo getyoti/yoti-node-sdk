@@ -1,7 +1,5 @@
-'use strict';
-
-const Extension = require('./extension');
-const Validation = require('../../yoti_common/validation');
+import Validation from '../../yoti_common/validation.js';
+import Extension from './extension.js';
 
 const TRANSACTIONAL_FLOW = 'TRANSACTIONAL_FLOW';
 
@@ -10,7 +8,7 @@ const TRANSACTIONAL_FLOW = 'TRANSACTIONAL_FLOW';
  *
  * @class TransactionalFlowExtensionBuilder
  */
-module.exports = class TransactionalFlowExtensionBuilder {
+export default class TransactionalFlowExtensionBuilder {
   /**
    * Allows you to provide a non-null object representing the content to be submitted
    * in the TRANSACTIONAL_FLOW extension.
@@ -30,4 +28,4 @@ module.exports = class TransactionalFlowExtensionBuilder {
   build() {
     return new Extension(TRANSACTIONAL_FLOW, this.content);
   }
-};
+}

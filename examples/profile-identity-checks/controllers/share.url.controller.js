@@ -64,12 +64,15 @@ module.exports = async (req, res) => {
   const dynamicPolicyBuilder = new Yoti.DynamicPolicyBuilder();
 
   if (scheme === 'MTF_BASE') {
-    const identityProfileRequirementsDescriptor = identityProfileRequirementsDescriptors.MTF_BASE;
-    dynamicPolicyBuilder
-      .withAdvancedIdentityProfileRequirements(identityProfileRequirementsDescriptor);
+    const identityProfileRequirementsDescriptor =
+      identityProfileRequirementsDescriptors.MTF_BASE;
+    dynamicPolicyBuilder.withAdvancedIdentityProfileRequirements(
+      identityProfileRequirementsDescriptor,
+    );
   } else {
-    dynamicPolicyBuilder
-      .withIdentityProfileRequirements(identityProfileRequirementsDescriptors[scheme]);
+    dynamicPolicyBuilder.withIdentityProfileRequirements(
+      identityProfileRequirementsDescriptors[scheme],
+    );
   }
 
   const dynamicPolicy = dynamicPolicyBuilder.build();

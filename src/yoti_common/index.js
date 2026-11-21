@@ -1,14 +1,11 @@
-'use strict';
-
-const crypto = require('node:crypto');
-const forge = require('node-forge');
-
-const { messages } = require('../proto');
-const { AttributeListConverter } = require('./converters/attribute.list.converter');
-const ExtraDataConverter = require('./converters/extra.data.converter');
+import { createSign } from 'node:crypto';
+import forge from 'node-forge';
+import { Messages } from '../proto/index.js';
+import { AttributeListConverter } from './converters/attribute.list.converter.js';
+import ExtraDataConverter from './converters/extra.data.converter.js';
 
 /**
- * @typedef {import('./../data_type/attribute.issuance.details')} AttributeIssuanceDetails
+ * @typedef {import('./../data_type/attribute.issuance.details.js').default} AttributeIssuanceDetails
  */
 
 // Request methods that can include payload data.
@@ -25,9 +22,7 @@ const methodsThatIncludePayload = ['POST', 'PUT', 'PATCH'];
 function unwrapKey(wrappedKey, pem) {
   const privateKey = forge.pki.privateKeyFromPem(pem);
 
-  const wrappedKeyBinary = Buffer
-    .from(wrappedKey, 'base64')
-    .toString('binary');
+  const wrappedKeyBinary = Buffer.from(wrappedKey, 'base64').toString('binary');
 
   return privateKey.decrypt(wrappedKeyBinary).toString('binary');
 }
@@ -42,20 +37,19 @@ function unwrapKey(wrappedKey, pem) {
  * @returns {Buffer}
  */
 function decryptEncryptedData(encryptedData, wrappedReceiptKey, pem) {
-  const decodedData = messages.decodeEncryptedData(Buffer.from(encryptedData, 'base64'));
+  const decodedData = Messages.EncryptedData.decodeEncryptedData(
+    Buffer.from(encryptedData, 'base64'),
+  );
 
   const iv = forge.util.decode64(decodedData.iv);
   const cipherText = forge.util.decode64(decodedData.cipherText);
 
-  const data = forge.util
-    .createBuffer()
-    .putBytes(cipherText);
+  const data = forge.util.createBuffer().putBytes(cipherText);
 
-  const decipher = forge.cipher
-    .createDecipher(
-      'AES-CBC',
-      unwrapKey(wrappedReceiptKey, pem)
-    );
+  const decipher = forge.cipher.createDecipher(
+    'AES-CBC',
+    unwrapKey(wrappedReceiptKey, pem),
+  );
 
   decipher.start({ iv });
   decipher.update(data);
@@ -72,104 +66,69 @@ function decryptEncryptedData(encryptedData, wrappedReceiptKey, pem) {
  * @returns {{attributes: Object[]}}
  */
 function decryptProfileContent(profileContent, wrappedReceiptKey, pem) {
-  const profileNotEmpty = profileContent && Object.keys(profileContent).length > 0;
+  const profileNotEmpty =
+    profileContent && Object.keys(profileContent).length > 0;
 
   if (profileNotEmpty) {
-    const decryptedProfileContent = decryptEncryptedData(profileContent, wrappedReceiptKey, pem);
-    const { attributes: rawAttributes } = messages.decodeAttributeList(decryptedProfileContent);
-    return { attributes: AttributeListConverter.convertAttributeList(rawAttributes) };
+    const decryptedProfileContent = decryptEncryptedData(
+      profileContent,
+      wrappedReceiptKey,
+      pem,
+    );
+    const { attributes: rawAttributes } =
+      Messages.AttributeList.decodeAttributeList(decryptedProfileContent);
+    return {
+      attributes: AttributeListConverter.convertAttributeList(rawAttributes),
+    };
   }
   return { attributes: [] };
 }
+export const requestCanSendPayload = (httpMethod) =>
+  methodsThatIncludePayload.indexOf(httpMethod) !== -1;
 
-/**
- * @param {string} httpMethod
- *
- * @returns {boolean}
- */
-module.exports.requestCanSendPayload = (httpMethod) => methodsThatIncludePayload.indexOf(httpMethod) !== -1;
+export const getRSASignatureForMessage = (message, pem) =>
+  createSign('RSA-SHA256').update(message).sign(pem).toString('base64');
 
-/**
- * @param {string} message
- * @param {string} pem
- *
- * @returns {string}
- */
-module.exports.getRSASignatureForMessage = (message, pem) => crypto
-  .createSign('RSA-SHA256')
-  .update(message)
-  .sign(pem)
-  .toString('base64');
-
-/**
- * @param {string} pem
- *
- * @returns {string}
- */
-module.exports.getAuthKeyFromPem = (pem) => {
+export const getAuthKeyFromPem = (pem) => {
   const privateKey = forge.pki.privateKeyFromPem(pem);
   const publicKey = forge.pki.setRsaPublicKey(privateKey.n, privateKey.e);
   const subjectPublicKeyInfo = forge.pki.publicKeyToAsn1(publicKey);
   const p12Der = forge.asn1.toDer(subjectPublicKeyInfo).getBytes();
   return forge.util.encode64(p12Der);
 };
-
-/**
- * @param {Object} receipt
- * @param {string} pem
- *
- * @returns {{attributes: Object[]}}
- */
-module.exports.decryptUserProfile = (receipt, pem) => decryptProfileContent(
-  receipt.other_party_profile_content,
-  receipt.wrapped_receipt_key,
-  pem
-);
-
-/**
- * @param {Object} receipt
- * @param {string} pem
- *
- * @returns {{attributes: Object[]}}
- */
-module.exports.decryptApplicationProfile = (receipt, pem) => decryptProfileContent(
-  receipt.profile_content,
-  receipt.wrapped_receipt_key,
-  pem
-);
-
-/**
- * @param {Object} receipt
- * @param {string} pem
- *
- * @returns {(AttributeIssuanceDetails | undefined)[]}
- */
-module.exports.parseExtraData = (receipt, pem) => {
-  const extraDataNotEmpty = receipt.extra_data_content
-    && Object.keys(receipt.extra_data_content).length > 0;
+export const decryptUserProfile = (receipt, pem) =>
+  decryptProfileContent(
+    receipt.other_party_profile_content,
+    receipt.wrapped_receipt_key,
+    pem,
+  );
+export const decryptApplicationProfile = (receipt, pem) =>
+  decryptProfileContent(
+    receipt.profile_content,
+    receipt.wrapped_receipt_key,
+    pem,
+  );
+export const parseExtraData = (receipt, pem) => {
+  const extraDataNotEmpty =
+    receipt.extra_data_content &&
+    Object.keys(receipt.extra_data_content).length > 0;
 
   if (extraDataNotEmpty) {
     const decryptedExtraData = decryptEncryptedData(
       receipt.extra_data_content,
       receipt.wrapped_receipt_key,
-      pem
+      pem,
     );
 
     return ExtraDataConverter.convertExtraData(decryptedExtraData);
   }
   return [];
 };
-
-/**
- * @param {Buffer} cipherText
- * @param {Buffer} tag
- * @param {Buffer} iv
- * @param {Buffer} secret
- *
- * @returns {Buffer}
- */
-module.exports.decryptAESGCM = (cipherText, tag, iv, secret) => {
-  const decipher = forge.cipher.createDecipher('AES-GCM', secret.toString('binary'));
+export const decryptAESGCM = (cipherText, tag, iv, secret) => {
+  const decipher = forge.cipher.createDecipher(
+    'AES-GCM',
+    secret.toString('binary'),
+  );
 
   const data = forge.util.createBuffer();
   data.putBytes(cipherText.toString('binary'));
@@ -187,22 +146,14 @@ module.exports.decryptAESGCM = (cipherText, tag, iv, secret) => {
 
   throw new Error('Could not decipher');
 };
-
-/**
- * @param {Buffer} cipherText
- * @param {Buffer} iv
- * @param {Buffer} secret
- *
- * @returns {Buffer}
- */
-module.exports.decryptAESCBC = (cipherText, iv, secret) => {
+export const decryptAESCBC = (cipherText, iv, secret) => {
   const data = forge.util
     .createBuffer()
     .putBytes(cipherText.toString('binary'));
 
   const decipher = forge.cipher.createDecipher(
     'AES-CBC',
-    secret.toString('binary')
+    secret.toString('binary'),
   );
 
   decipher.start({ iv: iv.toString('binary') });
@@ -211,33 +162,17 @@ module.exports.decryptAESCBC = (cipherText, iv, secret) => {
 
   return Buffer.from(decipher.output.getBytes(), 'binary');
 };
-
-/**
- * @param {Buffer} cipherText
- * @param {Buffer} pem
- *
- * @returns {Buffer}
- */
-module.exports.decryptAsymmetric = (cipherText, pem) => {
+export const decryptAsymmetric = (cipherText, pem) => {
   const privateKey = forge.pki.privateKeyFromPem(pem);
 
-  const cipherTextBinary = Buffer
-    .from(cipherText)
-    .toString('binary');
+  const cipherTextBinary = Buffer.from(cipherText).toString('binary');
 
   return Buffer.from(
     privateKey.decrypt(cipherTextBinary).toString('binary'),
-    'binary'
+    'binary',
   );
 };
-
-/**
- * @param {Buffer} secret
- * @param {number} [tagSize]
- *
- * @returns {{ cipherText: Buffer, tag: Buffer }}
- */
-module.exports.decomposeAESGCMCipherText = (secret, tagSize = 16) => {
+export const decomposeAESGCMCipherText = (secret, tagSize = 16) => {
   const cipherText = secret.subarray(0, secret.length - tagSize);
   const tag = secret.subarray(secret.length - tagSize);
 

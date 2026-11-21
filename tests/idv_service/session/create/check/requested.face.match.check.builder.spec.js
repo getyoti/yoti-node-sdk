@@ -1,4 +1,5 @@
-const { RequestedFaceMatchCheckBuilder } = require('../../../../../src/idv_service');
+import { describe, expect, it } from 'vitest';
+import { RequestedFaceMatchCheckBuilder } from '../../../../../src/idv_service';
 
 describe('RequestedFaceMatchCheckBuilder', () => {
   it('should build RequestedFaceMatchCheck with manual check always', () => {

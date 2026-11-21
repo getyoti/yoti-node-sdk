@@ -1,13 +1,11 @@
-'use strict';
-
-const Validation = require('../yoti_common/validation');
+import Validation from '../yoti_common/validation.js';
 
 /**
  * The fetch share QR code result
  *
  * @class GetShareQrCodeResult
  */
-module.exports = class GetShareQrCodeResult {
+export default class GetShareQrCodeResult {
   /**
    * @param {Object} response
    */
@@ -65,4 +63,4 @@ module.exports = class GetShareQrCodeResult {
   getRedirectUri() {
     return this.redirectUri;
   }
-};
+}

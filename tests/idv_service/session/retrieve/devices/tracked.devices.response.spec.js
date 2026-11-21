@@ -1,5 +1,6 @@
-const TrackedDeviceEventResponse = require('../../../../../src/idv_service/session/retrieve/devices/tracked.device.event.response');
-const SessionTrackedDevicesResponse = require('../../../../../src/idv_service/session/retrieve/devices/session.tracked.devices.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import SessionTrackedDevicesResponse from '../../../../../src/idv_service/session/retrieve/devices/session.tracked.devices.response';
+import TrackedDeviceEventResponse from '../../../../../src/idv_service/session/retrieve/devices/tracked.device.event.response';
 
 const payloadResponse = [
   {
@@ -57,7 +58,9 @@ describe('SessionTrackedDevicesResponse', () => {
   let identityProfileResponse;
 
   beforeEach(() => {
-    identityProfileResponse = new SessionTrackedDevicesResponse(payloadResponse);
+    identityProfileResponse = new SessionTrackedDevicesResponse(
+      payloadResponse,
+    );
   });
 
   describe('#deviceEvents', () => {
@@ -77,8 +80,13 @@ describe('SessionTrackedDevicesResponse', () => {
     it.each([
       ['type', 123, 'tracked devices must be an array'],
       ['content', [{ not: 'right' }], 'event must be a string'],
-    ])('Should error when invalid %s', (propertyName, invalidValue, expectedError) => {
-      expect(() => new SessionTrackedDevicesResponse(invalidValue)).toThrow(expectedError);
-    });
+    ])(
+      'Should error when invalid %s',
+      (propertyName, invalidValue, expectedError) => {
+        expect(() => new SessionTrackedDevicesResponse(invalidValue)).toThrow(
+          expectedError,
+        );
+      },
+    );
   });
 });

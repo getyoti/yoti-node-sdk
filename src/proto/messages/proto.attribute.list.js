@@ -1,13 +1,10 @@
-'use strict';
-
-const { AttributeList } = require('../types');
+import { AttributeList } from '../types.js';
 
 /**
- * @typedef {import('../types').Attribute} Attribute
+ * @typedef {import('../types.js').Attribute} Attribute
  */
 
-module.exports = {
-
+export default {
   /**
    * Decode all attributes.
    *
@@ -17,7 +14,8 @@ module.exports = {
    */
   decodeAttributeList(binaryData) {
     const { attributes } = /** @type {{attributes: Attribute[]}} */ (
-      /** @type {*} */(AttributeList.decode(binaryData)));
+      /** @type {*} */ (AttributeList.decode(binaryData))
+    );
     return { attributes };
   },
 

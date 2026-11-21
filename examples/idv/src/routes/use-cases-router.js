@@ -20,7 +20,8 @@ const {
 } = controllers.useCasesControllers;
 
 const caseIdToControllerMapping = {
-  [Cases.DOCUMENT_AUTHENTICITY_AND_IDENTITY]: authenticityAndIdentityCheckController,
+  [Cases.DOCUMENT_AUTHENTICITY_AND_IDENTITY]:
+    authenticityAndIdentityCheckController,
   [Cases.DOCUMENT_COMPARISON]: documentComparisonCheckController,
   [Cases.AllOW_NON_LATIN_DOCUMENT]: allowNonLatinDocumentCheckController,
   [Cases.AllOW_EXPIRED_DOCUMENT]: allowExpiredDocumentCheckController,

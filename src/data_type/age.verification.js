@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../yoti_common/validation');
-const constants = require('../yoti_common/constants');
+import Constants from '../yoti_common/constants.js';
+import Validation from '../yoti_common/validation.js';
 
 /**
  * Based on an 'Age Verify/Condition' attribute name and value, provides behaviour specific
@@ -11,14 +9,20 @@ const constants = require('../yoti_common/constants');
  */
 class AgeVerification {
   static isAttributeNameMatchingAgeVerification(name) {
-    return name.startsWith(constants.ATTR_AGE_OVER)
-      || name.startsWith(constants.ATTR_AGE_UNDER);
+    return (
+      name.startsWith(Constants.ATTR_AGE_OVER) ||
+      name.startsWith(Constants.ATTR_AGE_UNDER)
+    );
   }
 
   constructor(name, value) {
     Validation.isString(name, 'name');
     Validation.oneOf(value, ['true', 'false'], 'value');
-    Validation.matchesPattern(name, /^[^:]+:[0-9]+(?::[0-9]+)?$/, 'attribute.name');
+    Validation.matchesPattern(
+      name,
+      /^[^:]+:[0-9]+(?::[0-9]+)?$/,
+      'attribute.name',
+    );
 
     const [type, age, ageBuffer] = name.split(':');
     /** @private */
@@ -71,6 +75,4 @@ class AgeVerification {
   }
 }
 
-module.exports = {
-  AgeVerification,
-};
+export default AgeVerification;

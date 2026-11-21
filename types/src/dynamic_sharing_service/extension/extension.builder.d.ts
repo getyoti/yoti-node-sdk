@@ -1,5 +1,9 @@
-export = ExtensionBuilder;
-declare class ExtensionBuilder {
+/**
+ * Builder for Extension.
+ *
+ * @class ExtensionBuilder
+ */
+export default class ExtensionBuilder {
     /**
      * @param {string} type
      */
@@ -15,4 +19,4 @@ declare class ExtensionBuilder {
      */
     build(): Extension;
 }
-import Extension = require("./extension");
+import Extension from './extension.js';

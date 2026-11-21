@@ -1,4 +1,4 @@
-export = ExpandedDocumentFieldsResponse;
+export default ExpandedDocumentFieldsResponse;
 declare class ExpandedDocumentFieldsResponse {
     constructor(expandedDocumentFields: any);
     /** @private */
@@ -8,4 +8,4 @@ declare class ExpandedDocumentFieldsResponse {
      */
     getMedia(): MediaResponse;
 }
-import MediaResponse = require("./media.response");
+import MediaResponse from './media.response.js';

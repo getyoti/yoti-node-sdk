@@ -1,4 +1,5 @@
-const RecommendationResponse = require('../../../../src/idv_service/session/retrieve/recommendation.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import RecommendationResponse from '../../../../src/idv_service/session/retrieve/recommendation.response.js';
 
 describe('RecommendationResponse', () => {
   let recommendationResponse;
@@ -25,7 +26,9 @@ describe('RecommendationResponse', () => {
 
   describe('#getRecoverySuggestion', () => {
     it('should return recovery suggestion', () => {
-      expect(recommendationResponse.getRecoverySuggestion()).toBe('some-suggestion');
+      expect(recommendationResponse.getRecoverySuggestion()).toBe(
+        'some-suggestion',
+      );
     });
   });
 });
