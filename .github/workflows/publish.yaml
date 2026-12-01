@@ -33,9 +33,9 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '26.13.0'
+          node-version: '26.13.1'
 
-      - run: npm install --global npm@12.2.2
+      - run: npm install --global npm@12.2.3
 
       - name: Check tag matches package.json
         id: version
@@ -70,15 +70,22 @@ jobs:
 
       - name: Pack
         id: pack
+        # Packs into an empty directory instead of parsing `npm pack --json`, whose shape changed in npm 12.
         run: |
-          tarball=$(npm pack --ignore-scripts --json | node -p "JSON.parse(require('fs').readFileSync(0))[0].filename")
-          echo "tarball=$tarball" >> "$GITHUB_OUTPUT"
-          sha256sum "$tarball"
+          mkdir pack
+          npm pack --ignore-scripts --pack-destination pack
+          set -- pack/*.tgz
+          if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
+            echo "::error::Expected exactly one tarball in pack/, found: $*"
+            exit 1
+          fi
+          echo "tarball=$(basename "$1")" >> "$GITHUB_OUTPUT"
+          sha256sum "$1"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package
-          path: ${{ steps.pack.outputs.tarball }}
+          path: pack/${{ steps.pack.outputs.tarball }}
           if-no-files-found: error
           retention-days: 7
 
@@ -97,10 +104,10 @@ jobs:
     steps:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '26.13.0'
+          node-version: '26.13.1'
           registry-url: https://registry.npmjs.org
 
-      - run: npm install --global npm@12.2.2
+      - run: npm install --global npm@12.2.3
 
       - run: echo "node $(node --version), npm $(npm --version)"
 
@@ -112,6 +119,13 @@ jobs:
         env:
           TARBALL: ${{ needs.build.outputs.tarball }}
           DIST_TAG: ${{ needs.build.outputs.dist-tag }}
+        # Publishes the unpacked tarball directory, which is npm's documented path for trusted publishing.
+        # npm re-packs it; the published shasum matched the reviewed tarball byte for byte (INF-47760).
+        # --loglevel verbose prints npm's OIDC token exchange, including why it is refused
+        # (e.g. "package not found" = trusted publisher config mismatch, "permission denied" = publish not enabled).
         run: |
           sha256sum "$TARBALL"
-          npm publish "$TARBALL" --access public --tag "$DIST_TAG" --provenance --ignore-scripts
+          mkdir unpacked
+          tar -xzf "$TARBALL" -C unpacked
+          cd unpacked/package
+          npm publish --access public --tag "$DIST_TAG" --provenance --ignore-scripts --loglevel verbose

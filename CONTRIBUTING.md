@@ -72,7 +72,9 @@ No npm tokens are used, and the package cannot be published from a laptop.
 
 ### If a release fails
 
-* **Build fails** (tag mismatch, tests, audit): fix it on `master`, delete the GitHub release **and** its tag, then create the release again.
+* **Build fails** (tag mismatch, tests, audit): `v*` tags are protected and cannot be deleted, so that version number is used up.
+  Delete the failed GitHub release (the tag stays), fix the problem on `master`, bump to the next version and release that.
+  Always merge the version bump **before** creating the release, and create the release from `master`.
 * **Publish fails:** re-run the failed job from the workflow run. Nothing has been published at this point.
 * **A bad version is published:** npm versions cannot be replaced. Release a new patch version with the fix.
   Deprecating or unpublishing a version cannot be done by the workflow and needs an npm org owner.
