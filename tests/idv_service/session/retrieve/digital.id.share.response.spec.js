@@ -13,13 +13,15 @@ describe('DigitalIdShareResponse', () => {
     resource_id: 'a159072f-22b9-4fb0-8098-aa5bc8eb7615',
   };
 
+  const {resource_id: _resource_id, ...rest} = rawResponse
   const rawResponseWithError = {
-    ...rawResponse,
+    ...rest,
     error: {
       code: 'BAD_SHARE',
       description: 'This is a really bad share',
     },
   };
+
 
   let digitalIdShareResponse;
 
@@ -77,6 +79,15 @@ describe('DigitalIdShareResponse', () => {
     });
 
     it('should return error if present', () => {
+      digitalIdShareResponse = new DigitalIdShareResponse(rawResponseWithError);
+      expect(digitalIdShareResponse.getError()).toBeInstanceOf(DigitalIdShareErrorResponse);
+
+      const digitalIdShareErrorResponse = digitalIdShareResponse.getError();
+      expect(digitalIdShareErrorResponse.getCode()).toBe('BAD_SHARE');
+      expect(digitalIdShareErrorResponse.getDescription()).toBe('This is a really bad share');
+    });
+
+    it('should return undefined for #getResourceId when missing', () => {
       digitalIdShareResponse = new DigitalIdShareResponse(rawResponseWithError);
       expect(digitalIdShareResponse.getError()).toBeInstanceOf(DigitalIdShareErrorResponse);
 
