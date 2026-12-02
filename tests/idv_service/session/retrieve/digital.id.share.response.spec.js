@@ -90,10 +90,7 @@ describe('DigitalIdShareResponse', () => {
     it('should return undefined for #getResourceId when missing', () => {
       digitalIdShareResponse = new DigitalIdShareResponse(rawResponseWithError);
       expect(digitalIdShareResponse.getError()).toBeInstanceOf(DigitalIdShareErrorResponse);
-
-      const digitalIdShareErrorResponse = digitalIdShareResponse.getError();
-      expect(digitalIdShareErrorResponse.getCode()).toBe('BAD_SHARE');
-      expect(digitalIdShareErrorResponse.getDescription()).toBe('This is a really bad share');
+      expect(digitalIdShareResponse.getResourceId()).toBeUndefined();
     });
   });
 });
