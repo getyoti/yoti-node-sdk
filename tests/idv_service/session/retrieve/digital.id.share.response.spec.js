@@ -13,7 +13,8 @@ describe('DigitalIdShareResponse', () => {
     resource_id: 'a159072f-22b9-4fb0-8098-aa5bc8eb7615',
   };
 
-  const {resource_id: _resource_id, ...rest} = rawResponse
+  // eslint-disable-next-line camelcase
+  const { resource_id: _resource_id, ...rest } = rawResponse;
   const rawResponseWithError = {
     ...rest,
     error: {
@@ -21,7 +22,6 @@ describe('DigitalIdShareResponse', () => {
       description: 'This is a really bad share',
     },
   };
-
 
   let digitalIdShareResponse;
 
