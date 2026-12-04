@@ -30,7 +30,7 @@ class DigitalIdShareResponse {
     /** @private */
     this.lastUpdated = YotiDate.fromDateString(response.last_updated);
 
-    Validation.isString(response.resource_id, 'resource_id');
+    Validation.isString(response.resource_id, 'resource_id', true);
     /** @private */
     this.resourceId = response.resource_id;
 
@@ -82,7 +82,7 @@ class DigitalIdShareResponse {
   }
 
   /**
-   * @returns {string}
+   * @returns {string|undefined}
    */
   getResourceId() {
     return this.resourceId;

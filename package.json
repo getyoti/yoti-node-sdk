@@ -1,6 +1,6 @@
 {
   "name": "yoti",
-  "version": "4.16.1",
+  "version": "4.16.2",
   "description": "Yoti NodeJS SDK for back-end integration",
   "author": "Yoti LTD <tech@yoti.com> (https://www.yoti.com/developers)",
   "license": "MIT",
@@ -34,9 +34,9 @@
   },
   "dependencies": {
     "form-data": "4.0.6",
-    "node-forge": "1.4.2",
+    "node-forge": "1.4.4",
     "protobufjs": "8.8.1",
-    "superagent": "10.4.1"
+    "superagent": "10.4.2"
   },
   "devDependencies": {
     "@eslint/compat": "2.1.1",

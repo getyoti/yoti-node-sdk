@@ -41,9 +41,9 @@ declare class DigitalIdShareResponse {
      */
     getLastUpdated(): YotiDate;
     /**
-     * @returns {string}
+     * @returns {string|undefined}
      */
-    getResourceId(): string;
+    getResourceId(): string | undefined;
     /**
      * @returns {DigitalIdShareErrorResponse|undefined}
      */
