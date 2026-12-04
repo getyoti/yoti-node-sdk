@@ -33,7 +33,7 @@ describe('ResourceResponse', () => {
       it('should return a list of tasks', () => {
         const tasks = resourceResponse.getTasks();
 
-        expect(tasks).toHaveLength(2);
+        expect(tasks.length).toBe(2);
 
         tasks.forEach((task) => {
           expect(task).toBeInstanceOf(TaskResponse);
@@ -50,7 +50,7 @@ describe('ResourceResponse', () => {
         resourceResponse = new ResourceResponse({});
         const tasks = resourceResponse.getTasks();
         expect(tasks).toBeInstanceOf(Array);
-        expect(tasks).toHaveLength(0);
+        expect(tasks.length).toBe(0);
       });
     });
   });

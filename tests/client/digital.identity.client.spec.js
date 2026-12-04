@@ -1,9 +1,9 @@
 jest.mock('../../src/digital_identity_service/receipts/decryption.utils');
 jest.mock('../../src/digital_identity_service/receipts/content.factory');
 const nock = require('nock');
-const fs = require('node:fs');
-
-const { randomUUID } = require('node:crypto');
+const fs = require('fs');
+// eslint-disable-next-line n/no-unsupported-features/node-builtins
+const { randomUUID } = require('crypto');
 
 const config = require('../../config');
 const yoti = require('../..');

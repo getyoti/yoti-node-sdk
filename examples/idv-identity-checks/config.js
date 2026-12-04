@@ -1,4 +1,4 @@
-const fs = require('node:fs');
+const fs = require('fs');
 
 const yotiConfig = require('yoti/config').yoti;
 

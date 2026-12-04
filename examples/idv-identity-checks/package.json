@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "engines": {
-    "node": ">=22.23.4"
+    "node": ">=14"
   },
   "scripts": {
     "start": "node index.js"

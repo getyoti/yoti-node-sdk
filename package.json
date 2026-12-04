@@ -9,7 +9,7 @@
     "url": "https://github.com/getyoti/yoti-node-sdk.git"
   },
   "engines": {
-    "node": ">=22.23.4"
+    "node": ">=14.17.0"
   },
   "types": "./types/index.d.ts",
   "scripts": {

@@ -1,4 +1,4 @@
-const fs = require('node:fs');
+const fs = require('fs');
 const { types } = require('../../src/proto');
 const { AnchorProcessor } = require('../../src/yoti_common/anchor.processor');
 

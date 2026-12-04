@@ -1,9 +1,9 @@
 'use strict';
 
-const fs = require('node:fs');
+const fs = require('fs');
 // Minimum supported version is Node 14.17.0, which has the "randomUUID" method in the crypto module
-
-const { randomUUID } = require('node:crypto');
+// eslint-disable-next-line n/no-unsupported-features/node-builtins
+const { randomUUID } = require('crypto');
 
 const yotiCommon = require('../yoti_common');
 const { YotiRequest } = require('./request');

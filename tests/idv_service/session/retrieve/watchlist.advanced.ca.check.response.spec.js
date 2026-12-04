@@ -68,7 +68,7 @@ describe('WatchlistAdvancedCaCheckResponse', () => {
       describe('when resources used are available', () => {
         it('should return list of resources', () => {
           const resources = watchListAdvancedCaCheckResponse.getResourcesUsed();
-          expect(resources).toHaveLength(2);
+          expect(resources.length).toBe(2);
           expect(resources[0]).toBe('some-resource');
           expect(resources[1]).toBe('some-other-resource');
         });
@@ -78,7 +78,7 @@ describe('WatchlistAdvancedCaCheckResponse', () => {
           watchListAdvancedCaCheckResponse = new WatchlistAdvancedCaCheckResponse({});
           const resources = watchListAdvancedCaCheckResponse.getResourcesUsed();
           expect(resources).toBeInstanceOf(Array);
-          expect(resources).toHaveLength(0);
+          expect(resources.length).toBe(0);
         });
       });
     });
@@ -87,7 +87,7 @@ describe('WatchlistAdvancedCaCheckResponse', () => {
       describe('when generated media is available', () => {
         it('should return list of generated media', () => {
           const media = watchListAdvancedCaCheckResponse.getGeneratedMedia();
-          expect(media).toHaveLength(2);
+          expect(media.length).toBe(2);
           media.forEach((mediaItem) => {
             expect(mediaItem).toBeInstanceOf(GeneratedMedia);
           });
@@ -98,7 +98,7 @@ describe('WatchlistAdvancedCaCheckResponse', () => {
           watchListAdvancedCaCheckResponse = new WatchlistAdvancedCaCheckResponse({});
           const media = watchListAdvancedCaCheckResponse.getGeneratedMedia();
           expect(media).toBeInstanceOf(Array);
-          expect(media).toHaveLength(0);
+          expect(media.length).toBe(0);
         });
       });
     });
