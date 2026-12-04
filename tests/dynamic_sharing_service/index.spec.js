@@ -1,7 +1,7 @@
-const fs = require('node:fs');
+const fs = require('fs');
 const nock = require('nock');
-
-const { randomUUID } = require('node:crypto');
+// eslint-disable-next-line n/no-unsupported-features/node-builtins
+const { randomUUID } = require('crypto');
 
 const config = require('../../config');
 const {

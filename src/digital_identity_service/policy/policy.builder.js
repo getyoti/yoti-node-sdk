@@ -1,6 +1,6 @@
 'use strict';
 
-const crypto = require('node:crypto');
+const crypto = require('crypto');
 
 const Policy = require('./policy');
 const WantedAttributeBuilder = require('./wanted.attribute.builder');
