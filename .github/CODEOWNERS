@@ -1,0 +1,12 @@
+# Code owners for the trusted-publishing reference repo
+# With "Require review from Code Owners" on the main ruleset, changes to these paths need an owner's approval.
+# Owners must have write access to the repo, or GitHub ignores them.
+
+# Default: everything in this throwaway repo.
+*                   @laurent-yoti @abdalmajeed-yoti
+
+# The paths that control publishing. In real repos, these are the lines that matter:
+# the workflow npm trusts, the version that triggers a release, and this file itself.
+/.github/workflows/ @laurent-yoti @abdalmajeed-yoti
+/package.json       @laurent-yoti @abdalmajeed-yoti
+/.github/CODEOWNERS @laurent-yoti @abdalmajeed-yoti
