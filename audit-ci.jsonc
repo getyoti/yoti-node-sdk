@@ -7,6 +7,7 @@
       "GHSA-3g3m-2fjr-6pw4", // from jest
       "GHSA-c859-jr93-m5j4", // from jest
       "GHSA-g3hv-75wg-m249", // from jest
-      "GHSA-qxr8-q827-836c"  // from jest
+      "GHSA-qxr8-q827-836c",  // from jest
+      "GHSA-c6wh-w8c3-cv3g"  // from jest
     ]
 }
