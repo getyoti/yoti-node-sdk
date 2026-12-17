@@ -1,1 +1,1 @@
-export { default as yoti } from "./yoti.js";
+export { default as yoti } from './yoti.js';

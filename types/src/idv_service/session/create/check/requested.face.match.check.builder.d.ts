@@ -11,7 +11,7 @@ declare class RequestedFaceMatchCheckBuilder {
      * @returns {this}
      */
     withManualCheckAlways(): this;
-    manualCheck: string;
+    manualCheck: "ALWAYS" | "FALLBACK" | "NEVER";
     /**
      * Requires that a manual follow-up check is performed only on failed Checks,
      * and those with a low level of confidence

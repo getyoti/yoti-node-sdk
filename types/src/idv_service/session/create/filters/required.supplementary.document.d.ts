@@ -13,11 +13,10 @@ declare class RequiredSupplementaryDocument extends RequiredDocument {
     /** @private */
     private countryCodes;
     toJSON(): {
-        type: string;
-    } & {
         objective: Objective;
         document_types: string[];
         country_codes: string[];
+        type: string;
     };
 }
 import RequiredDocument from './required.document.js';

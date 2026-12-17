@@ -23,9 +23,9 @@ declare class YotiRequest {
      */
     getUrl(): string;
     /**
-     * @returns {import('./payload.js')|null}
+     * @returns {import('./payload.js').default|null}
      */
-    getPayload(): typeof import("./payload.js") | null;
+    getPayload(): import("./payload.js").default | null;
     /**
      * @returns {Object.<string, string>}
      */

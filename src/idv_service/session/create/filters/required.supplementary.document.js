@@ -30,11 +30,12 @@ class RequiredSupplementaryDocument extends RequiredDocument {
   }
 
   toJSON() {
-    return Object.assign(super.toJSON(), {
+    return {
+      ...super.toJSON(),
       objective: this.objective,
       document_types: this.documentTypes,
       country_codes: this.countryCodes,
-    });
+    };
   }
 }
 

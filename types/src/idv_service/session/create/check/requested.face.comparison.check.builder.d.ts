@@ -12,7 +12,7 @@ declare class RequestedFaceComparisonCheckBuilder {
      * @returns {this}
      */
     withManualCheckNever(): this;
-    manualCheck: string;
+    manualCheck: "NEVER";
     /**
      * Build a {@link RequestedFaceComparisonCheck} using the values supplied to the builder
      *

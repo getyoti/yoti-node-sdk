@@ -11,7 +11,7 @@ declare class RequestedTextExtractionTaskBuilder {
      * @returns {this}
      */
     withManualCheckAlways(): this;
-    manualCheck: string;
+    manualCheck: "ALWAYS" | "FALLBACK" | "NEVER";
     /**
      * Requires that only failed Tasks are followed by a manual TextDataCheck
      *
@@ -28,7 +28,7 @@ declare class RequestedTextExtractionTaskBuilder {
      * @returns {this}
      */
     withChipDataDesired(): this;
-    chipData: string;
+    chipData: "DESIRED" | "IGNORE";
     /**
      * @returns {this}
      */

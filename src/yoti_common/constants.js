@@ -29,7 +29,7 @@ export const ATTR_APPLICATION_LOGO = 'application_logo';
 export const ATTR_APPLICATION_URL = 'application_url';
 export const ATTR_APPLICATION_RECEIPT_BGCOLOR = 'application_receipt_bgcolor';
 
-export default {
+export default Object.freeze({
   API_BASE_URL,
   ON_PEP_LIST_ATTR,
   ON_FRAUD_LIST_ATTR,
@@ -60,4 +60,4 @@ export default {
   ATTR_APPLICATION_LOGO,
   ATTR_APPLICATION_URL,
   ATTR_APPLICATION_RECEIPT_BGCOLOR,
-};
+});

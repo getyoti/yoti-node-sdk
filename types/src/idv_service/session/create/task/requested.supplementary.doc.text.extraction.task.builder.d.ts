@@ -11,7 +11,7 @@ declare class RequestedSupplementaryDocTextExtractionTaskBuilder {
      * @returns {this}
      */
     withManualCheckAlways(): this;
-    manualCheck: string;
+    manualCheck: "ALWAYS" | "FALLBACK" | "NEVER";
     /**
      * Requires that only failed Tasks are followed by a manual TextDataCheck
      *

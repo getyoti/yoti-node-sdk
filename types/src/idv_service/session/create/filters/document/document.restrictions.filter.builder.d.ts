@@ -10,7 +10,7 @@ declare class DocumentRestrictionsFilterBuilder {
      * @returns {this}
      */
     forWhitelist(): this;
-    inclusion: string;
+    inclusion: "WHITELIST" | "BLACKLIST";
     /**
      * @returns {this}
      */

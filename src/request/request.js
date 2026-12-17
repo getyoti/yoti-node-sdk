@@ -48,7 +48,7 @@ class YotiRequest {
   }
 
   /**
-   * @returns {import('./payload.js')|null}
+   * @returns {import('./payload.js').default|null}
    */
   getPayload() {
     return this.payload;

@@ -2,6 +2,15 @@ import superagent from 'superagent';
 import { requestCanSendPayload } from '../yoti_common/index.js';
 import YotiResponse from './response.js';
 
+/**
+ * Default HTTP request handler.
+ * @typedef {import('./request.js').default} YotiRequest
+ *
+ * @param {YotiRequest} yotiRequest
+ * @param {boolean} buffer Return the response as a Buffer.
+ *
+ * @returns {Promise} Resolves {YotiResponse}
+ */
 export const execute = (yotiRequest, buffer = false) =>
   new Promise((resolve, reject) => {
     const request = superagent(yotiRequest.getMethod(), yotiRequest.getUrl());

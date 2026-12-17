@@ -1,45 +1,46 @@
 {
-	"name": "yoti",
-	"version": "4.16.2",
-	"description": "Yoti NodeJS SDK for back-end integration",
-	"author": "Yoti LTD <tech@yoti.com> (https://www.yoti.com/developers)",
-	"license": "MIT",
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/getyoti/yoti-node-sdk.git"
-	},
-	"type": "module",
-	"engines": {
-		"node": ">=22.23.4"
-	},
-	"types": "./types/index.d.ts",
-	"scripts": {
-		"audit": "audit-ci --config ./audit-ci.jsonc",
-		"test": "vitest run --project all",
-		"test:idv_service": "vitest --project idv_service --coverage=false",
-		"test:digital_identity_service": "vitest --project digital_identity_service --coverage=false",
-		"types:generate": "tsc index.js --declaration --allowJs --checkJs --resolveJsonModule --emitDeclarationOnly --skipLibCheck --esModuleInterop --module nodenext --outDir types",
-		"types:refresh": "rm -rf types && npm run types:generate && git add types",
-		"lint": "biome check --assist-enabled=true --formatter-enabled=true --linter-enabled=true ./src ./tests",
-		"lint:fix": "npm run lint -- --fix",
-		"lint:examples": "biome check --assist-enabled=true --formatter-enabled=true --linter-enabled=true ./examples",
-		"lint:examples:fix": "npm run lint:examples -- --fix",
-		"pre-commit": "npm run lint && npm run test && npm run types:refresh"
-	},
-	"dependencies": {
-		"form-data": "4.0.6",
-		"node-forge": "1.4.4",
-		"protobufjs": "8.8.1",
-		"superagent": "10.4.2"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "2.6.8",
-		"@types/node": "26.6.6",
-		"@vitest/coverage-v8": "5.1.1",
-		"audit-ci": "7.1.0",
-		"husky": "9.1.7",
-		"nock": "13.5.6",
-		"typescript": "5.9.3",
-		"vitest": "5.1.1"
-	}
+  "name": "yoti",
+  "version": "4.16.2",
+  "description": "Yoti NodeJS SDK for back-end integration",
+  "author": "Yoti LTD <tech@yoti.com> (https://www.yoti.com/developers)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/getyoti/yoti-node-sdk.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "main": "index.js",
+  "types": "./types/index.d.ts",
+  "scripts": {
+    "audit": "audit-ci --config ./audit-ci.jsonc",
+    "test": "vitest run --project all",
+    "test:idv_service": "vitest --project idv_service --coverage=false",
+    "test:digital_identity_service": "vitest --project digital_identity_service --coverage=false",
+    "types:generate": "tsc index.js --declaration --allowJs --checkJs --resolveJsonModule --emitDeclarationOnly --skipLibCheck --esModuleInterop --module nodenext --outDir types",
+    "types:refresh": "rm -rf types && npm run types:generate && git add types",
+    "lint": "biome check --assist-enabled=true --formatter-enabled=true --linter-enabled=true index.js ./src ./tests ./config",
+    "lint:fix": "npm run lint -- --fix",
+    "lint:examples": "biome check --assist-enabled=true --formatter-enabled=true --linter-enabled=true ./examples",
+    "lint:examples:fix": "npm run lint:examples -- --fix",
+    "pre-commit": "npm run lint && npm run test && npm run types:refresh"
+  },
+  "dependencies": {
+    "form-data": "4.0.7",
+    "node-forge": "1.4.4",
+    "protobufjs": "8.8.1",
+    "superagent": "10.4.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "@types/node": "26.6.6",
+    "@vitest/coverage-v8": "5.1.1",
+    "audit-ci": "7.1.0",
+    "husky": "9.1.7",
+    "nock": "13.5.6",
+    "typescript": "5.9.3",
+    "vitest": "5.1.1"
+  }
 }

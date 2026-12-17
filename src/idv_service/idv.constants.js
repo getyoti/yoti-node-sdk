@@ -60,7 +60,7 @@ export const END_USER = 'END_USER';
 export const RELYING_BUSINESS = 'RELYING_BUSINESS';
 export const IBV = 'IBV';
 
-export default {
+export default Object.freeze({
   ID_DOCUMENT_AUTHENTICITY,
   ID_DOCUMENT_TEXT_DATA_CHECK,
   SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK,
@@ -115,4 +115,4 @@ export default {
   END_USER,
   RELYING_BUSINESS,
   IBV,
-};
+});

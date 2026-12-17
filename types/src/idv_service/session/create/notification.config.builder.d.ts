@@ -22,7 +22,7 @@ declare class NotificationConfigBuilder {
      * @returns {this}
      */
     withAuthTypeBasic(): this;
-    authType: string;
+    authType: "BASIC" | "BEARER";
     /**
      * Sets the authorization type as BEARER
      *
