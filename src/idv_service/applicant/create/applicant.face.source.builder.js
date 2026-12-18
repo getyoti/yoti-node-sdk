@@ -10,7 +10,7 @@ class ApplicantFaceSourceBuilder {
   /**
    * Sets the session id
    *
-   * @param {number} sessionId
+   * @param {string} sessionId
    *
    * @returns {this}
    */
@@ -23,7 +23,7 @@ class ApplicantFaceSourceBuilder {
   /**
    * Sets the media id
    *
-   * @param {number} mediaId
+   * @param {string} mediaId
    *
    * @returns {this}
    */

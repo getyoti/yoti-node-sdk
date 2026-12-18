@@ -11,11 +11,9 @@ class ApplicantDescription {
    * @param {ApplicantFace} applicantFace
    */
   constructor(applicantFace) {
-    if (applicantFace) {
-      Validation.instanceOf(applicantFace, ApplicantFace, 'applicantFace');
-      /** @private */
-      this.face = applicantFace;
-    }
+    Validation.instanceOf(applicantFace, ApplicantFace, 'applicantFace');
+    /** @private */
+    this.face = applicantFace;
   }
 
   /**
