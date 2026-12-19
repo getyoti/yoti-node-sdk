@@ -28,7 +28,7 @@ npm test
 
 ## Code coverage
 
-Please check the code coverage before submitting new code by opening the generated [Istanbul](https://istanbul.js.org/) files:
+Please check the code coverage before submitting new code by opening the generated:
 
 ```shell
 open coverage/lcov-report/index.html
@@ -36,7 +36,7 @@ open coverage/lcov-report/index.html
 
 ## Style guide
 
-The JavaScript style guide is configured in the [.eslintrc.js](.eslintrc.js) file and can be verified by running:
+The JavaScript style guide is configured in the [biome.json](biome.json) file and can be verified by running:
 
 ```shell
 npm run lint
