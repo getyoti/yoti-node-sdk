@@ -1,6 +1,6 @@
 # Contributing
 
-After cloning the repository, run 
+After cloning the repository, run
 
 ```shell
 # Install dependencies
@@ -14,10 +14,9 @@ npx husky install
 
 Use one of the following version:
 
-* v14 (use npm v7, run `npm i -g npm@7`)
-* v16
-* v18
-
+- v22
+- v24
+- v26
 
 ## Testing
 
@@ -27,15 +26,13 @@ Running the tests:
 npm test
 ```
 
-
-
 ## Code coverage
 
 Please check the code coverage before submitting new code by opening the generated [Istanbul](https://istanbul.js.org/) files:
 
- ```shell
- open coverage/lcov-report/index.html
- ```
+```shell
+open coverage/lcov-report/index.html
+```
 
 ## Style guide
 
