@@ -1,4 +1,4 @@
-export = AdvancedIdentityProfile;
+export default AdvancedIdentityProfile;
 declare class AdvancedIdentityProfile {
     /**
      * @param {string} trustFramework
@@ -14,4 +14,4 @@ declare class AdvancedIdentityProfile {
         schemes: AdvancedIdentityProfileScheme[];
     };
 }
-import AdvancedIdentityProfileScheme = require("./advanced.identity.profile.scheme");
+import AdvancedIdentityProfileScheme from './advanced.identity.profile.scheme.js';

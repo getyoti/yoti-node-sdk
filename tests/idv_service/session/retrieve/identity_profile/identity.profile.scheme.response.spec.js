@@ -1,4 +1,5 @@
-const IdentityProfileSchemeResponse = require('../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.scheme.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import IdentityProfileSchemeResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.scheme.response';
 
 describe('IdentityProfileSchemeResponse', () => {
   let identityProfileSchemeResponse;

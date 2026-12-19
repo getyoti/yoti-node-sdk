@@ -1,12 +1,15 @@
-const GeneratedMedia = require('../../../../src/idv_service/session/retrieve/generated.media');
-const GeneratedProfileResponse = require('../../../../src/idv_service/session/retrieve/generated.profile.response');
-const WatchlistAdvancedCaReportResponse = require('../../../../src/idv_service/session/retrieve/watchlist.advanced.ca.report.response');
-const WatchlistCheckResponse = require('../../../../src/idv_service/session/retrieve/watchlist.check.response');
-const WatchlistAdvancedCaCheckResponse = require('../../../../src/idv_service/session/retrieve/watchlist.advanced.ca.check.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import GeneratedMedia from '../../../../src/idv_service/session/retrieve/generated.media.js';
+import GeneratedProfileResponse from '../../../../src/idv_service/session/retrieve/generated.profile.response.js';
+import WatchlistAdvancedCaCheckResponse from '../../../../src/idv_service/session/retrieve/watchlist.advanced.ca.check.response.js';
+import WatchlistAdvancedCaReportResponse from '../../../../src/idv_service/session/retrieve/watchlist.advanced.ca.report.response.js';
+import WatchlistCheckResponse from '../../../../src/idv_service/session/retrieve/watchlist.check.response.js';
 
 describe('WatchlistAdvancedCaCheckResponse', () => {
   it('is a class that extends WatchlistCheckResponse', () => {
-    expect(WatchlistAdvancedCaCheckResponse.prototype).toBeInstanceOf(WatchlistCheckResponse);
+    expect(WatchlistAdvancedCaCheckResponse.prototype).toBeInstanceOf(
+      WatchlistCheckResponse,
+    );
   });
 
   describe('given an instance of the class', () => {
@@ -19,14 +22,8 @@ describe('WatchlistAdvancedCaCheckResponse', () => {
         state: 'some-state',
         created: '2006-01-02T22:04:05.123Z',
         last_updated: '2006-02-02T22:04:05.123Z',
-        resources_used: [
-          'some-resource',
-          'some-other-resource',
-        ],
-        generated_media: [
-          {},
-          {},
-        ],
+        resources_used: ['some-resource', 'some-other-resource'],
+        generated_media: [{}, {}],
         report: {},
         generated_profile: {},
       });
@@ -52,15 +49,21 @@ describe('WatchlistAdvancedCaCheckResponse', () => {
 
     describe('#getCreated', () => {
       it('should return created', () => {
-        expect(watchListAdvancedCaCheckResponse.getCreated().getMicrosecondTimestamp())
-          .toBe('2006-01-02T22:04:05.123000Z');
+        expect(
+          watchListAdvancedCaCheckResponse
+            .getCreated()
+            .getMicrosecondTimestamp(),
+        ).toBe('2006-01-02T22:04:05.123000Z');
       });
     });
 
     describe('#getLastUpdated', () => {
       it('should return last updated', () => {
-        expect(watchListAdvancedCaCheckResponse.getLastUpdated().getMicrosecondTimestamp())
-          .toBe('2006-02-02T22:04:05.123000Z');
+        expect(
+          watchListAdvancedCaCheckResponse
+            .getLastUpdated()
+            .getMicrosecondTimestamp(),
+        ).toBe('2006-02-02T22:04:05.123000Z');
       });
     });
 
@@ -68,17 +71,18 @@ describe('WatchlistAdvancedCaCheckResponse', () => {
       describe('when resources used are available', () => {
         it('should return list of resources', () => {
           const resources = watchListAdvancedCaCheckResponse.getResourcesUsed();
-          expect(resources.length).toBe(2);
+          expect(resources).toHaveLength(2);
           expect(resources[0]).toBe('some-resource');
           expect(resources[1]).toBe('some-other-resource');
         });
       });
       describe('when resources used are not available', () => {
         it('should return empty array', () => {
-          watchListAdvancedCaCheckResponse = new WatchlistAdvancedCaCheckResponse({});
+          watchListAdvancedCaCheckResponse =
+            new WatchlistAdvancedCaCheckResponse({});
           const resources = watchListAdvancedCaCheckResponse.getResourcesUsed();
           expect(resources).toBeInstanceOf(Array);
-          expect(resources.length).toBe(0);
+          expect(resources).toHaveLength(0);
         });
       });
     });
@@ -87,7 +91,7 @@ describe('WatchlistAdvancedCaCheckResponse', () => {
       describe('when generated media is available', () => {
         it('should return list of generated media', () => {
           const media = watchListAdvancedCaCheckResponse.getGeneratedMedia();
-          expect(media.length).toBe(2);
+          expect(media).toHaveLength(2);
           media.forEach((mediaItem) => {
             expect(mediaItem).toBeInstanceOf(GeneratedMedia);
           });
@@ -95,10 +99,11 @@ describe('WatchlistAdvancedCaCheckResponse', () => {
       });
       describe('when generated media is not available', () => {
         it('should return empty array', () => {
-          watchListAdvancedCaCheckResponse = new WatchlistAdvancedCaCheckResponse({});
+          watchListAdvancedCaCheckResponse =
+            new WatchlistAdvancedCaCheckResponse({});
           const media = watchListAdvancedCaCheckResponse.getGeneratedMedia();
           expect(media).toBeInstanceOf(Array);
-          expect(media.length).toBe(0);
+          expect(media).toHaveLength(0);
         });
       });
     });
@@ -112,7 +117,8 @@ describe('WatchlistAdvancedCaCheckResponse', () => {
 
     describe('#getGeneratedProfile', () => {
       it('should return generatedProfile', () => {
-        const generatedProfile = watchListAdvancedCaCheckResponse.getGeneratedProfile();
+        const generatedProfile =
+          watchListAdvancedCaCheckResponse.getGeneratedProfile();
         expect(generatedProfile).toBeInstanceOf(GeneratedProfileResponse);
       });
     });

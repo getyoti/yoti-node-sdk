@@ -1,4 +1,4 @@
-export = IDVService;
+export default IDVService;
 /**
  * Service Class to handle interactions with the IDV API
  *
@@ -16,7 +16,7 @@ declare class IDVService {
     /** @protected */
     protected sdkId: string;
     /** @protected */
-    protected pem: string | Buffer;
+    protected pem: string | Buffer<ArrayBufferLike>;
     /** @protected */
     protected apiUrl: string;
     /**
@@ -114,14 +114,14 @@ declare class IDVService {
      */
     createSessionOverviewPdf(sessionId: string, createSessionOverviewPdfPayload: CreateSessionOverviewPdfPayload): Promise<Media>;
 }
-import SessionSpecification = require("./session/create/session.specification");
-import CreateSessionResult = require("./session/create/create.session.result");
-import GetSessionResult = require("./session/retrieve/get.session.result");
-import Media = require("../data_type/media");
-import SupportedDocumentsResponse = require("./support/supported.documents.response");
-import CreateFaceCaptureResourcePayload = require("./session/create/face_capture/create.face.capture.resource.payload");
-import CreateFaceCaptureResourceResponse = require("./session/retrieve/create.face.capture.resource.response");
-import UploadFaceCaptureImagePayload = require("./session/create/face_capture/upload.face.capture.image.payload");
-import SessionConfigurationResponse = require("./session/retrieve/configuration/session.configuration.response");
-import SessionTrackedDevicesResponse = require("./session/retrieve/devices/session.tracked.devices.response");
-import CreateSessionOverviewPdfPayload = require("./session/create/pdf/create.session.overview.pdf.payload");
+import SessionSpecification from './session/create/session.specification.js';
+import CreateSessionResult from './session/create/create.session.result.js';
+import GetSessionResult from './session/retrieve/get.session.result.js';
+import Media from '../data_type/media.js';
+import SupportedDocumentsResponse from './support/supported.documents.response.js';
+import CreateFaceCaptureResourcePayload from './session/create/face_capture/create.face.capture.resource.payload.js';
+import CreateFaceCaptureResourceResponse from './session/retrieve/create.face.capture.resource.response.js';
+import UploadFaceCaptureImagePayload from './session/create/face_capture/upload.face.capture.image.payload.js';
+import SessionConfigurationResponse from './session/retrieve/configuration/session.configuration.response.js';
+import SessionTrackedDevicesResponse from './session/retrieve/devices/session.tracked.devices.response.js';
+import CreateSessionOverviewPdfPayload from './session/create/pdf/create.session.overview.pdf.payload.js';

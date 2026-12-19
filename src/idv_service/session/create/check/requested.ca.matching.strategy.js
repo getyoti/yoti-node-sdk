@@ -1,6 +1,5 @@
-'use strict';
+import Validation from '../../../../yoti_common/validation.js';
 
-const Validation = require('../../../../yoti_common/validation');
 /**
  *
  * @class RequestedCaMatchingStrategy
@@ -8,7 +7,7 @@ const Validation = require('../../../../yoti_common/validation');
 class RequestedCaMatchingStrategy {
   constructor(type) {
     if (new.target === RequestedCaMatchingStrategy) {
-      throw TypeError('RequestedCaMatchingStrategy cannot be instantiated');
+      throw new TypeError('RequestedCaMatchingStrategy cannot be instantiated');
     }
 
     Validation.notNullOrEmpty(type, 'type');
@@ -18,4 +17,4 @@ class RequestedCaMatchingStrategy {
   }
 }
 
-module.exports = RequestedCaMatchingStrategy;
+export default RequestedCaMatchingStrategy;

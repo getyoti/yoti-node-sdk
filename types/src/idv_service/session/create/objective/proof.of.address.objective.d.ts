@@ -1,5 +1,5 @@
-export = ProofOfAddressObjective;
+export default ProofOfAddressObjective;
 declare class ProofOfAddressObjective extends Objective {
     constructor();
 }
-import Objective = require("./objective");
+import Objective from './objective.js';

@@ -1,4 +1,4 @@
-export = RequestedExactMatchingStrategyBuilder;
+export default RequestedExactMatchingStrategyBuilder;
 /**
  *
  * Builder to assist creation of {@link RequestedExactMatchingStrategy}.
@@ -12,4 +12,4 @@ declare class RequestedExactMatchingStrategyBuilder {
      */
     build(): RequestedExactMatchingStrategy;
 }
-import RequestedExactMatchingStrategy = require("./requested.exact.matching.strategy");
+import RequestedExactMatchingStrategy from './requested.exact.matching.strategy.js';

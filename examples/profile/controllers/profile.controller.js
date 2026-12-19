@@ -92,7 +92,8 @@ const displayAttributesMapping = {
   [ATTR_DOCUMENT_IMAGES]: {
     label: 'Document Images',
     icon: 'yoti-icon-document',
-    toDisplayableValue: (value) => value.map((image) => image.getBase64Content()),
+    toDisplayableValue: (value) =>
+      value.map((image) => image.getBase64Content()),
   },
   [ATTR_AGE_OVER]: {
     label: 'Age Over',
@@ -129,7 +130,7 @@ function extractAttributesFromProfile(profile) {
     profile.getStructuredPostalAddress(),
     profile.getDocumentDetails(),
     profile.getDocumentImages(),
-    ...(profile.getAgeVerifications()),
+    ...profile.getAgeVerifications(),
   ].filter((attribute) => !!attribute);
 }
 
@@ -174,20 +175,23 @@ module.exports = (req, res) => {
   }
 
   const promise = yotiClient.getActivityDetails(token);
-  promise.then((activityDetails) => {
-    const profile = activityDetails.getProfile();
-    const attributes = extractAttributesFromProfile(profile);
-    const displayableAttributes = attributes.map(toDisplayableAttribute)
-      .filter((attribute) => !!attribute);
+  promise
+    .then((activityDetails) => {
+      const profile = activityDetails.getProfile();
+      const attributes = extractAttributesFromProfile(profile);
+      const displayableAttributes = attributes
+        .map(toDisplayableAttribute)
+        .filter((attribute) => !!attribute);
 
-    res.render('pages/profile', {
-      profile,
-      attributes: displayableAttributes,
+      res.render('pages/profile', {
+        profile,
+        attributes: displayableAttributes,
+      });
+    })
+    .catch((err) => {
+      console.error(err);
+      res.render('pages/error', {
+        error: err,
+      });
     });
-  }).catch((err) => {
-    console.error(err);
-    res.render('pages/error', {
-      error: err,
-    });
-  });
 };

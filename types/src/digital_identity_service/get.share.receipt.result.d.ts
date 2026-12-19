@@ -1,14 +1,18 @@
-export = GetShareReceiptResult;
-declare class GetShareReceiptResult {
+/**
+ * Receipt of a Digital Identity Share.
+ *
+ * @class GetShareReceiptResult
+ */
+export default class GetShareReceiptResult {
     /**
-     * @param {import ('./receipts/receipt.response')} receiptResponse
+     * @param {import ('./receipts/receipt.response.js').default} receiptResponse
      *   Parsed ReceiptResponse.
      * @param {UserContent} userContent
      *   The user content, including profile and extra data
      * @param {ApplicationContent} applicationContent
      *  The application content, including profile and extra data
      */
-    constructor(receiptResponse: import('./receipts/receipt.response'), userContent?: UserContent, applicationContent?: ApplicationContent);
+    constructor(receiptResponse: import("./receipts/receipt.response.js").default, userContent?: UserContent, applicationContent?: ApplicationContent);
     /** @private */
     private sessionId;
     /** @private */
@@ -69,16 +73,16 @@ declare class GetShareReceiptResult {
      * The user profile with shared attributes and anchor information, returned
      * by Yoti if the request was successful.
      *
-     * @returns {import('./receipts/user.profile')}
+     * @returns {import('./receipts/user.profile.js').default}
      */
-    getProfile(): import('./receipts/user.profile');
+    getProfile(): import("./receipts/user.profile.js").default;
     /**
      * Extra data associated with the user content
      *
-     * @typedef {import('./receipts/extra.data')} ExtraData
+     * @typedef {import('./receipts/extra.data.js').default} ExtraData
      * @returns {ExtraData}
      */
-    getExtraData(): import("./receipts/extra.data");
+    getExtraData(): import("./receipts/extra.data.js").default;
     /**
      * The user content (profile + extraData)
      *
@@ -101,8 +105,8 @@ declare class GetShareReceiptResult {
         /**
          * The error reason of the receipt
          */
-        requirementsNotMetDetails?: import("./receipts/receipt.response").RequirementsNotMetDetail[];
+        requirementsNotMetDetails?: import("./receipts/receipt.response.js").RequirementsNotMetDetail[];
     };
 }
-import UserContent = require("./receipts/user.content");
-import ApplicationContent = require("./receipts/application.content");
+import UserContent from './receipts/user.content.js';
+import ApplicationContent from './receipts/application.content.js';

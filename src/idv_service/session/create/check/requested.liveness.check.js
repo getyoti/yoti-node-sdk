@@ -1,9 +1,7 @@
-'use strict';
-
-const RequestedCheck = require('./requested.check');
-const RequestedLivenessConfig = require('./requested.liveness.config');
-const IDVConstants = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import RequestedCheck from './requested.check.js';
+import RequestedLivenessConfig from './requested.liveness.config.js';
 
 /**
  * Requests creation of a LivenessCheck
@@ -20,4 +18,4 @@ class RequestedLivenessCheck extends RequestedCheck {
   }
 }
 
-module.exports = RequestedLivenessCheck;
+export default RequestedLivenessCheck;

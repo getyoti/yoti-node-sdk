@@ -1,10 +1,8 @@
-'use strict';
-
-const constants = require('../yoti_common/constants');
-const { BaseProfile } = require('./base.profile');
+import Constants from '../yoti_common/constants.js';
+import BaseProfile from './base.profile.js';
 
 /**
- * @typedef {import('../data_type/attribute').Attribute} Attribute
+ * @typedef {import('../data_type/attribute.js').default} Attribute
  */
 
 /**
@@ -20,7 +18,7 @@ class ApplicationProfile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getName() {
-    return this.getAttribute(constants.ATTR_APPLICATION_NAME);
+    return this.getAttribute(Constants.ATTR_APPLICATION_NAME);
   }
 
   /**
@@ -29,7 +27,7 @@ class ApplicationProfile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getUrl() {
-    return this.getAttribute(constants.ATTR_APPLICATION_URL);
+    return this.getAttribute(Constants.ATTR_APPLICATION_URL);
   }
 
   /**
@@ -38,7 +36,7 @@ class ApplicationProfile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getLogo() {
-    return this.getAttribute(constants.ATTR_APPLICATION_LOGO);
+    return this.getAttribute(Constants.ATTR_APPLICATION_LOGO);
   }
 
   /**
@@ -48,10 +46,8 @@ class ApplicationProfile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getReceiptBgColor() {
-    return this.getAttribute(constants.ATTR_APPLICATION_RECEIPT_BGCOLOR);
+    return this.getAttribute(Constants.ATTR_APPLICATION_RECEIPT_BGCOLOR);
   }
 }
 
-module.exports = {
-  ApplicationProfile,
-};
+export default ApplicationProfile;

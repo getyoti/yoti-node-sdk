@@ -1,4 +1,4 @@
-export = FaceCaptureResourceResponse;
+export default FaceCaptureResourceResponse;
 declare class FaceCaptureResourceResponse extends ResourceResponse {
     /** @private */
     private image;
@@ -7,5 +7,5 @@ declare class FaceCaptureResourceResponse extends ResourceResponse {
      */
     getImage(): FaceCaptureImageResponse;
 }
-import ResourceResponse = require("./resource.response");
-import FaceCaptureImageResponse = require("./face.capture.image.response");
+import ResourceResponse from './resource.response.js';
+import FaceCaptureImageResponse from './face.capture.image.response.js';

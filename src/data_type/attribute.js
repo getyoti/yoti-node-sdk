@@ -1,7 +1,5 @@
-'use strict';
-
 /**
- * @typedef {import("./anchor").YotiAnchor} YotiAnchor
+ * @typedef {import("./anchor.js").default} YotiAnchor
  */
 
 /**
@@ -96,6 +94,4 @@ class Attribute {
   }
 }
 
-module.exports = {
-  Attribute,
-};
+export default Attribute;

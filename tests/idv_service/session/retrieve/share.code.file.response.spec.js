@@ -1,5 +1,6 @@
-const ShareCodeFileResponse = require('../../../../src/idv_service/session/retrieve/share.code.file.response');
-const MediaResponse = require('../../../../src/idv_service/session/retrieve/media.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import MediaResponse from '../../../../src/idv_service/session/retrieve/media.response.js';
+import ShareCodeFileResponse from '../../../../src/idv_service/session/retrieve/share.code.file.response.js';
 
 describe('ShareCodeFileImageResponse', () => {
   let shareCodeFileResponse;

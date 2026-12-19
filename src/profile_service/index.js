@@ -1,10 +1,13 @@
-'use strict';
-
-const config = require('../../config');
-const Validation = require('../yoti_common/validation');
-const { RequestBuilder } = require('../request/request.builder');
-const yotiCommon = require('../yoti_common');
-const { ActivityDetails } = require('./activity.details');
+import * as config from '../../config/index.js';
+import RequestBuilder from '../request/request.builder.js';
+import {
+  decryptApplicationProfile,
+  decryptUserProfile,
+  getAuthKeyFromPem,
+  parseExtraData,
+} from '../yoti_common/index.js';
+import Validation from '../yoti_common/validation.js';
+import ActivityDetails from './activity.details.js';
 
 const DEFAULT_API_URL = config.yoti.connectApi;
 
@@ -39,31 +42,44 @@ class ProfileService {
       .withQueryParam('appId', this.sdkId)
       .withMethod('GET');
 
-    requestBuilder.withHeader('X-Yoti-Auth-Key', yotiCommon.getAuthKeyFromPem(this.pem.toString()));
+    requestBuilder.withHeader(
+      'X-Yoti-Auth-Key',
+      getAuthKeyFromPem(this.pem.toString()),
+    );
 
     const request = requestBuilder.build();
 
     return new Promise((resolve, reject) => {
-      request.execute()
+      request
+        .execute()
         .then((response) => {
           try {
             const receipt = response.getReceipt();
             const parsedResponse = response.getParsedResponse();
-            const userProfile = yotiCommon.decryptUserProfile(receipt, this.pem.toString());
+            const userProfile = decryptUserProfile(
+              receipt,
+              this.pem.toString(),
+            );
 
-            const applicationProfile = yotiCommon.decryptApplicationProfile(receipt, this.pem.toString());
-            const extraData = yotiCommon.parseExtraData(receipt, this.pem.toString());
-            return resolve(new ActivityDetails(
-              parsedResponse,
-              userProfile,
-              applicationProfile,
-              extraData
-            ));
+            const applicationProfile = decryptApplicationProfile(
+              receipt,
+              this.pem.toString(),
+            );
+            const extraData = parseExtraData(receipt, this.pem.toString());
+            return resolve(
+              new ActivityDetails(
+                parsedResponse,
+                userProfile,
+                applicationProfile,
+                extraData,
+              ),
+            );
           } catch (err) {
             console.log(`Error getting response data: ${err.message}`);
             return reject(err);
           }
-        }).catch((err) => {
+        })
+        .catch((err) => {
           console.log(`Error retrieving request data : ${err.message}`);
           return reject(err);
         });
@@ -71,12 +87,9 @@ class ProfileService {
   }
 }
 
-function getReceipt(token, pem, sdkId) {
+export function getReceipt(token, pem, sdkId) {
   const profileService = new ProfileService(sdkId, pem);
   return profileService.getReceipt(token);
 }
 
-module.exports = {
-  getReceipt,
-  ProfileService,
-};
+export default ProfileService;

@@ -1,20 +1,18 @@
-const CreateFaceCaptureResourcePayloadBuilder = require('../../../../../src/idv_service/session/create/face_capture/create.face.capture.resource.payload.builder');
+import { describe, expect, it } from 'vitest';
+import CreateFaceCaptureResourcePayloadBuilder from '../../../../../src/idv_service/session/create/face_capture/create.face.capture.resource.payload.builder';
 
 const REQUIREMENT_ID = 'x-abc-123';
 
 describe('CreateFaceCaptureResourcePayload', () => {
   it('should throw an TypeError when the requirementId parameter is not set', () => {
     expect(() => {
-      // eslint-disable-next-line no-unused-vars
-      const payload = new CreateFaceCaptureResourcePayloadBuilder()
-        .build();
+      const _payload = new CreateFaceCaptureResourcePayloadBuilder().build();
     }).toThrow(TypeError);
   });
 
   it('should throw an TypeError when the requirementId parameter is not a string', () => {
     expect(() => {
-      // eslint-disable-next-line no-unused-vars
-      const payload = new CreateFaceCaptureResourcePayloadBuilder()
+      const _payload = new CreateFaceCaptureResourcePayloadBuilder()
         .withRequirementId(123)
         .build();
     }).toThrow(TypeError);

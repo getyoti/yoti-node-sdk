@@ -1,13 +1,11 @@
-'use strict';
-
-const Validation = require('../../../../../yoti_common/validation');
-const DocumentFilter = require('../document.filter');
-const IDVConstants = require('../../../../idv.constants');
-const TypeRestriction = require('./type.restriction');
-const CountryRestriction = require('./country.restriction');
+import Validation from '../../../../../yoti_common/validation.js';
+import IDVConstants from '../../../../idv.constants.js';
+import DocumentFilter from '../document.filter.js';
+import CountryRestriction from './country.restriction.js';
+import TypeRestriction from './type.restriction.js';
 
 /**
- * @typedef {import('./../allowed.provider')} AllowedProvider
+ * @typedef {import('./../allowed.provider.js').default} AllowedProvider
  */
 
 class OrthogonalRestrictionsFilter extends DocumentFilter {
@@ -19,17 +17,38 @@ class OrthogonalRestrictionsFilter extends DocumentFilter {
    * @param {boolean} allowDigitalIds
    * @param {AllowedProvider[]} allowedProviders
    */
-  constructor(countryRestriction, typeRestriction, allowExpiredDocuments, allowNonLatinDocuments, allowDigitalIds, allowedProviders) {
-    super(IDVConstants.ORTHOGONAL_RESTRICTIONS, allowExpiredDocuments, allowNonLatinDocuments, allowDigitalIds, allowedProviders);
+  constructor(
+    countryRestriction,
+    typeRestriction,
+    allowExpiredDocuments,
+    allowNonLatinDocuments,
+    allowDigitalIds,
+    allowedProviders,
+  ) {
+    super(
+      IDVConstants.ORTHOGONAL_RESTRICTIONS,
+      allowExpiredDocuments,
+      allowNonLatinDocuments,
+      allowDigitalIds,
+      allowedProviders,
+    );
 
     if (countryRestriction) {
-      Validation.instanceOf(countryRestriction, CountryRestriction, 'countryRestriction');
+      Validation.instanceOf(
+        countryRestriction,
+        CountryRestriction,
+        'countryRestriction',
+      );
       /** @private */
       this.countryRestriction = countryRestriction;
     }
 
     if (typeRestriction) {
-      Validation.instanceOf(typeRestriction, TypeRestriction, 'typeRestriction');
+      Validation.instanceOf(
+        typeRestriction,
+        TypeRestriction,
+        'typeRestriction',
+      );
       /** @private */
       this.typeRestriction = typeRestriction;
     }
@@ -49,4 +68,4 @@ class OrthogonalRestrictionsFilter extends DocumentFilter {
   }
 }
 
-module.exports = OrthogonalRestrictionsFilter;
+export default OrthogonalRestrictionsFilter;

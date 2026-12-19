@@ -1,77 +1,36 @@
-'use strict';
-
-const IDVService = require('./idv.service');
-const IDVConstants = require('./idv.constants');
-const SessionSpecificationBuilder = require('./session/create/session.specification.builder');
-const NotificationConfigBuilder = require('./session/create/notification.config.builder');
-const SdkConfigBuilder = require('./session/create/sdk.config.builder');
-const RequestedDocumentAuthenticityCheckBuilder = require('./session/create/check/requested.document.authenticity.check.builder');
-const RequestedIdDocumentComparisonCheckBuilder = require('./session/create/check/requested.id.document.comparison.check.builder');
-const RequestedThirdPartyIdentityCheckBuilder = require('./session/create/check/requested.third.party.identity.check.builder');
-const RequestedWatchlistScreeningCheckBuilder = require('./session/create/check/requested.watchlist.screening.check.builder');
-const RequestedWatchlistAdvancedCaCheckBuilder = require('./session/create/check/requested.watchlist.advanced.ca.check.builder');
-const RequestedFaceMatchCheckBuilder = require('./session/create/check/requested.face.match.check.builder');
-const RequestedFaceComparisonCheckBuilder = require('./session/create/check/requested.face.comparison.check.builder');
-const RequestedLivenessCheckBuilder = require('./session/create/check/requested.liveness.check.builder');
-const RequestedTextExtractionTaskBuilder = require('./session/create/task/requested.text.extraction.task.builder');
-const RequestedSupplementaryDocTextExtractionTaskBuilder = require('./session/create/task/requested.supplementary.doc.text.extraction.task.builder');
-const RequiredIdDocumentBuilder = require('./session/create/filters/required.id.document.builder');
-const RequiredSupplementaryDocumentBuilder = require('./session/create/filters/required.supplementary.document.builder');
-const DocumentRestrictionsFilterBuilder = require('./session/create/filters/document/document.restrictions.filter.builder');
-const OrthogonalRestrictionsFilterBuilder = require('./session/create/filters/orthogonal/orthogonal.restrictions.filter.builder');
-const DocumentRestrictionBuilder = require('./session/create/filters/document/document.restriction.builder');
-const ProofOfAddressObjectiveBuilder = require('./session/create/objective/proof.of.address.objective.builder');
-const RequestedYotiAccountWatchlistAdvancedCaConfigBuilder = require('./session/create/check/requested.yoti.account.watchlist.advanced.ca.config.builder');
-const RequestedCustomAccountWatchlistAdvancedCaConfigBuilder = require('./session/create/check/requested.custom.account.watchlist.advanced.ca.config.builder');
-const RequestedExactMatchingStrategyBuilder = require('./session/create/check/requested.exact.matching.strategy.builder');
-const RequestedFuzzyMatchingStrategyBuilder = require('./session/create/check/requested.fuzzy.matching.strategy.builder');
-const RequestedTypeListSourcesBuilder = require('./session/create/check/requested.type.list.sources.builder');
-const RequestedSearchProfileSourcesBuilder = require('./session/create/check/requested.search.profile.sources.builder');
-const CreateFaceCaptureResourcePayloadBuilder = require('./session/create/face_capture/create.face.capture.resource.payload.builder');
-const UploadFaceCaptureImagePayloadBuilder = require('./session/create/face_capture/upload.face.capture.image.payload.builder');
-const AdvancedIdentityProfileBuilder = require('./session/create/identity_profile/advanced/advanced.identity.profile.builder');
-const AdvancedIdentityProfileRequirementsBuilder = require('./session/create/identity_profile/advanced/advanced.identity.profile.requirements.builder');
-const AdvancedIdentityProfileSchemeBuilder = require('./session/create/identity_profile/advanced/advanced.identity.profile.scheme.builder');
-const AdvancedIdentityProfileSchemeConfigBuilder = require('./session/create/identity_profile/advanced/advanced.identity.profile.scheme.config.builder');
-const AllowedProviderBuilder = require('./session/create/filters/allowed.provider.builder');
-const CompanyProfileBuilder = require('./session/create/company.profile.builder');
-const CreateSessionOverviewPdfPayloadBuilder = require('./session/create/pdf/create.session.overview.pdf.payload.builder');
-
-module.exports = {
-  IDVService,
-  IDVConstants,
-  SessionSpecificationBuilder,
-  NotificationConfigBuilder,
-  SdkConfigBuilder,
-  RequestedDocumentAuthenticityCheckBuilder,
-  RequestedIdDocumentComparisonCheckBuilder,
-  RequestedThirdPartyIdentityCheckBuilder,
-  RequestedWatchlistScreeningCheckBuilder,
-  RequestedWatchlistAdvancedCaCheckBuilder,
-  RequestedFaceMatchCheckBuilder,
-  RequestedFaceComparisonCheckBuilder,
-  RequestedLivenessCheckBuilder,
-  RequestedTextExtractionTaskBuilder,
-  RequestedSupplementaryDocTextExtractionTaskBuilder,
-  RequiredIdDocumentBuilder,
-  RequiredSupplementaryDocumentBuilder,
-  DocumentRestrictionsFilterBuilder,
-  DocumentRestrictionBuilder,
-  OrthogonalRestrictionsFilterBuilder,
-  ProofOfAddressObjectiveBuilder,
-  RequestedYotiAccountWatchlistAdvancedCaConfigBuilder,
-  RequestedCustomAccountWatchlistAdvancedCaConfigBuilder,
-  RequestedExactMatchingStrategyBuilder,
-  RequestedFuzzyMatchingStrategyBuilder,
-  RequestedSearchProfileSourcesBuilder,
-  RequestedTypeListSourcesBuilder,
-  CreateFaceCaptureResourcePayloadBuilder,
-  UploadFaceCaptureImagePayloadBuilder,
-  AdvancedIdentityProfileBuilder,
-  AdvancedIdentityProfileSchemeBuilder,
-  AdvancedIdentityProfileRequirementsBuilder,
-  AdvancedIdentityProfileSchemeConfigBuilder,
-  AllowedProviderBuilder,
-  CompanyProfileBuilder,
-  CreateSessionOverviewPdfPayloadBuilder,
-};
+export { default as IDVConstants } from './idv.constants.js';
+export { default as IDVService } from './idv.service.js';
+export { default as RequestedCustomAccountWatchlistAdvancedCaConfigBuilder } from './session/create/check/requested.custom.account.watchlist.advanced.ca.config.builder.js';
+export { default as RequestedDocumentAuthenticityCheckBuilder } from './session/create/check/requested.document.authenticity.check.builder.js';
+export { default as RequestedExactMatchingStrategyBuilder } from './session/create/check/requested.exact.matching.strategy.builder.js';
+export { default as RequestedFaceComparisonCheckBuilder } from './session/create/check/requested.face.comparison.check.builder.js';
+export { default as RequestedFaceMatchCheckBuilder } from './session/create/check/requested.face.match.check.builder.js';
+export { default as RequestedFuzzyMatchingStrategyBuilder } from './session/create/check/requested.fuzzy.matching.strategy.builder.js';
+export { default as RequestedIdDocumentComparisonCheckBuilder } from './session/create/check/requested.id.document.comparison.check.builder.js';
+export { default as RequestedLivenessCheckBuilder } from './session/create/check/requested.liveness.check.builder.js';
+export { default as RequestedSearchProfileSourcesBuilder } from './session/create/check/requested.search.profile.sources.builder.js';
+export { default as RequestedThirdPartyIdentityCheckBuilder } from './session/create/check/requested.third.party.identity.check.builder.js';
+export { default as RequestedTypeListSourcesBuilder } from './session/create/check/requested.type.list.sources.builder.js';
+export { default as RequestedWatchlistAdvancedCaCheckBuilder } from './session/create/check/requested.watchlist.advanced.ca.check.builder.js';
+export { default as RequestedWatchlistScreeningCheckBuilder } from './session/create/check/requested.watchlist.screening.check.builder.js';
+export { default as RequestedYotiAccountWatchlistAdvancedCaConfigBuilder } from './session/create/check/requested.yoti.account.watchlist.advanced.ca.config.builder.js';
+export { default as CompanyProfileBuilder } from './session/create/company.profile.builder.js';
+export { default as CreateFaceCaptureResourcePayloadBuilder } from './session/create/face_capture/create.face.capture.resource.payload.builder.js';
+export { default as UploadFaceCaptureImagePayloadBuilder } from './session/create/face_capture/upload.face.capture.image.payload.builder.js';
+export { default as AllowedProviderBuilder } from './session/create/filters/allowed.provider.builder.js';
+export { default as DocumentRestrictionBuilder } from './session/create/filters/document/document.restriction.builder.js';
+export { default as DocumentRestrictionsFilterBuilder } from './session/create/filters/document/document.restrictions.filter.builder.js';
+export { default as OrthogonalRestrictionsFilterBuilder } from './session/create/filters/orthogonal/orthogonal.restrictions.filter.builder.js';
+export { default as RequiredIdDocumentBuilder } from './session/create/filters/required.id.document.builder.js';
+export { default as RequiredSupplementaryDocumentBuilder } from './session/create/filters/required.supplementary.document.builder.js';
+export { default as AdvancedIdentityProfileBuilder } from './session/create/identity_profile/advanced/advanced.identity.profile.builder.js';
+export { default as AdvancedIdentityProfileRequirementsBuilder } from './session/create/identity_profile/advanced/advanced.identity.profile.requirements.builder.js';
+export { default as AdvancedIdentityProfileSchemeBuilder } from './session/create/identity_profile/advanced/advanced.identity.profile.scheme.builder.js';
+export { default as AdvancedIdentityProfileSchemeConfigBuilder } from './session/create/identity_profile/advanced/advanced.identity.profile.scheme.config.builder.js';
+export { default as NotificationConfigBuilder } from './session/create/notification.config.builder.js';
+export { default as ProofOfAddressObjectiveBuilder } from './session/create/objective/proof.of.address.objective.builder.js';
+export { default as CreateSessionOverviewPdfPayloadBuilder } from './session/create/pdf/create.session.overview.pdf.payload.builder.js';
+export { default as SdkConfigBuilder } from './session/create/sdk.config.builder.js';
+export { default as SessionSpecificationBuilder } from './session/create/session.specification.builder.js';
+export { default as RequestedSupplementaryDocTextExtractionTaskBuilder } from './session/create/task/requested.supplementary.doc.text.extraction.task.builder.js';
+export { default as RequestedTextExtractionTaskBuilder } from './session/create/task/requested.text.extraction.task.builder.js';

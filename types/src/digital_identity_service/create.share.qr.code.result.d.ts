@@ -1,5 +1,9 @@
-export = CreateShareQrCodeResult;
-declare class CreateShareQrCodeResult {
+/**
+ * Defines the Share QR code creation result.
+ *
+ * @class CreateShareQrCodeResult
+ */
+export default class CreateShareQrCodeResult {
     /**
      * @param {Object} response
      */

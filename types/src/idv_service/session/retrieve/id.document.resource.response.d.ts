@@ -1,4 +1,4 @@
-export = IdDocumentResourceResponse;
+export default IdDocumentResourceResponse;
 declare class IdDocumentResourceResponse extends ResourceResponse {
     /** @private */
     private documentType;
@@ -47,9 +47,9 @@ declare class IdDocumentResourceResponse extends ResourceResponse {
      */
     getTextExtractionTasks(): TextExtractionTaskResponse[];
 }
-import ResourceResponse = require("./resource.response");
-import PageResponse = require("./page.response");
-import DocumentFieldsResponse = require("./document.fields.response");
-import DocumentIdPhotoResponse = require("./document.id.photo.response");
-import ExpandedDocumentFieldsResponse = require("./expanded.document.fields.response");
-import TextExtractionTaskResponse = require("./text.extraction.task.response");
+import ResourceResponse from './resource.response.js';
+import PageResponse from './page.response.js';
+import DocumentFieldsResponse from './document.fields.response.js';
+import DocumentIdPhotoResponse from './document.id.photo.response.js';
+import ExpandedDocumentFieldsResponse from './expanded.document.fields.response.js';
+import TextExtractionTaskResponse from './text.extraction.task.response.js';

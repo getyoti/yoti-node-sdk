@@ -1,6 +1,5 @@
-const Validation = require('../../../../../../yoti_common/validation');
-
-const RequestedTaskResponse = require('./requested.task.response');
+import Validation from '../../../../../../yoti_common/validation.js';
+import RequestedTaskResponse from './requested.task.response.js';
 
 class RequestedSupplementaryDocTaskResponse extends RequestedTaskResponse {
   /**
@@ -17,4 +16,4 @@ class RequestedSupplementaryDocTaskResponse extends RequestedTaskResponse {
   }
 }
 
-module.exports = RequestedSupplementaryDocTaskResponse;
+export default RequestedSupplementaryDocTaskResponse;

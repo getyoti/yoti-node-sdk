@@ -1,7 +1,6 @@
-const {
-  DigitalIdentityBuilders: { LocationConstraintExtensionBuilder },
-} = require('../../..');
-const Extension = require('../../../src/digital_identity_service/extension/extension');
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import Extension from '../../../src/digital_identity_service/extension/extension.js';
+import LocationConstraintExtensionBuilder from '../../../src/digital_identity_service/extension/location.constraint.extension.builder.js';
 
 const LOCATION_CONSTRAINT = 'LOCATION_CONSTRAINT';
 
@@ -14,14 +13,14 @@ describe('LocationConstraintExtensionBuilder', () => {
   it('should fail for latitude too low', () => {
     const builder = new LocationConstraintExtensionBuilder().withLatitude(-91);
     expect(() => builder.build()).toThrow(
-      new RangeError("'latitude' value '-91' is less than '-90'")
+      new RangeError("'latitude' value '-91' is less than '-90'"),
     );
   });
 
   it('should fail for latitude too high', () => {
     const builder = new LocationConstraintExtensionBuilder().withLatitude(91);
     expect(() => builder.build()).toThrow(
-      new RangeError("'latitude' value '91' is greater than '90'")
+      new RangeError("'latitude' value '91' is greater than '90'"),
     );
   });
 
@@ -30,7 +29,7 @@ describe('LocationConstraintExtensionBuilder', () => {
       .withLatitude(0)
       .withLongitude(-181);
     expect(() => builder.build()).toThrow(
-      new RangeError("'longitude' value '-181' is less than '-180'")
+      new RangeError("'longitude' value '-181' is less than '-180'"),
     );
   });
 
@@ -39,7 +38,7 @@ describe('LocationConstraintExtensionBuilder', () => {
       .withLatitude(0)
       .withLongitude(181);
     expect(() => builder.build()).toThrow(
-      new RangeError("'longitude' value '181' is greater than '180'")
+      new RangeError("'longitude' value '181' is greater than '180'"),
     );
   });
 
@@ -49,7 +48,7 @@ describe('LocationConstraintExtensionBuilder', () => {
       .withLongitude(0)
       .withRadius(-1);
     expect(() => builder.build()).toThrow(
-      new RangeError("'radius' value '-1' is less than '0'")
+      new RangeError("'radius' value '-1' is less than '0'"),
     );
   });
 
@@ -59,7 +58,7 @@ describe('LocationConstraintExtensionBuilder', () => {
       .withLongitude(0)
       .withMaxUncertainty(-1);
     expect(() => builder.build()).toThrow(
-      new RangeError("'maxUncertainty' value '-1' is less than '0'")
+      new RangeError("'maxUncertainty' value '-1' is less than '0'"),
     );
   });
 

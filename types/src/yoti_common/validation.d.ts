@@ -1,5 +1,4 @@
-export = Validation;
-declare class Validation {
+export default class Validation {
     /**
      * @param {*} value
      * @param {*} type

@@ -1,4 +1,4 @@
-export = UnknownRequiredResourceResponse;
+export default UnknownRequiredResourceResponse;
 declare class UnknownRequiredResourceResponse extends RequiredResourceResponse {
 }
-import RequiredResourceResponse = require("./required.resource.response");
+import RequiredResourceResponse from './required.resource.response.js';

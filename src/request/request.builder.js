@@ -1,15 +1,13 @@
-'use strict';
-
-const fs = require('fs');
-// Minimum supported version is Node 14.17.0, which has the "randomUUID" method in the crypto module
-// eslint-disable-next-line n/no-unsupported-features/node-builtins
-const { randomUUID } = require('crypto');
-
-const yotiCommon = require('../yoti_common');
-const { YotiRequest } = require('./request');
-const Validation = require('../yoti_common/validation');
-const yotiPackage = require('../../package.json');
-const { ContentType } = require('./constants');
+import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import yotiPackage from '../../package.json' with { type: 'json' };
+import {
+  getRSASignatureForMessage,
+  requestCanSendPayload,
+} from '../yoti_common/index.js';
+import Validation from '../yoti_common/validation.js';
+import { ContentType } from './constants.js';
+import YotiRequest from './request.js';
 
 const SDK_IDENTIFIER = 'Node';
 
@@ -20,9 +18,12 @@ const SDK_IDENTIFIER = 'Node';
  *
  * @returns {string}
  */
-const buildQueryString = (queryParams) => Object.keys(queryParams)
-  .map((k) => `${encodeURIComponent(k)}=${encodeURIComponent(queryParams[k])}`)
-  .join('&');
+const buildQueryString = (queryParams) =>
+  Object.keys(queryParams)
+    .map(
+      (k) => `${encodeURIComponent(k)}=${encodeURIComponent(queryParams[k])}`,
+    )
+    .join('&');
 
 /**
  * Builds a request.
@@ -76,7 +77,7 @@ class RequestBuilder {
    * @returns {RequestBuilder}
    */
   withPemFilePath(filePath) {
-    return this.withPemString(fs.readFileSync(filePath, 'utf8'));
+    return this.withPemString(readFileSync(filePath, 'utf8'));
   }
 
   /**
@@ -125,7 +126,7 @@ class RequestBuilder {
   }
 
   /**
-   * @param {import('./payload').Payload} payload
+   * @param {import('./payload.js').default} payload
    *
    * @returns {RequestBuilder}
    */
@@ -160,7 +161,8 @@ class RequestBuilder {
 
     if (this.payload) {
       if (this.payload.getContentType() === ContentType.FORM_DATA) {
-        defaultHeaders['Content-Type'] = `${ContentType.FORM_DATA}; boundary=${this.payload.getRawData().getBoundary()}`;
+        defaultHeaders['Content-Type'] =
+          `${ContentType.FORM_DATA}; boundary=${this.payload.getRawData().getBoundary()}`;
       } else {
         defaultHeaders['Content-Type'] = this.payload.getContentType();
       }
@@ -181,33 +183,32 @@ class RequestBuilder {
     }
 
     // Merge provided query params with nonce and timestamp.
-    const queryString = buildQueryString(Object.assign(
-      this.queryParams,
-      {
+    const queryString = buildQueryString(
+      Object.assign(this.queryParams, {
         nonce: randomUUID(),
         timestamp: Date.now(),
-      }
-    ));
+      }),
+    );
 
     // Build endpoint and url.
     const endpointPath = `${this.endpoint}?${queryString}`;
 
     // Check if this method can include payload data in the request body
     let payloadBase64 = '';
-    if (this.payload && yotiCommon.requestCanSendPayload(this.method)) {
+    if (this.payload && requestCanSendPayload(this.method)) {
       payloadBase64 = `&${this.payload.getBase64Payload()}`;
     }
 
     // Get message signature.
-    const messageSignature = yotiCommon.getRSASignatureForMessage(
+    const messageSignature = getRSASignatureForMessage(
       `${this.method}&${endpointPath}${payloadBase64}`,
-      this.pem
+      this.pem,
     );
 
     // Merge custom headers with default headers.
     const headers = Object.assign(
       this.getDefaultHeaders(messageSignature),
-      this.headers
+      this.headers,
     );
 
     // Build full url.
@@ -217,6 +218,4 @@ class RequestBuilder {
   }
 }
 
-module.exports = {
-  RequestBuilder,
-};
+export default RequestBuilder;

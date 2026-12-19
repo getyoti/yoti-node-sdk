@@ -1,4 +1,5 @@
-const GetShareSessionResult = require('../../src/digital_identity_service/get.share.session.result');
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import GetShareSessionResult from '../../src/digital_identity_service/get.share.session.result.js';
 
 describe('GetShareSessionResult', () => {
   let getShareSessionResult;
@@ -33,19 +34,25 @@ describe('GetShareSessionResult', () => {
 
   describe('#getExpiry', () => {
     it('should return expiry', () => {
-      expect(getShareSessionResult.getExpiry().toString()).toBe(new Date('2023-02-03').toString());
+      expect(getShareSessionResult.getExpiry().toString()).toBe(
+        new Date('2023-02-03').toString(),
+      );
     });
   });
 
   describe('#getUpdated', () => {
     it('should return updated', () => {
-      expect(getShareSessionResult.getUpdated().toString()).toBe(new Date('2023-02-01').toString());
+      expect(getShareSessionResult.getUpdated().toString()).toBe(
+        new Date('2023-02-01').toString(),
+      );
     });
   });
 
   describe('#getCreated', () => {
     it('should return created', () => {
-      expect(getShareSessionResult.getCreated().toString()).toBe(new Date('2023-02-01').toString());
+      expect(getShareSessionResult.getCreated().toString()).toBe(
+        new Date('2023-02-01').toString(),
+      );
     });
   });
 

@@ -1,4 +1,11 @@
-export = ReceiptResponse;
+export default ReceiptResponse;
+export type RequirementsNotMetDetail = {
+    failureType?: string;
+    documentType?: string;
+    documentCountryIsoCode?: string;
+    auditId?: string;
+    details?: string;
+};
 /**
  * The receipt response
  *
@@ -101,15 +108,5 @@ declare class ReceiptResponse {
          * The error reason of the receipt
          */
         requirementsNotMetDetails?: RequirementsNotMetDetail[];
-    };
+    } | undefined;
 }
-declare namespace ReceiptResponse {
-    export { RequirementsNotMetDetail };
-}
-type RequirementsNotMetDetail = {
-    failureType?: string;
-    documentType?: string;
-    documentCountryIsoCode?: string;
-    auditId?: string;
-    details?: string;
-};

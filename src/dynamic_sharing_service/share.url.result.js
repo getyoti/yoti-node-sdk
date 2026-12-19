@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../yoti_common/validation');
+import Validation from '../yoti_common/validation.js';
 
 /**
  * The share result, containing the share URL
@@ -8,7 +6,7 @@ const Validation = require('../yoti_common/validation');
  *
  * @class ShareUrlResult
  */
-module.exports = class ShareUrlResult {
+export default class ShareUrlResult {
   /**
    * @param {Object} response
    */
@@ -39,4 +37,4 @@ module.exports = class ShareUrlResult {
   getRefId() {
     return this.refId;
   }
-};
+}

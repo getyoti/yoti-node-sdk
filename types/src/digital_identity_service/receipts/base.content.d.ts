@@ -1,4 +1,4 @@
-export = BaseContent;
+export default BaseContent;
 declare class BaseContent {
     /**
      * @param {{ [k: string]: any }[]} extraData
@@ -14,4 +14,4 @@ declare class BaseContent {
      */
     getExtraData(): ExtraData;
 }
-import ExtraData = require("./extra.data");
+import ExtraData from './extra.data.js';

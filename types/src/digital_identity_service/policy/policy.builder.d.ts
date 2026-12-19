@@ -1,5 +1,12 @@
-export = PolicyBuilder;
-declare class PolicyBuilder {
+/**
+ * @typedef {import('./constraints.js').default} Constraints
+ */
+/**
+ * Builder for Policy.
+ *
+ * @class PolicyBuilder
+ */
+export default class PolicyBuilder {
     /** @private */
     private wantedAttributes;
     /** @private */
@@ -174,39 +181,36 @@ declare class PolicyBuilder {
      * @param {Array<AdvancedProfileRequirements>} advancedIdentityProfileRequirements.profiles
      */
     withAdvancedIdentityProfileRequirements(advancedIdentityProfileRequirements: {
-        profiles: {
+        profiles: Array<{
             /**
              * - Expected: 'UK_TFIDA' | 'YOTI_GLOBAL'
              */
             trust_framework: string;
-            schemes: {
+            schemes: Array<{
                 type: string;
                 objective: string;
                 label: string;
-            }[];
-        }[];
+            }>;
+        }>;
     }): this;
     advancedIdentityProfileRequirements: {
-        profiles: {
+        profiles: Array<{
             /**
              * - Expected: 'UK_TFIDA' | 'YOTI_GLOBAL'
              */
             trust_framework: string;
-            schemes: {
+            schemes: Array<{
                 type: string;
                 objective: string;
                 label: string;
-            }[];
-        }[];
+            }>;
+        }>;
     };
     /**
      * @returns {Policy}
      */
     build(): Policy;
 }
-declare namespace PolicyBuilder {
-    export { Constraints };
-}
-import WantedAttribute = require("./wanted.attribute");
-import Policy = require("./policy");
-type Constraints = import('./constraints');
+export type Constraints = import("./constraints.js").default;
+import WantedAttribute from './wanted.attribute.js';
+import Policy from './policy.js';

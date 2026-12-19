@@ -1,5 +1,9 @@
-export = Policy;
-declare class Policy {
+/**
+ * Defines the list of wanted attributes for the Share session Policy.
+ *
+ * @class Policy
+ */
+export default class Policy {
     /**
      * @param {WantedAttribute[]} wantedAttributes - array of attributes to be requested.
      * @param {number[]} wantedAuthTypes - auth types represents the authentication type to be used.
@@ -42,4 +46,4 @@ declare class Policy {
      */
     toJSON(): any;
 }
-import WantedAttribute = require("./wanted.attribute");
+import WantedAttribute from './wanted.attribute.js';

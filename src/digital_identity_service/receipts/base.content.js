@@ -1,6 +1,4 @@
-'use strict';
-
-const ExtraData = require('./extra.data');
+import ExtraData from './extra.data.js';
 
 class BaseContent {
   /**
@@ -24,4 +22,4 @@ class BaseContent {
   }
 }
 
-module.exports = BaseContent;
+export default BaseContent;

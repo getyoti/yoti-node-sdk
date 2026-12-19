@@ -1,5 +1,9 @@
-export = ConstraintsBuilder;
-declare class ConstraintsBuilder {
+/**
+ * Builder for Constraints.
+ *
+ * @class ConstraintsBuilder
+ */
+export default class ConstraintsBuilder {
     /** @private */
     private constraints;
     /**
@@ -12,5 +16,5 @@ declare class ConstraintsBuilder {
      */
     build(): Constraints;
 }
-import SourceConstraint = require("./source.constraint");
-import Constraints = require("./constraints");
+import SourceConstraint from './source.constraint.js';
+import Constraints from './constraints.js';

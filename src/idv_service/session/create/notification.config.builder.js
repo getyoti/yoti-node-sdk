@@ -1,8 +1,6 @@
-'use strict';
-
-const NotificationConfig = require('./notification.config');
-const Validation = require('../../../yoti_common/validation');
-const IDVConstants = require('../../idv.constants');
+import Validation from '../../../yoti_common/validation.js';
+import IDVConstants from '../../idv.constants.js';
+import NotificationConfig from './notification.config.js';
 
 /**
  * Builder to assist in the creation of {@link NotificationConfig}.
@@ -123,9 +121,9 @@ class NotificationConfigBuilder {
       this.authToken,
       this.endpoint,
       this.topics,
-      this.authType
+      this.authType,
     );
   }
 }
 
-module.exports = NotificationConfigBuilder;
+export default NotificationConfigBuilder;

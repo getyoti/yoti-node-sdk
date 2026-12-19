@@ -1,23 +1,27 @@
-const AdvancedIdentityProfile = require('../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile');
-const AdvancedIdentityProfileBuilder = require('../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.builder');
-const AdvancedIdentityProfileSchemeBuilder = require('../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.builder');
-const AdvancedIdentityProfileSchemeConfigBuilder = require('../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.config.builder');
-const OrthogonalRestrictionsFilterBuilder = require('../../../../../../src/idv_service/session/create/filters/orthogonal/orthogonal.restrictions.filter.builder');
+import { describe, expect, it } from 'vitest';
+import OrthogonalRestrictionsFilterBuilder from '../../../../../../src/idv_service/session/create/filters/orthogonal/orthogonal.restrictions.filter.builder';
+import AdvancedIdentityProfile from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile';
+import AdvancedIdentityProfileBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.builder';
+import AdvancedIdentityProfileSchemeBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.builder';
+import AdvancedIdentityProfileSchemeConfigBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.config.builder';
 
 function getScheme(type, objective, label, filterDocumentType = null) {
   const builder = new AdvancedIdentityProfileSchemeBuilder()
     .withType(type)
     .withLabel(label);
-  if (objective) builder.withObjective(objective);
+  if (objective) {
+    builder.withObjective(objective);
+  }
 
   if (filterDocumentType) {
     const documentFilter = new OrthogonalRestrictionsFilterBuilder()
       .withWhitelistedDocumentTypes([filterDocumentType])
       .withAllowNonLatinDocuments(true)
       .build();
-    const advancedIdentityProfileSchemeConfig = new AdvancedIdentityProfileSchemeConfigBuilder()
-      .withFilter(documentFilter)
-      .build();
+    const advancedIdentityProfileSchemeConfig =
+      new AdvancedIdentityProfileSchemeConfigBuilder()
+        .withFilter(documentFilter)
+        .build();
 
     builder.withConfig(advancedIdentityProfileSchemeConfig);
   }
@@ -37,9 +41,7 @@ describe('AdvancedIdentityProfileSchemeBuilder', () => {
 
     const expectedJson = JSON.stringify({
       trust_framework: 'UK_TFIDA',
-      schemes: [
-        JSON.parse(JSON.stringify(scheme)),
-      ],
+      schemes: [JSON.parse(JSON.stringify(scheme))],
     });
 
     expect(JSON.stringify(advancedIdentityProfile)).toBe(expectedJson);
@@ -70,8 +72,7 @@ describe('AdvancedIdentityProfileSchemeBuilder', () => {
   describe('#withTrustFramework', () => {
     it('should error when called with incorrect argument type', () => {
       expect(() => {
-        new AdvancedIdentityProfileBuilder()
-          .withTrustFramework(123);
+        new AdvancedIdentityProfileBuilder().withTrustFramework(123);
       }).toThrow(TypeError);
     });
   });
@@ -79,8 +80,7 @@ describe('AdvancedIdentityProfileSchemeBuilder', () => {
   describe('#withScheme (invalid)', () => {
     it('should error when called with incorrect argument type', () => {
       expect(() => {
-        new AdvancedIdentityProfileBuilder()
-          .withScheme({ not: 'a-scheme' });
+        new AdvancedIdentityProfileBuilder().withScheme({ not: 'a-scheme' });
       }).toThrow(TypeError);
     });
   });

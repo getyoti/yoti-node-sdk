@@ -1,7 +1,7 @@
-export = Image;
+export default Image;
 /**
  * Abstract Image class.
  */
 declare class Image extends Media {
 }
-import Media = require("./media");
+import Media from './media.js';

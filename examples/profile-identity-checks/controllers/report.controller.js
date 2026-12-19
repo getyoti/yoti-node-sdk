@@ -52,26 +52,36 @@ module.exports = async (req, res) => {
 
         // Document images (if any)
         documentImagesAttributes = documents
-          .map(({ document_images_attribute_id }) => (document_images_attribute_id
-            ? (profile && profile.getAttributeById(document_images_attribute_id)) : null))
+          .map(({ document_images_attribute_id }) =>
+            document_images_attribute_id
+              ? profile &&
+                profile.getAttributeById(document_images_attribute_id)
+              : null,
+          )
           .filter((documentImagesAttribute) => documentImagesAttribute);
 
         // Selfie image (if any)
         const { selfie_attribute_id } = face;
         selfieAttribute = selfie_attribute_id
-          ? (profile && profile.getAttributeById(selfie_attribute_id))
+          ? profile && profile.getAttributeById(selfie_attribute_id)
           : null;
       } else if (verificationReports.length > 0) {
         // Document images (if any)
-        const documentImagesAttributesArray = verificationReports.map((report) => {
-          const { evidence } = report;
-          const { documents } = evidence;
+        const documentImagesAttributesArray = verificationReports.map(
+          (report) => {
+            const { evidence } = report;
+            const { documents } = evidence;
 
-          return documents
-            .map(({ document_images_attribute_id }) => (document_images_attribute_id
-              ? (profile && profile.getAttributeById(document_images_attribute_id)) : null))
-            .filter((documentImagesAttribute) => documentImagesAttribute);
-        });
+            return documents
+              .map(({ document_images_attribute_id }) =>
+                document_images_attribute_id
+                  ? profile &&
+                    profile.getAttributeById(document_images_attribute_id)
+                  : null,
+              )
+              .filter((documentImagesAttribute) => documentImagesAttribute);
+          },
+        );
         documentImagesAttributes = documentImagesAttributesArray.flat();
 
         // Selfie image (if any)
@@ -81,7 +91,7 @@ module.exports = async (req, res) => {
           const { selfie_attribute_id } = face;
 
           return selfie_attribute_id
-            ? (profile && profile.getAttributeById(selfie_attribute_id))
+            ? profile && profile.getAttributeById(selfie_attribute_id)
             : null;
         });
         // eslint-disable-next-line prefer-destructuring

@@ -1,45 +1,64 @@
-const fs = require('fs');
-const nock = require('nock');
-// eslint-disable-next-line n/no-unsupported-features/node-builtins
-const { randomUUID } = require('crypto');
-
-const config = require('../../config');
-
-const {
-  SessionSpecificationBuilder,
-  IDVService,
+import { randomUUID } from 'node:crypto';
+import fs from 'node:fs';
+import nock from 'nock';
+import { afterEach, beforeEach, describe, expect, it, test, vi } from 'vitest';
+import * as config from '../../config/index.js';
+import { UploadFaceCaptureImagePayloadBuilder } from '../../index.js';
+import Media from '../../src/data_type/media.js';
+import {
   CreateFaceCaptureResourcePayloadBuilder,
   CreateSessionOverviewPdfPayloadBuilder,
-} = require('../../src/idv_service');
+  IDVService,
+  SessionSpecificationBuilder,
+} from '../../src/idv_service/index.js';
+import CreateSessionResult from '../../src/idv_service/session/create/create.session.result.js';
+import CaptureResponse from '../../src/idv_service/session/retrieve/configuration/capture/capture.response.js';
+import SessionConfigurationResponse from '../../src/idv_service/session/retrieve/configuration/session.configuration.response.js';
+import CreateFaceCaptureResourceResponse from '../../src/idv_service/session/retrieve/create.face.capture.resource.response.js';
+import SessionTrackedDevicesResponse from '../../src/idv_service/session/retrieve/devices/session.tracked.devices.response.js';
+import GetSessionResult from '../../src/idv_service/session/retrieve/get.session.result.js';
+import SupportedDocumentResponse from '../../src/idv_service/support/supported.documents.response.js';
 
-const CreateSessionResult = require('../../src/idv_service/session/create/create.session.result');
-const GetSessionResult = require('../../src/idv_service/session/retrieve/get.session.result');
-const Media = require('../../src/data_type/media');
-const SupportedDocumentResponse = require('../../src/idv_service/support/supported.documents.response');
-const SessionConfigurationResponse = require('../../src/idv_service/session/retrieve/configuration/session.configuration.response');
-const SessionTrackedDevicesResponse = require('../../src/idv_service/session/retrieve/devices/session.tracked.devices.response');
-const CaptureResponse = require('../../src/idv_service/session/retrieve/configuration/capture/capture.response');
-const CreateFaceCaptureResourceResponse = require('../../src/idv_service/session/retrieve/create.face.capture.resource.response');
-const { UploadFaceCaptureImagePayloadBuilder } = require('../..');
-
-const PEM_STRING = fs.readFileSync('./tests/sample-data/keys/node-sdk-test.pem', 'utf8');
+const PEM_STRING = fs.readFileSync(
+  './tests/sample-data/keys/node-sdk-test.pem',
+  'utf8',
+);
 const SESSION_ID = 'some-session-id';
 const RESOURCE_ID = 'some-resource-id';
 const MEDIA_ID = 'some-media-id';
 const APP_ID = randomUUID();
 
-const SESSION_CREATE_URI = new RegExp(`^/idverify/v1/sessions\\?sdkId=${APP_ID}`);
-const SESSION_URI = new RegExp(`^/idverify/v1/sessions/${SESSION_ID}\\?sdkId=${APP_ID}`);
-const SESSION_CONFIG_URI = new RegExp(`^/idverify/v1/sessions/${SESSION_ID}/configuration`);
-const SESSION_TRACKED_DEVICES_URI = new RegExp(`^/idverify/v1/sessions/${SESSION_ID}/tracked-devices`);
-const FACE_CAPTURE_CREATE_URI = new RegExp(`^/idverify/v1/sessions/${SESSION_ID}/resources/face-capture`);
-const UPLOAD_FACE_CAPTURE_IMAGE_URI = new RegExp(`^/idverify/v1/sessions/${SESSION_ID}/resources/face-capture/${RESOURCE_ID}/image`);
-const MEDIA_URI = new RegExp(`^/idverify/v1/sessions/${SESSION_ID}/media/${MEDIA_ID}/content\\?sdkId=${APP_ID}`);
-const OVERVIEW_PDF_URI = new RegExp(`^/idverify/v1/sessions/${SESSION_ID}/pdf\\?sdkId=${APP_ID}`);
+const SESSION_CREATE_URI = new RegExp(
+  `^/idverify/v1/sessions\\?sdkId=${APP_ID}`,
+);
+const SESSION_URI = new RegExp(
+  `^/idverify/v1/sessions/${SESSION_ID}\\?sdkId=${APP_ID}`,
+);
+const SESSION_CONFIG_URI = new RegExp(
+  `^/idverify/v1/sessions/${SESSION_ID}/configuration`,
+);
+const SESSION_TRACKED_DEVICES_URI = new RegExp(
+  `^/idverify/v1/sessions/${SESSION_ID}/tracked-devices`,
+);
+const FACE_CAPTURE_CREATE_URI = new RegExp(
+  `^/idverify/v1/sessions/${SESSION_ID}/resources/face-capture`,
+);
+const UPLOAD_FACE_CAPTURE_IMAGE_URI = new RegExp(
+  `^/idverify/v1/sessions/${SESSION_ID}/resources/face-capture/${RESOURCE_ID}/image`,
+);
+const MEDIA_URI = new RegExp(
+  `^/idverify/v1/sessions/${SESSION_ID}/media/${MEDIA_ID}/content\\?sdkId=${APP_ID}`,
+);
+const OVERVIEW_PDF_URI = new RegExp(
+  `^/idverify/v1/sessions/${SESSION_ID}/pdf\\?sdkId=${APP_ID}`,
+);
 const SUPPORTED_DOCUMENTS_URI = /^\/idverify\/v1\/supported-documents/;
 const SOME_CODE = 'SOME_CODE';
 const SOME_MESSAGE = 'SOME_MESSAGE';
-const SOME_ERROR_RESPONSE = JSON.stringify({ code: SOME_CODE, message: SOME_MESSAGE });
+const SOME_ERROR_RESPONSE = JSON.stringify({
+  code: SOME_CODE,
+  message: SOME_MESSAGE,
+});
 const SOME_ERROR_MESSAGE = `${SOME_CODE} - ${SOME_MESSAGE}`;
 const JSON_RESPONSE_HEADERS = { 'Content-Type': 'application/json' };
 
@@ -49,7 +68,7 @@ describe('IDVService', () => {
 
   beforeEach(() => {
     idvService = new IDVService(APP_ID, PEM_STRING);
-    consoleLog = jest.spyOn(global.console, 'log');
+    consoleLog = vi.spyOn(global.console, 'log');
   });
 
   afterEach(() => {
@@ -64,207 +83,138 @@ describe('IDVService', () => {
     });
 
     describe('when a valid response is returned', () => {
-      it('should return a session response', (done) => {
+      it('should return a session response', async () => {
         nock(config.yoti.idvApi)
-          .post(
-            SESSION_CREATE_URI,
-            JSON.stringify(sessionSpec)
-          )
+          .post(SESSION_CREATE_URI, JSON.stringify(sessionSpec))
           .reply(
             200,
             JSON.stringify({
               client_session_token_ttl: 30,
               client_session_token: 'some-token',
               session_id: 'some-id',
-            })
+            }),
           );
 
-        idvService
-          .createSession(sessionSpec)
-          .then((result) => {
-            expect(result).toBeInstanceOf(CreateSessionResult);
-            expect(result.getClientSessionTokenTtl()).toBe(30);
-            expect(result.getClientSessionToken()).toBe('some-token');
-            expect(result.getSessionId()).toBe('some-id');
-            done();
-          })
-          .catch(done);
+        const result = await idvService.createSession(sessionSpec);
+        expect(result).toBeInstanceOf(CreateSessionResult);
+        expect(result.getClientSessionTokenTtl()).toBe(30);
+        expect(result.getClientSessionToken()).toBe('some-token');
+        expect(result.getSessionId()).toBe('some-id');
       });
     });
     describe('when an invalid response code is returned', () => {
-      it('should log error and reject', (done) => {
+      it('should log error and reject', async () => {
         nock(config.yoti.idvApi)
-          .post(
-            SESSION_CREATE_URI,
-            JSON.stringify(sessionSpec)
-          )
+          .post(SESSION_CREATE_URI, JSON.stringify(sessionSpec))
           .reply(400);
 
-        idvService
-          .createSession(sessionSpec)
-          .catch((err) => {
-            expect(err.message).toBe('Bad Request');
-            expect(consoleLog)
-              .toHaveBeenCalledWith('Error getting data from Yoti API: Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(idvService.createSession(sessionSpec)).rejects.toThrow(
+          'Bad Request',
+        );
+        expect(consoleLog).toHaveBeenCalledWith(
+          'Error getting data from Yoti API: Bad Request',
+        );
       });
     });
     describe('when an invalid response code is returned with body', () => {
-      it('should log error and reject with response body', (done) => {
+      it('should log error and reject with response body', async () => {
         nock(config.yoti.idvApi)
-          .post(
-            SESSION_CREATE_URI,
-            JSON.stringify(sessionSpec)
-          )
+          .post(SESSION_CREATE_URI, JSON.stringify(sessionSpec))
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
-        idvService
-          .createSession(sessionSpec)
-          .catch((err) => {
-            expect(err.message).toBe(SOME_ERROR_MESSAGE);
-            expect(consoleLog)
-              .toHaveBeenCalledWith('Error getting data from Yoti API: Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(idvService.createSession(sessionSpec)).rejects.toThrow(
+          SOME_ERROR_MESSAGE,
+        );
+        expect(consoleLog).toHaveBeenCalledWith(
+          'Error getting data from Yoti API: Bad Request',
+        );
       });
     });
     describe('when an invalid response body is returned', () => {
-      it('should reject', (done) => {
+      it('should reject', async () => {
         nock(config.yoti.idvApi)
-          .post(
-            SESSION_CREATE_URI,
-            JSON.stringify(sessionSpec)
-          )
-          .reply(
-            200,
-            { client_session_token_ttl: { some: 'invalid ttl' } }
-          );
+          .post(SESSION_CREATE_URI, JSON.stringify(sessionSpec))
+          .reply(200, { client_session_token_ttl: { some: 'invalid ttl' } });
 
-        idvService
-          .createSession(sessionSpec)
-          .catch((err) => {
-            expect(err.message).toBe('client_session_token_ttl must be an integer');
-            done();
-          })
-          .catch(done);
+        await expect(idvService.createSession(sessionSpec)).rejects.toThrow(
+          'client_session_token_ttl must be an integer',
+        );
       });
     });
   });
 
   describe('#getSession', () => {
     describe('when a valid response is returned', () => {
-      it('should return a IDV session', (done) => {
+      it('should return a IDV session', async () => {
         nock(config.yoti.idvApi)
           .get(SESSION_URI)
-          .reply(
-            200,
-            JSON.stringify({ session_id: 'some-session-id' })
-          );
+          .reply(200, JSON.stringify({ session_id: 'some-session-id' }));
 
-        idvService
-          .getSession(SESSION_ID)
-          .then((result) => {
-            expect(result).toBeInstanceOf(GetSessionResult);
-            expect(result.getSessionId()).toBe('some-session-id');
-            done();
-          })
-          .catch(done);
+        const result = await idvService.getSession(SESSION_ID);
+        expect(result).toBeInstanceOf(GetSessionResult);
+        expect(result.getSessionId()).toBe('some-session-id');
       });
     });
     describe('when response content is invalid', () => {
-      it('should reject', (done) => {
+      it('should reject', async () => {
         nock(config.yoti.idvApi)
           .get(SESSION_URI)
           .reply(200, { session_id: {} });
 
-        idvService
-          .getSession(SESSION_ID)
-          .catch((err) => {
-            expect(err.message).toBe('session_id must be a string');
-            done();
-          })
-          .catch(done);
+        await expect(idvService.getSession(SESSION_ID)).rejects.toThrow(
+          'session_id must be a string',
+        );
       });
     });
     describe('when response code is invalid', () => {
-      it('should reject', (done) => {
-        nock(config.yoti.idvApi)
-          .get(SESSION_URI)
-          .reply(400);
+      it('should reject', async () => {
+        nock(config.yoti.idvApi).get(SESSION_URI).reply(400);
 
-        idvService
-          .getSession(SESSION_ID)
-          .catch((err) => {
-            expect(err.message).toBe('Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(idvService.getSession(SESSION_ID)).rejects.toThrow(
+          'Bad Request',
+        );
       });
     });
     describe('when response code is invalid with body', () => {
-      it('should reject with response body and message', (done) => {
+      it('should reject with response body and message', async () => {
         nock(config.yoti.idvApi)
           .get(SESSION_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
-        idvService
-          .getSession(SESSION_ID)
-          .catch((err) => {
-            expect(err.message).toBe(SOME_ERROR_MESSAGE);
-            done();
-          })
-          .catch(done);
+        await expect(idvService.getSession(SESSION_ID)).rejects.toThrow(
+          SOME_ERROR_MESSAGE,
+        );
       });
     });
   });
 
   describe('#deleteSession', () => {
     describe('when a valid response is returned', () => {
-      it('should have no response', (done) => {
-        nock(config.yoti.idvApi)
-          .delete(SESSION_URI)
-          .reply(204);
+      it('should have no response', async () => {
+        nock(config.yoti.idvApi).delete(SESSION_URI).reply(204);
 
-        idvService
-          .deleteSession(SESSION_ID)
-          .then((result) => {
-            expect(result).toBeUndefined();
-            done();
-          })
-          .catch(done);
+        const result = await idvService.deleteSession(SESSION_ID);
+        expect(result).toBeUndefined();
       });
     });
     describe('when response code is invalid', () => {
-      it('should reject', (done) => {
-        nock(config.yoti.idvApi)
-          .delete(SESSION_URI)
-          .reply(400);
+      it('should reject', async () => {
+        nock(config.yoti.idvApi).delete(SESSION_URI).reply(400);
 
-        idvService
-          .deleteSession(SESSION_ID)
-          .catch((err) => {
-            expect(err.message).toBe('Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(idvService.deleteSession(SESSION_ID)).rejects.toThrow(
+          'Bad Request',
+        );
       });
     });
     describe('when response code is invalid with body', () => {
-      it('should reject with response message and body', (done) => {
+      it('should reject with response message and body', async () => {
         nock(config.yoti.idvApi)
           .delete(SESSION_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
-        idvService
-          .deleteSession(SESSION_ID)
-          .catch((err) => {
-            expect(err.message).toBe(SOME_ERROR_MESSAGE);
-            done();
-          })
-          .catch(done);
+        await expect(idvService.deleteSession(SESSION_ID)).rejects.toThrow(
+          SOME_ERROR_MESSAGE,
+        );
       });
     });
   });
@@ -277,204 +227,143 @@ describe('IDVService', () => {
         ['image/other'],
         ['image/jpeg; charset=UTF-8'],
         ['image/png; charset=UTF-8'],
-      ])('"%s" content type should return correct media type', (contentType, done) => {
-        nock(config.yoti.idvApi)
-          .get(MEDIA_URI)
-          .reply(200, '', {
+      ])(
+        '"%s" content type should return correct media type',
+        async (contentType) => {
+          nock(config.yoti.idvApi).get(MEDIA_URI).reply(200, '', {
             'Content-Type': contentType,
           });
 
-        idvService
-          .getMediaContent(SESSION_ID, MEDIA_ID)
-          .then((result) => {
-            expect(result).toBeInstanceOf(Media);
-            done();
-          })
-          .catch(done);
-      });
+          const result = await idvService.getMediaContent(SESSION_ID, MEDIA_ID);
+          expect(result).toBeInstanceOf(Media);
+        },
+      );
 
-      test.each([
-        ['content-type'],
-        ['Content-Type'],
-      ])('%s header should be case-insensitive', (contentType, done) => {
-        nock(config.yoti.idvApi)
-          .get(MEDIA_URI)
-          .reply(200, '', {
-            [contentType]: 'image/png',
-          });
+      test.each([['content-type'], ['Content-Type']])(
+        '%s header should be case-insensitive',
+        async (contentType) => {
+          nock(config.yoti.idvApi)
+            .get(MEDIA_URI)
+            .reply(200, '', {
+              [contentType]: 'image/png',
+            });
 
-        idvService
-          .getMediaContent(SESSION_ID, MEDIA_ID)
-          .then((result) => {
-            expect(result).toBeInstanceOf(Media);
-            done();
-          })
-          .catch(done);
-      });
+          const result = await idvService.getMediaContent(SESSION_ID, MEDIA_ID);
+          expect(result).toBeInstanceOf(Media);
+        },
+      );
     });
 
     describe('when response has no content', () => {
-      it('should return null', (done) => {
-        nock(config.yoti.idvApi)
-          .get(MEDIA_URI)
-          .reply(204, '');
+      it('should return null', async () => {
+        nock(config.yoti.idvApi).get(MEDIA_URI).reply(204, '');
 
-        idvService
-          .getMediaContent(SESSION_ID, MEDIA_ID)
-          .then((result) => {
-            expect(result).toBe(null);
-            done();
-          })
-          .catch(done);
+        const result = await idvService.getMediaContent(SESSION_ID, MEDIA_ID);
+
+        expect(result).toBe(null);
       });
     });
     describe('when response is invalid', () => {
-      it('should reject', (done) => {
-        nock(config.yoti.idvApi)
-          .get(MEDIA_URI)
-          .reply(400);
+      it('should reject', async () => {
+        nock(config.yoti.idvApi).get(MEDIA_URI).reply(400);
 
-        idvService
-          .getMediaContent(SESSION_ID, MEDIA_ID)
-          .catch((err) => {
-            expect(err.message).toBe('Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.getMediaContent(SESSION_ID, MEDIA_ID),
+        ).rejects.toThrow('Bad Request');
       });
     });
     describe('when response code is invalid with response body', () => {
-      it('should reject with response message and body', (done) => {
+      it('should reject with response message and body', async () => {
         nock(config.yoti.idvApi)
           .get(MEDIA_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
-        idvService
-          .getMediaContent(SESSION_ID, MEDIA_ID)
-          .catch((err) => {
-            expect(err.message).toBe(SOME_ERROR_MESSAGE);
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.getMediaContent(SESSION_ID, MEDIA_ID),
+        ).rejects.toThrow(SOME_ERROR_MESSAGE);
       });
     });
   });
 
   describe('#deleteMediaContent', () => {
     describe('when a valid response is returned', () => {
-      it('should have no response', (done) => {
-        nock(config.yoti.idvApi)
-          .delete(MEDIA_URI)
-          .reply(204);
+      it('should have no response', async () => {
+        nock(config.yoti.idvApi).delete(MEDIA_URI).reply(204);
 
-        idvService
-          .deleteMediaContent(SESSION_ID, MEDIA_ID)
-          .then((result) => {
-            expect(result).toBeUndefined();
-            done();
-          })
-          .catch(done);
+        const result = await idvService.deleteMediaContent(
+          SESSION_ID,
+          MEDIA_ID,
+        );
+        expect(result).toBeUndefined();
       });
     });
     describe('when response code is invalid', () => {
-      it('should reject', (done) => {
-        nock(config.yoti.idvApi)
-          .delete(MEDIA_URI)
-          .reply(400);
+      it('should reject', async () => {
+        nock(config.yoti.idvApi).delete(MEDIA_URI).reply(400);
 
-        idvService
-          .deleteMediaContent(SESSION_ID, MEDIA_ID)
-          .catch((err) => {
-            expect(err.message).toBe('Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.deleteMediaContent(SESSION_ID, MEDIA_ID),
+        ).rejects.toThrow('Bad Request');
       });
     });
     describe('when response code is invalid with response body', () => {
-      it('should reject with response message and body', (done) => {
+      it('should reject with response message and body', async () => {
         nock(config.yoti.idvApi)
           .delete(MEDIA_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
-        idvService
-          .deleteMediaContent(SESSION_ID, MEDIA_ID)
-          .catch((err) => {
-            expect(err.message).toBe(SOME_ERROR_MESSAGE);
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.deleteMediaContent(SESSION_ID, MEDIA_ID),
+        ).rejects.toThrow(SOME_ERROR_MESSAGE);
       });
     });
   });
 
   describe('#getSupportedDocuments', () => {
     describe('when a valid response is returned', () => {
-      it('should return SupportedDocumentResponse', (done) => {
-        nock(config.yoti.idvApi)
-          .get(SUPPORTED_DOCUMENTS_URI)
-          .reply(200, '{}');
+      it('should return SupportedDocumentResponse', async () => {
+        nock(config.yoti.idvApi).get(SUPPORTED_DOCUMENTS_URI).reply(200, '{}');
 
-        idvService
-          .getSupportedDocuments()
-          .then((result) => {
-            expect(result).toBeInstanceOf(SupportedDocumentResponse);
-            done();
-          })
-          .catch(done);
+        const result = await idvService.getSupportedDocuments();
+        expect(result).toBeInstanceOf(SupportedDocumentResponse);
       });
     });
     describe('when includeNonLatin is passed', () => {
-      it('should return SupportedDocumentResponse', (done) => {
+      it('should return SupportedDocumentResponse', async () => {
         nock(config.yoti.idvApi)
           .get(SUPPORTED_DOCUMENTS_URI)
           .query((queryParams) => queryParams.includeNonLatin === 'true')
           .reply(200, '{}');
 
-        idvService
-          .getSupportedDocuments(true)
-          .then((result) => {
-            expect(result).toBeInstanceOf(SupportedDocumentResponse);
-            done();
-          })
-          .catch(done);
+        const result = await idvService.getSupportedDocuments(true);
+        expect(result).toBeInstanceOf(SupportedDocumentResponse);
       });
     });
     describe('when response code is invalid', () => {
-      it('should reject', (done) => {
-        nock(config.yoti.idvApi)
-          .get(SUPPORTED_DOCUMENTS_URI)
-          .reply(400);
+      it('should reject', async () => {
+        nock(config.yoti.idvApi).get(SUPPORTED_DOCUMENTS_URI).reply(400);
 
-        idvService
-          .getSupportedDocuments()
-          .catch((err) => {
-            expect(err.message).toBe('Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(idvService.getSupportedDocuments()).rejects.toThrow(
+          'Bad Request',
+        );
       });
     });
     describe('when response code is invalid with response body', () => {
-      it('should reject with response message and body', (done) => {
+      it('should reject with response message and body', async () => {
         nock(config.yoti.idvApi)
           .get(SUPPORTED_DOCUMENTS_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
-        idvService
-          .getSupportedDocuments()
-          .catch((err) => {
-            expect(err.message).toBe(SOME_ERROR_MESSAGE);
-            done();
-          })
-          .catch(done);
+        await expect(idvService.getSupportedDocuments()).rejects.toThrow(
+          SOME_ERROR_MESSAGE,
+        );
       });
     });
   });
 
   describe('#getSessionConfiguration', () => {
     describe('when a valid response is returned', () => {
-      it('should return a session configuration', (done) => {
+      it('should return a session configuration', async () => {
         nock(config.yoti.idvApi)
           .get(SESSION_CONFIG_URI)
           .reply(
@@ -486,70 +375,53 @@ describe('IDVService', () => {
               capture: {
                 biometric_consent: '',
               },
-            })
+            }),
           );
 
-        idvService
-          .getSessionConfiguration(SESSION_ID)
-          .then((result) => {
-            expect(result).toBeInstanceOf(SessionConfigurationResponse);
-            expect(result.getSessionId()).toBe(SESSION_ID);
-            expect(result.getClientSessionTokenTtl()).toBe(123);
-            expect(result.getRequestedChecks()).toEqual([]);
-            expect(result.getCapture()).toBeInstanceOf(CaptureResponse);
-            done();
-          })
-          .catch(done);
+        const result = await idvService.getSessionConfiguration(SESSION_ID);
+        expect(result).toBeInstanceOf(SessionConfigurationResponse);
+        expect(result.getSessionId()).toBe(SESSION_ID);
+        expect(result.getClientSessionTokenTtl()).toBe(123);
+        expect(result.getRequestedChecks()).toEqual([]);
+        expect(result.getCapture()).toBeInstanceOf(CaptureResponse);
       });
     });
     describe('when response content is invalid', () => {
-      it('should reject', (done) => {
+      it('should reject', async () => {
         nock(config.yoti.idvApi)
           .get(SESSION_CONFIG_URI)
           .reply(200, { client_session_token_ttl: {} });
 
-        idvService
-          .getSessionConfiguration(SESSION_ID)
-          .catch((err) => {
-            expect(err.message).toBe('client_session_token_ttl must be a number');
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.getSessionConfiguration(SESSION_ID),
+        ).rejects.toThrow('client_session_token_ttl must be a number');
       });
     });
     describe('when response code is invalid', () => {
-      it('should reject', (done) => {
+      it('should reject', async () => {
         nock(config.yoti.idvApi).get(SESSION_CONFIG_URI).reply(400);
 
-        idvService
-          .getSessionConfiguration(SESSION_ID)
-          .catch((err) => {
-            expect(err.message).toBe('Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.getSessionConfiguration(SESSION_ID),
+        ).rejects.toThrow('Bad Request');
       });
     });
     describe('when response code is invalid with body', () => {
-      it('should reject with response body and message', (done) => {
+      it('should reject with response body and message', async () => {
         nock(config.yoti.idvApi)
           .get(SESSION_CONFIG_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
-        idvService
-          .getSessionConfiguration(SESSION_ID)
-          .catch((err) => {
-            expect(err.message).toBe(SOME_ERROR_MESSAGE);
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.getSessionConfiguration(SESSION_ID),
+        ).rejects.toThrow(SOME_ERROR_MESSAGE);
       });
     });
   });
 
   describe('#getSessionTrackedDevices', () => {
     describe('when a valid response is returned', () => {
-      it('should return a session tracked devices response', (done) => {
+      it('should return a session tracked devices response', async () => {
         nock(config.yoti.idvApi)
           .get(SESSION_TRACKED_DEVICES_URI)
           .reply(
@@ -604,108 +476,74 @@ describe('IDVService', () => {
                   client_version: '2.12.0',
                 },
               },
-            ])
+            ]),
           );
 
-        idvService
-          .getSessionTrackedDevices(SESSION_ID)
-          .then((result) => {
-            expect(result).toBeInstanceOf(SessionTrackedDevicesResponse);
-            expect(result.getDeviceEvents()).toHaveLength(3);
-            done();
-          })
-          .catch(done);
+        const result = await idvService.getSessionTrackedDevices(SESSION_ID);
+        expect(result).toBeInstanceOf(SessionTrackedDevicesResponse);
+        expect(result.getDeviceEvents()).toHaveLength(3);
       });
     });
     describe('when response content is invalid', () => {
-      it('should reject', (done) => {
+      it('should reject', async () => {
         nock(config.yoti.idvApi)
           .get(SESSION_TRACKED_DEVICES_URI)
           .reply(200, { rubbish: 'garbage' });
 
-        idvService
-          .getSessionTrackedDevices(SESSION_ID)
-          .catch((err) => {
-            expect(err.message).toBe('tracked devices must be an array');
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.getSessionTrackedDevices(SESSION_ID),
+        ).rejects.toThrow('tracked devices must be an array');
       });
     });
     describe('when response code is invalid', () => {
-      it('should reject', (done) => {
+      it('should reject', async () => {
         nock(config.yoti.idvApi).get(SESSION_TRACKED_DEVICES_URI).reply(400);
 
-        idvService
-          .getSessionTrackedDevices(SESSION_ID)
-          .catch((err) => {
-            expect(err.message).toBe('Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.getSessionTrackedDevices(SESSION_ID),
+        ).rejects.toThrow('Bad Request');
       });
     });
     describe('when response code is invalid with body', () => {
-      it('should reject with response body and message', (done) => {
+      it('should reject with response body and message', async () => {
         nock(config.yoti.idvApi)
           .get(SESSION_TRACKED_DEVICES_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
-        idvService
-          .getSessionTrackedDevices(SESSION_ID)
-          .catch((err) => {
-            expect(err.message).toBe(SOME_ERROR_MESSAGE);
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.getSessionTrackedDevices(SESSION_ID),
+        ).rejects.toThrow(SOME_ERROR_MESSAGE);
       });
     });
   });
 
   describe('#deleteSessionTrackedDevices', () => {
     describe('when a valid response is returned', () => {
-      it('should have no response', (done) => {
-        nock(config.yoti.idvApi)
-          .delete(SESSION_TRACKED_DEVICES_URI)
-          .reply(204);
+      it('should have no response', async () => {
+        nock(config.yoti.idvApi).delete(SESSION_TRACKED_DEVICES_URI).reply(204);
 
-        idvService
-          .deleteSessionTrackedDevices(SESSION_ID)
-          .then((result) => {
-            expect(result).toBeUndefined();
-            done();
-          })
-          .catch(done);
+        const result = await idvService.deleteSessionTrackedDevices(SESSION_ID);
+        expect(result).toBeUndefined();
       });
     });
     describe('when response code is invalid', () => {
-      it('should reject', (done) => {
-        nock(config.yoti.idvApi)
-          .delete(SESSION_TRACKED_DEVICES_URI)
-          .reply(400);
+      it('should reject', async () => {
+        nock(config.yoti.idvApi).delete(SESSION_TRACKED_DEVICES_URI).reply(400);
 
-        idvService
-          .deleteSessionTrackedDevices(SESSION_ID)
-          .catch((err) => {
-            expect(err.message).toBe('Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.deleteSessionTrackedDevices(SESSION_ID),
+        ).rejects.toThrow('Bad Request');
       });
     });
     describe('when response code is invalid with response body', () => {
-      it('should reject with response message and body', (done) => {
+      it('should reject with response message and body', async () => {
         nock(config.yoti.idvApi)
           .delete(SESSION_TRACKED_DEVICES_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
-        idvService
-          .deleteSessionTrackedDevices(SESSION_ID)
-          .catch((err) => {
-            expect(err.message).toBe(SOME_ERROR_MESSAGE);
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.deleteSessionTrackedDevices(SESSION_ID),
+        ).rejects.toThrow(SOME_ERROR_MESSAGE);
       });
     });
   });
@@ -714,94 +552,93 @@ describe('IDVService', () => {
     let createFaceCaptureResourcePayload;
 
     beforeEach(() => {
-      createFaceCaptureResourcePayload = new CreateFaceCaptureResourcePayloadBuilder().withRequirementId('abc').build();
+      createFaceCaptureResourcePayload =
+        new CreateFaceCaptureResourcePayloadBuilder()
+          .withRequirementId('abc')
+          .build();
     });
 
     describe('when a valid response is returned', () => {
-      it('should return a session response', (done) => {
+      it('should return a session response', async () => {
         nock(config.yoti.idvApi)
           .post(
             FACE_CAPTURE_CREATE_URI,
-            JSON.stringify(createFaceCaptureResourcePayload)
+            JSON.stringify(createFaceCaptureResourcePayload),
           )
           .reply(
             200,
             JSON.stringify({
               id: '123',
               frames: 2,
-            })
+            }),
           );
 
-        idvService
-          .createFaceCaptureResource(SESSION_ID, createFaceCaptureResourcePayload)
-          .then((result) => {
-            expect(result).toBeInstanceOf(CreateFaceCaptureResourceResponse);
-            expect(result.getId()).toBe('123');
-            expect(result.getFrames()).toBe(2);
-            done();
-          })
-          .catch(done);
+        const result = await idvService.createFaceCaptureResource(
+          SESSION_ID,
+          createFaceCaptureResourcePayload,
+        );
+        expect(result).toBeInstanceOf(CreateFaceCaptureResourceResponse);
+        expect(result.getId()).toBe('123');
+        expect(result.getFrames()).toBe(2);
       });
     });
     describe('when an invalid response code is returned', () => {
-      it('should log error and reject', (done) => {
+      it('should log error and reject', async () => {
         nock(config.yoti.idvApi)
           .post(
             FACE_CAPTURE_CREATE_URI,
-            JSON.stringify(createFaceCaptureResourcePayload)
+            JSON.stringify(createFaceCaptureResourcePayload),
           )
           .reply(400);
 
-        idvService
-          .createFaceCaptureResource(SESSION_ID, createFaceCaptureResourcePayload)
-          .catch((err) => {
-            expect(err.message).toBe('Bad Request');
-            expect(consoleLog)
-              .toHaveBeenCalledWith('Error getting data from Yoti API: Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.createFaceCaptureResource(
+            SESSION_ID,
+            createFaceCaptureResourcePayload,
+          ),
+        ).rejects.toThrow('Bad Request');
+
+        expect(consoleLog).toHaveBeenCalledWith(
+          'Error getting data from Yoti API: Bad Request',
+        );
       });
     });
     describe('when an invalid response code is returned with body', () => {
-      it('should log error and reject with response body', (done) => {
+      it('should log error and reject with response body', async () => {
         nock(config.yoti.idvApi)
           .post(
             FACE_CAPTURE_CREATE_URI,
-            JSON.stringify(createFaceCaptureResourcePayload)
+            JSON.stringify(createFaceCaptureResourcePayload),
           )
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
-        idvService
-          .createFaceCaptureResource(SESSION_ID, createFaceCaptureResourcePayload)
-          .catch((err) => {
-            expect(err.message).toBe(SOME_ERROR_MESSAGE);
-            expect(consoleLog)
-              .toHaveBeenCalledWith('Error getting data from Yoti API: Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.createFaceCaptureResource(
+            SESSION_ID,
+            createFaceCaptureResourcePayload,
+          ),
+        ).rejects.toThrow(SOME_ERROR_MESSAGE);
+
+        expect(consoleLog).toHaveBeenCalledWith(
+          'Error getting data from Yoti API: Bad Request',
+        );
       });
     });
     describe('when an invalid response body is returned', () => {
-      it('should reject', (done) => {
+      it('should reject', async () => {
         nock(config.yoti.idvApi)
           .post(
             FACE_CAPTURE_CREATE_URI,
-            JSON.stringify(createFaceCaptureResourcePayload)
+            JSON.stringify(createFaceCaptureResourcePayload),
           )
-          .reply(
-            200,
-            { id: { some: 'invalid ttl' } }
-          );
+          .reply(200, { id: { some: 'invalid ttl' } });
 
-        idvService
-          .createFaceCaptureResource(SESSION_ID, createFaceCaptureResourcePayload)
-          .catch((err) => {
-            expect(err.message).toBe('resourceData.id must be a string');
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.createFaceCaptureResource(
+            SESSION_ID,
+            createFaceCaptureResourcePayload,
+          ),
+        ).rejects.toThrow('resourceData.id must be a string');
       });
     });
   });
@@ -810,64 +647,58 @@ describe('IDVService', () => {
     let uploadFaceCaptureImagePayload;
 
     beforeEach(() => {
-      uploadFaceCaptureImagePayload = new UploadFaceCaptureImagePayloadBuilder().forPngImage().withImageContents(Buffer.from('abc')).build();
+      uploadFaceCaptureImagePayload = new UploadFaceCaptureImagePayloadBuilder()
+        .forPngImage()
+        .withImageContents(Buffer.from('abc'))
+        .build();
     });
 
     describe('when a valid response is returned', () => {
-      it('should return a session response', (done) => {
-        nock(config.yoti.idvApi)
-          .put(
-            UPLOAD_FACE_CAPTURE_IMAGE_URI
-          )
-          .reply(
-            200
-          );
+      it('should return a session response', async () => {
+        nock(config.yoti.idvApi).put(UPLOAD_FACE_CAPTURE_IMAGE_URI).reply(200);
 
-        idvService
-          .uploadFaceCaptureImage(SESSION_ID, RESOURCE_ID, uploadFaceCaptureImagePayload)
-          .then((result) => {
-            expect(result).toBeDefined();
-            done();
-          })
-          .catch(done);
+        const result = await idvService.uploadFaceCaptureImage(
+          SESSION_ID,
+          RESOURCE_ID,
+          uploadFaceCaptureImagePayload,
+        );
+        expect(result).toBeDefined();
       });
     });
     describe('when an invalid response code is returned', () => {
-      it('should log error and reject', (done) => {
-        nock(config.yoti.idvApi)
-          .put(
-            UPLOAD_FACE_CAPTURE_IMAGE_URI
-          )
-          .reply(400);
+      it('should log error and reject', async () => {
+        nock(config.yoti.idvApi).put(UPLOAD_FACE_CAPTURE_IMAGE_URI).reply(400);
 
-        idvService
-          .uploadFaceCaptureImage(SESSION_ID, RESOURCE_ID, uploadFaceCaptureImagePayload)
-          .catch((err) => {
-            expect(err.message).toBe('Bad Request');
-            expect(consoleLog)
-              .toHaveBeenCalledWith('Error getting data from Yoti API: Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.uploadFaceCaptureImage(
+            SESSION_ID,
+            RESOURCE_ID,
+            uploadFaceCaptureImagePayload,
+          ),
+        ).rejects.toThrow('Bad Request');
+
+        expect(consoleLog).toHaveBeenCalledWith(
+          'Error getting data from Yoti API: Bad Request',
+        );
       });
     });
     describe('when an invalid response code is returned with body', () => {
-      it('should log error and reject with response body', (done) => {
+      it('should log error and reject with response body', async () => {
         nock(config.yoti.idvApi)
-          .put(
-            UPLOAD_FACE_CAPTURE_IMAGE_URI
-          )
+          .put(UPLOAD_FACE_CAPTURE_IMAGE_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
-        idvService
-          .uploadFaceCaptureImage(SESSION_ID, RESOURCE_ID, uploadFaceCaptureImagePayload)
-          .catch((err) => {
-            expect(err.message).toBe(SOME_ERROR_MESSAGE);
-            expect(consoleLog)
-              .toHaveBeenCalledWith('Error getting data from Yoti API: Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.uploadFaceCaptureImage(
+            SESSION_ID,
+            RESOURCE_ID,
+            uploadFaceCaptureImagePayload,
+          ),
+        ).rejects.toThrow(SOME_ERROR_MESSAGE);
+
+        expect(consoleLog).toHaveBeenCalledWith(
+          'Error getting data from Yoti API: Bad Request',
+        );
       });
     });
   });
@@ -879,58 +710,53 @@ describe('IDVService', () => {
       .build();
 
     describe('when a valid response is returned', () => {
-      test('should return correct media', (done) => {
+      test('should return correct media', async () => {
         nock(config.yoti.idvApi)
           .post(OVERVIEW_PDF_URI, JSON.stringify(payload))
           .reply(200, Buffer.from('a string instead of a PDF, for the test'), {
             'Content-Type': 'application/pdf',
           });
 
-        idvService
-          .createSessionOverviewPdf(SESSION_ID, payload)
-          .then((result) => {
-            expect(result).toBeInstanceOf(Media);
+        const result = await idvService.createSessionOverviewPdf(
+          SESSION_ID,
+          payload,
+        );
+        expect(result).toBeInstanceOf(Media);
 
-            expect(result.getMimeType()).toEqual('application/pdf');
+        expect(result.getMimeType()).toEqual('application/pdf');
 
-            const contentConverted = result.getContent().toString();
-            expect(contentConverted).toEqual('a string instead of a PDF, for the test');
-
-            done();
-          })
-          .catch(done);
+        const contentConverted = result.getContent().toString();
+        expect(contentConverted).toEqual(
+          'a string instead of a PDF, for the test',
+        );
       });
     });
 
     describe('when response is invalid', () => {
-      it('should reject', (done) => {
+      it('should reject', async () => {
         nock(config.yoti.idvApi)
           .post(OVERVIEW_PDF_URI, JSON.stringify(payload))
           .reply(400);
 
-        idvService
-          .createSessionOverviewPdf(SESSION_ID, payload)
-          .catch((err) => {
-            expect(err.message).toBe('Bad Request');
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.createSessionOverviewPdf(SESSION_ID, payload),
+        ).rejects.toThrow('Bad Request');
+
+        expect(consoleLog).toHaveBeenCalledWith(
+          'Error getting data from Yoti API: Bad Request',
+        );
       });
     });
 
     describe('when response code is invalid with response body', () => {
-      it('should reject with response message and body', (done) => {
+      it('should reject with response message and body', async () => {
         nock(config.yoti.idvApi)
           .post(OVERVIEW_PDF_URI, JSON.stringify(payload))
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
-        idvService
-          .createSessionOverviewPdf(SESSION_ID, payload)
-          .catch((err) => {
-            expect(err.message).toBe(SOME_ERROR_MESSAGE);
-            done();
-          })
-          .catch(done);
+        await expect(
+          idvService.createSessionOverviewPdf(SESSION_ID, payload),
+        ).rejects.toThrow(SOME_ERROR_MESSAGE);
       });
     });
   });

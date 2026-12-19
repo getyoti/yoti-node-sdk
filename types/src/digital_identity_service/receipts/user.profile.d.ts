@@ -1,4 +1,4 @@
-export = UserProfile;
+export default UserProfile;
 /**
  * Profile of a human user with convenience methods to access well-known attributes.
  *
@@ -126,6 +126,6 @@ declare class UserProfile extends BaseProfile {
      */
     getIdentityProfileReport(): null | Attribute;
 }
-import BaseProfile = require("./base.profile");
-import { Attribute } from "../../data_type/attribute";
-import { AgeVerification } from "../../data_type/age.verification";
+import BaseProfile from './base.profile.js';
+import Attribute from '../../data_type/attribute.js';
+import AgeVerification from '../../data_type/age.verification.js';

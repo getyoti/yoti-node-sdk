@@ -1,5 +1,6 @@
-const CaSourcesResponse = require('../../../../src/idv_service/session/retrieve/ca.sources.response');
-const TypeListSourcesResponse = require('../../../../src/idv_service/session/retrieve/type.list.sources.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import CaSourcesResponse from '../../../../src/idv_service/session/retrieve/ca.sources.response.js';
+import TypeListSourcesResponse from '../../../../src/idv_service/session/retrieve/type.list.sources.response.js';
 
 describe('TypeListSourcesResponse', () => {
   it('is a class that extends CaSourcesResponse', () => {
@@ -20,7 +21,10 @@ describe('TypeListSourcesResponse', () => {
     });
 
     it('#getTypes', () => {
-      expect(typeListSourcesResponse.getTypes()).toStrictEqual(['type1', 'type2']);
+      expect(typeListSourcesResponse.getTypes()).toStrictEqual([
+        'type1',
+        'type2',
+      ]);
     });
   });
 });

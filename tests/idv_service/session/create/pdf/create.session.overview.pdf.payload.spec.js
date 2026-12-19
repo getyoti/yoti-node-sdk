@@ -1,31 +1,28 @@
-const CreateSessionOverviewPdfPayload = require('../../../../../src/idv_service/session/create/pdf/create.session.overview.pdf.payload');
+import { describe, expect, it } from 'vitest';
+import CreateSessionOverviewPdfPayload from '../../../../../src/idv_service/session/create/pdf/create.session.overview.pdf.payload';
 
 describe('CreateSessionOverviewPdfPayload', () => {
   it('should build with default values', () => {
     expect(() => {
-      // eslint-disable-next-line no-unused-vars
-      const payload = new CreateSessionOverviewPdfPayload();
+      const _payload = new CreateSessionOverviewPdfPayload();
     }).not.toThrow(TypeError);
   });
 
   it('should throw an TypeError when the includeImages parameter is not a boolean', () => {
     expect(() => {
-      // eslint-disable-next-line no-unused-vars
-      const payload = new CreateSessionOverviewPdfPayload(123, false, false);
+      const _payload = new CreateSessionOverviewPdfPayload(123, false, false);
     }).toThrow(TypeError);
   });
 
   it('should throw an TypeError when the includeExtractedText parameter is not a boolean', () => {
     expect(() => {
-      // eslint-disable-next-line no-unused-vars
-      const payload = new CreateSessionOverviewPdfPayload(false, 123, false);
+      const _payload = new CreateSessionOverviewPdfPayload(false, 123, false);
     }).toThrow(TypeError);
   });
 
   it('should throw an TypeError when the includeDeviceTracking parameter is not a boolean', () => {
     expect(() => {
-      // eslint-disable-next-line no-unused-vars
-      const payload = new CreateSessionOverviewPdfPayload(false, false, 123);
+      const _payload = new CreateSessionOverviewPdfPayload(false, false, 123);
     }).toThrow(TypeError);
   });
 

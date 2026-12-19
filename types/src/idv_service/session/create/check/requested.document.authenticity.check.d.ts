@@ -1,4 +1,4 @@
-export = RequestedDocumentAuthenticityCheck;
+export default RequestedDocumentAuthenticityCheck;
 /**
  * Requests creation of a DocumentAuthenticityCheck
  *
@@ -10,5 +10,5 @@ declare class RequestedDocumentAuthenticityCheck extends RequestedCheck {
      */
     constructor(config: RequestedDocumentAuthenticityConfig);
 }
-import RequestedCheck = require("./requested.check");
-import RequestedDocumentAuthenticityConfig = require("./requested.document.authenticity.config");
+import RequestedCheck from './requested.check.js';
+import RequestedDocumentAuthenticityConfig from './requested.document.authenticity.config.js';

@@ -1,4 +1,4 @@
-export = SdkConfig;
+export default SdkConfig;
 declare class SdkConfig {
     /**
      * @param {string} allowedCaptureMethods

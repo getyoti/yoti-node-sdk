@@ -1,4 +1,4 @@
-export = RequestedWatchlistScreeningConfig;
+export default RequestedWatchlistScreeningConfig;
 /**
  * The configuration applied when creating a RequestedWatchlistScreeningCheck
  *

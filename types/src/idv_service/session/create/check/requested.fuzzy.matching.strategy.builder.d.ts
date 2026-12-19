@@ -1,4 +1,4 @@
-export = RequestedFuzzyMatchingStrategyBuilder;
+export default RequestedFuzzyMatchingStrategyBuilder;
 /**
  * Builder to assist creation of {@link RequestedFuzzyMatchingStrategy}.
  *
@@ -20,4 +20,4 @@ declare class RequestedFuzzyMatchingStrategyBuilder {
      */
     build(): RequestedFuzzyMatchingStrategy;
 }
-import RequestedFuzzyMatchingStrategy = require("./requested.fuzzy.matching.strategy");
+import RequestedFuzzyMatchingStrategy from './requested.fuzzy.matching.strategy.js';

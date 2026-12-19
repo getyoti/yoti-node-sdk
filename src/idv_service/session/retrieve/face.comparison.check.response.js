@@ -1,8 +1,5 @@
-'use strict';
+import CheckResponse from './check.response.js';
 
-const CheckResponse = require('./check.response');
+class FaceComparisonCheckResponse extends CheckResponse {}
 
-class FaceComparisonCheckResponse extends CheckResponse {
-}
-
-module.exports = FaceComparisonCheckResponse;
+export default FaceComparisonCheckResponse;

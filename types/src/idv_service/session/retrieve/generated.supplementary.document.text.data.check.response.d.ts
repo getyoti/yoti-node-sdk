@@ -1,4 +1,4 @@
-export = GeneratedSupplementaryDocumentTextDataCheckResponse;
+export default GeneratedSupplementaryDocumentTextDataCheckResponse;
 declare class GeneratedSupplementaryDocumentTextDataCheckResponse extends GeneratedTextDataCheckResponse {
 }
-import GeneratedTextDataCheckResponse = require("./generated.text.data.check.response");
+import GeneratedTextDataCheckResponse from './generated.text.data.check.response.js';

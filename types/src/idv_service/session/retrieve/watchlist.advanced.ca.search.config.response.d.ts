@@ -1,4 +1,4 @@
-export = WatchlistAdvancedCaSearchConfigResponse;
+export default WatchlistAdvancedCaSearchConfigResponse;
 declare class WatchlistAdvancedCaSearchConfigResponse extends WatchlistSearchConfigResponse {
     constructor(searchConfig: any);
     /** @private */
@@ -35,12 +35,12 @@ declare class WatchlistAdvancedCaSearchConfigResponse extends WatchlistSearchCon
 declare namespace WatchlistAdvancedCaSearchConfigResponse {
     export { types };
 }
-import WatchlistSearchConfigResponse = require("./watchlist.search.config.response");
-import CaSourcesResponse = require("./ca.sources.response");
-import CaMatchingStrategyResponse = require("./ca.matching.strategy.response");
+import WatchlistSearchConfigResponse from './watchlist.search.config.response.js';
+import CaSourcesResponse from './ca.sources.response.js';
+import CaMatchingStrategyResponse from './ca.matching.strategy.response.js';
 declare namespace types {
     export { WITH_YOTI_ACCOUNT };
     export { WITH_CUSTOM_ACCOUNT };
 }
-import { WITH_YOTI_ACCOUNT } from "../../idv.constants";
-import { WITH_CUSTOM_ACCOUNT } from "../../idv.constants";
+import { WITH_YOTI_ACCOUNT } from '../../idv.constants.js';
+import { WITH_CUSTOM_ACCOUNT } from '../../idv.constants.js';

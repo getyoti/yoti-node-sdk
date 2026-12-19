@@ -1,14 +1,12 @@
-'use strict';
-
-const Validation = require('../../../../../yoti_common/validation');
-const EndUserAllowedSourceResponse = require('./source/end.user.allowed.source.response');
-const IbvAllowedSourceResponse = require('./source/ibv.allowed.source.response');
-const RelyingBusinessAllowedSourceResponse = require('./source/relying.business.allowed.source.response');
-const UnknownAllowedSourceResponse = require('./source/unknown.allowed.source.response');
-const IDVConstants = require('../../../../idv.constants');
+import Validation from '../../../../../yoti_common/validation.js';
+import IDVConstants from '../../../../idv.constants.js';
+import EndUserAllowedSourceResponse from './source/end.user.allowed.source.response.js';
+import IbvAllowedSourceResponse from './source/ibv.allowed.source.response.js';
+import RelyingBusinessAllowedSourceResponse from './source/relying.business.allowed.source.response.js';
+import UnknownAllowedSourceResponse from './source/unknown.allowed.source.response.js';
 
 /**
- * @typedef {import('./source/allowed.source.response')} AllowedSourceResponse
+ * @typedef {import('./source/allowed.source.response.js').default} AllowedSourceResponse
  */
 
 /**
@@ -49,7 +47,7 @@ class RequiredResourceResponse {
       Validation.isArray(requiredResource.allowed_sources, 'allowed_sources');
       /** @private */
       this.allowedSources = requiredResource.allowed_sources.map(
-        (allowedSource) => createAllowedSourceFromArray(allowedSource)
+        (allowedSource) => createAllowedSourceFromArray(allowedSource),
       );
     }
   }
@@ -94,7 +92,7 @@ class RequiredResourceResponse {
   isRelyingBusinessAllowed() {
     if (this.allowedSources) {
       return this.allowedSources.some(
-        (item) => item instanceof RelyingBusinessAllowedSourceResponse
+        (item) => item instanceof RelyingBusinessAllowedSourceResponse,
       );
     }
 
@@ -102,4 +100,4 @@ class RequiredResourceResponse {
   }
 }
 
-module.exports = RequiredResourceResponse;
+export default RequiredResourceResponse;

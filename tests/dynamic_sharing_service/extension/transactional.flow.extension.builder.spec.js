@@ -1,12 +1,15 @@
-const { TransactionalFlowExtensionBuilder } = require('../../..');
-const Extension = require('../../../src/dynamic_sharing_service/extension/extension');
+import { describe, expect, it } from 'vitest';
+import { TransactionalFlowExtensionBuilder } from '../../../index.js';
+import Extension from '../../../src/dynamic_sharing_service/extension/extension.js';
 
 const TRANSACTIONAL_FLOW = 'TRANSACTIONAL_FLOW';
 
 describe('TransactionalFlowExtensionBuilder', () => {
   it('should fail for null content', () => {
     const builder = new TransactionalFlowExtensionBuilder();
-    expect(() => builder.withContent(null)).toThrow(new TypeError('content cannot be null'));
+    expect(() => builder.withContent(null)).toThrow(
+      new TypeError('content cannot be null'),
+    );
   });
 
   it('should build with content', () => {

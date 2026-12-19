@@ -25,13 +25,15 @@ module.exports = (req, res) => {
     .withExtension(locationExtension)
     .build();
 
-  yotiClient.createShareUrl(dynamicScenario)
+  yotiClient
+    .createShareUrl(dynamicScenario)
     .then((shareUrlResult) => {
       res.render('pages/dynamic-share', {
         yotiClientSdkId: config.CLIENT_SDK_ID,
         yotiShareUrl: shareUrlResult.getShareUrl(),
       });
-    }).catch((error) => {
+    })
+    .catch((error) => {
       console.error(error.message);
       res.render('pages/error', {
         error,

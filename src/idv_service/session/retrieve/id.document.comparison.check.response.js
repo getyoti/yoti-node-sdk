@@ -1,8 +1,5 @@
-'use strict';
+import CheckResponse from './check.response.js';
 
-const CheckResponse = require('./check.response');
+class IdDocumentComparisonCheckResponse extends CheckResponse {}
 
-class IdDocumentComparisonCheckResponse extends CheckResponse {
-}
-
-module.exports = IdDocumentComparisonCheckResponse;
+export default IdDocumentComparisonCheckResponse;

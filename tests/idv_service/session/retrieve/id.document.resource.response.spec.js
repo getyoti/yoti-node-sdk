@@ -1,10 +1,11 @@
-const IdDocumentResourceResponse = require('../../../../src/idv_service/session/retrieve/id.document.resource.response');
-const PageResponse = require('../../../../src/idv_service/session/retrieve/page.response');
-const DocumentFieldsResponse = require('../../../../src/idv_service/session/retrieve/document.fields.response');
-const TaskResponse = require('../../../../src/idv_service/session/retrieve/task.response');
-const TextExtractionTaskResponse = require('../../../../src/idv_service/session/retrieve/text.extraction.task.response');
-const DocumentIdPhotoResponse = require('../../../../src/idv_service/session/retrieve/document.id.photo.response');
-const ExpandedDocumentFieldsResponse = require('../../../../src/idv_service/session/retrieve/expanded.document.fields.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import DocumentFieldsResponse from '../../../../src/idv_service/session/retrieve/document.fields.response.js';
+import DocumentIdPhotoResponse from '../../../../src/idv_service/session/retrieve/document.id.photo.response.js';
+import ExpandedDocumentFieldsResponse from '../../../../src/idv_service/session/retrieve/expanded.document.fields.response.js';
+import IdDocumentResourceResponse from '../../../../src/idv_service/session/retrieve/id.document.resource.response.js';
+import PageResponse from '../../../../src/idv_service/session/retrieve/page.response.js';
+import TaskResponse from '../../../../src/idv_service/session/retrieve/task.response.js';
+import TextExtractionTaskResponse from '../../../../src/idv_service/session/retrieve/text.extraction.task.response.js';
 
 describe('IdDocumentResourceResponse', () => {
   let documentResourceResponse;
@@ -13,9 +14,11 @@ describe('IdDocumentResourceResponse', () => {
     documentResourceResponse = new IdDocumentResourceResponse({
       document_type: 'some-type',
       issuing_country: 'some-country',
-      pages: [{
-        someDetail: 'some-value',
-      }],
+      pages: [
+        {
+          someDetail: 'some-value',
+        },
+      ],
       document_id_photo: {},
       expanded_document_fields: {},
       document_fields: {},
@@ -60,8 +63,11 @@ describe('IdDocumentResourceResponse', () => {
 
   describe('#getExpandedDocumentFields', () => {
     it('should return document ID photo', () => {
-      const expandedDocumentFields = documentResourceResponse.getExpandedDocumentFields();
-      expect(expandedDocumentFields).toBeInstanceOf(ExpandedDocumentFieldsResponse);
+      const expandedDocumentFields =
+        documentResourceResponse.getExpandedDocumentFields();
+      expect(expandedDocumentFields).toBeInstanceOf(
+        ExpandedDocumentFieldsResponse,
+      );
     });
   });
 

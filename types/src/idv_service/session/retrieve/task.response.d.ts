@@ -1,4 +1,4 @@
-export = TaskResponse;
+export default TaskResponse;
 declare class TaskResponse {
     constructor(task: any);
     /** @private */
@@ -50,7 +50,7 @@ declare class TaskResponse {
      */
     getGeneratedMedia(): GeneratedMedia[];
 }
-import { YotiDate } from "../../../data_type/date";
-import GeneratedCheckResponse = require("./generated.check.response");
-import GeneratedTextDataCheckResponse = require("./generated.text.data.check.response");
-import GeneratedMedia = require("./generated.media");
+import YotiDate from '../../../data_type/date.js';
+import GeneratedCheckResponse from './generated.check.response.js';
+import GeneratedTextDataCheckResponse from './generated.text.data.check.response.js';
+import GeneratedMedia from './generated.media.js';

@@ -1,7 +1,5 @@
-'use strict';
-
-const config = require('../../config');
-const { DigitalIdentityService } = require('../digital_identity_service');
+import * as config from '../../config/index.js';
+import DigitalIdentityService from '../digital_identity_service/index.js';
 
 class DigitalIdentityClient {
   /**
@@ -15,15 +13,19 @@ class DigitalIdentityClient {
     };
 
     /** @private */
-    this.digitalIdentityService = new DigitalIdentityService(sdkId, pem, options);
+    this.digitalIdentityService = new DigitalIdentityService(
+      sdkId,
+      pem,
+      options,
+    );
   }
 
   /**
-   * @typedef {import('../digital_identity_service/share.session.configuration.js')} ShareSessionConfig
+   * @typedef {import('../digital_identity_service/share.session.configuration.js').default} ShareSessionConfig
    *
    * @param {ShareSessionConfig} shareSessionConfig
    *
-   * @typedef {import('../digital_identity_service/create.share.session.result.js')} CreateShareSessionResult
+   * @typedef {import('../digital_identity_service/create.share.session.result.js').default} CreateShareSessionResult
    *
    * @returns {Promise<CreateShareSessionResult>}
    */
@@ -34,7 +36,7 @@ class DigitalIdentityClient {
   /**
    * @param {string} sessionId
    *
-   * @typedef {import('../digital_identity_service/get.share.session.result.js')} GetShareSessionResult
+   * @typedef {import('../digital_identity_service/get.share.session.result.js').default} GetShareSessionResult
    *
    * @returns {Promise<GetShareSessionResult>}
    */
@@ -45,7 +47,7 @@ class DigitalIdentityClient {
   /**
    * @param {string} sessionId
    *
-   * @typedef {import('../digital_identity_service/create.share.qr.code.result.js')} CreateShareQrCodeResult
+   * @typedef {import('../digital_identity_service/create.share.qr.code.result.js').default} CreateShareQrCodeResult
    *
    * @returns {Promise<CreateShareQrCodeResult>}
    */
@@ -56,7 +58,7 @@ class DigitalIdentityClient {
   /**
    * @param {string} qrCodeId
    *
-   * @typedef {import('../digital_identity_service/get.share.qr.code.result.js')} GetShareQrCodeResult
+   * @typedef {import('../digital_identity_service/get.share.qr.code.result.js').default} GetShareQrCodeResult
    *
    * @returns {Promise<GetShareQrCodeResult>}
    */
@@ -67,7 +69,7 @@ class DigitalIdentityClient {
   /**
    * @param {string} receiptId
    *
-   * @typedef {import('../digital_identity_service/get.share.receipt.result.js')} GetShareReceiptResult
+   * @typedef {import('../digital_identity_service/get.share.receipt.result.js').default} GetShareReceiptResult
    *
    * @returns {Promise<GetShareReceiptResult>}
    */
@@ -76,4 +78,4 @@ class DigitalIdentityClient {
   }
 }
 
-module.exports = DigitalIdentityClient;
+export default DigitalIdentityClient;

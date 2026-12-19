@@ -1,129 +1,67 @@
-'use strict';
-
-const { YotiClient, IDVClient, DigitalIdentityClient } = require('./src/client');
-const { RequestBuilder } = require('./src/request/request.builder');
-const { Payload } = require('./src/request/payload');
-const { YotiDate } = require('./src/data_type/date');
-const constants = require('./src/yoti_common/constants');
-
-const {
-  DynamicScenarioBuilder,
-  DynamicPolicyBuilder,
-  WantedAttributeBuilder,
-  ExtensionBuilder,
-  LocationConstraintExtensionBuilder,
-  ThirdPartyAttributeExtensionBuilder,
-  TransactionalFlowExtensionBuilder,
-  WantedAnchorBuilder,
-  ConstraintsBuilder,
-  SourceConstraintBuilder,
-} = require('./src/dynamic_sharing_service');
-
-const {
-  DigitalIdentityBuilders,
-} = require('./src/digital_identity_service');
-
-const {
-  SessionSpecificationBuilder,
-  NotificationConfigBuilder,
-  SdkConfigBuilder,
-  CompanyProfileBuilder,
-  RequestedDocumentAuthenticityCheckBuilder,
-  RequestedIdDocumentComparisonCheckBuilder,
-  RequestedThirdPartyIdentityCheckBuilder,
-  RequestedWatchlistScreeningCheckBuilder,
-  RequestedWatchlistAdvancedCaCheckBuilder,
-  RequestedFaceMatchCheckBuilder,
-  RequestedFaceComparisonCheckBuilder,
-  RequestedLivenessCheckBuilder,
-  RequestedTextExtractionTaskBuilder,
-  RequestedSupplementaryDocTextExtractionTaskBuilder,
-  IDVConstants,
-  RequiredIdDocumentBuilder,
-  RequiredSupplementaryDocumentBuilder,
-  DocumentRestrictionsFilterBuilder,
-  DocumentRestrictionBuilder,
-  OrthogonalRestrictionsFilterBuilder,
-  ProofOfAddressObjectiveBuilder,
-  RequestedCustomAccountWatchlistAdvancedCaConfigBuilder,
-  RequestedYotiAccountWatchlistAdvancedCaConfigBuilder,
-  RequestedExactMatchingStrategyBuilder,
-  RequestedFuzzyMatchingStrategyBuilder,
-  RequestedSearchProfileSourcesBuilder,
-  RequestedTypeListSourcesBuilder,
-  CreateFaceCaptureResourcePayloadBuilder,
-  UploadFaceCaptureImagePayloadBuilder,
-  IDVService,
-  AdvancedIdentityProfileSchemeConfigBuilder,
-  AdvancedIdentityProfileBuilder,
-  AdvancedIdentityProfileSchemeBuilder,
-  AdvancedIdentityProfileRequirementsBuilder,
-  AllowedProviderBuilder,
-  CreateSessionOverviewPdfPayloadBuilder,
-} = require('./src/idv_service');
-
-const YotiCommon = require('./src/yoti_common');
-const { YotiRequest } = require('./src/request/request');
-const IDVError = require('./src/idv_service/idv.error');
-
-module.exports = {
-  internals: {
-    IDVService,
-    YotiCommon,
-    YotiRequest,
-    IDVError,
-  },
-  Client: YotiClient,
-  IDVClient,
+export {
   DigitalIdentityClient,
-  IDVConstants,
-  DigitalIdentityBuilders,
-  DynamicScenarioBuilder,
+  IDVClient,
+  YotiClient as Client,
+} from './src/client/index.js';
+
+export { default as YotiDate } from './src/data_type/date.js';
+
+export { Builders as DigitalIdentityBuilders } from './src/digital_identity_service/index.js';
+
+export {
+  ConstraintsBuilder,
   DynamicPolicyBuilder,
-  WantedAttributeBuilder,
+  DynamicScenarioBuilder,
   ExtensionBuilder,
   LocationConstraintExtensionBuilder,
+  SourceConstraintBuilder,
   ThirdPartyAttributeExtensionBuilder,
   TransactionalFlowExtensionBuilder,
   WantedAnchorBuilder,
-  ConstraintsBuilder,
-  SourceConstraintBuilder,
-  RequestBuilder,
-  Payload,
-  YotiDate,
-  constants,
-  SessionSpecificationBuilder,
-  NotificationConfigBuilder,
-  SdkConfigBuilder,
+  WantedAttributeBuilder,
+} from './src/dynamic_sharing_service/index.js';
+export { default as IDVError } from './src/idv_service/idv.error.js';
+export {
+  AdvancedIdentityProfileBuilder,
+  AdvancedIdentityProfileRequirementsBuilder,
+  AdvancedIdentityProfileSchemeBuilder,
+  AdvancedIdentityProfileSchemeConfigBuilder,
+  AllowedProviderBuilder,
   CompanyProfileBuilder,
-  RequestedDocumentAuthenticityCheckBuilder,
-  RequestedIdDocumentComparisonCheckBuilder,
-  RequestedThirdPartyIdentityCheckBuilder,
-  RequestedWatchlistScreeningCheckBuilder,
-  RequestedWatchlistAdvancedCaCheckBuilder,
-  RequestedFaceMatchCheckBuilder,
-  RequestedFaceComparisonCheckBuilder,
-  RequestedLivenessCheckBuilder,
-  RequestedTextExtractionTaskBuilder,
-  RequestedSupplementaryDocTextExtractionTaskBuilder,
-  RequiredIdDocumentBuilder,
-  RequiredSupplementaryDocumentBuilder,
-  DocumentRestrictionsFilterBuilder,
+  CreateFaceCaptureResourcePayloadBuilder,
+  CreateSessionOverviewPdfPayloadBuilder,
   DocumentRestrictionBuilder,
+  DocumentRestrictionsFilterBuilder,
+  IDVConstants,
+  IDVService,
+  NotificationConfigBuilder,
   OrthogonalRestrictionsFilterBuilder,
   ProofOfAddressObjectiveBuilder,
   RequestedCustomAccountWatchlistAdvancedCaConfigBuilder,
-  RequestedYotiAccountWatchlistAdvancedCaConfigBuilder,
+  RequestedDocumentAuthenticityCheckBuilder,
   RequestedExactMatchingStrategyBuilder,
+  RequestedFaceComparisonCheckBuilder,
+  RequestedFaceMatchCheckBuilder,
   RequestedFuzzyMatchingStrategyBuilder,
+  RequestedIdDocumentComparisonCheckBuilder,
+  RequestedLivenessCheckBuilder,
   RequestedSearchProfileSourcesBuilder,
+  RequestedSupplementaryDocTextExtractionTaskBuilder,
+  RequestedTextExtractionTaskBuilder,
+  RequestedThirdPartyIdentityCheckBuilder,
   RequestedTypeListSourcesBuilder,
-  CreateFaceCaptureResourcePayloadBuilder,
+  RequestedWatchlistAdvancedCaCheckBuilder,
+  RequestedWatchlistScreeningCheckBuilder,
+  RequestedYotiAccountWatchlistAdvancedCaConfigBuilder,
+  RequiredIdDocumentBuilder,
+  RequiredSupplementaryDocumentBuilder,
+  SdkConfigBuilder,
+  SessionSpecificationBuilder,
   UploadFaceCaptureImagePayloadBuilder,
-  AdvancedIdentityProfileSchemeConfigBuilder,
-  AdvancedIdentityProfileBuilder,
-  AdvancedIdentityProfileSchemeBuilder,
-  AdvancedIdentityProfileRequirementsBuilder,
-  AllowedProviderBuilder,
-  CreateSessionOverviewPdfPayloadBuilder,
-};
+} from './src/idv_service/index.js';
+export { default as Payload } from './src/request/payload.js';
+export { default as RequestBuilder } from './src/request/request.builder.js';
+export { default as YotiRequest } from './src/request/request.js';
+export { default as constants } from './src/yoti_common/constants.js';
+
+export * as internals from './src/yoti_common/index.js';

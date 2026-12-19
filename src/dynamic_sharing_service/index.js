@@ -1,22 +1,20 @@
-'use strict';
+import * as config from '../../config/index.js';
+import Payload from '../request/payload.js';
+import RequestBuilder from '../request/request.builder.js';
+import Validation from '../yoti_common/validation.js';
+import DynamicScenario from './dynamic.scenario.js';
+import ShareUrlResult from './share.url.result.js';
 
-const config = require('../../config');
-const { RequestBuilder } = require('../request/request.builder');
-const { Payload } = require('../request/payload');
-
-const DynamicScenarioBuilder = require('./dynamic.scenario.builder');
-const DynamicScenario = require('./dynamic.scenario');
-const DynamicPolicyBuilder = require('./policy/dynamic.policy.builder');
-const WantedAttributeBuilder = require('./policy/wanted.attribute.builder');
-const ExtensionBuilder = require('./extension/extension.builder');
-const LocationConstraintExtensionBuilder = require('./extension/location.constraint.extension.builder');
-const TransactionalFlowExtensionBuilder = require('./extension/transactional.flow.extension.builder');
-const ThirdPartyAttributeExtensionBuilder = require('./extension/third.party.attribute.extension.builder');
-const WantedAnchorBuilder = require('./policy/wanted.anchor.builder');
-const ConstraintsBuilder = require('./policy/constraints.builder');
-const SourceConstraintBuilder = require('./policy/source.constraint.builder');
-const ShareUrlResult = require('./share.url.result');
-const Validation = require('../yoti_common/validation');
+export { default as DynamicScenarioBuilder } from './dynamic.scenario.builder.js';
+export { default as ExtensionBuilder } from './extension/extension.builder.js';
+export { default as LocationConstraintExtensionBuilder } from './extension/location.constraint.extension.builder.js';
+export { default as ThirdPartyAttributeExtensionBuilder } from './extension/third.party.attribute.extension.builder.js';
+export { default as TransactionalFlowExtensionBuilder } from './extension/transactional.flow.extension.builder.js';
+export { default as ConstraintsBuilder } from './policy/constraints.builder.js';
+export { default as DynamicPolicyBuilder } from './policy/dynamic.policy.builder.js';
+export { default as SourceConstraintBuilder } from './policy/source.constraint.builder.js';
+export { default as WantedAnchorBuilder } from './policy/wanted.anchor.builder.js';
+export { default as WantedAttributeBuilder } from './policy/wanted.attribute.builder.js';
 
 const DEFAULT_API_URL = config.yoti.connectApi;
 
@@ -25,7 +23,8 @@ const DEFAULT_API_URL = config.yoti.connectApi;
  *
  * @class DynamicShareService
  */
-class DynamicShareService {
+
+export default class DynamicShareService {
   /**
    * @param {string} sdkId
    * @param {string|Buffer} pem
@@ -60,7 +59,8 @@ class DynamicShareService {
     const request = requestBuilder.build();
 
     return new Promise((resolve, reject) => {
-      request.execute()
+      request
+        .execute()
         .then((response) => {
           try {
             const parsedResponse = response.getParsedResponse();
@@ -87,22 +87,7 @@ class DynamicShareService {
  *
  * @returns {Promise} containing a ShareUrlResult
  */
-const createShareUrl = (dynamicScenario, pem, sdkId) => {
+export const createShareUrl = (dynamicScenario, pem, sdkId) => {
   const dynamicShareService = new DynamicShareService(sdkId, pem);
   return dynamicShareService.createShareUrl(dynamicScenario);
-};
-
-module.exports = {
-  createShareUrl,
-  DynamicShareService,
-  DynamicScenarioBuilder,
-  DynamicPolicyBuilder,
-  WantedAttributeBuilder,
-  ExtensionBuilder,
-  LocationConstraintExtensionBuilder,
-  TransactionalFlowExtensionBuilder,
-  ThirdPartyAttributeExtensionBuilder,
-  WantedAnchorBuilder,
-  ConstraintsBuilder,
-  SourceConstraintBuilder,
 };

@@ -1,4 +1,4 @@
-export = RequestedTypeListSourcesBuilder;
+export default RequestedTypeListSourcesBuilder;
 /**
  * Builder to assist the creation of {@link RequestedTypeListSources}.
  *
@@ -16,4 +16,4 @@ declare class RequestedTypeListSourcesBuilder {
     types: string[];
     build(): RequestedTypeListSources;
 }
-import RequestedTypeListSources = require("./requested.type.list.sources");
+import RequestedTypeListSources from './requested.type.list.sources.js';

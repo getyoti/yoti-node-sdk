@@ -1,15 +1,12 @@
-'use strict';
-
-const RequiredResourceResponse = require('../required.resource.response');
-const RequestedIdDocTaskResponse = require('../task/requested.id.doc.task.response');
-const RequestedSupplementaryDocTaskResponse = require('../task/requested.supplementary.doc.task.response');
-const UnknownRequestedTaskResponse = require('../task/unknown.requested.task.response');
-
-const Validation = require('../../../../../../yoti_common/validation');
-const IDVConstants = require('../../../../../idv.constants');
+import Validation from '../../../../../../yoti_common/validation.js';
+import IDVConstants from '../../../../../idv.constants.js';
+import RequiredResourceResponse from '../required.resource.response.js';
+import RequestedIdDocTaskResponse from '../task/requested.id.doc.task.response.js';
+import RequestedSupplementaryDocTaskResponse from '../task/requested.supplementary.doc.task.response.js';
+import UnknownRequestedTaskResponse from '../task/unknown.requested.task.response.js';
 
 /**
- * @typedef {import('../task/requested.task.response')} RequestedTaskResponse
+ * @typedef {import('../task/requested.task.response.js').default} RequestedTaskResponse
  */
 
 /**
@@ -41,7 +38,7 @@ class RequiredDocumentResourceResponse extends RequiredResourceResponse {
       Validation.isArray(requiredResource.requested_tasks, 'requested_tasks');
       /** @private */
       this.requestedTasks = requiredResource.requested_tasks.map(
-        (requestedTask) => createTaskFromArray(requestedTask)
+        (requestedTask) => createTaskFromArray(requestedTask),
       );
     }
   }
@@ -57,4 +54,4 @@ class RequiredDocumentResourceResponse extends RequiredResourceResponse {
   }
 }
 
-module.exports = RequiredDocumentResourceResponse;
+export default RequiredDocumentResourceResponse;

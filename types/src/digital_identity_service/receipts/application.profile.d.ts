@@ -1,6 +1,7 @@
-export = ApplicationProfile;
+export default ApplicationProfile;
+export type Attribute = import("../../data_type/attribute.js").default;
 /**
- * @typedef {import('../../data_type/attribute').Attribute} Attribute
+ * @typedef {import('../../data_type/attribute.js').default} Attribute
  */
 /**
  * Profile of a human user with convenience methods to access well-known attributes.
@@ -9,7 +10,7 @@ export = ApplicationProfile;
  *
  */
 declare class ApplicationProfile extends BaseProfile {
-    getName(): import("../../data_type/attribute").Attribute;
+    getName(): import("../../data_type/attribute.js").default;
     /**
      * The URL where the application is available at.
      *
@@ -30,8 +31,4 @@ declare class ApplicationProfile extends BaseProfile {
      */
     getReceiptBgColor(): null | Attribute;
 }
-declare namespace ApplicationProfile {
-    export { Attribute };
-}
-import BaseProfile = require("./base.profile");
-type Attribute = import('../../data_type/attribute').Attribute;
+import BaseProfile from './base.profile.js';

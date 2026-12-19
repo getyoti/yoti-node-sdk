@@ -1,7 +1,8 @@
-const RequiredDocumentResourceResponse = require('../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.document.resource.response');
-const RequestedIdDocTaskResponse = require('../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/requested.id.doc.task.response');
-const RequestedSupplementaryDocTaskResponse = require('../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/requested.supplementary.doc.task.response');
-const UnknownRequestedTaskResponse = require('../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/unknown.requested.task.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import RequiredDocumentResourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.document.resource.response';
+import RequestedIdDocTaskResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/requested.id.doc.task.response';
+import RequestedSupplementaryDocTaskResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/requested.supplementary.doc.task.response';
+import UnknownRequestedTaskResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/unknown.requested.task.response';
 
 describe('RequiredDocumentResourceResponse', () => {
   let requiredDocumentResourceResponse;
@@ -44,16 +45,18 @@ describe('RequiredDocumentResourceResponse', () => {
 
   describe('#getRequestedTasks', () => {
     it('should return requested tasks', () => {
-      expect(requiredDocumentResourceResponse.getRequestedTasks()).toHaveLength(3);
+      expect(requiredDocumentResourceResponse.getRequestedTasks()).toHaveLength(
+        3,
+      );
 
       expect(
-        requiredDocumentResourceResponse.getRequestedTasks()[0]
+        requiredDocumentResourceResponse.getRequestedTasks()[0],
       ).toBeInstanceOf(RequestedIdDocTaskResponse);
       expect(
-        requiredDocumentResourceResponse.getRequestedTasks()[1]
+        requiredDocumentResourceResponse.getRequestedTasks()[1],
       ).toBeInstanceOf(RequestedSupplementaryDocTaskResponse);
       expect(
-        requiredDocumentResourceResponse.getRequestedTasks()[2]
+        requiredDocumentResourceResponse.getRequestedTasks()[2],
       ).toBeInstanceOf(UnknownRequestedTaskResponse);
     });
   });

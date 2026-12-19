@@ -1,7 +1,5 @@
-'use strict';
-
-const Objective = require('./objective');
-const IDVConstants = require('../../../idv.constants');
+import IDVConstants from '../../../idv.constants.js';
+import Objective from './objective.js';
 
 class ProofOfAddressObjective extends Objective {
   constructor() {
@@ -9,4 +7,4 @@ class ProofOfAddressObjective extends Objective {
   }
 }
 
-module.exports = ProofOfAddressObjective;
+export default ProofOfAddressObjective;

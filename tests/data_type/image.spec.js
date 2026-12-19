@@ -1,6 +1,7 @@
-const Image = require('../../src/data_type/image');
-const ImageJpeg = require('../../src/data_type/image.jpeg');
-const ImagePng = require('../../src/data_type/image.png');
+import { describe, expect, it } from 'vitest';
+import ImageJpeg from '../../src/data_type/image.jpeg.js';
+import Image from '../../src/data_type/image.js';
+import ImagePng from '../../src/data_type/image.png.js';
 
 const imageContent = Buffer.from('test_image_data');
 

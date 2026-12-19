@@ -1,39 +1,48 @@
-'use strict';
-
-const config = require('../../config');
-const Validation = require('../yoti_common/validation');
-
-const { RequestBuilder } = require('../request/request.builder');
-const { Payload } = require('../request/payload');
-
-const ReceiptResponse = require('./receipts/receipt.response');
-const ReceiptItemKeyResponse = require('./receipts/receipt.item.key.response');
-const { unwrapReceiptKey } = require('./receipts/decryption.utils');
-
-const CreateShareSessionResult = require('./create.share.session.result');
-const GetShareSessionResult = require('./get.share.session.result');
-const CreateShareQrCodeResult = require('./create.share.qr.code.result');
-const GetShareQrCodeResult = require('./get.share.qr.code.result');
-const GetShareReceiptResult = require('./get.share.receipt.result');
-
-const WantedAnchorBuilder = require('./policy/wanted.anchor.builder');
-const ConstraintsBuilder = require('./policy/constraints.builder');
-const SourceConstraintBuilder = require('./policy/source.constraint.builder');
-const WantedAttributeBuilder = require('./policy/wanted.attribute.builder');
-const PolicyBuilder = require('./policy/policy.builder');
-
-const LocationConstraintExtensionBuilder = require('./extension/location.constraint.extension.builder');
-const TransactionalFlowExtensionBuilder = require('./extension/transactional.flow.extension.builder');
-const ThirdPartyAttributeExtensionBuilder = require('./extension/third.party.attribute.extension.builder');
-const ExtensionBuilder = require('./extension/extension.builder');
-
-const ShareSessionConfigurationBuilder = require('./share.session.configuration.builder');
-const ShareSessionNotificationBuilder = require('./share.session.notification.builder');
-const ShareSessionConfiguration = require('./share.session.configuration');
-const DigitalIdentityServiceError = require('./digital.identity.service.error');
-const { buildApplicationContentFromEncryptedContent, buildUserContentFromEncryptedContent } = require('./receipts/content.factory');
+import * as config from '../../config/index.js';
+import Payload from '../request/payload.js';
+import RequestBuilder from '../request/request.builder.js';
+import Validation from '../yoti_common/validation.js';
+import CreateShareQrCodeResult from './create.share.qr.code.result.js';
+import CreateShareSessionResult from './create.share.session.result.js';
+import DigitalIdentityServiceError from './digital.identity.service.error.js';
+import ExtensionBuilder from './extension/extension.builder.js';
+import LocationConstraintExtensionBuilder from './extension/location.constraint.extension.builder.js';
+import ThirdPartyAttributeExtensionBuilder from './extension/third.party.attribute.extension.builder.js';
+import TransactionalFlowExtensionBuilder from './extension/transactional.flow.extension.builder.js';
+import GetShareQrCodeResult from './get.share.qr.code.result.js';
+import GetShareReceiptResult from './get.share.receipt.result.js';
+import GetShareSessionResult from './get.share.session.result.js';
+import ConstraintsBuilder from './policy/constraints.builder.js';
+import PolicyBuilder from './policy/policy.builder.js';
+import SourceConstraintBuilder from './policy/source.constraint.builder.js';
+import WantedAnchorBuilder from './policy/wanted.anchor.builder.js';
+import WantedAttributeBuilder from './policy/wanted.attribute.builder.js';
+import {
+  buildApplicationContentFromEncryptedContent,
+  buildUserContentFromEncryptedContent,
+} from './receipts/content.factory.js';
+import { unwrapReceiptKey } from './receipts/decryption.utils.js';
+import ReceiptItemKeyResponse from './receipts/receipt.item.key.response.js';
+import ReceiptResponse from './receipts/receipt.response.js';
+import ShareSessionConfigurationBuilder from './share.session.configuration.builder.js';
+import ShareSessionConfiguration from './share.session.configuration.js';
+import ShareSessionNotificationBuilder from './share.session.notification.builder.js';
 
 const DEFAULT_API_URL = config.yoti.digitalIdentityApi;
+
+export const Builders = {
+  LocationConstraintExtensionBuilder,
+  TransactionalFlowExtensionBuilder,
+  ThirdPartyAttributeExtensionBuilder,
+  ExtensionBuilder,
+  WantedAnchorBuilder,
+  SourceConstraintBuilder,
+  ConstraintsBuilder,
+  WantedAttributeBuilder,
+  PolicyBuilder,
+  ShareSessionConfigurationBuilder,
+  ShareSessionNotificationBuilder,
+};
 
 /**
  * Defines the Digital Identity Service.
@@ -59,7 +68,11 @@ class DigitalIdentityService {
    * @returns {Promise<CreateShareSessionResult>}
    */
   async createShareSession(shareSessionConfig) {
-    Validation.instanceOf(shareSessionConfig, ShareSessionConfiguration, 'shareSessionConfig');
+    Validation.instanceOf(
+      shareSessionConfig,
+      ShareSessionConfiguration,
+      'shareSessionConfig',
+    );
 
     const payload = new Payload(shareSessionConfig);
 
@@ -267,7 +280,10 @@ class DigitalIdentityService {
     const receiptResponse = await this.fetchReceipt(receiptId);
 
     const itemKeyId = receiptResponse.getWrappedItemKeyId();
-    if (!itemKeyId) return new GetShareReceiptResult(receiptResponse);
+
+    if (!itemKeyId) {
+      return new GetShareReceiptResult(receiptResponse);
+    }
 
     const encryptedItemKeyResponse = await this.fetchReceiptItemKey(itemKeyId);
 
@@ -275,35 +291,24 @@ class DigitalIdentityService {
       receiptResponse.getWrappedKey(),
       encryptedItemKeyResponse.getValue(),
       encryptedItemKeyResponse.getIv(),
-      this.pem
+      this.pem,
     );
     const applicationContent = buildApplicationContentFromEncryptedContent(
       receiptResponse.getContent(),
-      receiptContentKey
+      receiptContentKey,
     );
 
     const userContent = buildUserContentFromEncryptedContent(
       receiptResponse.getOtherPartyContent(),
-      receiptContentKey
+      receiptContentKey,
     );
 
-    return new GetShareReceiptResult(receiptResponse, userContent, applicationContent);
+    return new GetShareReceiptResult(
+      receiptResponse,
+      userContent,
+      applicationContent,
+    );
   }
 }
 
-module.exports = {
-  DigitalIdentityService,
-  DigitalIdentityBuilders: {
-    LocationConstraintExtensionBuilder,
-    TransactionalFlowExtensionBuilder,
-    ThirdPartyAttributeExtensionBuilder,
-    ExtensionBuilder,
-    WantedAnchorBuilder,
-    SourceConstraintBuilder,
-    ConstraintsBuilder,
-    WantedAttributeBuilder,
-    PolicyBuilder,
-    ShareSessionConfigurationBuilder,
-    ShareSessionNotificationBuilder,
-  },
-};
+export default DigitalIdentityService;

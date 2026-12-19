@@ -1,9 +1,7 @@
-'use strict';
-
-const RequestedTextExtractionConfig = require('./requested.text.extraction.config');
-const RequestedTextExtractionTask = require('./requested.text.extraction.task');
-const IDVConstants = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import RequestedTextExtractionConfig from './requested.text.extraction.config.js';
+import RequestedTextExtractionTask from './requested.text.extraction.task.js';
 
 /**
  * Builder to assist creation of {@link RequestedTextExtractionTask}.
@@ -77,10 +75,10 @@ class RequestedTextExtractionTaskBuilder {
     const config = new RequestedTextExtractionConfig(
       this.manualCheck,
       this.chipData,
-      this.createExpandedDocumentFields
+      this.createExpandedDocumentFields,
     );
     return new RequestedTextExtractionTask(config);
   }
 }
 
-module.exports = RequestedTextExtractionTaskBuilder;
+export default RequestedTextExtractionTaskBuilder;

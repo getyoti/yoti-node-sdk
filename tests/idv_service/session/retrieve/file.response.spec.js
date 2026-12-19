@@ -1,5 +1,6 @@
-const FileResponse = require('../../../../src/idv_service/session/retrieve/file.response');
-const MediaResponse = require('../../../../src/idv_service/session/retrieve/media.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import FileResponse from '../../../../src/idv_service/session/retrieve/file.response.js';
+import MediaResponse from '../../../../src/idv_service/session/retrieve/media.response.js';
 
 describe('FileResponse', () => {
   let fileResponse;

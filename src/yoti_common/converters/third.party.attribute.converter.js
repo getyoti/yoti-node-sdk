@@ -1,15 +1,14 @@
-'use strict';
-
-const { messages } = require('../../proto');
-const { YotiDate } = require('../../data_type/date');
-const AttributeIssuanceDetails = require('../../data_type/attribute.issuance.details');
-const AttributeDefinition = require('../../data_type/attribute.definition');
+import AttributeDefinition from '../../data_type/attribute.definition.js';
+import AttributeIssuanceDetails from '../../data_type/attribute.issuance.details.js';
+import YotiDate from '../../data_type/date.js';
+import { Messages } from '../../proto/index.js';
 
 class ThirdPartyAttributeConverter {
   static convertThirdPartyAttribute(protoBytes) {
     let thirdPartyProto;
     try {
-      thirdPartyProto = messages.decodeThirdPartyAttribute(protoBytes);
+      thirdPartyProto =
+        Messages.ThirdPartyAttribute.decodeThirdPartyAttribute(protoBytes);
     } catch (err) {
       console.log(`Failed to load ThirdPartyAttribute: ${err}`);
       return undefined;
@@ -31,13 +30,17 @@ class ThirdPartyAttributeConverter {
         const tmpExpiryDate = issuingAttributes.expiryDate;
         expiryDate = YotiDate.fromDateString(tmpExpiryDate);
       } catch (err) {
-        console.log(`Failed to retrieve/parse expiryDate from ThirdPartyAttribute: ${err}`);
+        console.log(
+          `Failed to retrieve/parse expiryDate from ThirdPartyAttribute: ${err}`,
+        );
       }
-      attributes = issuingAttributes.definitions.map((a) => new AttributeDefinition(a.name));
+      attributes = issuingAttributes.definitions.map(
+        (a) => new AttributeDefinition(a.name),
+      );
     }
 
     return new AttributeIssuanceDetails(token, expiryDate, attributes);
   }
 }
 
-module.exports = ThirdPartyAttributeConverter;
+export default ThirdPartyAttributeConverter;

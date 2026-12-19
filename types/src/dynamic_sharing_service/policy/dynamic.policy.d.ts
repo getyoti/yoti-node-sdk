@@ -1,5 +1,9 @@
-export = DynamicPolicy;
-declare class DynamicPolicy {
+/**
+ * Defines the list of wanted attributes.
+ *
+ * @class DynamicPolicy
+ */
+export default class DynamicPolicy {
     /**
      * @param {WantedAttribute[]} wantedAttributes - array of attributes to be requested.
      * @param {number[]} wantedAuthTypes - auth types represents the authentication type to be used.
@@ -42,4 +46,4 @@ declare class DynamicPolicy {
      */
     toJSON(): any;
 }
-import WantedAttribute = require("./wanted.attribute");
+import WantedAttribute from './wanted.attribute.js';

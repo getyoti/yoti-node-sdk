@@ -1,4 +1,4 @@
-export = SearchProfileSourcesResponse;
+export default SearchProfileSourcesResponse;
 declare class SearchProfileSourcesResponse extends CaSourcesResponse {
     /** @private */
     private searchProfile;
@@ -8,4 +8,4 @@ declare class SearchProfileSourcesResponse extends CaSourcesResponse {
      */
     getSearchProfile(): string;
 }
-import CaSourcesResponse = require("./ca.sources.response");
+import CaSourcesResponse from './ca.sources.response.js';

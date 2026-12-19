@@ -1,5 +1,3 @@
-'use strict';
-
 class ThirdPartyAttributeExtensionContent {
   constructor(expiryDate, definitions) {
     /** @private */
@@ -24,4 +22,4 @@ class ThirdPartyAttributeExtensionContent {
   }
 }
 
-module.exports = ThirdPartyAttributeExtensionContent;
+export default ThirdPartyAttributeExtensionContent;

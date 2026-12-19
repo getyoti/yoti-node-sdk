@@ -1,9 +1,7 @@
-'use strict';
-
-const ReportResponse = require('./report.response');
-const GeneratedMedia = require('./generated.media');
-const Validation = require('../../../yoti_common/validation');
-const { YotiDate } = require('../../../data_type/date');
+import YotiDate from '../../../data_type/date.js';
+import Validation from '../../../yoti_common/validation.js';
+import GeneratedMedia from './generated.media.js';
+import ReportResponse from './report.response.js';
 
 class CheckResponse {
   constructor(check) {
@@ -31,7 +29,9 @@ class CheckResponse {
     if (check.generated_media) {
       Validation.isArray(check.generated_media, 'generated_media');
       /** @private */
-      this.generatedMedia = check.generated_media.map((media) => new GeneratedMedia(media));
+      this.generatedMedia = check.generated_media.map(
+        (media) => new GeneratedMedia(media),
+      );
     } else {
       /** @private */
       this.generatedMedia = [];
@@ -112,4 +112,4 @@ class CheckResponse {
   }
 }
 
-module.exports = CheckResponse;
+export default CheckResponse;

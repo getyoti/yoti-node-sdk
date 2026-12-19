@@ -1,6 +1,7 @@
-export type YotiAnchor = import("./anchor").YotiAnchor;
+export default Attribute;
+export type YotiAnchor = import("./anchor.js").default;
 /**
- * @typedef {import("./anchor").YotiAnchor} YotiAnchor
+ * @typedef {import("./anchor.js").default} YotiAnchor
  */
 /**
  * A class to represent a Yoti attribute.
@@ -11,7 +12,7 @@ export type YotiAnchor = import("./anchor").YotiAnchor;
  * It may hold one or more anchors, which specify how an attribute has been provided
  * and how it has been verified within the Yoti platform.
  */
-export class Attribute {
+declare class Attribute {
     constructor(attrObj: any);
     /** @private */
     private value;
