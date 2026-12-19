@@ -32,7 +32,7 @@ class OAuthTokenStrategy extends SingleTokenStrategy {
     this.tokenExpiry = null;
     /** @private {Promise<any>|null} */
     this.tokenPromise = null;
-    /** @private {number|null} */
+    /** @private {NodeJS.Timeout|null} */
     this.tokenRenewalTimer = null;
   }
 
@@ -64,16 +64,19 @@ class OAuthTokenStrategy extends SingleTokenStrategy {
         const expiresInMs = tokenResponse.getExpiresIn() * 1000;
         this.tokenExpiry = new Date(Date.now() + expiresInMs);
         this.tokenPromise = null;
-        this.tokenRenewalTimer = setTimeout(
-          () => {
+        const scheduledRenewalInMs = expiresInMs - 5 * ONE_MINUTE;
+        // New token are expected to expire after 45min, so it should always be 40min... yet, adding guard in case of
+        if (scheduledRenewalInMs > ONE_MINUTE / 3) {
+          this.tokenRenewalTimer = setTimeout(() => {
             this.getToken();
-          },
-          expiresInMs - 5 * ONE_MINUTE,
-        );
+          }, scheduledRenewalInMs);
+          this.tokenRenewalTimer.unref();
+        }
         return this.token;
       })
       .catch((err) => {
         console.error(err);
+        this.tokenPromise = null;
         return null;
       });
 

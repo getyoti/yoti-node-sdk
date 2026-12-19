@@ -17,7 +17,7 @@ declare class OAuthTokenStrategy extends SingleTokenStrategy {
     private tokenExpiry;
     /** @private {Promise<any>|null} */
     private tokenPromise;
-    /** @private {number|null} */
+    /** @private {NodeJS.Timeout|null} */
     private tokenRenewalTimer;
     /**
      * @private

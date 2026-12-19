@@ -56,10 +56,9 @@ class AuthTokenGenerator {
 
       return new CreateAuthenticationTokenResponse(response.body);
     } catch (e) {
-      console.log(`>>>>`, e, `<<<< e`);
       const { status, message, response } = e;
       throw new Error(
-        JSON.stringify({ status, message, error: response.error }),
+        JSON.stringify({ status, message, error: response?.error }),
       );
     }
   }

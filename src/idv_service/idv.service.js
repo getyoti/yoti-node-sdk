@@ -55,6 +55,7 @@ class IDVService {
     this.sdkId = sdkId;
 
     if (auth instanceof Buffer || typeof auth === 'string') {
+      /** @private {AuthStrategy} */
       this.authStrategy = new SignedRequestStrategy(auth);
     } else if (auth) {
       Validation.instanceOf(auth, AuthStrategy, 'auth');
@@ -442,7 +443,6 @@ class IDVService {
 
     const request = (await this.getRequestBuilder())
       .withEndpoint(`sessions/${sessionId}/pdf`)
-      .withQueryParam('sdkId', this.sdkId)
       .withPost()
       .withPayload(new Payload(createSessionOverviewPdfPayload))
       .build();

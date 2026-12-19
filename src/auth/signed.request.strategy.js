@@ -18,7 +18,6 @@ class SignedRequestStrategy extends AuthStrategy {
     Validation.notNullOrEmpty(pem, 'pem');
     /** @private {string} */
     this.pem = pem.toString();
-    Validation.notNullOrEmpty(pem, 'pem');
   }
 
   /**

@@ -16,7 +16,8 @@ declare class IDVService {
     });
     /** @private */
     private sdkId;
-    authStrategy: Buffer<ArrayBufferLike> | AuthStrategy;
+    /** @private {AuthStrategy} */
+    private authStrategy;
     /** @private */
     private apiUrl;
     /**
@@ -119,7 +120,6 @@ declare class IDVService {
      */
     createSessionOverviewPdf(sessionId: string, createSessionOverviewPdfPayload: CreateSessionOverviewPdfPayload): Promise<Media>;
 }
-import AuthStrategy from '../auth/auth.strategy.js';
 import SessionSpecification from './session/create/session.specification.js';
 import CreateSessionResult from './session/create/create.session.result.js';
 import GetSessionResult from './session/retrieve/get.session.result.js';
@@ -131,3 +131,4 @@ import UploadFaceCaptureImagePayload from './session/create/face_capture/upload.
 import SessionConfigurationResponse from './session/retrieve/configuration/session.configuration.response.js';
 import SessionTrackedDevicesResponse from './session/retrieve/devices/session.tracked.devices.response.js';
 import CreateSessionOverviewPdfPayload from './session/create/pdf/create.session.overview.pdf.payload.js';
+import AuthStrategy from '../auth/auth.strategy.js';
