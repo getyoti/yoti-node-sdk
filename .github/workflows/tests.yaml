@@ -17,7 +17,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
 
       - run: npm update
 
@@ -47,7 +47,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
 
       - run: npm install --ignore-scripts
 
@@ -63,6 +63,8 @@ jobs:
       - run: npm install --ignore-scripts -p ./examples/profile-identity-checks
 
       - run: npm run lint
+
+      - run: npm run lint:examples
 
   node-compatibility:
     name: Node ${{ matrix.node-version }}
@@ -108,7 +110,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
 
       - run: npm install --ignore-scripts
 
