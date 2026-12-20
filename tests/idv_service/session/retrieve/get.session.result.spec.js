@@ -6,6 +6,7 @@ import CompanyProfileResponse from '../../../../src/idv_service/session/retrieve
 import DigitalIdShareResponse from '../../../../src/idv_service/session/retrieve/digital.id.share.response.js';
 import FaceComparisonCheckResponse from '../../../../src/idv_service/session/retrieve/face.comparison.check.response.js';
 import FaceMatchCheckResponse from '../../../../src/idv_service/session/retrieve/face.match.check.response.js';
+import FamiliarFaceSearchCheckResponse from '../../../../src/idv_service/session/retrieve/familiar.face.search.check.response.js';
 import GetSessionResult from '../../../../src/idv_service/session/retrieve/get.session.result.js';
 import IdDocumentComparisonCheckResponse from '../../../../src/idv_service/session/retrieve/id.document.comparison.check.response.js';
 import AdvancedIdentityProfileResponse from '../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.response.js';
@@ -32,6 +33,7 @@ const WATCHLIST_ADVANCED_CA = 'WATCHLIST_ADVANCED_CA';
 const SOME_UNKNOWN_CHECK = 'SOME_UNKNOWN_CHECK';
 const THIRD_PARTY_IDENTITY_FRAUD_1 = 'THIRD_PARTY_IDENTITY_FRAUD_1';
 const FACE_COMPARISON = 'FACE_COMPARISON';
+const FAMILIAR_FACE_SEARCH = 'FAMILIAR_FACE_SEARCH';
 const SOME_DATE_STRING = '2019-12-02T12:00:00.123Z';
 
 describe('GetSessionResult', () => {
@@ -82,6 +84,9 @@ describe('GetSessionResult', () => {
         },
         {
           type: FACE_COMPARISON,
+        },
+        {
+          type: FAMILIAR_FACE_SEARCH,
         },
       ],
       biometric_consent: SOME_DATE_STRING,
@@ -234,7 +239,7 @@ describe('GetSessionResult', () => {
     describe('when checks are available', () => {
       it('should return array of checks', () => {
         const checks = session.getChecks();
-        expect(checks).toHaveLength(11);
+        expect(checks).toHaveLength(12);
         expect(checks[0]).toBeInstanceOf(AuthenticityCheckResponse);
         expect(checks[1]).toBeInstanceOf(LivenessCheckResponse);
         expect(checks[2]).toBeInstanceOf(FaceMatchCheckResponse);
@@ -248,6 +253,7 @@ describe('GetSessionResult', () => {
         expect(checks[8]).toBeInstanceOf(WatchlistAdvancedCaCheckResponse);
         expect(checks[9]).toBeInstanceOf(ThirdPartyIdentityFraud1CheckResponse);
         expect(checks[10]).toBeInstanceOf(FaceComparisonCheckResponse);
+        expect(checks[11]).toBeInstanceOf(FamiliarFaceSearchCheckResponse);
         checks.forEach((check) => {
           expect(check).toBeInstanceOf(CheckResponse);
         });

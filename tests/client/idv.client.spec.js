@@ -11,7 +11,17 @@ import {
   UploadFaceCaptureImagePayloadBuilder,
 } from '../../index.js';
 import Media from '../../src/data_type/media.js';
-import { IDVService } from '../../src/idv_service/index.js';
+import AddApplicantFaceResult from '../../src/idv_service/applicant/create/add.applicant.face.result.js';
+import CreateApplicantResult from '../../src/idv_service/applicant/create/create.applicant.result.js';
+import CreatePoolResult from '../../src/idv_service/applicant/create/create.pool.result.js';
+import GetApplicantResult from '../../src/idv_service/applicant/retrieve/get.applicant.result.js';
+import GetPoolResult from '../../src/idv_service/applicant/retrieve/get.pool.result.js';
+import {
+  ApplicantDescriptionBuilder,
+  ApplicantFaceBuilder,
+  IDVService,
+  PoolDescriptionBuilder,
+} from '../../src/idv_service/index.js';
 import CreateSessionResult from '../../src/idv_service/session/create/create.session.result.js';
 import CaptureResponse from '../../src/idv_service/session/retrieve/configuration/capture/capture.response.js';
 import SessionConfigurationResponse from '../../src/idv_service/session/retrieve/configuration/session.configuration.response.js';
@@ -30,6 +40,9 @@ const APP_ID = randomUUID();
 const SESSION_ID = 'some-session-id';
 const RESOURCE_ID = 'some-resource-id';
 const MEDIA_ID = 'some-media-id';
+const APPLICANT_ID = 'some-applicant-id';
+const FACE_ID = 'some-face-id';
+const POOL_ID = 'some-pool-id';
 
 describe.each([
   [
@@ -77,6 +90,24 @@ describe.each([
     );
     const uploadFaceCaptureImageUri = new RegExp(
       `^/idverify/v1/sessions/${SESSION_ID}/resources/face-capture/${RESOURCE_ID}/image`,
+    );
+    const applicantsUriRegExp = new RegExp(`${apiUrlPath}/applicants\\?`);
+    const applicantUriRegExp = new RegExp(
+      `${apiUrlPath}/applicants/${APPLICANT_ID}\\?`,
+    );
+    const applicantFacesUriRegExp = new RegExp(
+      `${apiUrlPath}/applicants/${APPLICANT_ID}/faces\\?`,
+    );
+    const applicantFaceUriRegExp = new RegExp(
+      `${apiUrlPath}/applicants/${APPLICANT_ID}/faces/${FACE_ID}\\?`,
+    );
+    const poolsUriRegExp = new RegExp(`${apiUrlPath}/pools\\?`);
+    const poolUriRegExp = new RegExp(`${apiUrlPath}/pools/${POOL_ID}\\?`);
+    const poolApplicantsUriRegExp = new RegExp(
+      `${apiUrlPath}/pools/${POOL_ID}/applicants\\?`,
+    );
+    const poolApplicantUriRegExp = new RegExp(
+      `${apiUrlPath}/pools/${POOL_ID}/applicants/${APPLICANT_ID}\\?`,
     );
 
     let idvClient;
@@ -401,6 +432,198 @@ describe.each([
           createSessionOverviewPdfPayload,
         );
         expect(result).toBeInstanceOf(Media);
+      });
+    });
+
+    describe('#createApplicant', () => {
+      const applicantFace = new ApplicantFaceBuilder()
+        .withData('some-data')
+        .build();
+      const applicantDescription = new ApplicantDescriptionBuilder()
+        .withApplicantFace(applicantFace)
+        .build();
+
+      const setupResponse = (responseBody, responseStatusCode = 200) => {
+        nock(apiUrlDomain)
+          .post(applicantsUriRegExp, JSON.stringify(applicantDescription))
+          .reply(responseStatusCode, responseBody);
+      };
+
+      beforeEach(() => {
+        setupResponse(
+          JSON.stringify({
+            id: APPLICANT_ID,
+            created_at: '2026-10-16T12:00:00.000Z',
+            last_updated: '2026-11-18T20:00:00.000Z',
+          }),
+        );
+      });
+
+      it('should return a create applicant result', async () => {
+        const result = await idvClient.createApplicant(applicantDescription);
+        expect(result).toBeInstanceOf(CreateApplicantResult);
+      });
+    });
+
+    describe('#getApplicant', () => {
+      const setupResponse = (responseBody, responseStatusCode = 200) => {
+        nock(apiUrlDomain)
+          .get(applicantUriRegExp)
+          .reply(responseStatusCode, responseBody);
+      };
+
+      beforeEach(() => {
+        setupResponse(JSON.stringify({ id: APPLICANT_ID, pools: [] }));
+      });
+
+      it('should return an applicant', async () => {
+        const result = await idvClient.getApplicant(APPLICANT_ID);
+        expect(result).toBeInstanceOf(GetApplicantResult);
+        expect(result.getId()).toBe(APPLICANT_ID);
+      });
+    });
+
+    describe('#addApplicantFace', () => {
+      const applicantFace = new ApplicantFaceBuilder()
+        .withData('some-data')
+        .build();
+
+      const setupResponse = (responseBody, responseStatusCode = 200) => {
+        nock(apiUrlDomain)
+          .post(
+            applicantFacesUriRegExp,
+            JSON.stringify({ face: applicantFace }),
+          )
+          .reply(responseStatusCode, responseBody);
+      };
+
+      beforeEach(() => {
+        setupResponse(JSON.stringify({ id: FACE_ID }));
+      });
+
+      it('should return an add applicant face result', async () => {
+        const result = await idvClient.addApplicantFace(
+          APPLICANT_ID,
+          applicantFace,
+        );
+        expect(result).toBeInstanceOf(AddApplicantFaceResult);
+      });
+    });
+
+    describe('#createPool', () => {
+      const poolDescription = new PoolDescriptionBuilder()
+        .withLabel('some-label')
+        .build();
+
+      const setupResponse = (responseBody, responseStatusCode = 200) => {
+        nock(apiUrlDomain)
+          .post(poolsUriRegExp, JSON.stringify(poolDescription))
+          .reply(responseStatusCode, responseBody);
+      };
+
+      beforeEach(() => {
+        setupResponse(JSON.stringify({ id: POOL_ID, label: 'some-label' }));
+      });
+
+      it('should return a create pool result', async () => {
+        const result = await idvClient.createPool(poolDescription);
+        expect(result).toBeInstanceOf(CreatePoolResult);
+      });
+    });
+
+    describe('#getPool', () => {
+      const setupResponse = (responseBody, responseStatusCode = 200) => {
+        nock(apiUrlDomain)
+          .get(poolUriRegExp)
+          .reply(responseStatusCode, responseBody);
+      };
+
+      beforeEach(() => {
+        setupResponse(JSON.stringify({ label: 'some-label', applicants: [] }));
+      });
+
+      it('should return a pool', async () => {
+        const result = await idvClient.getPool(POOL_ID);
+        expect(result).toBeInstanceOf(GetPoolResult);
+        expect(result.getLabel()).toBe('some-label');
+      });
+    });
+
+    describe('#deletePool', () => {
+      const setupResponse = (responseStatusCode = 204) => {
+        nock(apiUrlDomain).delete(poolUriRegExp).reply(responseStatusCode);
+      };
+
+      beforeEach(() => {
+        setupResponse();
+      });
+
+      it('should have no response', async () => {
+        const result = await idvClient.deletePool(POOL_ID);
+        expect(result).toBeUndefined();
+      });
+    });
+
+    describe('#addApplicantToPool', () => {
+      const setupResponse = (responseStatusCode = 200) => {
+        nock(apiUrlDomain)
+          .post(
+            poolApplicantsUriRegExp,
+            JSON.stringify({ applicant_id: APPLICANT_ID }),
+          )
+          .reply(responseStatusCode);
+      };
+
+      beforeEach(() => {
+        setupResponse();
+      });
+
+      it('should have no response', async () => {
+        const result = await idvClient.addApplicantToPool(
+          POOL_ID,
+          APPLICANT_ID,
+        );
+        expect(result).toBeUndefined();
+      });
+    });
+
+    describe('#removeApplicantFace', () => {
+      const setupResponse = (responseStatusCode = 204) => {
+        nock(apiUrlDomain)
+          .delete(applicantFaceUriRegExp)
+          .reply(responseStatusCode);
+      };
+
+      beforeEach(() => {
+        setupResponse();
+      });
+
+      it('should have no response', async () => {
+        const result = await idvClient.removeApplicantFace(
+          APPLICANT_ID,
+          FACE_ID,
+        );
+        expect(result).toBeUndefined();
+      });
+    });
+
+    describe('#removeApplicantFromPool', () => {
+      const setupResponse = (responseStatusCode = 204) => {
+        nock(apiUrlDomain)
+          .delete(poolApplicantUriRegExp)
+          .reply(responseStatusCode);
+      };
+
+      beforeEach(() => {
+        setupResponse();
+      });
+
+      it('should have no response', async () => {
+        const result = await idvClient.removeApplicantFromPool(
+          POOL_ID,
+          APPLICANT_ID,
+        );
+        expect(result).toBeUndefined();
       });
     });
   },
