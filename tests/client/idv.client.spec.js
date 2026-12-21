@@ -50,7 +50,7 @@ describe.each([
   ],
 ])(
   'IDVClient (%s)',
-  (description, { apiUrlDomain, apiUrlPath, useDefaultApiUrl }) => {
+  (_description, { apiUrlDomain, apiUrlPath, useDefaultApiUrl }) => {
     const createSessionUriRegExp = new RegExp(
       `${apiUrlPath}/sessions\\?sdkId=${APP_ID}`,
     );
@@ -207,7 +207,7 @@ describe.each([
       });
 
       describe('when a valid response is returned', () => {
-        it('should return SupportedDocumentResponse', async (done) => {
+        it('should return SupportedDocumentResponse', async () => {
           const result = await idvClient.getSupportedDocuments();
           expect(result).toBeInstanceOf(SupportedDocumentResponse);
           expect(spyOnIDVServiceRelatedMethod).toHaveBeenCalledTimes(1);
@@ -216,7 +216,7 @@ describe.each([
       });
 
       describe('when includeNonLatin is passed', () => {
-        it('should return SupportedDocumentResponse', async (done) => {
+        it('should return SupportedDocumentResponse', async () => {
           const result = await idvClient.getSupportedDocuments(true);
           expect(result).toBeInstanceOf(SupportedDocumentResponse);
           expect(spyOnIDVServiceRelatedMethod).toHaveBeenCalledTimes(1);
@@ -245,7 +245,7 @@ describe.each([
         );
       });
 
-      it('should return an IDV session configuration', async (done) => {
+      it('should return an IDV session configuration', async () => {
         const result = await idvClient.getSessionConfiguration(SESSION_ID);
         expect(result).toBeInstanceOf(SessionConfigurationResponse);
         expect(result.getSessionId()).toBe(SESSION_ID);
@@ -291,7 +291,7 @@ describe.each([
         );
       });
 
-      it('should return an IDV session tracked devices', async (done) => {
+      it('should return an IDV session tracked devices', async () => {
         const result = await idvClient.getSessionTrackedDevices(SESSION_ID);
         expect(result).toBeInstanceOf(SessionTrackedDevicesResponse);
         expect(result.getDeviceEvents()).toHaveLength(3);
@@ -309,7 +309,7 @@ describe.each([
         setupResponse();
       });
 
-      it('should have no response', async (done) => {
+      it('should have no response', async () => {
         const result = await idvClient.deleteSessionTrackedDevices(
           SESSION_ID,
           MEDIA_ID,
@@ -337,7 +337,7 @@ describe.each([
         setupResponse(JSON.stringify({ id: 'abc', frames: 5 }));
       });
 
-      it('should return a create face capture resource response', async (done) => {
+      it('should return a create face capture resource response', async () => {
         const result = await idvClient.createFaceCaptureResource(
           SESSION_ID,
           createFaceCaptureResourcePayload,
@@ -363,7 +363,7 @@ describe.each([
         setupResponse();
       });
 
-      it('should succeed uploading the image', async (done) => {
+      it('should succeed uploading the image', async () => {
         const result = await idvClient.uploadFaceCaptureImage(
           SESSION_ID,
           RESOURCE_ID,
@@ -395,7 +395,7 @@ describe.each([
         setupResponse();
       });
 
-      it('should return media', async (done) => {
+      it('should return media', async () => {
         const result = await idvClient.createSessionOverviewPdf(
           SESSION_ID,
           createSessionOverviewPdfPayload,
