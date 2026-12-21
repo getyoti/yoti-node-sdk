@@ -199,11 +199,13 @@ class RequestBuilder {
       payloadBase64 = `&${this.payload.getBase64Payload()}`;
     }
 
+    const message = `${this.method}&${endpointPath}${payloadBase64}`;
+    // This env variable is not documented on purpose as no customers are expected to use it
+    const skipSignature = process.env._YOTI_EXTERNAL_REQUEST_SIGNING === 'true';
     // Get message signature.
-    const messageSignature = getRSASignatureForMessage(
-      `${this.method}&${endpointPath}${payloadBase64}`,
-      this.pem,
-    );
+    const messageSignature = skipSignature
+      ? message
+      : getRSASignatureForMessage(message, this.pem);
 
     // Merge custom headers with default headers.
     const headers = Object.assign(
