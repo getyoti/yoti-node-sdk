@@ -1,5 +1,9 @@
-export = WantedAnchorBuilder;
-declare class WantedAnchorBuilder {
+/**
+ * Builder for WantedAnchor.
+ *
+ * @class WantedAnchorBuilder
+ */
+export default class WantedAnchorBuilder {
     /**
      * @param {string} value
      */
@@ -15,4 +19,4 @@ declare class WantedAnchorBuilder {
      */
     build(): WantedAnchor;
 }
-import WantedAnchor = require("./wanted.anchor");
+import WantedAnchor from './wanted.anchor.js';

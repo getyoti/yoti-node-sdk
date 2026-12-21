@@ -1,3 +1,4 @@
+export default AnchorProcessor;
 /**
  * - defined in forge, see X.509v3 RSA certificate (mocked here)
  */
@@ -16,7 +17,7 @@ export type AnchorsGroup = {
  *
  * @class AnchorProcessor
  */
-export class AnchorProcessor {
+declare class AnchorProcessor {
     /**
      * Extract matching Attribute Anchors from list.
      *
@@ -173,5 +174,5 @@ export class AnchorProcessor {
      */
     static getAnchorTypes(): string[];
 }
-import { YotiAnchor } from "../data_type/anchor";
-import { YotiSignedTimeStamp } from "../data_type/signed.timestamp";
+import YotiAnchor from '../data_type/anchor.js';
+import YotiSignedTimeStamp from '../data_type/signed.timestamp.js';

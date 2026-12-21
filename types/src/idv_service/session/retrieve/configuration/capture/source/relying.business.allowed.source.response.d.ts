@@ -1,5 +1,5 @@
-export = RelyingBusinessAllowedSourceResponse;
+export default RelyingBusinessAllowedSourceResponse;
 declare class RelyingBusinessAllowedSourceResponse extends AllowedSourceResponse {
     constructor();
 }
-import AllowedSourceResponse = require("./allowed.source.response");
+import AllowedSourceResponse from './allowed.source.response.js';

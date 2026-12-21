@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const AllowedProvider = require('./allowed.provider');
+import Validation from '../../../../yoti_common/validation.js';
+import AllowedProvider from './allowed.provider.js';
 
 class DocumentFilter {
   /**
@@ -11,9 +9,15 @@ class DocumentFilter {
    * @param {boolean} allowDigitalIds
    * @param {AllowedProvider[]} allowedProviders
    */
-  constructor(type, allowExpiredDocuments, allowNonLatinDocuments, allowDigitalIds, allowedProviders) {
+  constructor(
+    type,
+    allowExpiredDocuments,
+    allowNonLatinDocuments,
+    allowDigitalIds,
+    allowedProviders,
+  ) {
     if (new.target === DocumentFilter) {
-      throw TypeError('DocumentFilter cannot be instantiated');
+      throw new TypeError('DocumentFilter cannot be instantiated');
     }
 
     Validation.isString(type, 'type');
@@ -24,7 +28,11 @@ class DocumentFilter {
     /** @private */
     this.allowExpiredDocuments = allowExpiredDocuments;
 
-    Validation.isBoolean(allowNonLatinDocuments, 'allowNonLatinDocuments', true);
+    Validation.isBoolean(
+      allowNonLatinDocuments,
+      'allowNonLatinDocuments',
+      true,
+    );
     /** @private */
     this.allowNonLatinDocuments = allowNonLatinDocuments;
 
@@ -33,7 +41,11 @@ class DocumentFilter {
     this.allowDigitalIds = allowDigitalIds;
 
     if (allowedProviders) {
-      Validation.isArrayOfType(allowedProviders, AllowedProvider, 'allowedProviders');
+      Validation.isArrayOfType(
+        allowedProviders,
+        AllowedProvider,
+        'allowedProviders',
+      );
       /** @private */
       this.allowedProviders = allowedProviders;
     }
@@ -82,4 +94,4 @@ class DocumentFilter {
   }
 }
 
-module.exports = DocumentFilter;
+export default DocumentFilter;

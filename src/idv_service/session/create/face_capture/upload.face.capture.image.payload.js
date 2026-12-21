@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
 
 /**
  *
@@ -56,4 +54,4 @@ class UploadFaceCaptureImagePayload {
   }
 }
 
-module.exports = UploadFaceCaptureImagePayload;
+export default UploadFaceCaptureImagePayload;

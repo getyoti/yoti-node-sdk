@@ -1,4 +1,4 @@
-export = LivenessResourceResponse;
+export default LivenessResourceResponse;
 declare class LivenessResourceResponse extends ResourceResponse {
     /** @private */
     private livenessType;
@@ -7,4 +7,4 @@ declare class LivenessResourceResponse extends ResourceResponse {
      */
     getLivenessType(): string;
 }
-import ResourceResponse = require("./resource.response");
+import ResourceResponse from './resource.response.js';

@@ -1,5 +1,9 @@
-export = Constraints;
-declare class Constraints {
+/**
+ * List of constraints to apply to a wanted attribute.
+ *
+ * @class Constraints
+ */
+export default class Constraints {
     /**
      * Set default properties.
      */

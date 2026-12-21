@@ -1,4 +1,4 @@
-export = CreateFaceCaptureResourceResponse;
+export default CreateFaceCaptureResourceResponse;
 declare class CreateFaceCaptureResourceResponse {
     /**
      * @param {{id: string, frames: number}} resourceData

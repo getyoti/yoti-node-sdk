@@ -1,14 +1,9 @@
-const {
-  DigitalIdentityBuilders: {
-    PolicyBuilder,
-    WantedAttributeBuilder,
-    SourceConstraintBuilder,
-    ConstraintsBuilder,
-  },
-} = require('../../..');
-
-const Policy = require('../../../src/digital_identity_service/policy/policy');
-const WantedAttribute = require('../../../src/digital_identity_service/policy/wanted.attribute');
+import ConstraintsBuilder from '../../../src/digital_identity_service/policy/constraints.builder.js';
+import PolicyBuilder from '../../../src/digital_identity_service/policy/policy.builder.js';
+import Policy from '../../../src/digital_identity_service/policy/policy.js';
+import SourceConstraintBuilder from '../../../src/digital_identity_service/policy/source.constraint.builder.js';
+import WantedAttributeBuilder from '../../../src/digital_identity_service/policy/wanted.attribute.builder.js';
+import WantedAttribute from '../../../src/digital_identity_service/policy/wanted.attribute.js';
 
 const CONSTRAINT_TYPE_SOURCE = 'SOURCE';
 
@@ -38,10 +33,9 @@ const expectPolicyAttributes = (policy, expectedWantedAttributeData) => {
   // Build an array of WantedAttribute to check.
   const expectedWantedAttributes = [];
   expectedWantedAttributeData.forEach((args) => {
-    expectedWantedAttributes.push(new WantedAttribute(
-      args.name,
-      args.derivation
-    ));
+    expectedWantedAttributes.push(
+      new WantedAttribute(args.name, args.derivation),
+    );
   });
 
   // Assert that expected wanted attributes match  policy wanted attributes.
@@ -147,8 +141,9 @@ describe('PolicyBuilder', () => {
 
   it('should fail when invalid attribute objects are used', () => {
     const builder = new PolicyBuilder();
-    expect(() => builder.withWantedAttribute('invalid attribute'))
-      .toThrow(new TypeError('wantedAttribute must be instance of WantedAttribute'));
+    expect(() => builder.withWantedAttribute('invalid attribute')).toThrow(
+      new TypeError('wantedAttribute must be instance of WantedAttribute'),
+    );
   });
 
   it('should build with age derived attributes', () => {
@@ -178,17 +173,13 @@ describe('PolicyBuilder', () => {
 
   it('should only allow integers for age over', () => {
     expect(() => {
-      new PolicyBuilder()
-        .withDateOfBirth()
-        .withAgeOver('18');
+      new PolicyBuilder().withDateOfBirth().withAgeOver('18');
     }).toThrow(new TypeError('age must be an integer'));
   });
 
   it('should only allow integers for age under', () => {
     expect(() => {
-      new PolicyBuilder()
-        .withDateOfBirth()
-        .withAgeOver('30');
+      new PolicyBuilder().withDateOfBirth().withAgeOver('30');
     }).toThrow(new TypeError('age must be an integer'));
   });
 
@@ -219,7 +210,11 @@ describe('PolicyBuilder', () => {
       .withWantedAuthType(99)
       .build();
 
-    const expectedAuthTypes = [EXPECTED_SELFIE_AUTH_TYPE, EXPECTED_PIN_AUTH_TYPE, 99];
+    const expectedAuthTypes = [
+      EXPECTED_SELFIE_AUTH_TYPE,
+      EXPECTED_PIN_AUTH_TYPE,
+      99,
+    ];
 
     expect(policy.getWantedAuthTypes()).toEqual(expectedAuthTypes);
 
@@ -238,7 +233,11 @@ describe('PolicyBuilder', () => {
       .withWantedAuthType(99)
       .build();
 
-    const expectedAuthTypes = [EXPECTED_SELFIE_AUTH_TYPE, EXPECTED_PIN_AUTH_TYPE, 99];
+    const expectedAuthTypes = [
+      EXPECTED_SELFIE_AUTH_TYPE,
+      EXPECTED_PIN_AUTH_TYPE,
+      99,
+    ];
 
     expect(policy.getWantedAuthTypes()).toEqual(expectedAuthTypes);
 
@@ -269,9 +268,7 @@ describe('PolicyBuilder', () => {
   });
 
   it('should build with remember me flags', () => {
-    const policy = new PolicyBuilder()
-      .withWantedRememberMe(true)
-      .build();
+    const policy = new PolicyBuilder().withWantedRememberMe(true).build();
 
     expect(policy.getWantedRememberMe()).toBe(true);
 
@@ -337,15 +334,15 @@ describe('PolicyBuilder', () => {
 
   it('should build with the same attribute with different constraints', () => {
     const passportConstraint = new ConstraintsBuilder()
-      .withSourceConstraint(new SourceConstraintBuilder()
-        .withPassport()
-        .build())
+      .withSourceConstraint(
+        new SourceConstraintBuilder().withPassport().build(),
+      )
       .build();
 
     const drivingLicenseConstraint = new ConstraintsBuilder()
-      .withSourceConstraint(new SourceConstraintBuilder()
-        .withDrivingLicence()
-        .build())
+      .withSourceConstraint(
+        new SourceConstraintBuilder().withDrivingLicence().build(),
+      )
       .build();
 
     const policy = new PolicyBuilder()
@@ -415,8 +412,9 @@ describe('PolicyBuilder', () => {
         .withIdentityProfileRequirements(identityProfileRequirementsDescriptor)
         .build();
 
-      expect(policy.getIdentityProfileRequirements())
-        .toEqual(identityProfileRequirementsDescriptor);
+      expect(policy.getIdentityProfileRequirements()).toEqual(
+        identityProfileRequirementsDescriptor,
+      );
 
       expectPolicyJson(policy, {
         wanted: [],
@@ -441,8 +439,9 @@ describe('PolicyBuilder', () => {
 
       expectPolicyAttributes(policy, expectedWantedAttributeData);
 
-      expect(policy.getIdentityProfileRequirements())
-        .toEqual(identityProfileRequirementsDescriptor);
+      expect(policy.getIdentityProfileRequirements()).toEqual(
+        identityProfileRequirementsDescriptor,
+      );
 
       expectPolicyJson(policy, {
         wanted: expectedWantedAttributeData,
@@ -486,18 +485,22 @@ describe('PolicyBuilder', () => {
 
     it('should build with identity profile requirements only', () => {
       const policy = new PolicyBuilder()
-        .withAdvancedIdentityProfileRequirements(advancedIdentityProfileRequirementsDescriptor)
+        .withAdvancedIdentityProfileRequirements(
+          advancedIdentityProfileRequirementsDescriptor,
+        )
         .build();
 
-      expect(policy.getAdvancedIdentityProfileRequirements())
-        .toEqual(advancedIdentityProfileRequirementsDescriptor);
+      expect(policy.getAdvancedIdentityProfileRequirements()).toEqual(
+        advancedIdentityProfileRequirementsDescriptor,
+      );
 
       expectPolicyJson(policy, {
         wanted: [],
         wanted_auth_types: [],
         wanted_remember_me: false,
         wanted_remember_me_optional: false,
-        advanced_identity_profile_requirements: advancedIdentityProfileRequirementsDescriptor,
+        advanced_identity_profile_requirements:
+          advancedIdentityProfileRequirementsDescriptor,
       });
     });
 
@@ -505,7 +508,9 @@ describe('PolicyBuilder', () => {
       const policy = new PolicyBuilder()
         .withGender()
         .withNationality()
-        .withAdvancedIdentityProfileRequirements(advancedIdentityProfileRequirementsDescriptor)
+        .withAdvancedIdentityProfileRequirements(
+          advancedIdentityProfileRequirementsDescriptor,
+        )
         .build();
 
       const expectedWantedAttributeData = [
@@ -515,15 +520,17 @@ describe('PolicyBuilder', () => {
 
       expectPolicyAttributes(policy, expectedWantedAttributeData);
 
-      expect(policy.getAdvancedIdentityProfileRequirements())
-        .toEqual(advancedIdentityProfileRequirementsDescriptor);
+      expect(policy.getAdvancedIdentityProfileRequirements()).toEqual(
+        advancedIdentityProfileRequirementsDescriptor,
+      );
 
       expectPolicyJson(policy, {
         wanted: expectedWantedAttributeData,
         wanted_auth_types: [],
         wanted_remember_me: false,
         wanted_remember_me_optional: false,
-        advanced_identity_profile_requirements: advancedIdentityProfileRequirementsDescriptor,
+        advanced_identity_profile_requirements:
+          advancedIdentityProfileRequirementsDescriptor,
       });
     });
   });

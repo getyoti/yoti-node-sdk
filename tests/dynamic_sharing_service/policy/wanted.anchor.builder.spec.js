@@ -1,5 +1,6 @@
-const { WantedAnchorBuilder } = require('../../..');
-const WantedAnchor = require('../../../src/dynamic_sharing_service/policy/wanted.anchor');
+import { describe, expect, it } from 'vitest';
+import { WantedAnchorBuilder } from '../../../index.js';
+import WantedAnchor from '../../../src/dynamic_sharing_service/policy/wanted.anchor.js';
 
 const TEST_VALUE = 'TEST_VALUE';
 const TEST_SUB_TYPE = 'TEST_SUB_TYPE';

@@ -1,4 +1,4 @@
-export = RequestedFaceMatchConfig;
+export default RequestedFaceMatchConfig;
 /**
  * The configuration applied when creating a FaceMatchCheck
  *

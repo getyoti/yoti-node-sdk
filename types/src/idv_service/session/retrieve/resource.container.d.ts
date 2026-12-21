@@ -1,4 +1,5 @@
-export = ResourceContainer;
+export default ResourceContainer;
+export type CheckResponse = import("./check.response.js").default;
 declare class ResourceContainer {
     constructor(resources: any);
     /** @private */
@@ -63,14 +64,10 @@ declare class ResourceContainer {
      */
     filterForCheck(checkResponse: CheckResponse): ResourceContainer;
 }
-declare namespace ResourceContainer {
-    export { CheckResponse };
-}
-import IdDocumentResourceResponse = require("./id.document.resource.response");
-import SupplementaryDocumentResourceResponse = require("./supplementary.document.resource.response");
-import LivenessResourceResponse = require("./liveness.resource.response");
-import ZoomLivenessResourceResponse = require("./zoom.liveness.resource.response");
-import StaticLivenessResourceResponse = require("./static.liveness.resource.response");
-import FaceCaptureResourceResponse = require("./face.capture.resource.response");
-import ShareCodeResourceResponse = require("./share.code.resource.response");
-type CheckResponse = import('./check.response');
+import IdDocumentResourceResponse from './id.document.resource.response.js';
+import SupplementaryDocumentResourceResponse from './supplementary.document.resource.response.js';
+import LivenessResourceResponse from './liveness.resource.response.js';
+import ZoomLivenessResourceResponse from './zoom.liveness.resource.response.js';
+import StaticLivenessResourceResponse from './static.liveness.resource.response.js';
+import FaceCaptureResourceResponse from './face.capture.resource.response.js';
+import ShareCodeResourceResponse from './share.code.resource.response.js';

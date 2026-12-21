@@ -1,4 +1,4 @@
-export = CompanyProfileBuilder;
+export default CompanyProfileBuilder;
 /**
  * Builder to assist in the creation of {@link CompanyProfile}.
  *
@@ -21,4 +21,4 @@ declare class CompanyProfileBuilder {
      */
     build(): CompanyProfile;
 }
-import CompanyProfile = require("./company.profile");
+import CompanyProfile from './company.profile.js';

@@ -1,14 +1,16 @@
-const AdvancedIdentityProfileSchemeResponse = require('../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.scheme.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import AdvancedIdentityProfileSchemeResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.scheme.response.js';
 
 describe('AdvancedIdentityProfileSchemeResponse', () => {
   let advancedIdentityProfileSchemeResponse;
 
   beforeEach(() => {
-    advancedIdentityProfileSchemeResponse = new AdvancedIdentityProfileSchemeResponse({
-      type: 'DBS',
-      objective: 'STANDARD',
-      label: 'dbs-standard',
-    });
+    advancedIdentityProfileSchemeResponse =
+      new AdvancedIdentityProfileSchemeResponse({
+        type: 'DBS',
+        objective: 'STANDARD',
+        label: 'dbs-standard',
+      });
   });
 
   describe('#getType', () => {
@@ -19,13 +21,17 @@ describe('AdvancedIdentityProfileSchemeResponse', () => {
 
   describe('#getObjective', () => {
     it('should return objective', () => {
-      expect(advancedIdentityProfileSchemeResponse.getObjective()).toBe('STANDARD');
+      expect(advancedIdentityProfileSchemeResponse.getObjective()).toBe(
+        'STANDARD',
+      );
     });
   });
 
   describe('#getLabel', () => {
     it('should return label', () => {
-      expect(advancedIdentityProfileSchemeResponse.getLabel()).toBe('dbs-standard');
+      expect(advancedIdentityProfileSchemeResponse.getLabel()).toBe(
+        'dbs-standard',
+      );
     });
   });
 });

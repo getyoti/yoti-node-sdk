@@ -1,9 +1,6 @@
-'use strict';
+import { ThirdPartyAttribute } from '../types.js';
 
-const { ThirdPartyAttribute } = require('../types');
-
-module.exports = {
-
+export default {
   /**
    * @typedef {Object} Definition
    * @property {string} name
@@ -15,9 +12,12 @@ module.exports = {
    * @returns {{issuanceToken: Buffer, issuingAttributes:IssuingAttributes }}
    */
   decodeThirdPartyAttribute(binaryData) {
-    // eslint-disable-next-line max-len
-    const { issuanceToken, issuingAttributes } = /** @type {{issuanceToken: Buffer, issuingAttributes:IssuingAttributes }} */(
-      /** @type {*} */(ThirdPartyAttribute.decode(Buffer.from(binaryData, 'base64'))));
+    const { issuanceToken, issuingAttributes } =
+      /** @type {{issuanceToken: Buffer, issuingAttributes:IssuingAttributes }} */ (
+        /** @type {*} */ (
+          ThirdPartyAttribute.decode(Buffer.from(binaryData, 'base64'))
+        )
+      );
     return { issuanceToken, issuingAttributes };
   },
 };

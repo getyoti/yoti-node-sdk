@@ -1,4 +1,4 @@
-export = GeneratedProfileResponse;
+export default GeneratedProfileResponse;
 declare class GeneratedProfileResponse {
     constructor(generatedProfile: any);
     /** @private */
@@ -8,4 +8,4 @@ declare class GeneratedProfileResponse {
      */
     getMedia(): MediaResponse;
 }
-import MediaResponse = require("./media.response");
+import MediaResponse from './media.response.js';

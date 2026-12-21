@@ -1,5 +1,9 @@
-const { SourceConstraintBuilder, WantedAnchorBuilder } = require('../../..');
-const SourceConstraint = require('../../../src/dynamic_sharing_service/policy/source.constraint');
+import { describe, expect, it } from 'vitest';
+import {
+  SourceConstraintBuilder,
+  WantedAnchorBuilder,
+} from '../../../index.js';
+import SourceConstraint from '../../../src/dynamic_sharing_service/policy/source.constraint.js';
 
 const ANCHOR_PASSPORT = 'PASSPORT';
 const ANCHOR_DRIVING_LICENSE = 'DRIVING_LICENCE';
@@ -23,7 +27,7 @@ const expectSourceConstraintJson = (
   constraint,
   expectValue,
   expectSubType,
-  expectSoftPreference = false
+  expectSoftPreference = false,
 ) => {
   expect(constraint).toBeInstanceOf(SourceConstraint);
 
@@ -49,7 +53,11 @@ describe('SourceConstraintBuilder', () => {
       .withPassport(TEST_SUB_TYPE)
       .build();
 
-    expectSourceConstraintJson(sourceConstraint, ANCHOR_PASSPORT, TEST_SUB_TYPE);
+    expectSourceConstraintJson(
+      sourceConstraint,
+      ANCHOR_PASSPORT,
+      TEST_SUB_TYPE,
+    );
   });
 
   it('should build a passport constraint without sub type', () => {
@@ -65,7 +73,11 @@ describe('SourceConstraintBuilder', () => {
       .withNationalId(TEST_SUB_TYPE)
       .build();
 
-    expectSourceConstraintJson(sourceConstraint, ANCHOR_NATIONAL_ID, TEST_SUB_TYPE);
+    expectSourceConstraintJson(
+      sourceConstraint,
+      ANCHOR_NATIONAL_ID,
+      TEST_SUB_TYPE,
+    );
   });
 
   it('should build a National ID constraint without sub type', () => {
@@ -81,7 +93,11 @@ describe('SourceConstraintBuilder', () => {
       .withPasscard(TEST_SUB_TYPE)
       .build();
 
-    expectSourceConstraintJson(sourceConstraint, ANCHOR_PASSCARD, TEST_SUB_TYPE);
+    expectSourceConstraintJson(
+      sourceConstraint,
+      ANCHOR_PASSCARD,
+      TEST_SUB_TYPE,
+    );
   });
 
   it('should build a Pass Card constraint without sub type', () => {
@@ -97,7 +113,11 @@ describe('SourceConstraintBuilder', () => {
       .withDrivingLicence(TEST_SUB_TYPE)
       .build();
 
-    expectSourceConstraintJson(sourceConstraint, ANCHOR_DRIVING_LICENSE, TEST_SUB_TYPE);
+    expectSourceConstraintJson(
+      sourceConstraint,
+      ANCHOR_DRIVING_LICENSE,
+      TEST_SUB_TYPE,
+    );
   });
 
   it('should build a Driving License constraint without sub type', () => {
@@ -189,7 +209,12 @@ describe('SourceConstraintBuilder', () => {
       .withSoftPreference()
       .build();
 
-    expectSourceConstraintJson(sourceConstraint, ANCHOR_DRIVING_LICENSE, '', true);
+    expectSourceConstraintJson(
+      sourceConstraint,
+      ANCHOR_DRIVING_LICENSE,
+      '',
+      true,
+    );
   });
 
   it('should build a constraint without soft preference', () => {
@@ -198,7 +223,12 @@ describe('SourceConstraintBuilder', () => {
       .withSoftPreference(false)
       .build();
 
-    expectSourceConstraintJson(sourceConstraint, ANCHOR_DRIVING_LICENSE, '', false);
+    expectSourceConstraintJson(
+      sourceConstraint,
+      ANCHOR_DRIVING_LICENSE,
+      '',
+      false,
+    );
   });
 
   it('should build a constraint with soft preference set once', () => {
@@ -208,6 +238,11 @@ describe('SourceConstraintBuilder', () => {
       .withSoftPreference(true)
       .build();
 
-    expectSourceConstraintJson(sourceConstraint, ANCHOR_DRIVING_LICENSE, '', true);
+    expectSourceConstraintJson(
+      sourceConstraint,
+      ANCHOR_DRIVING_LICENSE,
+      '',
+      true,
+    );
   });
 });

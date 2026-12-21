@@ -1,5 +1,5 @@
-export = EndUserAllowedSourceResponse;
+export default EndUserAllowedSourceResponse;
 declare class EndUserAllowedSourceResponse extends AllowedSourceResponse {
     constructor();
 }
-import AllowedSourceResponse = require("./allowed.source.response");
+import AllowedSourceResponse from './allowed.source.response.js';

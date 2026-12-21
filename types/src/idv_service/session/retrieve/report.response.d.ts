@@ -1,4 +1,4 @@
-export = ReportResponse;
+export default ReportResponse;
 declare class ReportResponse {
     constructor(report: any);
     /** @private */
@@ -14,5 +14,5 @@ declare class ReportResponse {
      */
     getBreakdown(): BreakdownResponse[];
 }
-import RecommendationResponse = require("./recommendation.response");
-import BreakdownResponse = require("./breakdown.response");
+import RecommendationResponse from './recommendation.response.js';
+import BreakdownResponse from './breakdown.response.js';

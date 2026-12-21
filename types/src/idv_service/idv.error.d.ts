@@ -1,4 +1,16 @@
-export = IDVError;
+export default IDVError;
+export type ResponseBody = {
+    message?: string;
+    code?: string;
+    errors?: any[];
+};
+export type Response = {
+    body?: ResponseBody;
+};
+export type APIError = {
+    response?: Response;
+    message?: string;
+};
 /**
  * Signals that a problem occurred in a Yoti IDV call
  *
@@ -23,18 +35,3 @@ declare class IDVError extends Error {
      */
     getOriginalError(): APIError | Error;
 }
-declare namespace IDVError {
-    export { ResponseBody, Response, APIError };
-}
-type ResponseBody = {
-    message?: string;
-    code?: string;
-    errors?: any[];
-};
-type Response = {
-    body?: ResponseBody;
-};
-type APIError = {
-    response?: Response;
-    message?: string;
-};

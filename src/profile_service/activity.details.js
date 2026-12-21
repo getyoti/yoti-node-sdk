@@ -1,8 +1,6 @@
-'use strict';
-
-const { Profile } = require('./profile');
-const { ApplicationProfile } = require('./application.profile');
-const ExtraData = require('./extra.data');
+import ApplicationProfile from './application.profile.js';
+import ExtraData from './extra.data.js';
+import Profile from './profile.js';
 
 /**
  * @typedef {Object} RequirementsNotMetDetail
@@ -57,11 +55,14 @@ class ActivityDetails {
     this.receipt = parsedResponse.receipt;
 
     const { attributes: userProfileAttributes } = userProfile || {};
-    const { attributes: applicationProfileAttributes } = applicationProfile || {};
+    const { attributes: applicationProfileAttributes } =
+      applicationProfile || {};
     /** @private */
     this.userProfile = new Profile(userProfileAttributes);
     /** @private */
-    this.applicationProfile = new ApplicationProfile(applicationProfileAttributes);
+    this.applicationProfile = new ApplicationProfile(
+      applicationProfileAttributes,
+    );
     /** @private */
     this.extraData = new ExtraData(extraData);
   }
@@ -132,7 +133,6 @@ class ActivityDetails {
    * @returns {ErrorDetails|undefined}
    */
   getErrorDetails() {
-    // eslint-disable-next-line camelcase
     const { error_details: responseErrorDetails } = this.parsedResponse;
 
     let errorDetails;
@@ -144,8 +144,10 @@ class ActivityDetails {
       } = responseErrorDetails;
 
       if (errorReason && errorReason.requirements_not_met_details) {
-        errorReason.requirementsNotMetDetails = errorReason.requirements_not_met_details
-          .map(transformRequirementsNotMetDetail);
+        errorReason.requirementsNotMetDetails =
+          errorReason.requirements_not_met_details.map(
+            transformRequirementsNotMetDetail,
+          );
         delete errorReason.requirements_not_met_details;
       }
 
@@ -186,6 +188,4 @@ class ActivityDetails {
   }
 }
 
-module.exports = {
-  ActivityDetails,
-};
+export default ActivityDetails;

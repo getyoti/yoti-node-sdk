@@ -1,19 +1,17 @@
-'use strict';
-
-const Validation = require('../../../../../yoti_common/validation');
-const RequiredDocumentResourceResponse = require('./document/required.document.resource.response');
-const RequiredIdDocumentResourceResponse = require('./document/required.id.document.resource.response');
-const RequiredSupplementaryDocumentResourceResponse = require('./document/required.supplementary.document.resource.response');
-const RequiredFaceCaptureResourceResponse = require('./face_capture/required.face.capture.resource.response');
-const RequiredLivenessResourceResponse = require('./liveness/required.liveness.resource.response');
-const RequiredZoomLivenessResourceResponse = require('./liveness/required.zoom.liveness.resource.response');
-const UnknownRequiredResourceResponse = require('./unknown.required.resource.response');
-const IDVConstants = require('../../../../idv.constants');
+import Validation from '../../../../../yoti_common/validation.js';
+import IDVConstants from '../../../../idv.constants.js';
+import RequiredDocumentResourceResponse from './document/required.document.resource.response.js';
+import RequiredIdDocumentResourceResponse from './document/required.id.document.resource.response.js';
+import RequiredSupplementaryDocumentResourceResponse from './document/required.supplementary.document.resource.response.js';
+import RequiredFaceCaptureResourceResponse from './face_capture/required.face.capture.resource.response.js';
+import RequiredLivenessResourceResponse from './liveness/required.liveness.resource.response.js';
+import RequiredZoomLivenessResourceResponse from './liveness/required.zoom.liveness.resource.response.js';
+import UnknownRequiredResourceResponse from './unknown.required.resource.response.js';
 
 /**
  * @param {object} requiredResource
  *
- * @typedef {import('./required.resource.response')} RequiredResourceResponse
+ * @typedef {import('./required.resource.response.js').default} RequiredResourceResponse
  *
  * @return {RequiredResourceResponse}
  */
@@ -22,7 +20,9 @@ function createRequiredResourcesArray(requiredResource) {
     case IDVConstants.ID_DOCUMENT:
       return new RequiredIdDocumentResourceResponse(requiredResource);
     case IDVConstants.SUPPLEMENTARY_DOCUMENT:
-      return new RequiredSupplementaryDocumentResourceResponse(requiredResource);
+      return new RequiredSupplementaryDocumentResourceResponse(
+        requiredResource,
+      );
     case IDVConstants.LIVENESS:
       return new RequiredZoomLivenessResourceResponse(requiredResource);
     case IDVConstants.FACE_CAPTURE:
@@ -32,7 +32,8 @@ function createRequiredResourcesArray(requiredResource) {
   }
 }
 
-const filterByClass = (array, filterClass) => array.filter((item) => item instanceof filterClass);
+const filterByClass = (array, filterClass) =>
+  array.filter((item) => item instanceof filterClass);
 
 class CaptureResponse {
   /**
@@ -47,7 +48,7 @@ class CaptureResponse {
       Validation.isArray(capture.required_resources, 'required_resources');
       /** @private */
       this.requiredResources = capture.required_resources.map(
-        (requiredResource) => createRequiredResourcesArray(requiredResource)
+        (requiredResource) => createRequiredResourcesArray(requiredResource),
       );
     }
   }
@@ -81,7 +82,10 @@ class CaptureResponse {
    * @return {RequiredDocumentResourceResponse[]}
    */
   getDocumentResourceRequirements() {
-    return filterByClass(this.requiredResources, RequiredDocumentResourceResponse);
+    return filterByClass(
+      this.requiredResources,
+      RequiredDocumentResourceResponse,
+    );
   }
 
   /**
@@ -90,7 +94,10 @@ class CaptureResponse {
    * @return {RequiredIdDocumentResourceResponse[]}
    */
   getIdDocumentResourceRequirements() {
-    return filterByClass(this.requiredResources, RequiredIdDocumentResourceResponse);
+    return filterByClass(
+      this.requiredResources,
+      RequiredIdDocumentResourceResponse,
+    );
   }
 
   /**
@@ -99,7 +106,10 @@ class CaptureResponse {
    * @return {RequiredSupplementaryDocumentResourceResponse[]}
    */
   getSupplementaryResourceRequirements() {
-    return filterByClass(this.requiredResources, RequiredSupplementaryDocumentResourceResponse);
+    return filterByClass(
+      this.requiredResources,
+      RequiredSupplementaryDocumentResourceResponse,
+    );
   }
 
   /**
@@ -108,7 +118,10 @@ class CaptureResponse {
    * @return {RequiredLivenessResourceResponse[]}
    */
   getLivenessResourceRequirements() {
-    return filterByClass(this.requiredResources, RequiredLivenessResourceResponse);
+    return filterByClass(
+      this.requiredResources,
+      RequiredLivenessResourceResponse,
+    );
   }
 
   /**
@@ -117,7 +130,10 @@ class CaptureResponse {
    * @return {RequiredZoomLivenessResourceResponse[]}
    */
   getZoomLivenessResourceRequirements() {
-    return filterByClass(this.requiredResources, RequiredZoomLivenessResourceResponse);
+    return filterByClass(
+      this.requiredResources,
+      RequiredZoomLivenessResourceResponse,
+    );
   }
 
   /**
@@ -126,8 +142,11 @@ class CaptureResponse {
    * @return {RequiredFaceCaptureResourceResponse[]}
    */
   getFaceCaptureResourceRequirements() {
-    return filterByClass(this.requiredResources, RequiredFaceCaptureResourceResponse);
+    return filterByClass(
+      this.requiredResources,
+      RequiredFaceCaptureResourceResponse,
+    );
   }
 }
 
-module.exports = CaptureResponse;
+export default CaptureResponse;

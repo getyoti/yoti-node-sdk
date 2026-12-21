@@ -1,4 +1,4 @@
-export = YotiAccountWatchlistCaSearchConfigResponse;
+export default YotiAccountWatchlistCaSearchConfigResponse;
 declare class YotiAccountWatchlistCaSearchConfigResponse extends WatchlistAdvancedCaSearchConfigResponse {
 }
-import WatchlistAdvancedCaSearchConfigResponse = require("./watchlist.advanced.ca.search.config.response");
+import WatchlistAdvancedCaSearchConfigResponse from './watchlist.advanced.ca.search.config.response.js';

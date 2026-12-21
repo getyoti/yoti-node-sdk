@@ -1,9 +1,10 @@
-const SupplementaryDocumentResourceResponse = require('../../../../src/idv_service/session/retrieve/supplementary.document.resource.response');
-const PageResponse = require('../../../../src/idv_service/session/retrieve/page.response');
-const DocumentFieldsResponse = require('../../../../src/idv_service/session/retrieve/document.fields.response');
-const TaskResponse = require('../../../../src/idv_service/session/retrieve/task.response');
-const SupplementaryDocumentTextExtractionTaskResponse = require('../../../../src/idv_service/session/retrieve/supplementary.document.text.extraction.task.response');
-const FileResponse = require('../../../../src/idv_service/session/retrieve/file.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import DocumentFieldsResponse from '../../../../src/idv_service/session/retrieve/document.fields.response.js';
+import FileResponse from '../../../../src/idv_service/session/retrieve/file.response.js';
+import PageResponse from '../../../../src/idv_service/session/retrieve/page.response.js';
+import SupplementaryDocumentResourceResponse from '../../../../src/idv_service/session/retrieve/supplementary.document.resource.response.js';
+import SupplementaryDocumentTextExtractionTaskResponse from '../../../../src/idv_service/session/retrieve/supplementary.document.text.extraction.task.response.js';
+import TaskResponse from '../../../../src/idv_service/session/retrieve/task.response.js';
 
 describe('SupplementaryDocumentResourceResponse', () => {
   let documentResourceResponse;
@@ -12,9 +13,11 @@ describe('SupplementaryDocumentResourceResponse', () => {
     documentResourceResponse = new SupplementaryDocumentResourceResponse({
       document_type: 'some-type',
       issuing_country: 'some-country',
-      pages: [{
-        someDetail: 'some-value',
-      }],
+      pages: [
+        {
+          someDetail: 'some-value',
+        },
+      ],
       file: {},
       document_fields: {},
       tasks: [
@@ -43,7 +46,7 @@ describe('SupplementaryDocumentResourceResponse', () => {
   describe('#getPages', () => {
     it('should return array of page info', () => {
       const pages = documentResourceResponse.getPages();
-      expect(pages.length).toBe(1);
+      expect(pages).toHaveLength(1);
       expect(pages[0]).toBeInstanceOf(PageResponse);
     });
   });
@@ -68,7 +71,9 @@ describe('SupplementaryDocumentResourceResponse', () => {
     it('should return a list of SupplementaryDocumentTextExtractionTaskResponse', () => {
       const tasks = documentResourceResponse.getTextExtractionTasks();
       tasks.forEach((task) => {
-        expect(task).toBeInstanceOf(SupplementaryDocumentTextExtractionTaskResponse);
+        expect(task).toBeInstanceOf(
+          SupplementaryDocumentTextExtractionTaskResponse,
+        );
       });
     });
   });

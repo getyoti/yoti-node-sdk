@@ -1,4 +1,5 @@
-const GetShareQrCodeResult = require('../../src/digital_identity_service/get.share.qr.code.result');
+import { beforeEach, describe, expect, it } from 'vitest';
+import GetShareQrCodeResult from '../../src/digital_identity_service/get.share.qr.code.result.js';
 
 describe('GetShareQrCodeResult', () => {
   let getShareQrCodeFetchResult;
@@ -24,7 +25,9 @@ describe('GetShareQrCodeResult', () => {
 
   describe('#getExpiry', () => {
     it('should return expiry', () => {
-      expect(getShareQrCodeFetchResult.getExpiry()).toStrictEqual(new Date('2023-02-16T11:30:20.432Z'));
+      expect(getShareQrCodeFetchResult.getExpiry()).toStrictEqual(
+        new Date('2023-02-16T11:30:20.432Z'),
+      );
     });
   });
 
@@ -36,7 +39,9 @@ describe('GetShareQrCodeResult', () => {
 
   describe('#getRedirectUri', () => {
     it('should return redirect URI', () => {
-      expect(getShareQrCodeFetchResult.getRedirectUri()).toBe('https://test.com');
+      expect(getShareQrCodeFetchResult.getRedirectUri()).toBe(
+        'https://test.com',
+      );
     });
   });
 });

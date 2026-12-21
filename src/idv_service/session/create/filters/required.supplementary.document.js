@@ -1,9 +1,7 @@
-'use strict';
-
-const RequiredDocument = require('./required.document');
-const IDVConstants = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
-const Objective = require('../objective/objective');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import Objective from '../objective/objective.js';
+import RequiredDocument from './required.document.js';
 
 class RequiredSupplementaryDocument extends RequiredDocument {
   /**
@@ -32,15 +30,13 @@ class RequiredSupplementaryDocument extends RequiredDocument {
   }
 
   toJSON() {
-    return Object.assign(
-      super.toJSON(),
-      {
-        objective: this.objective,
-        document_types: this.documentTypes,
-        country_codes: this.countryCodes,
-      }
-    );
+    return {
+      ...super.toJSON(),
+      objective: this.objective,
+      document_types: this.documentTypes,
+      country_codes: this.countryCodes,
+    };
   }
 }
 
-module.exports = RequiredSupplementaryDocument;
+export default RequiredSupplementaryDocument;

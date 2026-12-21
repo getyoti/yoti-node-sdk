@@ -51,62 +51,80 @@ async function createSession(scheme) {
 
   if (scheme.startsWith('MTF')) {
     // Building the requirements for UK_TFIDA
-    const advancedIdentityProfileUKTFIDABuilder = new AdvancedIdentityProfileBuilder().withTrustFramework('UK_TFIDA');
+    const advancedIdentityProfileUKTFIDABuilder =
+      new AdvancedIdentityProfileBuilder().withTrustFramework('UK_TFIDA');
 
     if (scheme === 'MTF_FULL') {
-      const advancedIdentityProfileSchemeDBS = new AdvancedIdentityProfileSchemeBuilder()
-        .withType('DBS')
-        .withObjective('BASIC')
-        .withLabel('label-for-DBS-BASIC')
-        .build();
+      const advancedIdentityProfileSchemeDBS =
+        new AdvancedIdentityProfileSchemeBuilder()
+          .withType('DBS')
+          .withObjective('BASIC')
+          .withLabel('label-for-DBS-BASIC')
+          .build();
 
-      advancedIdentityProfileUKTFIDABuilder.withScheme(advancedIdentityProfileSchemeDBS);
+      advancedIdentityProfileUKTFIDABuilder.withScheme(
+        advancedIdentityProfileSchemeDBS,
+      );
     }
 
-    const advancedIdentityProfileSchemeRTW = new AdvancedIdentityProfileSchemeBuilder()
-      .withType('RTW')
-      .withLabel('label-for-RTW')
-      .build();
+    const advancedIdentityProfileSchemeRTW =
+      new AdvancedIdentityProfileSchemeBuilder()
+        .withType('RTW')
+        .withLabel('label-for-RTW')
+        .build();
 
-    advancedIdentityProfileUKTFIDABuilder.withScheme(advancedIdentityProfileSchemeRTW);
+    advancedIdentityProfileUKTFIDABuilder.withScheme(
+      advancedIdentityProfileSchemeRTW,
+    );
 
-    const advancedIdentityProfileUKTFIDA = advancedIdentityProfileUKTFIDABuilder.build();
+    const advancedIdentityProfileUKTFIDA =
+      advancedIdentityProfileUKTFIDABuilder.build();
 
     // Building the requirements for YOTI_GLOBAL
-    const advancedIdentityProfileYotiGlobalBuilder = new AdvancedIdentityProfileBuilder()
-      .withTrustFramework('YOTI_GLOBAL');
+    const advancedIdentityProfileYotiGlobalBuilder =
+      new AdvancedIdentityProfileBuilder().withTrustFramework('YOTI_GLOBAL');
 
     if (scheme === 'MTF_FULL') {
-      const advancedIdentityProfileSchemeAL1 = new AdvancedIdentityProfileSchemeBuilder()
-        .withType('IDENTITY')
-        .withObjective('AL_L1')
-        .withLabel('label-for-IDENTITY-AL-L1')
-        .build();
+      const advancedIdentityProfileSchemeAL1 =
+        new AdvancedIdentityProfileSchemeBuilder()
+          .withType('IDENTITY')
+          .withObjective('AL_L1')
+          .withLabel('label-for-IDENTITY-AL-L1')
+          .build();
 
-      advancedIdentityProfileYotiGlobalBuilder.withScheme(advancedIdentityProfileSchemeAL1);
+      advancedIdentityProfileYotiGlobalBuilder.withScheme(
+        advancedIdentityProfileSchemeAL1,
+      );
     }
 
-    const advancedIdentityProfileSchemeGbrRtwSharecode = new AdvancedIdentityProfileSchemeBuilder()
-      .withType('GBR_RTW_SHARECODE')
-      .withLabel('label-for-GBR-RTW-SHARECODE')
-      .build();
+    const advancedIdentityProfileSchemeGbrRtwSharecode =
+      new AdvancedIdentityProfileSchemeBuilder()
+        .withType('GBR_RTW_SHARECODE')
+        .withLabel('label-for-GBR-RTW-SHARECODE')
+        .build();
 
-    // eslint-disable-next-line max-len
-    advancedIdentityProfileYotiGlobalBuilder.withScheme(advancedIdentityProfileSchemeGbrRtwSharecode);
+    advancedIdentityProfileYotiGlobalBuilder.withScheme(
+      advancedIdentityProfileSchemeGbrRtwSharecode,
+    );
 
-    const advancedIdentityProfileYotiGlobal = advancedIdentityProfileYotiGlobalBuilder.build();
+    const advancedIdentityProfileYotiGlobal =
+      advancedIdentityProfileYotiGlobalBuilder.build();
 
-    const advancedIdentityProfileRequirements = new AdvancedIdentityProfileRequirementsBuilder()
-      .withProfile(advancedIdentityProfileUKTFIDA)
-      .withProfile(advancedIdentityProfileYotiGlobal)
-      .build();
+    const advancedIdentityProfileRequirements =
+      new AdvancedIdentityProfileRequirementsBuilder()
+        .withProfile(advancedIdentityProfileUKTFIDA)
+        .withProfile(advancedIdentityProfileYotiGlobal)
+        .build();
 
-    sessionSpecificationBuilder
-      .withAdvancedIdentityProfileRequirements(advancedIdentityProfileRequirements);
+    sessionSpecificationBuilder.withAdvancedIdentityProfileRequirements(
+      advancedIdentityProfileRequirements,
+    );
   } else {
-    const identityProfileRequirements = identityProfileRequirementsDescriptors[scheme];
-    sessionSpecificationBuilder
-      .withIdentityProfileRequirements(identityProfileRequirements);
+    const identityProfileRequirements =
+      identityProfileRequirementsDescriptors[scheme];
+    sessionSpecificationBuilder.withIdentityProfileRequirements(
+      identityProfileRequirements,
+    );
   }
 
   const sessionSpec = sessionSpecificationBuilder
@@ -123,7 +141,7 @@ async function createSession(scheme) {
         .withErrorUrl(`${config.YOTI_APP_BASE_URL}/error`)
         .withAllowHandoff(true)
         // .withAllowsCameraAndUpload()
-        .build()
+        .build(),
     )
     .build();
 

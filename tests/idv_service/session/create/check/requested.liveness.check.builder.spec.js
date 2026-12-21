@@ -1,4 +1,5 @@
-const { RequestedLivenessCheckBuilder } = require('../../../../../src/idv_service');
+import { describe, expect, it } from 'vitest';
+import { RequestedLivenessCheckBuilder } from '../../../../../src/idv_service/index.js';
 
 describe('RequestedLivenessCheckBuilder', () => {
   it('should build RequestedLivenessCheck for zoom liveness', () => {
@@ -10,9 +11,7 @@ describe('RequestedLivenessCheckBuilder', () => {
       },
     });
 
-    const check = new RequestedLivenessCheckBuilder()
-      .forZoomLiveness()
-      .build();
+    const check = new RequestedLivenessCheckBuilder().forZoomLiveness().build();
 
     expect(JSON.stringify(check)).toBe(expectedJson);
   });

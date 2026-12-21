@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const RequestedSearchProfileSources = require('./requested.search.profile.sources');
+import Validation from '../../../../yoti_common/validation.js';
+import RequestedSearchProfileSources from './requested.search.profile.sources.js';
 
 /**
  * Builder to assist the creation of {@link RequestedSearchProfileSources}.
@@ -32,4 +30,4 @@ class RequestedSearchProfileSourcesBuilder {
   }
 }
 
-module.exports = RequestedSearchProfileSourcesBuilder;
+export default RequestedSearchProfileSourcesBuilder;

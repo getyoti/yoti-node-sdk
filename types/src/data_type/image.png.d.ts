@@ -1,5 +1,7 @@
-export = ImagePng;
-declare class ImagePng extends Image {
+/**
+ * Image PNG attribute value.
+ */
+export default class ImagePng extends Image {
     constructor(value: any);
 }
-import Image = require("./image");
+import Image from './image.js';

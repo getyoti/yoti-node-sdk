@@ -1,4 +1,4 @@
-export = TextDataCheckResponse;
+export default TextDataCheckResponse;
 declare class TextDataCheckResponse extends CheckResponse {
 }
-import CheckResponse = require("./check.response");
+import CheckResponse from './check.response.js';

@@ -1,6 +1,7 @@
-export = RequestedWatchlistAdvancedCaConfigBuilder;
+export default RequestedWatchlistAdvancedCaConfigBuilder;
+export type RequestedWatchlistAdvancedCaConfig = import("./requested.watchlist.advanced.ca.config.js").default;
 /**
- * @typedef {import('./requested.watchlist.advanced.ca.config')} RequestedWatchlistAdvancedCaConfig
+ * @typedef {import('./requested.watchlist.advanced.ca.config.js').default} RequestedWatchlistAdvancedCaConfig
  */
 /**
  * The base Builder to assist the creation of {@link RequestedWatchlistAdvancedCaConfig}.
@@ -45,9 +46,5 @@ declare class RequestedWatchlistAdvancedCaConfigBuilder {
     withMatchingStrategy(matchingStrategy: RequestedCaMatchingStrategy): this;
     matchingStrategy: RequestedCaMatchingStrategy;
 }
-declare namespace RequestedWatchlistAdvancedCaConfigBuilder {
-    export { RequestedWatchlistAdvancedCaConfig };
-}
-import RequestedCaSources = require("./requested.ca.sources");
-import RequestedCaMatchingStrategy = require("./requested.ca.matching.strategy");
-type RequestedWatchlistAdvancedCaConfig = import('./requested.watchlist.advanced.ca.config');
+import RequestedCaSources from './requested.ca.sources.js';
+import RequestedCaMatchingStrategy from './requested.ca.matching.strategy.js';

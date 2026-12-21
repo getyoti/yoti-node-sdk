@@ -1,4 +1,4 @@
-export = ShareCodeIdPhotoResponse;
+export default ShareCodeIdPhotoResponse;
 declare class ShareCodeIdPhotoResponse {
     constructor(idPhoto: any);
     /** @private */
@@ -8,4 +8,4 @@ declare class ShareCodeIdPhotoResponse {
      */
     getMedia(): MediaResponse;
 }
-import MediaResponse = require("./media.response");
+import MediaResponse from './media.response.js';

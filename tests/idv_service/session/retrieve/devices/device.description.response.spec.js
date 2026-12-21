@@ -1,4 +1,5 @@
-const DeviceDescriptionResponse = require('../../../../../src/idv_service/session/retrieve/devices/device.description.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import DeviceDescriptionResponse from '../../../../../src/idv_service/session/retrieve/devices/device.description.response.js';
 
 const payloadResponse = {
   ip_address: '123.123.123.123',
@@ -64,7 +65,9 @@ describe('DeviceDescriptionResponse', () => {
 
   describe('#getBrowserVersion', () => {
     it('Should return the browser version', () => {
-      expect(deviceDescriptionResponse.getBrowserVersion()).toBe('72.0.3626.119');
+      expect(deviceDescriptionResponse.getBrowserVersion()).toBe(
+        '72.0.3626.119',
+      );
     });
   });
 
@@ -92,12 +95,17 @@ describe('DeviceDescriptionResponse', () => {
       ['browser_version', 123, 'browser_version must be a string'],
       ['locale', 123, 'locale must be a string'],
       ['client_version', 123, 'client_version must be a string'],
-    ])('Should error when invalid %s', (propertyName, invalidValue, expectedError) => {
-      const invalidPayloadResponse = {
-        ...payloadResponse,
-        [propertyName]: invalidValue,
-      };
-      expect(() => new DeviceDescriptionResponse(invalidPayloadResponse)).toThrow(expectedError);
-    });
+    ])(
+      'Should error when invalid %s',
+      (propertyName, invalidValue, expectedError) => {
+        const invalidPayloadResponse = {
+          ...payloadResponse,
+          [propertyName]: invalidValue,
+        };
+        expect(
+          () => new DeviceDescriptionResponse(invalidPayloadResponse),
+        ).toThrow(expectedError);
+      },
+    );
   });
 });

@@ -1,11 +1,9 @@
-'use strict';
-
-const ShareSessionConfiguration = require('./share.session.configuration');
+import ShareSessionConfiguration from './share.session.configuration.js';
 
 /**
- * @typedef {import('./policy/policy')} Policy
- * @typedef {import('./share.session.notification')} ShareSessionNotification
- * @typedef {import('./extension/extension')} Extension
+ * @typedef {import('./policy/policy.js').default} Policy
+ * @typedef {import('./share.session.notification.js').default} ShareSessionNotification
+ * @typedef {import('./extension/extension.js').default} Extension
  */
 
 /**
@@ -13,7 +11,7 @@ const ShareSessionConfiguration = require('./share.session.configuration');
  *
  * @class ShareSessionBuilder
  */
-module.exports = class ShareSessionBuilder {
+export default class ShareSessionBuilder {
   constructor() {
     /** @private */
     this.extensions = [];
@@ -68,7 +66,7 @@ module.exports = class ShareSessionBuilder {
       this.extensions,
       this.subject,
       this.redirectUri,
-      this.notification
+      this.notification,
     );
   }
-};
+}

@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * @typedef {Object} ResponseBody
  * @property {string} [message]
@@ -15,7 +13,9 @@
  */
 function extractDetailsFromResponse(response) {
   const { status, text = '', body = {} } = response;
-  const { message, error } = /** @type {{ message: string, error: string }} */ (body);
+  const { message, error } = /** @type {{ message: string, error: string }} */ (
+    body
+  );
   const reason = message || text;
 
   return {
@@ -51,4 +51,4 @@ class DigitalIdentityServiceError extends Error {
   }
 }
 
-module.exports = DigitalIdentityServiceError;
+export default DigitalIdentityServiceError;

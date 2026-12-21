@@ -1,7 +1,8 @@
-const FaceComparisonCheckResponse = require('../../../../src/idv_service/session/retrieve/face.comparison.check.response');
-const CheckResponse = require('../../../../src/idv_service/session/retrieve/check.response');
-const GeneratedMedia = require('../../../../src/idv_service/session/retrieve/generated.media');
-const ReportResponse = require('../../../../src/idv_service/session/retrieve/report.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import CheckResponse from '../../../../src/idv_service/session/retrieve/check.response.js';
+import FaceComparisonCheckResponse from '../../../../src/idv_service/session/retrieve/face.comparison.check.response.js';
+import GeneratedMedia from '../../../../src/idv_service/session/retrieve/generated.media.js';
+import ReportResponse from '../../../../src/idv_service/session/retrieve/report.response.js';
 
 describe('FaceComparisonCheckResponse', () => {
   let checkResponse;
@@ -13,14 +14,8 @@ describe('FaceComparisonCheckResponse', () => {
       state: 'some-state',
       created: '2006-01-02T22:04:05.123Z',
       last_updated: '2006-02-02T22:04:05.123Z',
-      resources_used: [
-        'some-resource',
-        'some-other-resource',
-      ],
-      generated_media: [
-        {},
-        {},
-      ],
+      resources_used: ['some-resource', 'some-other-resource'],
+      generated_media: [{}, {}],
       report: {},
     });
   });
@@ -49,22 +44,24 @@ describe('FaceComparisonCheckResponse', () => {
 
   describe('#getCreated', () => {
     it('should return created', () => {
-      expect(checkResponse.getCreated().getMicrosecondTimestamp())
-        .toBe('2006-01-02T22:04:05.123000Z');
+      expect(checkResponse.getCreated().getMicrosecondTimestamp()).toBe(
+        '2006-01-02T22:04:05.123000Z',
+      );
     });
   });
 
   describe('#getLastUpdated', () => {
     it('should return last updated', () => {
-      expect(checkResponse.getLastUpdated().getMicrosecondTimestamp())
-        .toBe('2006-02-02T22:04:05.123000Z');
+      expect(checkResponse.getLastUpdated().getMicrosecondTimestamp()).toBe(
+        '2006-02-02T22:04:05.123000Z',
+      );
     });
   });
 
   describe('#getResourcesUsed', () => {
     it('should return list of resources', () => {
       const resources = checkResponse.getResourcesUsed();
-      expect(resources.length).toBe(2);
+      expect(resources).toHaveLength(2);
       expect(resources[0]).toBe('some-resource');
       expect(resources[1]).toBe('some-other-resource');
     });
@@ -73,7 +70,7 @@ describe('FaceComparisonCheckResponse', () => {
   describe('#getGeneratedMedia', () => {
     it('should return list of generated media', () => {
       const media = checkResponse.getGeneratedMedia();
-      expect(media.length).toBe(2);
+      expect(media).toHaveLength(2);
       media.forEach((mediaItem) => {
         expect(mediaItem).toBeInstanceOf(GeneratedMedia);
       });

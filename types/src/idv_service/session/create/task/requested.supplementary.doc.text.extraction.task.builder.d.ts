@@ -1,4 +1,4 @@
-export = RequestedSupplementaryDocTextExtractionTaskBuilder;
+export default RequestedSupplementaryDocTextExtractionTaskBuilder;
 /**
  * Builder to assist creation of {@link RequestedSupplementaryDocTextExtractionTask}.
  *
@@ -32,4 +32,4 @@ declare class RequestedSupplementaryDocTextExtractionTaskBuilder {
      */
     build(): RequestedSupplementaryDocTextExtractionTask;
 }
-import RequestedSupplementaryDocTextExtractionTask = require("./requested.supplementary.doc.text.extraction.task");
+import RequestedSupplementaryDocTextExtractionTask from './requested.supplementary.doc.text.extraction.task.js';

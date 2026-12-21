@@ -1,4 +1,4 @@
-export = RequestedFaceComparisonCheckBuilder;
+export default RequestedFaceComparisonCheckBuilder;
 /**
  * Builder to assist creation of {@link RequestedFaceComparisonCheck}.
  *
@@ -20,4 +20,4 @@ declare class RequestedFaceComparisonCheckBuilder {
      */
     build(): RequestedFaceComparisonCheck;
 }
-import RequestedFaceComparisonCheck = require("./requested.face.comparison.check");
+import RequestedFaceComparisonCheck from './requested.face.comparison.check.js';

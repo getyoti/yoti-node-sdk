@@ -1,4 +1,4 @@
-export = AuthenticityCheckResponse;
+export default AuthenticityCheckResponse;
 declare class AuthenticityCheckResponse extends CheckResponse {
 }
-import CheckResponse = require("./check.response");
+import CheckResponse from './check.response.js';

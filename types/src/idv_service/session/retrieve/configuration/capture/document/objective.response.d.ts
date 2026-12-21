@@ -1,4 +1,4 @@
-export = ObjectiveResponse;
+export default ObjectiveResponse;
 declare class ObjectiveResponse {
     /**
      * @param {object} objective

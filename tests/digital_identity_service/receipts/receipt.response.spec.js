@@ -1,4 +1,5 @@
-const ReceiptResponse = require('../../../src/digital_identity_service/receipts/receipt.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import ReceiptResponse from '../../../src/digital_identity_service/receipts/receipt.response.js';
 
 describe('ReceiptItemKeyResponse', () => {
   let receiptResponse;
@@ -25,7 +26,9 @@ describe('ReceiptItemKeyResponse', () => {
 
   describe('#getTimestamp', () => {
     it('should return the timestamp of the receipt', () => {
-      expect(receiptResponse.getTimestamp().toUTCString()).toEqual('Tue, 04 Nov 2003 12:51:07 GMT');
+      expect(receiptResponse.getTimestamp().toUTCString()).toEqual(
+        'Tue, 04 Nov 2003 12:51:07 GMT',
+      );
     });
   });
 
@@ -36,7 +39,9 @@ describe('ReceiptItemKeyResponse', () => {
 
     it('should return rememberMeId of the receipt', () => {
       receiptResponse.rememberMeId = 'test_receipt_remember_me_id';
-      expect(receiptResponse.getRememberMeId()).toEqual('test_receipt_remember_me_id');
+      expect(receiptResponse.getRememberMeId()).toEqual(
+        'test_receipt_remember_me_id',
+      );
     });
   });
 
@@ -47,7 +52,9 @@ describe('ReceiptItemKeyResponse', () => {
 
     it('should return parentRememberMeId of the receipt', () => {
       receiptResponse.parentRememberMeId = 'test_receipt_parent_remember_me_id';
-      expect(receiptResponse.getParentRememberMeId()).toEqual('test_receipt_parent_remember_me_id');
+      expect(receiptResponse.getParentRememberMeId()).toEqual(
+        'test_receipt_parent_remember_me_id',
+      );
     });
   });
 
@@ -92,7 +99,9 @@ describe('ReceiptItemKeyResponse', () => {
 
     it('should return wrappedItemKey of the receipt', () => {
       receiptResponse.wrappedItemKeyId = 'test_receipt_wrapped_item_key_id';
-      expect(receiptResponse.getWrappedItemKeyId()).toEqual('test_receipt_wrapped_item_key_id');
+      expect(receiptResponse.getWrappedItemKeyId()).toEqual(
+        'test_receipt_wrapped_item_key_id',
+      );
     });
   });
 
@@ -103,7 +112,9 @@ describe('ReceiptItemKeyResponse', () => {
 
     it('should return wrappedKey of the receipt', () => {
       receiptResponse.wrappedKey = 'test_receipt_wrapped_key';
-      expect(receiptResponse.getWrappedKey()).toEqual('test_receipt_wrapped_key');
+      expect(receiptResponse.getWrappedKey()).toEqual(
+        'test_receipt_wrapped_key',
+      );
     });
   });
 

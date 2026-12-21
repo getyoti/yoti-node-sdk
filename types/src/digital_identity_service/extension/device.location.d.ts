@@ -1,4 +1,4 @@
-export = DeviceLocation;
+export default DeviceLocation;
 /**
  * Defines a device location.
  *

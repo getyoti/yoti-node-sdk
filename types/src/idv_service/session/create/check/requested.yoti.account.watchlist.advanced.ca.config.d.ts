@@ -1,6 +1,7 @@
-export = RequestedYotiAccountWatchlistAdvancedCaConfig;
+export default RequestedYotiAccountWatchlistAdvancedCaConfig;
+export type RequestedWatchlistAdvancedCaCheck = import("./requested.watchlist.advanced.ca.check.js").default;
 /**
- * @typedef {import('./requested.watchlist.advanced.ca.check')} RequestedWatchlistAdvancedCaCheck
+ * @typedef {import('./requested.watchlist.advanced.ca.check.js').default} RequestedWatchlistAdvancedCaCheck
  */
 /**
  * The configuration applied when creating a {@link RequestedWatchlistAdvancedCaCheck}
@@ -10,8 +11,4 @@ export = RequestedYotiAccountWatchlistAdvancedCaConfig;
  */
 declare class RequestedYotiAccountWatchlistAdvancedCaConfig extends RequestedWatchlistAdvancedCaConfig {
 }
-declare namespace RequestedYotiAccountWatchlistAdvancedCaConfig {
-    export { RequestedWatchlistAdvancedCaCheck };
-}
-import RequestedWatchlistAdvancedCaConfig = require("./requested.watchlist.advanced.ca.config");
-type RequestedWatchlistAdvancedCaCheck = import('./requested.watchlist.advanced.ca.check');
+import RequestedWatchlistAdvancedCaConfig from './requested.watchlist.advanced.ca.config.js';

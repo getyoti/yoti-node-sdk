@@ -1,4 +1,4 @@
-export = GeneratedTextDataCheckResponse;
+export default GeneratedTextDataCheckResponse;
 declare class GeneratedTextDataCheckResponse extends GeneratedCheckResponse {
 }
-import GeneratedCheckResponse = require("./generated.check.response");
+import GeneratedCheckResponse from './generated.check.response.js';

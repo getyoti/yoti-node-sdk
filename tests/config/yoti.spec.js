@@ -1,18 +1,16 @@
-/**
- * Reloads yoti config module with current environment variables.
- */
-function getYotiConfig() {
-  // eslint-disable-next-line n/global-require
-  return require('../../config').yoti;
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+async function getYotiConfig() {
+  const { yoti } = await import('../../config/index.js');
+  return yoti;
 }
 
 describe('Yoti Config', () => {
-  let yotiConfig = getYotiConfig();
   const INITIAL_ENV = process.env;
 
-  beforeEach(() => {
-    jest.resetModules();
-    process.env = Object.assign({}, INITIAL_ENV);
+  beforeEach(async () => {
+    vi.resetModules();
+    process.env = { ...INITIAL_ENV };
   });
 
   afterEach(() => {
@@ -20,38 +18,40 @@ describe('Yoti Config', () => {
   });
 
   describe('connectApi', () => {
-    it('should default to production API URL', () => {
-      expect(yotiConfig.connectApi).toBe('https://api.yoti.com/api/v1');
+    it('should default to production API URL', async () => {
+      const config = await getYotiConfig();
+      expect(config.connectApi).toBe('https://api.yoti.com/api/v1');
     });
 
-    it('should use YOTI_CONNECT_API environment variable', () => {
+    it('should use YOTI_CONNECT_API environment variable', async () => {
       process.env.YOTI_CONNECT_API = 'some-api-url';
-      yotiConfig = getYotiConfig();
-      expect(yotiConfig.connectApi).toBe('some-api-url');
+      const config = await getYotiConfig();
+      expect(config.connectApi).toBe('some-api-url');
     });
 
-    it('should use YOTI_API_URL environment variable', () => {
+    it('should use YOTI_API_URL environment variable', async () => {
       process.env.YOTI_API_URL = 'some-other-api-url';
-      yotiConfig = getYotiConfig();
-      expect(yotiConfig.connectApi).toBe('some-other-api-url');
+      const config = await getYotiConfig();
+      expect(config.connectApi).toBe('some-other-api-url');
     });
   });
 
   describe('idvApi', () => {
-    it('should default to production IDV API URL', () => {
-      expect(yotiConfig.idvApi).toBe('https://api.yoti.com/idverify/v1');
+    it('should default to production IDV API URL', async () => {
+      const config = await getYotiConfig();
+      expect(config.idvApi).toBe('https://api.yoti.com/idverify/v1');
     });
 
-    it('should use YOTI_IDV_API environment variable', () => {
+    it('should use YOTI_IDV_API environment variable', async () => {
       process.env.YOTI_IDV_API = 'some-idv-url';
-      yotiConfig = getYotiConfig();
-      expect(yotiConfig.idvApi).toBe('some-idv-url');
+      const config = await getYotiConfig();
+      expect(config.idvApi).toBe('some-idv-url');
     });
 
-    it('should use YOTI_IDV_API_URL environment variable', () => {
+    it('should use YOTI_IDV_API_URL environment variable', async () => {
       process.env.YOTI_IDV_API_URL = 'some-other-idv-url';
-      yotiConfig = getYotiConfig();
-      expect(yotiConfig.idvApi).toBe('some-other-idv-url');
+      const config = await getYotiConfig();
+      expect(config.idvApi).toBe('some-other-idv-url');
     });
   });
 });

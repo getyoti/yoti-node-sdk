@@ -1,4 +1,4 @@
-export = IDVClient;
+export default IDVClient;
 /**
  * Client used for communication with the Yoti IDV service
  *
@@ -20,25 +20,25 @@ declare class IDVClient {
     /**
      * Creates a IDV session using the supplied session specification
      *
-     * @typedef {import('../idv_service/session/create/session.specification.js')} SessionSpecification
+     * @typedef {import('../idv_service/session/create/session.specification.js').default} SessionSpecification
      *
      * @param {SessionSpecification} sessionSpecification
      *
-     * @typedef {import('../idv_service/session/create/create.session.result')} CreateSessionResult
+     * @typedef {import('../idv_service/session/create/create.session.result.js').default} CreateSessionResult
      *
      * @returns {Promise<CreateSessionResult>}
      */
-    createSession(sessionSpecification: import("../idv_service/session/create/session.specification.js")): Promise<import("../idv_service/session/create/create.session.result")>;
+    createSession(sessionSpecification: import("../idv_service/session/create/session.specification.js").default): Promise<import("../idv_service/session/create/create.session.result.js").default>;
     /**
      * Retrieves the state of a previously created Yoti IDV session
      *
      * @param {string} sessionId
      *
-     * @typedef {import('../idv_service/session/retrieve/get.session.result.js')} GetSessionResult
+     * @typedef {import('../idv_service/session/retrieve/get.session.result.js').default} GetSessionResult
      *
      * @returns {Promise<GetSessionResult>}
      */
-    getSession(sessionId: string): Promise<import("../idv_service/session/retrieve/get.session.result.js")>;
+    getSession(sessionId: string): Promise<import("../idv_service/session/retrieve/get.session.result.js").default>;
     /**
      * Deletes a previously created Yoti IDV session and all
      * of its related resources
@@ -55,9 +55,9 @@ declare class IDVClient {
      * @param {string} sessionId
      * @param {string} mediaId
      *
-     * @returns {Promise<import('../data_type/media.js') | null>}
+     * @returns {Promise<import('../data_type/media.js').default | null>}
      */
-    getMediaContent(sessionId: string, mediaId: string): Promise<import('../data_type/media.js') | null>;
+    getMediaContent(sessionId: string, mediaId: string): Promise<import("../data_type/media.js").default | null>;
     /**
      * Deletes media related to a Yoti IDV session based
      * on the supplied media ID
@@ -73,56 +73,56 @@ declare class IDVClient {
      *
      * @param {boolean} includeNonLatin
      *
-     * @typedef {import('../idv_service/support/supported.documents.response.js')} SupportedDocumentsResponse
+     * @typedef {import('../idv_service/support/supported.documents.response.js').default} SupportedDocumentsResponse
      *
      * @returns {Promise<SupportedDocumentsResponse>}
      */
-    getSupportedDocuments(includeNonLatin: boolean): Promise<import("../idv_service/support/supported.documents.response.js")>;
+    getSupportedDocuments(includeNonLatin: boolean): Promise<import("../idv_service/support/supported.documents.response.js").default>;
     /**
      * Creates a face capture resource
      * @param {string} sessionId
      *
-     * @typedef {import('../idv_service/session/create/face_capture/create.face.capture.resource.payload.js')} CreateFaceCaptureResourcePayload
+     * @typedef {import('../idv_service/session/create/face_capture/create.face.capture.resource.payload.js').default} CreateFaceCaptureResourcePayload
      *
      * @param {CreateFaceCaptureResourcePayload} createFaceCaptureResourcePayload
      *
-     * @typedef {import('../idv_service/session/retrieve/create.face.capture.resource.response.js')} CreateFaceCaptureResourceResponse
+     * @typedef {import('../idv_service/session/retrieve/create.face.capture.resource.response.js').default} CreateFaceCaptureResourceResponse
      *
      * @returns {Promise<CreateFaceCaptureResourceResponse>}
      */
-    createFaceCaptureResource(sessionId: string, createFaceCaptureResourcePayload: import("../idv_service/session/create/face_capture/create.face.capture.resource.payload.js")): Promise<import("../idv_service/session/retrieve/create.face.capture.resource.response.js")>;
+    createFaceCaptureResource(sessionId: string, createFaceCaptureResourcePayload: import("../idv_service/session/create/face_capture/create.face.capture.resource.payload.js").default): Promise<import("../idv_service/session/retrieve/create.face.capture.resource.response.js").default>;
     /**
      * Uploads a face capture image
      * @param {string} sessionId
      * @param {string} resourceId
      *
-     * @typedef {import('../idv_service/session/create/face_capture/upload.face.capture.image.payload.js')} UploadFaceCaptureImagePayload
+     * @typedef {import('../idv_service/session/create/face_capture/upload.face.capture.image.payload.js').default} UploadFaceCaptureImagePayload
      *
      * @param {UploadFaceCaptureImagePayload} uploadFaceCaptureImagePayload
      *
      * @returns {Promise<void>}
      */
-    uploadFaceCaptureImage(sessionId: string, resourceId: string, uploadFaceCaptureImagePayload: import("../idv_service/session/create/face_capture/upload.face.capture.image.payload.js")): Promise<void>;
+    uploadFaceCaptureImage(sessionId: string, resourceId: string, uploadFaceCaptureImagePayload: import("../idv_service/session/create/face_capture/upload.face.capture.image.payload.js").default): Promise<void>;
     /**
      * Fetches the configuration for the given sessionID.
      *
      * @param {string} sessionId
      *
-     * @typedef {import('../idv_service/session/retrieve/configuration/session.configuration.response.js')} SessionConfigurationResponse
+     * @typedef {import('../idv_service/session/retrieve/configuration/session.configuration.response.js').default} SessionConfigurationResponse
      *
      * @returns {Promise<SessionConfigurationResponse>}
      */
-    getSessionConfiguration(sessionId: string): Promise<import("../idv_service/session/retrieve/configuration/session.configuration.response.js")>;
+    getSessionConfiguration(sessionId: string): Promise<import("../idv_service/session/retrieve/configuration/session.configuration.response.js").default>;
     /**
      * Fetches the tracked devices for the given sessionID.
      *
      * @param {string} sessionId
      *
-     * @typedef {import('../idv_service/session/retrieve/devices/session.tracked.devices.response')} SessionTrackedDevicesResponse
+     * @typedef {import('../idv_service/session/retrieve/devices/session.tracked.devices.response.js').default} SessionTrackedDevicesResponse
      *
      * @returns {Promise<SessionTrackedDevicesResponse>}
      */
-    getSessionTrackedDevices(sessionId: string): Promise<import("../idv_service/session/retrieve/devices/session.tracked.devices.response")>;
+    getSessionTrackedDevices(sessionId: string): Promise<import("../idv_service/session/retrieve/devices/session.tracked.devices.response.js").default>;
     /**
      * Deletes the tracked devices for given sessionID.
      *
@@ -134,12 +134,12 @@ declare class IDVClient {
     /**
      * Creates a session PDF overview
      *
-     * @typedef {import('../idv_service/session/create/pdf/create.session.overview.pdf.payload')} CreateSessionOverviewPdfPayload
+     * @typedef {import('../idv_service/session/create/pdf/create.session.overview.pdf.payload.js').default} CreateSessionOverviewPdfPayload
      *
      * @param {string} sessionId
      * @param {CreateSessionOverviewPdfPayload} createSessionOverviewPdfPayload
      *
-     * @returns {Promise<import('../data_type/media.js') | null>}
+     * @returns {Promise<import('../data_type/media.js').default | null>}
      */
-    createSessionOverviewPdf(sessionId: string, createSessionOverviewPdfPayload: import("../idv_service/session/create/pdf/create.session.overview.pdf.payload")): Promise<import('../data_type/media.js') | null>;
+    createSessionOverviewPdf(sessionId: string, createSessionOverviewPdfPayload: import("../idv_service/session/create/pdf/create.session.overview.pdf.payload.js").default): Promise<import("../data_type/media.js").default | null>;
 }

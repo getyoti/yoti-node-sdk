@@ -1,13 +1,12 @@
-export = WatchlistAdvancedCaCheckResponse;
+export default WatchlistAdvancedCaCheckResponse;
 declare class WatchlistAdvancedCaCheckResponse extends WatchlistCheckResponse {
     /**
+     *
+     * @typedef {import('./report.response.js').default} ReportResponse
+     *
      * @returns {ReportResponse|WatchlistAdvancedCaReportResponse}
      */
-    getReport(): ReportResponse | WatchlistAdvancedCaReportResponse;
+    getReport(): import("./report.response.js").default | WatchlistAdvancedCaReportResponse;
 }
-declare namespace WatchlistAdvancedCaCheckResponse {
-    export { ReportResponse };
-}
-import WatchlistCheckResponse = require("./watchlist.check.response");
-import WatchlistAdvancedCaReportResponse = require("./watchlist.advanced.ca.report.response");
-type ReportResponse = import('./report.response');
+import WatchlistCheckResponse from './watchlist.check.response.js';
+import WatchlistAdvancedCaReportResponse from './watchlist.advanced.ca.report.response.js';

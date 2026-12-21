@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../yoti_common/validation');
+import Validation from '../../yoti_common/validation.js';
 
 /**
  * The receipt item key response
@@ -50,4 +48,4 @@ class ReceiptItemKeyResponse {
   }
 }
 
-module.exports = ReceiptItemKeyResponse;
+export default ReceiptItemKeyResponse;

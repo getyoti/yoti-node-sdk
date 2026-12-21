@@ -1,4 +1,4 @@
-export = IdentityProfileReportSchemesComplianceResponse;
+export default IdentityProfileReportSchemesComplianceResponse;
 declare class IdentityProfileReportSchemesComplianceResponse {
     constructor(schemesCompliance: any);
     /** @private {IdentityProfileSchemeResponse} */
@@ -20,4 +20,4 @@ declare class IdentityProfileReportSchemesComplianceResponse {
      */
     getRequirementsNotMetInfo(): string | undefined;
 }
-import IdentityProfileSchemeResponse = require("./identity.profile.scheme.response");
+import IdentityProfileSchemeResponse from './identity.profile.scheme.response.js';

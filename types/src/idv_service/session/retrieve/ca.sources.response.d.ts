@@ -1,4 +1,4 @@
-export = CaSourcesResponse;
+export default CaSourcesResponse;
 declare class CaSourcesResponse {
     constructor(sources: any);
     /** @private */
@@ -16,5 +16,5 @@ declare namespace types {
     export { PROFILE };
     export { TYPE_LIST };
 }
-import { PROFILE } from "../../idv.constants";
-import { TYPE_LIST } from "../../idv.constants";
+import { PROFILE } from '../../idv.constants.js';
+import { TYPE_LIST } from '../../idv.constants.js';

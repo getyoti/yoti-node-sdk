@@ -1,5 +1,6 @@
-const { DocumentRestrictionBuilder } = require('../../../../../..');
-const DocumentRestriction = require('../../../../../../src/idv_service/session/create/filters/document/document.restriction');
+import { describe, expect, it } from 'vitest';
+import { DocumentRestrictionBuilder } from '../../../../../../index.js';
+import DocumentRestriction from '../../../../../../src/idv_service/session/create/filters/document/document.restriction.js';
 
 const SOME_DOCUMENT_TYPE = 'some-document-type';
 const SOME_OTHER_DOCUMENT_TYPE = 'some-other-document-type';
@@ -14,36 +15,26 @@ describe('DocumentRestrictionBuilder', () => {
 
   it('should build DocumentRestriction with document types', () => {
     const documentRestriction = new DocumentRestrictionBuilder()
-      .withDocumentTypes([
-        SOME_DOCUMENT_TYPE,
-        SOME_OTHER_DOCUMENT_TYPE,
-      ])
+      .withDocumentTypes([SOME_DOCUMENT_TYPE, SOME_OTHER_DOCUMENT_TYPE])
       .build();
 
-    expect(JSON.stringify(documentRestriction))
-      .toBe(JSON.stringify({
-        document_types: [
-          SOME_DOCUMENT_TYPE,
-          SOME_OTHER_DOCUMENT_TYPE,
-        ],
-      }));
+    expect(JSON.stringify(documentRestriction)).toBe(
+      JSON.stringify({
+        document_types: [SOME_DOCUMENT_TYPE, SOME_OTHER_DOCUMENT_TYPE],
+      }),
+    );
   });
 
   it('should build DocumentRestriction with country codes', () => {
     const documentRestriction = new DocumentRestrictionBuilder()
-      .withCountries([
-        SOME_COUNTRY_CODE,
-        SOME_OTHER_COUNTRY_CODE,
-      ])
+      .withCountries([SOME_COUNTRY_CODE, SOME_OTHER_COUNTRY_CODE])
       .build();
 
-    expect(JSON.stringify(documentRestriction))
-      .toBe(JSON.stringify({
-        country_codes: [
-          SOME_COUNTRY_CODE,
-          SOME_OTHER_COUNTRY_CODE,
-        ],
-      }));
+    expect(JSON.stringify(documentRestriction)).toBe(
+      JSON.stringify({
+        country_codes: [SOME_COUNTRY_CODE, SOME_OTHER_COUNTRY_CODE],
+      }),
+    );
   });
   it('should build DocumentRestriction with document type and country code', () => {
     const documentRestriction = new DocumentRestrictionBuilder()
@@ -51,15 +42,12 @@ describe('DocumentRestrictionBuilder', () => {
       .withDocumentTypes([SOME_DOCUMENT_TYPE])
       .build();
 
-    expect(JSON.stringify(documentRestriction))
-      .toBe(JSON.stringify({
-        document_types: [
-          SOME_DOCUMENT_TYPE,
-        ],
-        country_codes: [
-          SOME_COUNTRY_CODE,
-        ],
-      }));
+    expect(JSON.stringify(documentRestriction)).toBe(
+      JSON.stringify({
+        document_types: [SOME_DOCUMENT_TYPE],
+        country_codes: [SOME_COUNTRY_CODE],
+      }),
+    );
   });
 
   it('should allow empty country list', () => {
@@ -67,10 +55,11 @@ describe('DocumentRestrictionBuilder', () => {
       .withCountries([])
       .build();
 
-    expect(JSON.stringify(documentRestriction))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(documentRestriction)).toBe(
+      JSON.stringify({
         country_codes: [],
-      }));
+      }),
+    );
   });
 
   it('should allow empty document type list', () => {
@@ -78,9 +67,10 @@ describe('DocumentRestrictionBuilder', () => {
       .withDocumentTypes([])
       .build();
 
-    expect(JSON.stringify(documentRestriction))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(documentRestriction)).toBe(
+      JSON.stringify({
         document_types: [],
-      }));
+      }),
+    );
   });
 });

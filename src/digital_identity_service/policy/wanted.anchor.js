@@ -1,13 +1,11 @@
-'use strict';
-
-const Validation = require('../../yoti_common/validation');
+import Validation from '../../yoti_common/validation.js';
 
 /**
  * Defines the wanted anchor value and subtype.
  *
  * @class WantedAnchor
  */
-module.exports = class WantedAnchor {
+export default class WantedAnchor {
   /**
    * @param {string} value
    * @param {string} subType
@@ -31,4 +29,4 @@ module.exports = class WantedAnchor {
       sub_type: this.subType,
     };
   }
-};
+}

@@ -1,4 +1,4 @@
-export = RequestedCaSources;
+export default RequestedCaSources;
 /**
  *
  * @class RequestedCaSources

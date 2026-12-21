@@ -1,4 +1,4 @@
-export = RequestedWatchlistScreeningCheckBuilder;
+export default RequestedWatchlistScreeningCheckBuilder;
 /**
  * Builder to assist the creation of {@link RequestedWatchlistScreeningCheck}.
  *
@@ -29,4 +29,4 @@ declare class RequestedWatchlistScreeningCheckBuilder {
     withCategory(category: string): this;
     build(): RequestedWatchlistScreeningCheck;
 }
-import RequestedWatchlistScreeningCheck = require("./requested.watchlist.screening.check");
+import RequestedWatchlistScreeningCheck from './requested.watchlist.screening.check.js';

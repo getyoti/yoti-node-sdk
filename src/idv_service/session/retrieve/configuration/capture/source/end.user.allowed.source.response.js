@@ -1,5 +1,5 @@
-const IDVConstants = require('../../../../../idv.constants');
-const AllowedSourceResponse = require('./allowed.source.response');
+import IDVConstants from '../../../../../idv.constants.js';
+import AllowedSourceResponse from './allowed.source.response.js';
 
 class EndUserAllowedSourceResponse extends AllowedSourceResponse {
   constructor() {
@@ -7,4 +7,4 @@ class EndUserAllowedSourceResponse extends AllowedSourceResponse {
   }
 }
 
-module.exports = EndUserAllowedSourceResponse;
+export default EndUserAllowedSourceResponse;

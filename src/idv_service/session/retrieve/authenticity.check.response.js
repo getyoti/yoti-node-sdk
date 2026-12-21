@@ -1,8 +1,5 @@
-'use strict';
+import CheckResponse from './check.response.js';
 
-const CheckResponse = require('./check.response');
+class AuthenticityCheckResponse extends CheckResponse {}
 
-class AuthenticityCheckResponse extends CheckResponse {
-}
-
-module.exports = AuthenticityCheckResponse;
+export default AuthenticityCheckResponse;

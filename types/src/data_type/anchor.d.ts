@@ -1,6 +1,7 @@
-export type YotiSignedTimeStamp = import("./../data_type/signed.timestamp").YotiSignedTimeStamp;
+export default YotiAnchor;
+export type YotiSignedTimeStamp = import("./../data_type/signed.timestamp.js").default;
 /**
- * @typedef {import("./../data_type/signed.timestamp").YotiSignedTimeStamp} YotiSignedTimeStamp
+ * @typedef {import("./../data_type/signed.timestamp.js").default} YotiSignedTimeStamp
  */
 /**
  * A class to represent a Yoti anchor. Anchors are metadata associated
@@ -13,7 +14,7 @@ export type YotiSignedTimeStamp = import("./../data_type/signed.timestamp").Yoti
  *
  * @class YotiAnchor
  */
-export class YotiAnchor {
+declare class YotiAnchor {
     /**
      * @param {string} type
      * @param {string} value

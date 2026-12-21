@@ -1,3 +1,3 @@
-export = WatchlistSearchConfigResponse;
+export default WatchlistSearchConfigResponse;
 declare class WatchlistSearchConfigResponse {
 }

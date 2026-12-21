@@ -1,4 +1,4 @@
-export = DetailsResponse;
+export default DetailsResponse;
 declare class DetailsResponse {
     constructor(details: any);
     /** @private */

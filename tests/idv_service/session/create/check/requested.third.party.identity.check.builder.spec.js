@@ -1,4 +1,5 @@
-const { RequestedThirdPartyIdentityCheckBuilder } = require('../../../../..');
+import { describe, expect, it } from 'vitest';
+import { RequestedThirdPartyIdentityCheckBuilder } from '../../../../../index.js';
 
 describe('RequestedThirdPartyIdentityCheckBuilder', () => {
   it('should build RequestedThirdPartyIdentityCheck', () => {

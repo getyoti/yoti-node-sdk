@@ -1,4 +1,4 @@
-export = AdvancedIdentityProfileSchemeBuilder;
+export default AdvancedIdentityProfileSchemeBuilder;
 declare class AdvancedIdentityProfileSchemeBuilder {
     /**
      * @param {string} type
@@ -29,5 +29,5 @@ declare class AdvancedIdentityProfileSchemeBuilder {
      */
     build(): AdvancedIdentityProfileScheme;
 }
-import AdvancedIdentityProfileSchemeConfig = require("./advanced.identity.profile.scheme.config");
-import AdvancedIdentityProfileScheme = require("./advanced.identity.profile.scheme");
+import AdvancedIdentityProfileSchemeConfig from './advanced.identity.profile.scheme.config.js';
+import AdvancedIdentityProfileScheme from './advanced.identity.profile.scheme.js';

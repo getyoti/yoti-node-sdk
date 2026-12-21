@@ -1,5 +1,6 @@
-const { ExtensionBuilder } = require('../../..');
-const Extension = require('../../../src/dynamic_sharing_service/extension/extension');
+import { describe, expect, it } from 'vitest';
+import { ExtensionBuilder } from '../../../index.js';
+import Extension from '../../../src/dynamic_sharing_service/extension/extension.js';
 
 describe('ExtensionBuilder', () => {
   it('should build an extension', () => {

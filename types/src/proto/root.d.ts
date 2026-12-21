@@ -1,3 +1,2 @@
-export = root;
-declare const root: ProtoBuf.Root;
-import ProtoBuf = require("protobufjs");
+export default root;
+declare const root: import("protobufjs").Root;

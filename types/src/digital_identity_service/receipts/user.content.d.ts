@@ -1,4 +1,4 @@
-export = UserContent;
+export default UserContent;
 declare class UserContent extends BaseContent {
     /**
      * @param {{ [k: string]: any }[]} attributes
@@ -17,5 +17,5 @@ declare class UserContent extends BaseContent {
      */
     getProfile(): UserProfile;
 }
-import BaseContent = require("./base.content");
-import UserProfile = require("./user.profile");
+import BaseContent from './base.content.js';
+import UserProfile from './user.profile.js';

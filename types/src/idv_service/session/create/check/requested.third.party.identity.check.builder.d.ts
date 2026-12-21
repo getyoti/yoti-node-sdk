@@ -1,4 +1,4 @@
-export = RequestedThirdPartyIdentityCheckBuilder;
+export default RequestedThirdPartyIdentityCheckBuilder;
 /**
  * Builder to assist the creation of {@link RequestedThirdPartyIdentityCheck}.
  *
@@ -7,4 +7,4 @@ export = RequestedThirdPartyIdentityCheckBuilder;
 declare class RequestedThirdPartyIdentityCheckBuilder {
     build(): RequestedThirdPartyIdentityCheck;
 }
-import RequestedThirdPartyIdentityCheck = require("./requested.third.party.identity.check");
+import RequestedThirdPartyIdentityCheck from './requested.third.party.identity.check.js';

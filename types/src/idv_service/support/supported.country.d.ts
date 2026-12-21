@@ -1,4 +1,4 @@
-export = SupportedCountry;
+export default SupportedCountry;
 declare class SupportedCountry {
     constructor(country: any);
     /** @private */

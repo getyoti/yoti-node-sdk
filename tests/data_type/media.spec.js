@@ -1,4 +1,5 @@
-const Media = require('../../src/data_type/media');
+import { beforeEach, describe, expect, it } from 'vitest';
+import Media from '../../src/data_type/media.js';
 
 const SOME_BUFFER_CONTENT = Buffer.from('test_content');
 const SOME_MIME_TYPE = 'some/mime';
@@ -20,8 +21,9 @@ describe('Media', () => {
       expect(media.getContent()).toStrictEqual(SOME_BUFFER_CONTENT);
     });
     it('should throw TypeError when content is incorrect type', () => {
-      expect(() => new Media('', SOME_MIME_TYPE))
-        .toThrow(new TypeError('content must be of type Buffer'));
+      expect(() => new Media('', SOME_MIME_TYPE)).toThrow(
+        new TypeError('content must be of type Buffer'),
+      );
     });
   });
 

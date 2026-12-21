@@ -1,6 +1,5 @@
-'use strict';
+import Validation from '../../../../yoti_common/validation.js';
 
-const Validation = require('../../../../yoti_common/validation');
 /**
  * The configuration applied when creating a RequestedWatchlistScreeningCheck
  *
@@ -15,7 +14,9 @@ class RequestedWatchlistScreeningConfig {
     if (categories) {
       Validation.isArrayOfStrings(categories, 'categories');
       /** @private */
-      this.categories = categories.filter((elem, pos) => categories.indexOf(elem) === pos);
+      this.categories = categories.filter(
+        (elem, pos) => categories.indexOf(elem) === pos,
+      );
     }
   }
 
@@ -29,4 +30,4 @@ class RequestedWatchlistScreeningConfig {
   }
 }
 
-module.exports = RequestedWatchlistScreeningConfig;
+export default RequestedWatchlistScreeningConfig;

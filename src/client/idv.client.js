@@ -1,7 +1,5 @@
-'use strict';
-
-const config = require('../../config');
-const { IDVService } = require('../idv_service');
+import * as config from '../../config/index.js';
+import { IDVService } from '../idv_service/index.js';
 
 /**
  * Client used for communication with the Yoti IDV service
@@ -27,11 +25,11 @@ class IDVClient {
   /**
    * Creates a IDV session using the supplied session specification
    *
-   * @typedef {import('../idv_service/session/create/session.specification.js')} SessionSpecification
+   * @typedef {import('../idv_service/session/create/session.specification.js').default} SessionSpecification
    *
    * @param {SessionSpecification} sessionSpecification
    *
-   * @typedef {import('../idv_service/session/create/create.session.result')} CreateSessionResult
+   * @typedef {import('../idv_service/session/create/create.session.result.js').default} CreateSessionResult
    *
    * @returns {Promise<CreateSessionResult>}
    */
@@ -44,7 +42,7 @@ class IDVClient {
    *
    * @param {string} sessionId
    *
-   * @typedef {import('../idv_service/session/retrieve/get.session.result.js')} GetSessionResult
+   * @typedef {import('../idv_service/session/retrieve/get.session.result.js').default} GetSessionResult
    *
    * @returns {Promise<GetSessionResult>}
    */
@@ -71,7 +69,7 @@ class IDVClient {
    * @param {string} sessionId
    * @param {string} mediaId
    *
-   * @returns {Promise<import('../data_type/media.js') | null>}
+   * @returns {Promise<import('../data_type/media.js').default | null>}
    */
   getMediaContent(sessionId, mediaId) {
     return this.idvService.getMediaContent(sessionId, mediaId);
@@ -95,7 +93,7 @@ class IDVClient {
    *
    * @param {boolean} includeNonLatin
    *
-   * @typedef {import('../idv_service/support/supported.documents.response.js')} SupportedDocumentsResponse
+   * @typedef {import('../idv_service/support/supported.documents.response.js').default} SupportedDocumentsResponse
    *
    * @returns {Promise<SupportedDocumentsResponse>}
    */
@@ -107,18 +105,18 @@ class IDVClient {
    * Creates a face capture resource
    * @param {string} sessionId
    *
-   * @typedef {import('../idv_service/session/create/face_capture/create.face.capture.resource.payload.js')} CreateFaceCaptureResourcePayload
+   * @typedef {import('../idv_service/session/create/face_capture/create.face.capture.resource.payload.js').default} CreateFaceCaptureResourcePayload
    *
    * @param {CreateFaceCaptureResourcePayload} createFaceCaptureResourcePayload
    *
-   * @typedef {import('../idv_service/session/retrieve/create.face.capture.resource.response.js')} CreateFaceCaptureResourceResponse
+   * @typedef {import('../idv_service/session/retrieve/create.face.capture.resource.response.js').default} CreateFaceCaptureResourceResponse
    *
    * @returns {Promise<CreateFaceCaptureResourceResponse>}
    */
   createFaceCaptureResource(sessionId, createFaceCaptureResourcePayload) {
     return this.idvService.createFaceCaptureResource(
       sessionId,
-      createFaceCaptureResourcePayload
+      createFaceCaptureResourcePayload,
     );
   }
 
@@ -127,7 +125,7 @@ class IDVClient {
    * @param {string} sessionId
    * @param {string} resourceId
    *
-   * @typedef {import('../idv_service/session/create/face_capture/upload.face.capture.image.payload.js')} UploadFaceCaptureImagePayload
+   * @typedef {import('../idv_service/session/create/face_capture/upload.face.capture.image.payload.js').default} UploadFaceCaptureImagePayload
    *
    * @param {UploadFaceCaptureImagePayload} uploadFaceCaptureImagePayload
    *
@@ -137,7 +135,7 @@ class IDVClient {
     return this.idvService.uploadFaceCaptureImage(
       sessionId,
       resourceId,
-      uploadFaceCaptureImagePayload
+      uploadFaceCaptureImagePayload,
     );
   }
 
@@ -146,7 +144,7 @@ class IDVClient {
    *
    * @param {string} sessionId
    *
-   * @typedef {import('../idv_service/session/retrieve/configuration/session.configuration.response.js')} SessionConfigurationResponse
+   * @typedef {import('../idv_service/session/retrieve/configuration/session.configuration.response.js').default} SessionConfigurationResponse
    *
    * @returns {Promise<SessionConfigurationResponse>}
    */
@@ -159,7 +157,7 @@ class IDVClient {
    *
    * @param {string} sessionId
    *
-   * @typedef {import('../idv_service/session/retrieve/devices/session.tracked.devices.response')} SessionTrackedDevicesResponse
+   * @typedef {import('../idv_service/session/retrieve/devices/session.tracked.devices.response.js').default} SessionTrackedDevicesResponse
    *
    * @returns {Promise<SessionTrackedDevicesResponse>}
    */
@@ -181,16 +179,19 @@ class IDVClient {
   /**
    * Creates a session PDF overview
    *
-   * @typedef {import('../idv_service/session/create/pdf/create.session.overview.pdf.payload')} CreateSessionOverviewPdfPayload
+   * @typedef {import('../idv_service/session/create/pdf/create.session.overview.pdf.payload.js').default} CreateSessionOverviewPdfPayload
    *
    * @param {string} sessionId
    * @param {CreateSessionOverviewPdfPayload} createSessionOverviewPdfPayload
    *
-   * @returns {Promise<import('../data_type/media.js') | null>}
+   * @returns {Promise<import('../data_type/media.js').default | null>}
    */
   createSessionOverviewPdf(sessionId, createSessionOverviewPdfPayload) {
-    return this.idvService.createSessionOverviewPdf(sessionId, createSessionOverviewPdfPayload);
+    return this.idvService.createSessionOverviewPdf(
+      sessionId,
+      createSessionOverviewPdfPayload,
+    );
   }
 }
 
-module.exports = IDVClient;
+export default IDVClient;

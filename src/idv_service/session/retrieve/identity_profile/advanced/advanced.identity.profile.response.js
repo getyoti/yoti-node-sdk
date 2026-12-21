@@ -1,8 +1,6 @@
-'use strict';
-
-const Validation = require('../../../../../yoti_common/validation');
-const AdvancedIdentityProfileReportResponse = require('./advanced.identity.profile.report.response');
-const IdentityProfileFailureReasonResponse = require('../identity.profile.failure.reason.response');
+import Validation from '../../../../../yoti_common/validation.js';
+import IdentityProfileFailureReasonResponse from '../identity.profile.failure.reason.response.js';
+import AdvancedIdentityProfileReportResponse from './advanced.identity.profile.report.response.js';
 
 class AdvancedIdentityProfileResponse {
   constructor(response) {
@@ -17,13 +15,20 @@ class AdvancedIdentityProfileResponse {
     if (response.failure_reason) {
       Validation.isPlainObject(response.failure_reason, 'failure_reason');
       /** @private {IdentityProfileFailureReasonResponse} */
-      this.failureReason = new IdentityProfileFailureReasonResponse(response.failure_reason);
+      this.failureReason = new IdentityProfileFailureReasonResponse(
+        response.failure_reason,
+      );
     }
 
     if (response.identity_profile_report) {
-      Validation.isPlainObject(response.identity_profile_report, 'identity_profile_report');
+      Validation.isPlainObject(
+        response.identity_profile_report,
+        'identity_profile_report',
+      );
       /** @private {AdvancedIdentityProfileReportResponse} */
-      this.identityProfileReport = new AdvancedIdentityProfileReportResponse(response.identity_profile_report);
+      this.identityProfileReport = new AdvancedIdentityProfileReportResponse(
+        response.identity_profile_report,
+      );
     }
   }
 
@@ -56,4 +61,4 @@ class AdvancedIdentityProfileResponse {
   }
 }
 
-module.exports = AdvancedIdentityProfileResponse;
+export default AdvancedIdentityProfileResponse;

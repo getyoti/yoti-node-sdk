@@ -1,4 +1,5 @@
-const { RequestedWatchlistScreeningCheckBuilder } = require('../../../../..');
+import { describe, expect, it } from 'vitest';
+import { RequestedWatchlistScreeningCheckBuilder } from '../../../../../index.js';
 
 describe('RequestedWatchlistScreeningCheckBuilder', () => {
   it('should build RequestedWatchlistScreeningCheck (default, without any categories specified)', () => {
@@ -15,12 +16,13 @@ describe('RequestedWatchlistScreeningCheckBuilder', () => {
   });
 
   describe('when categories are specified', () => {
-    const getExpectedSerialisedCheck = (categories = []) => JSON.stringify({
-      type: 'WATCHLIST_SCREENING',
-      config: {
-        categories,
-      },
-    });
+    const getExpectedSerialisedCheck = (categories = []) =>
+      JSON.stringify({
+        type: 'WATCHLIST_SCREENING',
+        config: {
+          categories,
+        },
+      });
 
     describe('using the "withAdverseMediaCategory()" method', () => {
       it('should add "ADVERSE-MEDIA" to the categories', () => {
@@ -29,7 +31,9 @@ describe('RequestedWatchlistScreeningCheckBuilder', () => {
           .build();
 
         const serialisedCheck = JSON.stringify(check);
-        const expectedSerialisedCheck = getExpectedSerialisedCheck(['ADVERSE-MEDIA']);
+        const expectedSerialisedCheck = getExpectedSerialisedCheck([
+          'ADVERSE-MEDIA',
+        ]);
         expect(serialisedCheck).toBe(expectedSerialisedCheck);
       });
     });
@@ -40,7 +44,9 @@ describe('RequestedWatchlistScreeningCheckBuilder', () => {
           .build();
 
         const serialisedCheck = JSON.stringify(check);
-        const expectedSerialisedCheck = getExpectedSerialisedCheck(['SANCTIONS']);
+        const expectedSerialisedCheck = getExpectedSerialisedCheck([
+          'SANCTIONS',
+        ]);
         expect(serialisedCheck).toBe(expectedSerialisedCheck);
       });
     });
@@ -51,7 +57,9 @@ describe('RequestedWatchlistScreeningCheckBuilder', () => {
           .build();
 
         const serialisedCheck = JSON.stringify(check);
-        const expectedSerialisedCheck = getExpectedSerialisedCheck(['A_NEW_CATEGORY']);
+        const expectedSerialisedCheck = getExpectedSerialisedCheck([
+          'A_NEW_CATEGORY',
+        ]);
         expect(serialisedCheck).toBe(expectedSerialisedCheck);
       });
       it('should throw an TypeError when the category is not valid string', () => {
@@ -82,7 +90,11 @@ describe('RequestedWatchlistScreeningCheckBuilder', () => {
           .build();
 
         const serialisedCheck = JSON.stringify(check);
-        const expectedSerialisedCheck = getExpectedSerialisedCheck(['ADVERSE-MEDIA', 'SANCTIONS', 'BOING']);
+        const expectedSerialisedCheck = getExpectedSerialisedCheck([
+          'ADVERSE-MEDIA',
+          'SANCTIONS',
+          'BOING',
+        ]);
         expect(serialisedCheck).toBe(expectedSerialisedCheck);
       });
     });

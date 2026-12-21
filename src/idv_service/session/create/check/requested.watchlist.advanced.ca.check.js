@@ -1,9 +1,7 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const IDVConstants = require('../../../idv.constants');
-const RequestedCheck = require('./requested.check');
-const RequestedWatchlistAdvancedCaConfig = require('./requested.watchlist.advanced.ca.config');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import RequestedCheck from './requested.check.js';
+import RequestedWatchlistAdvancedCaConfig from './requested.watchlist.advanced.ca.config.js';
 
 /**
  * @class RequestedWatchlistAdvancedCaCheck
@@ -19,4 +17,4 @@ class RequestedWatchlistAdvancedCaCheck extends RequestedCheck {
   }
 }
 
-module.exports = RequestedWatchlistAdvancedCaCheck;
+export default RequestedWatchlistAdvancedCaCheck;

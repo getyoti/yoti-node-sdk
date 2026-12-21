@@ -1,44 +1,11 @@
-/**
- * Requests a share URL for provided Dynamic Scenario.
- *
- * @param {DynamicScenario} dynamicScenario
- * @param {string} pem
- * @param {string} sdkId
- *
- * @returns {Promise} containing a ShareUrlResult
- */
-export function createShareUrl(dynamicScenario: DynamicScenario, pem: string, sdkId: string): Promise<any>;
-/**
- * Service Class to handle interactions with the dynamic share API
- *
- * @class DynamicShareService
- */
-export class DynamicShareService {
-    /**
-     * @param {string} sdkId
-     * @param {string|Buffer} pem
-     * @param {{apiUrl?: string}} options
-     */
-    constructor(sdkId: string, pem: string | Buffer, { apiUrl }?: {
-        apiUrl?: string;
-    });
-    /** @private */
-    private sdkId;
-    /** @private */
-    private pem;
-    /** @private */
-    private apiUrl;
-    createShareUrl(dynamicScenario: any): Promise<any>;
-}
-import DynamicScenarioBuilder = require("./dynamic.scenario.builder");
-import DynamicPolicyBuilder = require("./policy/dynamic.policy.builder");
-import WantedAttributeBuilder = require("./policy/wanted.attribute.builder");
-import ExtensionBuilder = require("./extension/extension.builder");
-import LocationConstraintExtensionBuilder = require("./extension/location.constraint.extension.builder");
-import TransactionalFlowExtensionBuilder = require("./extension/transactional.flow.extension.builder");
-import ThirdPartyAttributeExtensionBuilder = require("./extension/third.party.attribute.extension.builder");
-import WantedAnchorBuilder = require("./policy/wanted.anchor.builder");
-import ConstraintsBuilder = require("./policy/constraints.builder");
-import SourceConstraintBuilder = require("./policy/source.constraint.builder");
-import DynamicScenario = require("./dynamic.scenario");
-export { DynamicScenarioBuilder, DynamicPolicyBuilder, WantedAttributeBuilder, ExtensionBuilder, LocationConstraintExtensionBuilder, TransactionalFlowExtensionBuilder, ThirdPartyAttributeExtensionBuilder, WantedAnchorBuilder, ConstraintsBuilder, SourceConstraintBuilder };
+export { default as DynamicScenarioBuilder } from "./dynamic.scenario.builder.js";
+export { default as DynamicShareService } from "./dynamic.share.service.js";
+export { default as ExtensionBuilder } from "./extension/extension.builder.js";
+export { default as LocationConstraintExtensionBuilder } from "./extension/location.constraint.extension.builder.js";
+export { default as ThirdPartyAttributeExtensionBuilder } from "./extension/third.party.attribute.extension.builder.js";
+export { default as TransactionalFlowExtensionBuilder } from "./extension/transactional.flow.extension.builder.js";
+export { default as ConstraintsBuilder } from "./policy/constraints.builder.js";
+export { default as DynamicPolicyBuilder } from "./policy/dynamic.policy.builder.js";
+export { default as SourceConstraintBuilder } from "./policy/source.constraint.builder.js";
+export { default as WantedAnchorBuilder } from "./policy/wanted.anchor.builder.js";
+export { default as WantedAttributeBuilder } from "./policy/wanted.attribute.builder.js";

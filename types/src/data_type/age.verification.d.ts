@@ -1,10 +1,11 @@
+export default AgeVerification;
 /**
  * Based on an 'Age Verify/Condition' attribute name and value, provides behaviour specific
  * to verifying someone's age.
  *
  * @class AgeVerification
  */
-export class AgeVerification {
+declare class AgeVerification {
     static isAttributeNameMatchingAgeVerification(name: any): any;
     constructor(name: any, value: any);
     /** @private */
