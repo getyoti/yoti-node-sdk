@@ -6,7 +6,8 @@
     "useIgnoreFile": true
   },
   "files": {
-    "ignoreUnknown": false
+    "ignoreUnknown": false,
+    "includes": ["**", "!**/.scannerwork", "!types"]
   },
   "formatter": {
     "enabled": true,
@@ -71,6 +72,7 @@
             "ignoreUsingDeclarations": false
           }
         },
+        "noUnusedImports": "error",
         "useIsNan": "error",
         "useValidForDirection": "error",
         "useValidTypeof": "error",
@@ -79,7 +81,15 @@
         "noUnusedInstantiation": "error",
         "useParseIntRadix": "error",
         "noInnerDeclarations": "error",
-        "noInvalidUseBeforeDeclaration": "error"
+        "noInvalidUseBeforeDeclaration": "error",
+        "useImportExtensions": {
+          "level": "on",
+          "options": {
+            "forceJsExtensions": true
+          }
+        },
+        "noUnusedFunctionParameters": "error",
+        "noUndeclaredDependencies": "error"
       },
       "security": {
         "noGlobalEval": "error",
@@ -245,21 +255,10 @@
         "noVar": "error",
         "noBitwiseOperators": "error",
         "noLabelVar": "error",
-        "noShadow": "error"
+        "noShadow": "error",
+        "noFocusedTests": "error"
       }
     },
-    "includes": [
-      "**",
-      "!**/node_modules",
-      "!**/.env",
-      "!examples/profile/static/YotiSelfie.jpeg",
-      "!**/coverage",
-      "!**/idea",
-      "!**/.idea",
-      "!**/.scannerwork",
-      "!**/.vscode",
-      "!types"
-    ],
     "domains": {
       "test": "recommended"
     }
