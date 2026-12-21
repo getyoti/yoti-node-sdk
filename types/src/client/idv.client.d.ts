@@ -9,11 +9,12 @@ export default IDVClient;
 declare class IDVClient {
     /**
      * @param {string} sdkId
-     * @param {string|Buffer} pem
-     * @param {{apiUrl?: string}} options
+     * @param {string|Buffer|null} pem Not required when options.signer is provided, which takes precedence.
+     * @param {{apiUrl?: string, signer?: import('../request/request.builder.js').RequestSigner}} options
      */
-    constructor(sdkId: string, pem: string | Buffer, { apiUrl }?: {
+    constructor(sdkId: string, pem: string | Buffer | null, { apiUrl, signer }?: {
         apiUrl?: string;
+        signer?: import("../request/request.builder.js").RequestSigner;
     });
     /** @private */
     private idvService;

@@ -42,12 +42,16 @@ const mediaContentPath = (sessionId, mediaId) =>
 class IDVService {
   /**
    * @param {string} sdkId
-   * @param {string|Buffer} pem
-   * @param {{apiUrl?: string}} options
+   * @param {string|Buffer|null} pem Not required when options.signer is provided, which takes precedence.
+   * @param {{apiUrl?: string, signer?: import('../request/request.builder.js').RequestSigner}} options
    */
-  constructor(sdkId, pem, { apiUrl = DEFAULT_API_URL } = {}) {
+  constructor(sdkId, pem, { apiUrl = DEFAULT_API_URL, signer } = {}) {
     Validation.isString(sdkId, 'sdkId');
-    Validation.notNullOrEmpty(pem, 'pem');
+    if (signer) {
+      Validation.instanceOf(signer, Function, 'signer');
+    } else {
+      Validation.notNullOrEmpty(pem, 'pem');
+    }
 
     /** @protected */
     this.sdkId = sdkId;
@@ -55,6 +59,21 @@ class IDVService {
     this.pem = pem;
     /** @protected */
     this.apiUrl = apiUrl;
+    /** @protected */
+    this.signer = signer;
+  }
+
+  /**
+   * @protected
+   *
+   * @returns {RequestBuilder}
+   */
+  createRequestBuilder() {
+    const requestBuilder = new RequestBuilder().withBaseUrl(this.apiUrl);
+    if (this.signer) {
+      return requestBuilder.withSigner(this.signer);
+    }
+    return requestBuilder.withPemString(this.pem.toString());
   }
 
   /**
@@ -71,9 +90,7 @@ class IDVService {
       'sessionSpecification',
     );
 
-    const request = new RequestBuilder()
-      .withPemString(this.pem.toString())
-      .withBaseUrl(this.apiUrl)
+    const request = this.createRequestBuilder()
       .withEndpoint('/sessions')
       .withQueryParam('sdkId', this.sdkId)
       .withPost()
@@ -107,9 +124,7 @@ class IDVService {
   getSession(sessionId) {
     Validation.isString(sessionId, 'sessionId');
 
-    const request = new RequestBuilder()
-      .withPemString(this.pem.toString())
-      .withBaseUrl(this.apiUrl)
+    const request = this.createRequestBuilder()
       .withEndpoint(sessionPath(sessionId))
       .withQueryParam('sdkId', this.sdkId)
       .withGet()
@@ -139,9 +154,7 @@ class IDVService {
   deleteSession(sessionId) {
     Validation.isString(sessionId, 'sessionId');
 
-    const request = new RequestBuilder()
-      .withPemString(this.pem.toString())
-      .withBaseUrl(this.apiUrl)
+    const request = this.createRequestBuilder()
       .withEndpoint(sessionPath(sessionId))
       .withQueryParam('sdkId', this.sdkId)
       .withMethod('DELETE')
@@ -167,9 +180,7 @@ class IDVService {
     Validation.isString(sessionId, 'sessionId');
     Validation.isString(mediaId, 'mediaId');
 
-    const request = new RequestBuilder()
-      .withPemString(this.pem.toString())
-      .withBaseUrl(this.apiUrl)
+    const request = this.createRequestBuilder()
       .withEndpoint(mediaContentPath(sessionId, mediaId))
       .withQueryParam('sdkId', this.sdkId)
       .withGet()
@@ -213,9 +224,7 @@ class IDVService {
     Validation.isString(sessionId, 'sessionId');
     Validation.isString(mediaId, 'mediaId');
 
-    const request = new RequestBuilder()
-      .withPemString(this.pem.toString())
-      .withBaseUrl(this.apiUrl)
+    const request = this.createRequestBuilder()
       .withEndpoint(mediaContentPath(sessionId, mediaId))
       .withQueryParam('sdkId', this.sdkId)
       .withMethod('DELETE')
@@ -237,9 +246,7 @@ class IDVService {
    * @returns {Promise<SupportedDocumentsResponse>}
    */
   getSupportedDocuments(includeNonLatin) {
-    const requestBuilder = new RequestBuilder()
-      .withPemString(this.pem.toString())
-      .withBaseUrl(this.apiUrl)
+    const requestBuilder = this.createRequestBuilder()
       .withEndpoint('/supported-documents')
       .withGet();
 
@@ -274,9 +281,7 @@ class IDVService {
       'createFaceCaptureResourcePayload',
     );
 
-    const request = new RequestBuilder()
-      .withPemString(this.pem.toString())
-      .withBaseUrl(this.apiUrl)
+    const request = this.createRequestBuilder()
       .withEndpoint(`sessions/${sessionId}/resources/face-capture`)
       .withQueryParam('sdkId', this.sdkId)
       .withPost()
@@ -317,9 +322,7 @@ class IDVService {
       'uploadFaceCaptureImagePayload',
     );
 
-    const request = new RequestBuilder()
-      .withPemString(this.pem.toString())
-      .withBaseUrl(this.apiUrl)
+    const request = this.createRequestBuilder()
       .withEndpoint(
         `/sessions/${sessionId}/resources/face-capture/${resourceId}/image`,
       )
@@ -346,9 +349,7 @@ class IDVService {
   getSessionConfiguration(sessionId) {
     Validation.isString(sessionId, 'sessionId');
 
-    const request = new RequestBuilder()
-      .withPemString(this.pem.toString())
-      .withBaseUrl(this.apiUrl)
+    const request = this.createRequestBuilder()
       .withEndpoint(`/sessions/${sessionId}/configuration`)
       .withQueryParam('sdkId', this.sdkId)
       .withGet()
@@ -374,9 +375,7 @@ class IDVService {
   getSessionTrackedDevices(sessionId) {
     Validation.isString(sessionId, 'sessionId');
 
-    const request = new RequestBuilder()
-      .withPemString(this.pem.toString())
-      .withBaseUrl(this.apiUrl)
+    const request = this.createRequestBuilder()
       .withEndpoint(`/sessions/${sessionId}/tracked-devices`)
       .withQueryParam('sdkId', this.sdkId)
       .withGet()
@@ -404,9 +403,7 @@ class IDVService {
   deleteSessionTrackedDevices(sessionId) {
     Validation.isString(sessionId, 'sessionId');
 
-    const request = new RequestBuilder()
-      .withPemString(this.pem.toString())
-      .withBaseUrl(this.apiUrl)
+    const request = this.createRequestBuilder()
       .withEndpoint(`/sessions/${sessionId}/tracked-devices`)
       .withQueryParam('sdkId', this.sdkId)
       .withMethod('DELETE')
@@ -435,9 +432,7 @@ class IDVService {
       'createSessionOverviewPdfPayload',
     );
 
-    const request = new RequestBuilder()
-      .withPemString(this.pem.toString())
-      .withBaseUrl(this.apiUrl)
+    const request = this.createRequestBuilder()
       .withEndpoint(`sessions/${sessionId}/pdf`)
       .withQueryParam('sdkId', this.sdkId)
       .withPost()

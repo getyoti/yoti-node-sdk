@@ -12,6 +12,12 @@ import YotiRequest from './request.js';
 const SDK_IDENTIFIER = 'Node';
 
 /**
+ * Receives the message to sign and returns its base64 RSA-SHA256 signature.
+ *
+ * @typedef {(message: string) => string|Promise<string>} RequestSigner
+ */
+
+/**
  * Build a query string.
  *
  * @param {Object.<string, string|number|boolean>} queryParams
@@ -78,6 +84,19 @@ class RequestBuilder {
    */
   withPemFilePath(filePath) {
     return this.withPemString(readFileSync(filePath, 'utf8'));
+  }
+
+  /**
+   * Signs the request with a custom signer instead of a PEM (e.g. a KMS, HSM
+   * or remote key service). The signer is called when the request is executed.
+   *
+   * @param {RequestSigner} signer
+   *
+   * @returns {RequestBuilder}
+   */
+  withSigner(signer) {
+    this.signer = signer;
+    return this;
   }
 
   /**
@@ -149,15 +168,18 @@ class RequestBuilder {
   /**
    * Default request headers.
    *
-   * @param {string} messageSignature
+   * @param {string|null} messageSignature null when a signer signs the request on execute.
    */
   getDefaultHeaders(messageSignature) {
     const defaultHeaders = {
-      'X-Yoti-Auth-Digest': messageSignature,
       'X-Yoti-SDK': SDK_IDENTIFIER,
       'X-Yoti-SDK-Version': `${SDK_IDENTIFIER}-${yotiPackage.version}`,
       Accept: ContentType.JSON,
     };
+
+    if (messageSignature) {
+      defaultHeaders['X-Yoti-Auth-Digest'] = messageSignature;
+    }
 
     if (this.payload) {
       if (this.payload.getContentType() === ContentType.FORM_DATA) {
@@ -178,7 +200,7 @@ class RequestBuilder {
     if (!this.baseUrl) {
       throw new Error('Base URL must be specified');
     }
-    if (!this.pem) {
+    if (!this.pem && !this.signer) {
       throw new Error('PEM file path or string must be provided');
     }
 
@@ -199,11 +221,14 @@ class RequestBuilder {
       payloadBase64 = `&${this.payload.getBase64Payload()}`;
     }
 
-    // Get message signature.
-    const messageSignature = getRSASignatureForMessage(
-      `${this.method}&${endpointPath}${payloadBase64}`,
-      this.pem,
-    );
+    const message = `${this.method}&${endpointPath}${payloadBase64}`;
+
+    // With a signer, the message is signed when the request is executed.
+    const { signer } = this;
+    const messageSignature = signer
+      ? null
+      : getRSASignatureForMessage(message, this.pem);
+    const signMessage = signer ? () => signer(message) : null;
 
     // Merge custom headers with default headers.
     const headers = Object.assign(
@@ -214,7 +239,13 @@ class RequestBuilder {
     // Build full url.
     const url = `${this.baseUrl}${endpointPath}`;
 
-    return new YotiRequest(this.method, url, headers, this.payload);
+    return new YotiRequest(
+      this.method,
+      url,
+      headers,
+      this.payload,
+      signMessage,
+    );
   }
 }
 

@@ -7,11 +7,12 @@ export default IDVService;
 declare class IDVService {
     /**
      * @param {string} sdkId
-     * @param {string|Buffer} pem
-     * @param {{apiUrl?: string}} options
+     * @param {string|Buffer|null} pem Not required when options.signer is provided, which takes precedence.
+     * @param {{apiUrl?: string, signer?: import('../request/request.builder.js').RequestSigner}} options
      */
-    constructor(sdkId: string, pem: string | Buffer, { apiUrl }?: {
+    constructor(sdkId: string, pem: string | Buffer | null, { apiUrl, signer }?: {
         apiUrl?: string;
+        signer?: import("../request/request.builder.js").RequestSigner;
     });
     /** @protected */
     protected sdkId: string;
@@ -19,6 +20,14 @@ declare class IDVService {
     protected pem: string | Buffer<ArrayBufferLike>;
     /** @protected */
     protected apiUrl: string;
+    /** @protected */
+    protected signer: import("../request/request.builder.js").RequestSigner;
+    /**
+     * @protected
+     *
+     * @returns {RequestBuilder}
+     */
+    protected createRequestBuilder(): RequestBuilder;
     /**
      * Uses the supplied session specification to create a session
      *
@@ -114,6 +123,7 @@ declare class IDVService {
      */
     createSessionOverviewPdf(sessionId: string, createSessionOverviewPdfPayload: CreateSessionOverviewPdfPayload): Promise<Media>;
 }
+import RequestBuilder from '../request/request.builder.js';
 import SessionSpecification from './session/create/session.specification.js';
 import CreateSessionResult from './session/create/create.session.result.js';
 import GetSessionResult from './session/retrieve/get.session.result.js';

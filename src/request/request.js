@@ -10,7 +10,14 @@ const SUPPORTED_METHODS = ['POST', 'PUT', 'PATCH', 'GET', 'DELETE'];
  * @class YotiRequest
  */
 class YotiRequest {
-  constructor(method, url, headers, payload = null) {
+  /**
+   * @param {string} method
+   * @param {string} url
+   * @param {Object.<string, string>} headers
+   * @param {import('./payload.js').default|null} [payload]
+   * @param {(() => string|Promise<string>)|null} [signMessage] Signs the request on execute.
+   */
+  constructor(method, url, headers, payload = null, signMessage = null) {
     // Check if request method is supported
     if (SUPPORTED_METHODS.indexOf(method) === -1) {
       throw new Error(`HTTP method ${method} is not supported`);
@@ -31,6 +38,9 @@ class YotiRequest {
     Validation.hasOnlyStringValues(headers, 'headers');
     /** @private */
     this.headers = headers;
+
+    /** @private */
+    this.signMessage = signMessage;
   }
 
   /**
@@ -68,7 +78,13 @@ class YotiRequest {
    *
    * @returns {Promise} Resolves {YotiResponse}
    */
-  execute(buffer = false) {
+  async execute(buffer = false) {
+    if (this.signMessage) {
+      const signature = await this.signMessage();
+      Validation.notNullOrEmpty(signature, 'signature');
+      Validation.isString(signature, 'signature');
+      this.headers['X-Yoti-Auth-Digest'] = signature;
+    }
     return requestHandler.execute(this, buffer);
   }
 }

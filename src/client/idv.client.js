@@ -11,12 +11,13 @@ import { IDVService } from '../idv_service/index.js';
 class IDVClient {
   /**
    * @param {string} sdkId
-   * @param {string|Buffer} pem
-   * @param {{apiUrl?: string}} options
+   * @param {string|Buffer|null} pem Not required when options.signer is provided, which takes precedence.
+   * @param {{apiUrl?: string, signer?: import('../request/request.builder.js').RequestSigner}} options
    */
-  constructor(sdkId, pem, { apiUrl } = {}) {
+  constructor(sdkId, pem, { apiUrl, signer } = {}) {
     const options = {
       apiUrl: apiUrl || config.yoti.idvApi,
+      signer,
     };
     /** @private */
     this.idvService = new IDVService(sdkId, pem, options);

@@ -5,7 +5,16 @@ export default YotiRequest;
  * @class YotiRequest
  */
 declare class YotiRequest {
-    constructor(method: any, url: any, headers: any, payload?: any);
+    /**
+     * @param {string} method
+     * @param {string} url
+     * @param {Object.<string, string>} headers
+     * @param {import('./payload.js').default|null} [payload]
+     * @param {(() => string|Promise<string>)|null} [signMessage] Signs the request on execute.
+     */
+    constructor(method: string, url: string, headers: {
+        [x: string]: string;
+    }, payload?: import("./payload.js").default | null, signMessage?: (() => string | Promise<string>) | null);
     /** @private */
     private method;
     /** @private */
@@ -14,6 +23,8 @@ declare class YotiRequest {
     private url;
     /** @private */
     private headers;
+    /** @private */
+    private signMessage;
     /**
      * @returns {string}
      */

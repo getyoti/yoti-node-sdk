@@ -1,5 +1,9 @@
 export default RequestBuilder;
 /**
+ * Receives the message to sign and returns its base64 RSA-SHA256 signature.
+ */
+export type RequestSigner = (message: string) => string | Promise<string>;
+/**
  * Builds a request.
  *
  * @class RequestBuilder
@@ -36,6 +40,16 @@ declare class RequestBuilder {
      * @returns {RequestBuilder}
      */
     withPemFilePath(filePath: string): RequestBuilder;
+    /**
+     * Signs the request with a custom signer instead of a PEM (e.g. a KMS, HSM
+     * or remote key service). The signer is called when the request is executed.
+     *
+     * @param {RequestSigner} signer
+     *
+     * @returns {RequestBuilder}
+     */
+    withSigner(signer: RequestSigner): RequestBuilder;
+    signer: RequestSigner;
     /**
      * @param {string} name
      * @param {string} value
@@ -79,10 +93,9 @@ declare class RequestBuilder {
     /**
      * Default request headers.
      *
-     * @param {string} messageSignature
+     * @param {string|null} messageSignature null when a signer signs the request on execute.
      */
-    getDefaultHeaders(messageSignature: string): {
-        'X-Yoti-Auth-Digest': string;
+    getDefaultHeaders(messageSignature: string | null): {
         'X-Yoti-SDK': string;
         'X-Yoti-SDK-Version': string;
         Accept: string;
