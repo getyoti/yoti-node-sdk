@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import AttributeDefinition from '../../../src/data_type/attribute.definition.js';
 import Extension from '../../../src/digital_identity_service/extension/extension.js';
 import ThirdPartyAttributeExtensionBuilder from '../../../src/digital_identity_service/extension/third.party.attribute.extension.builder.js';

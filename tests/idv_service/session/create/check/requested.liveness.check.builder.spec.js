@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RequestedLivenessCheckBuilder } from '../../../../../src/idv_service';
+import { RequestedLivenessCheckBuilder } from '../../../../../src/idv_service/index.js';
 
 describe('RequestedLivenessCheckBuilder', () => {
   it('should build RequestedLivenessCheck for zoom liveness', () => {

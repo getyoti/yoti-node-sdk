@@ -7,7 +7,7 @@ import {
   RequestedTypeListSourcesBuilder,
   RequestedWatchlistAdvancedCaCheckBuilder,
   RequestedYotiAccountWatchlistAdvancedCaConfigBuilder,
-} from '../../../../..';
+} from '../../../../../index.js';
 
 describe('RequestedExactMatchingStrategyBuilder', () => {
   it('should build a RequestedExactMatchingStrategy, which stringify correctly', () => {

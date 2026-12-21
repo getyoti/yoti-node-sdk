@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import AdvancedIdentityProfileSchemeResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.scheme.response';
+import AdvancedIdentityProfileSchemeResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.scheme.response.js';
 
 describe('AdvancedIdentityProfileSchemeResponse', () => {
   let advancedIdentityProfileSchemeResponse;

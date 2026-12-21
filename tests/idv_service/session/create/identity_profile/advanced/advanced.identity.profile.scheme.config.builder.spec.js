@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import OrthogonalRestrictionsFilterBuilder from '../../../../../../src/idv_service/session/create/filters/orthogonal/orthogonal.restrictions.filter.builder';
-import AdvancedIdentityProfileSchemeConfig from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.config';
-import AdvancedIdentityProfileSchemeConfigBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.config.builder';
+import OrthogonalRestrictionsFilterBuilder from '../../../../../../src/idv_service/session/create/filters/orthogonal/orthogonal.restrictions.filter.builder.js';
+import AdvancedIdentityProfileSchemeConfigBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.config.builder.js';
+import AdvancedIdentityProfileSchemeConfig from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.config.js';
 
 describe('AdvancedIdentityProfileSchemeConfigBuilder', () => {
   it('should build AdvancedIdentityProfileSchemeConfig (no filter)', () => {

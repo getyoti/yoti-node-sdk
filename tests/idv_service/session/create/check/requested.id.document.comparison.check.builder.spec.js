@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RequestedIdDocumentComparisonCheckBuilder } from '../../../../..';
+import { RequestedIdDocumentComparisonCheckBuilder } from '../../../../../index.js';
 
 describe('RequestedIdDocumentComparisonCheckBuilder', () => {
   it('should build RequestedIdDocumentComparisonCheck', () => {

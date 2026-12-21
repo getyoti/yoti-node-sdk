@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import AttributeIssuanceDetails from '../../src/data_type/attribute.issuance.details.js';
 import GetShareReceiptResult from '../../src/digital_identity_service/get.share.receipt.result.js';
 import ExtraData from '../../src/digital_identity_service/receipts/extra.data.js';

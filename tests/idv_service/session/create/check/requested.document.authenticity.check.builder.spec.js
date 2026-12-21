@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RequestedDocumentAuthenticityCheckBuilder } from '../../../../../src/idv_service';
+import { RequestedDocumentAuthenticityCheckBuilder } from '../../../../../src/idv_service/index.js';
 
 describe('RequestedDocumentAuthenticityCheckBuilder', () => {
   it('should build RequestedDocumentAuthenticityCheck', () => {

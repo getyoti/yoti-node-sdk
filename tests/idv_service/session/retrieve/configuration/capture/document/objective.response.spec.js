@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import ObjectiveResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/objective.response';
+import ObjectiveResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/objective.response.js';
 
 describe('ObjectiveResponse', () => {
   let objectiveResponse;

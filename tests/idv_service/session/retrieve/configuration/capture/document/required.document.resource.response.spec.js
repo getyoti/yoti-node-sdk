@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import RequiredDocumentResourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.document.resource.response';
-import RequestedIdDocTaskResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/requested.id.doc.task.response';
-import RequestedSupplementaryDocTaskResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/requested.supplementary.doc.task.response';
-import UnknownRequestedTaskResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/unknown.requested.task.response';
+import RequiredDocumentResourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.document.resource.response.js';
+import RequestedIdDocTaskResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/requested.id.doc.task.response.js';
+import RequestedSupplementaryDocTaskResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/requested.supplementary.doc.task.response.js';
+import UnknownRequestedTaskResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/unknown.requested.task.response.js';
 
 describe('RequiredDocumentResourceResponse', () => {
   let requiredDocumentResourceResponse;

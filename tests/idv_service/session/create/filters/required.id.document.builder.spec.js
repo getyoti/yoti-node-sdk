@@ -3,7 +3,7 @@ import {
   DocumentRestrictionsFilterBuilder,
   OrthogonalRestrictionsFilterBuilder,
   RequiredIdDocumentBuilder,
-} from '../../../../..';
+} from '../../../../../index.js';
 
 describe('RequiredIdDocumentBuilder', () => {
   it('builds RequiredIdDocument without filter', () => {

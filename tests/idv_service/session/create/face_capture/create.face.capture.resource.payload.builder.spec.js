@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import CreateFaceCaptureResourcePayloadBuilder from '../../../../../src/idv_service/session/create/face_capture/create.face.capture.resource.payload.builder';
+import CreateFaceCaptureResourcePayloadBuilder from '../../../../../src/idv_service/session/create/face_capture/create.face.capture.resource.payload.builder.js';
 
 const REQUIREMENT_ID = 'x-abc-123';
 

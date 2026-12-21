@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import SupportedCountryResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/supported.country.response';
-import SupportedDocumentResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/supported.document.response';
+import SupportedCountryResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/supported.country.response.js';
+import SupportedDocumentResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/supported.document.response.js';
 
 describe('SupportedCountryResponse', () => {
   let supportedCountryResponse;

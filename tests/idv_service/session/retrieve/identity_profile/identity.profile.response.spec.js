@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import IdentityProfileFailureReasonResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.failure.reason.response';
-import IdentityProfileReportResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.report.response';
-import IdentityProfileRequirementsNotMetDetailResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.requirements.not.met.detail.response';
-import IdentityProfileResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.response';
+import IdentityProfileFailureReasonResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.failure.reason.response.js';
+import IdentityProfileReportResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.report.response.js';
+import IdentityProfileRequirementsNotMetDetailResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.requirements.not.met.detail.response.js';
+import IdentityProfileResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.response.js';
 
 describe('IdentityProfileResponse', () => {
   let identityProfileResponse;

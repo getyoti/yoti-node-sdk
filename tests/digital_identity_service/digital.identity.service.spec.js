@@ -4,9 +4,8 @@ import nock from 'nock';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import DigitalIdentityServiceError from '../../src/digital_identity_service/digital.identity.service.error.js';
-import DigitalIdentityService, {
-  Builders as DigitalIdentityBuilders,
-} from '../../src/digital_identity_service/index.js';
+import DigitalIdentityService from '../../src/digital_identity_service/digital.identity.service.js';
+import { DigitalIdentityBuilders } from '../../src/digital_identity_service/index.js';
 import ApplicationContent from '../../src/digital_identity_service/receipts/application.content.js';
 import * as ContentFactory from '../../src/digital_identity_service/receipts/content.factory.js';
 import * as DecryptionUtils from '../../src/digital_identity_service/receipts/decryption.utils.js';

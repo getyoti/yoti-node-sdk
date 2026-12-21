@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import AdvancedIdentityProfileReportResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.report.response';
-import AdvancedIdentityProfileTrustFrameworkResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.trust.framework.response';
-import MediaResponse from '../../../../../../src/idv_service/session/retrieve/media.response';
+import AdvancedIdentityProfileReportResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.report.response.js';
+import AdvancedIdentityProfileTrustFrameworkResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.trust.framework.response.js';
+import MediaResponse from '../../../../../../src/idv_service/session/retrieve/media.response.js';
 
 describe('AdvancedIdentityProfileTrustFrameworkComplianceResponse', () => {
   let advancedIdentityProfileReportResponse;

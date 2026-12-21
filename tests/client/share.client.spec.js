@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import nock from 'nock';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import * as config from '../../config/index.js';
-import { Client } from '../../index.js';
+import { yoti } from '../../config/index.js';
+import ShareClient from '../../src/client/share.client.js';
 import {
   DynamicPolicyBuilder,
   DynamicScenarioBuilder,
@@ -29,7 +29,7 @@ describe.each([
   [
     'default',
     {
-      apiUrlDomain: config.yoti.connectApi.replace(GENERIC_API_PATH, ''),
+      apiUrlDomain: yoti.connectApi.replace(GENERIC_API_PATH, ''),
       apiUrlPath: GENERIC_API_PATH,
       useDefaultApiUrl: true,
     },
@@ -44,14 +44,14 @@ describe.each([
   ],
 ])(
   'YotiClient (%s)',
-  (description, { apiUrlDomain, apiUrlPath, useDefaultApiUrl }) => {
-    let yotiClient;
+  (_description, { apiUrlDomain, apiUrlPath, useDefaultApiUrl }) => {
+    let shareClient;
 
     beforeEach(() => {
       if (useDefaultApiUrl) {
-        yotiClient = new Client(APP_ID, privateKeyFile);
+        shareClient = new ShareClient(APP_ID, privateKeyFile);
       } else {
-        yotiClient = new Client(APP_ID, privateKeyFile, {
+        shareClient = new ShareClient(APP_ID, privateKeyFile, {
           apiUrl: apiUrlDomain + apiUrlPath,
         });
       }
@@ -100,7 +100,7 @@ describe.each([
 
         it('should fetch and decrypt the profile', async () => {
           const activityDetails =
-            await yotiClient.getActivityDetails(encryptedYotiToken);
+            await shareClient.getActivityDetails(encryptedYotiToken);
           const profile = activityDetails.getProfile();
           const applicationProfile = activityDetails.getApplicationProfile();
           const extraData = activityDetails.getExtraData();
@@ -147,7 +147,7 @@ describe.each([
 
         it('should fetch and decrypt the empty profile', async () => {
           const activityDetails =
-            await yotiClient.getActivityDetails(encryptedYotiToken);
+            await shareClient.getActivityDetails(encryptedYotiToken);
           const profile = activityDetails.getProfile();
           const outcome = activityDetails.getOutcome();
 
@@ -172,7 +172,7 @@ describe.each([
 
         it('should fetch and decrypt the empty profile', async () => {
           const activityDetails =
-            await yotiClient.getActivityDetails(encryptedYotiToken);
+            await shareClient.getActivityDetails(encryptedYotiToken);
           const profile = activityDetails.getProfile();
           const outcome = activityDetails.getOutcome();
 
@@ -197,7 +197,7 @@ describe.each([
 
         it('should fetch and decrypt the empty profile', async () => {
           const activityDetails =
-            await yotiClient.getActivityDetails(encryptedYotiToken);
+            await shareClient.getActivityDetails(encryptedYotiToken);
           const profile = activityDetails.getProfile();
           const outcome = activityDetails.getOutcome();
 
@@ -236,7 +236,7 @@ describe.each([
       });
 
       it('it should get a ShareUrlResult', async () => {
-        const result = await yotiClient.createShareUrl(dynamicScenario);
+        const result = await shareClient.createShareUrl(dynamicScenario);
         expect(result).toBeInstanceOf(ShareUrlResult);
       });
     });

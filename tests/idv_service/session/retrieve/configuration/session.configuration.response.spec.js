@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import CaptureResponse from '../../../../../src/idv_service/session/retrieve/configuration/capture/capture.response';
-import SessionConfigurationResponse from '../../../../../src/idv_service/session/retrieve/configuration/session.configuration.response';
+import CaptureResponse from '../../../../../src/idv_service/session/retrieve/configuration/capture/capture.response.js';
+import SessionConfigurationResponse from '../../../../../src/idv_service/session/retrieve/configuration/session.configuration.response.js';
 
 describe('SessionConfigurationResponse', () => {
   let sessionConfigurationResponse;

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import RequiredSupplementaryDocumentResourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.supplementary.document.resource.response';
+import RequiredSupplementaryDocumentResourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.supplementary.document.resource.response.js';
 
 describe('RequiredSupplementaryDocumentResourceResponse', () => {
   let requiredSupplementaryDocumentResourceResponse;

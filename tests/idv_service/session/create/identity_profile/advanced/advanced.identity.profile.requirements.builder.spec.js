@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import AdvancedIdentityProfile from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile';
-import AdvancedIdentityProfileRequirements from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.requirements';
-import AdvancedIdentityProfileRequirementsBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.requirements.builder';
-import AdvancedIdentityProfileScheme from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme';
+import AdvancedIdentityProfile from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.js';
+import AdvancedIdentityProfileRequirementsBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.requirements.builder.js';
+import AdvancedIdentityProfileRequirements from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.requirements.js';
+import AdvancedIdentityProfileScheme from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.js';
 
 const profile1 = new AdvancedIdentityProfile('UK_TFIDA', [
   new AdvancedIdentityProfileScheme('DBS', 'STANDARD', 'dbs-standard'),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RequestedWatchlistScreeningCheckBuilder } from '../../../../..';
+import { RequestedWatchlistScreeningCheckBuilder } from '../../../../../index.js';
 
 describe('RequestedWatchlistScreeningCheckBuilder', () => {
   it('should build RequestedWatchlistScreeningCheck (default, without any categories specified)', () => {

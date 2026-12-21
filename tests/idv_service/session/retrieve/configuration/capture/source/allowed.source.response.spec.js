@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import IDVConstants from '../../../../../../../src/idv_service/idv.constants';
-import AllowedSourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/source/allowed.source.response';
-import EndUserAllowedSourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/source/end.user.allowed.source.response';
-import IbvAllowedSourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/source/ibv.allowed.source.response';
-import RelyingBusinessAllowedSourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/source/relying.business.allowed.source.response';
-import UnknownAllowedSourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/source/unknown.allowed.source.response';
+import IDVConstants from '../../../../../../../src/idv_service/idv.constants.js';
+import AllowedSourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/source/allowed.source.response.js';
+import EndUserAllowedSourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/source/end.user.allowed.source.response.js';
+import IbvAllowedSourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/source/ibv.allowed.source.response.js';
+import RelyingBusinessAllowedSourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/source/relying.business.allowed.source.response.js';
+import UnknownAllowedSourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/source/unknown.allowed.source.response.js';
 
 describe('AllowedSourceResponse', () => {
   describe('is an abstract class', () => {

@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import CaptureResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/capture.response';
-import RequiredDocumentResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.document.resource.response';
-import RequiredIdDocumentResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.id.document.resource.response';
-import RequiredSupplementaryDocumentResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.supplementary.document.resource.response';
-import RequiredFaceCaptureResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/face_capture/required.face.capture.resource.response';
-import RequiredLivenessResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/liveness/required.liveness.resource.response';
-import RequiredZoomLivenessResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/liveness/required.zoom.liveness.resource.response';
+import CaptureResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/capture.response.js';
+import RequiredDocumentResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.document.resource.response.js';
+import RequiredIdDocumentResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.id.document.resource.response.js';
+import RequiredSupplementaryDocumentResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.supplementary.document.resource.response.js';
+import RequiredFaceCaptureResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/face_capture/required.face.capture.resource.response.js';
+import RequiredLivenessResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/liveness/required.liveness.resource.response.js';
+import RequiredZoomLivenessResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/liveness/required.zoom.liveness.resource.response.js';
 
 describe('CaptureResponse', () => {
   let captureResponse;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import CreateSessionOverviewPdfPayload from '../../../../../src/idv_service/session/create/pdf/create.session.overview.pdf.payload';
-import CreateSessionOverviewPdfPayloadBuilder from '../../../../../src/idv_service/session/create/pdf/create.session.overview.pdf.payload.builder';
+import CreateSessionOverviewPdfPayloadBuilder from '../../../../../src/idv_service/session/create/pdf/create.session.overview.pdf.payload.builder.js';
+import CreateSessionOverviewPdfPayload from '../../../../../src/idv_service/session/create/pdf/create.session.overview.pdf.payload.js';
 
 describe('CreateSessionOverviewPdfPayloadBuilder', () => {
   it('should throw an TypeError when the includeImages parameter is not a boolean', () => {

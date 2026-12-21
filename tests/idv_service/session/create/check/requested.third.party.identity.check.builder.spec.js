@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RequestedThirdPartyIdentityCheckBuilder } from '../../../../..';
+import { RequestedThirdPartyIdentityCheckBuilder } from '../../../../../index.js';
 
 describe('RequestedThirdPartyIdentityCheckBuilder', () => {
   it('should build RequestedThirdPartyIdentityCheck', () => {

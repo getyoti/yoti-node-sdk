@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import SessionTrackedDevicesResponse from '../../../../../src/idv_service/session/retrieve/devices/session.tracked.devices.response';
-import TrackedDeviceEventResponse from '../../../../../src/idv_service/session/retrieve/devices/tracked.device.event.response';
+import SessionTrackedDevicesResponse from '../../../../../src/idv_service/session/retrieve/devices/session.tracked.devices.response.js';
+import TrackedDeviceEventResponse from '../../../../../src/idv_service/session/retrieve/devices/tracked.device.event.response.js';
 
 const payloadResponse = [
   {
@@ -82,7 +82,7 @@ describe('SessionTrackedDevicesResponse', () => {
       ['content', [{ not: 'right' }], 'event must be a string'],
     ])(
       'Should error when invalid %s',
-      (propertyName, invalidValue, expectedError) => {
+      (_propertyName, invalidValue, expectedError) => {
         expect(() => new SessionTrackedDevicesResponse(invalidValue)).toThrow(
           expectedError,
         );

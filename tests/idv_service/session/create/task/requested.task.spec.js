@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import RequestedTask from '../../../../../src/idv_service/session/create/task/requested.task';
+import RequestedTask from '../../../../../src/idv_service/session/create/task/requested.task.js';
 
 describe('RequestedTask', () => {
   it('should throw exception when instantiated directly', () => {

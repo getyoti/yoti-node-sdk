@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import AdvancedIdentityProfileReportResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.report.response';
-import AdvancedIdentityProfileResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.response';
-import IdentityProfileFailureReasonResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.failure.reason.response';
-import IdentityProfileRequirementsNotMetDetailResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.requirements.not.met.detail.response';
+import AdvancedIdentityProfileReportResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.report.response.js';
+import AdvancedIdentityProfileResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.response.js';
+import IdentityProfileFailureReasonResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.failure.reason.response.js';
+import IdentityProfileRequirementsNotMetDetailResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.requirements.not.met.detail.response.js';
 
 const reportResponse = {
   compliance: [

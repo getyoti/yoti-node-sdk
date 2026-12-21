@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { AllowedProviderBuilder } from '../../../../..';
-import AllowedProvider from '../../../../../src/idv_service/session/create/filters/allowed.provider';
+import { AllowedProviderBuilder } from '../../../../../index.js';
+import AllowedProvider from '../../../../../src/idv_service/session/create/filters/allowed.provider.js';
 
 describe('AllowedProviderBuilder', () => {
   it('builds instance of AllowedProvider (when name is specified)', () => {

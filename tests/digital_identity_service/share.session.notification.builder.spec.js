@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import ShareSessionNotificationBuilder from '../../src/digital_identity_service/share.session.notification.builder.js';
 import ShareSessionNotification from '../../src/digital_identity_service/share.session.notification.js';
 

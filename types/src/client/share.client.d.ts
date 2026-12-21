@@ -1,8 +1,8 @@
-export default YotiClient;
+export default ShareClient;
 /**
- * @class YotiClient
+ * @class ShareClient
  */
-declare class YotiClient {
+declare class ShareClient {
     /**
      * @param {string} sdkId
      * @param {string} pem

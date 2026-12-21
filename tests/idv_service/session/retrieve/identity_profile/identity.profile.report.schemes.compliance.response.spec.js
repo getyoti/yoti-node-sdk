@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import IdentityProfileReportSchemesComplianceResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.report.schemes.compliance.response';
-import IdentityProfileSchemeResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.scheme.response';
+import IdentityProfileReportSchemesComplianceResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.report.schemes.compliance.response.js';
+import IdentityProfileSchemeResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.scheme.response.js';
 
 describe('IdentityProfileReportSchemesComplianceResponse', () => {
   let identityProfileReportSchemesComplianceResponse;

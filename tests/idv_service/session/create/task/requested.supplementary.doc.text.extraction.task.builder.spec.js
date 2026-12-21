@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RequestedSupplementaryDocTextExtractionTaskBuilder } from '../../../../../src/idv_service';
+import { RequestedSupplementaryDocTextExtractionTaskBuilder } from '../../../../../src/idv_service/index.js';
 
 const SUPPLEMENTARY_DOCUMENT_TEXT_DATA_EXTRACTION =
   'SUPPLEMENTARY_DOCUMENT_TEXT_DATA_EXTRACTION';

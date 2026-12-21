@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ProofOfAddressObjectiveBuilder,
   RequiredSupplementaryDocumentBuilder,
-} from '../../../../..';
+} from '../../../../../index.js';
 
 const SUPPLEMENTARY_DOCUMENT = 'SUPPLEMENTARY_DOCUMENT';
 const SOME_DOCUMENT_TYPES = ['some-document-type', 'some-other-document-type'];

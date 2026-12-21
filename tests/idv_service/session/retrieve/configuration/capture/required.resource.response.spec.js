@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import RequiredResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/required.resource.response';
-import EndUserAllowedSourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/source/end.user.allowed.source.response';
-import IbvAllowedSourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/source/ibv.allowed.source.response';
-import RelyingBusinessAllowedSourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/source/relying.business.allowed.source.response';
-import UnknownAllowedSourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/source/unknown.allowed.source.response';
+import RequiredResourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/required.resource.response.js';
+import EndUserAllowedSourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/source/end.user.allowed.source.response.js';
+import IbvAllowedSourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/source/ibv.allowed.source.response.js';
+import RelyingBusinessAllowedSourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/source/relying.business.allowed.source.response.js';
+import UnknownAllowedSourceResponse from '../../../../../../src/idv_service/session/retrieve/configuration/capture/source/unknown.allowed.source.response.js';
 
 describe('RequiredResourceResponse', () => {
   let requiredResourceResponse;

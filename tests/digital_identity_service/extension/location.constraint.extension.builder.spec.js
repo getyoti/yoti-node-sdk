@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import Extension from '../../../src/digital_identity_service/extension/extension.js';
 import LocationConstraintExtensionBuilder from '../../../src/digital_identity_service/extension/location.constraint.extension.builder.js';
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import UploadFaceCaptureImagePayload from '../../../../../src/idv_service/session/create/face_capture/upload.face.capture.image.payload';
+import UploadFaceCaptureImagePayload from '../../../../../src/idv_service/session/create/face_capture/upload.face.capture.image.payload.js';
 
 const IMAGE_CONTENTS = Buffer.from('this would be an image', 'utf-8');
 

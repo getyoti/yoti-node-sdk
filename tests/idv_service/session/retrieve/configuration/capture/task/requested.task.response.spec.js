@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import RequestedTaskResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/requested.task.response';
+import RequestedTaskResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/requested.task.response.js';
 
 class ExtendedRequestedTaskResponse extends RequestedTaskResponse {
   constructor(requestedTask) {

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import GetShareQrCodeResult from '../../src/digital_identity_service/get.share.qr.code.result.js';
 
 describe('GetShareQrCodeResult', () => {

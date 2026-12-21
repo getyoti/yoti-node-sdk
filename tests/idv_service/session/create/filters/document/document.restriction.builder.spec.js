@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DocumentRestrictionBuilder } from '../../../../../..';
-import DocumentRestriction from '../../../../../../src/idv_service/session/create/filters/document/document.restriction';
+import { DocumentRestrictionBuilder } from '../../../../../../index.js';
+import DocumentRestriction from '../../../../../../src/idv_service/session/create/filters/document/document.restriction.js';
 
 const SOME_DOCUMENT_TYPE = 'some-document-type';
 const SOME_OTHER_DOCUMENT_TYPE = 'some-other-document-type';

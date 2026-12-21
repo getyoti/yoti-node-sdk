@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import DeviceDescriptionResponse from '../../../../../src/idv_service/session/retrieve/devices/device.description.response';
+import DeviceDescriptionResponse from '../../../../../src/idv_service/session/retrieve/devices/device.description.response.js';
 
 const payloadResponse = {
   ip_address: '123.123.123.123',

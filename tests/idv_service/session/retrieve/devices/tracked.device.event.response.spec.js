@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import DeviceDescriptionResponse from '../../../../../src/idv_service/session/retrieve/devices/device.description.response';
-import TrackedDeviceEventResponse from '../../../../../src/idv_service/session/retrieve/devices/tracked.device.event.response';
+import DeviceDescriptionResponse from '../../../../../src/idv_service/session/retrieve/devices/device.description.response.js';
+import TrackedDeviceEventResponse from '../../../../../src/idv_service/session/retrieve/devices/tracked.device.event.response.js';
 
 const payloadResponse = {
   event: 'CONFIG_FIRST_LOADED',

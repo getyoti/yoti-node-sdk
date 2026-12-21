@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import SupportedDocumentResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/supported.document.response';
+import SupportedDocumentResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/supported.document.response.js';
 
 describe('SupportedDocumentResponse', () => {
   let supportedDocumentResponse;

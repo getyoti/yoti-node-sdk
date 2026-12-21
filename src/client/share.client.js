@@ -1,7 +1,7 @@
 import forge from 'node-forge';
-import * as config from '../../config/index.js';
-import DynamicShareService from '../dynamic_sharing_service/index.js';
-import ProfileService from '../profile_service/index.js';
+import { yoti } from '../../config/index.js';
+import { DynamicShareService } from '../dynamic_sharing_service/index.js';
+import { ProfileService } from '../profile_service/index.js';
 
 /**
  * Decrypt the provided connect token.
@@ -24,9 +24,9 @@ function decryptToken(encryptedConnectToken, pem) {
 }
 
 /**
- * @class YotiClient
+ * @class ShareClient
  */
-class YotiClient {
+class ShareClient {
   /**
    * @param {string} sdkId
    * @param {string} pem
@@ -39,7 +39,7 @@ class YotiClient {
     this.pem = pem;
 
     const options = {
-      apiUrl: apiUrl || config.yoti.connectApi,
+      apiUrl: apiUrl || yoti.connectApi,
     };
 
     /** @private */
@@ -90,4 +90,4 @@ class YotiClient {
   }
 }
 
-export default YotiClient;
+export default ShareClient;

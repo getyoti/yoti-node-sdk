@@ -1,5 +1,5 @@
-import * as config from '../../config/index.js';
-import DigitalIdentityService from '../digital_identity_service/index.js';
+import { yoti } from '../../config/index.js';
+import { DigitalIdentityService } from '../digital_identity_service/index.js';
 
 class DigitalIdentityClient {
   /**
@@ -9,7 +9,7 @@ class DigitalIdentityClient {
    */
   constructor(sdkId, pem, { apiUrl } = {}) {
     const options = {
-      apiUrl: apiUrl || config.yoti.digitalIdentityApi,
+      apiUrl: apiUrl || yoti.digitalIdentityApi,
     };
 
     /** @private */

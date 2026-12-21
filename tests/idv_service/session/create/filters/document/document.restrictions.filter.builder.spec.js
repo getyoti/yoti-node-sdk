@@ -3,7 +3,7 @@ import {
   AllowedProviderBuilder,
   DocumentRestrictionBuilder,
   DocumentRestrictionsFilterBuilder,
-} from '../../../../../..';
+} from '../../../../../../index.js';
 
 const SOME_DOCUMENT_TYPE = 'some-document-type';
 const SOME_OTHER_DOCUMENT_TYPE = 'some-other-document-type';

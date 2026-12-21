@@ -50,7 +50,7 @@ describe.each([
   ],
 ])(
   'YotiClient (%s)',
-  (description, { apiUrlDomain, apiUrlPath, useDefaultApiUrl }) => {
+  (_description, { apiUrlDomain, apiUrlPath, useDefaultApiUrl }) => {
     let yotiClient;
 
     beforeEach(() => {

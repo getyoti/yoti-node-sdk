@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import RequiredIdDocumentResourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.id.document.resource.response';
-import SupportedCountryResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/supported.country.response';
+import RequiredIdDocumentResourceResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/required.id.document.resource.response.js';
+import SupportedCountryResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/supported.country.response.js';
 
 describe('RequiredIdDocumentResourceResponse', () => {
   let requiredIdDocumentResourceResponse;

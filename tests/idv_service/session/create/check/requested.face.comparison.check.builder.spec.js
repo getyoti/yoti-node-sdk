@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RequestedFaceComparisonCheckBuilder } from '../../../../../src/idv_service';
+import { RequestedFaceComparisonCheckBuilder } from '../../../../../src/idv_service/index.js';
 
 describe('RequestedFaceComparisonCheckBuilder', () => {
   it('should build RequestedFaceComparisonCheck with manual check never', () => {

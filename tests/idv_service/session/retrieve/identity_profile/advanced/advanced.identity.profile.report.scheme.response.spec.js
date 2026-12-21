@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import AdvancedIdentityProfileReportSchemeComplianceResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.report.scheme.compliance.response';
-import AdvancedIdentityProfileSchemeResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.scheme.response';
+import AdvancedIdentityProfileReportSchemeComplianceResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.report.scheme.compliance.response.js';
+import AdvancedIdentityProfileSchemeResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.scheme.response.js';
 
 const schemeResponse = {
   type: 'DBS',

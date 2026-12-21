@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import OrthogonalRestrictionsFilterBuilder from '../../../../../../src/idv_service/session/create/filters/orthogonal/orthogonal.restrictions.filter.builder';
-import AdvancedIdentityProfile from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile';
-import AdvancedIdentityProfileBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.builder';
-import AdvancedIdentityProfileSchemeBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.builder';
-import AdvancedIdentityProfileSchemeConfigBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.config.builder';
+import OrthogonalRestrictionsFilterBuilder from '../../../../../../src/idv_service/session/create/filters/orthogonal/orthogonal.restrictions.filter.builder.js';
+import AdvancedIdentityProfileBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.builder.js';
+import AdvancedIdentityProfile from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.js';
+import AdvancedIdentityProfileSchemeBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.builder.js';
+import AdvancedIdentityProfileSchemeConfigBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.config.builder.js';
 
 function getScheme(type, objective, label, filterDocumentType = null) {
   const builder = new AdvancedIdentityProfileSchemeBuilder()

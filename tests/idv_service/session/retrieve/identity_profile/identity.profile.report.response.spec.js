@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import IdentityProfileReportResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.report.response';
-import IdentityProfileReportSchemesComplianceResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.report.schemes.compliance.response';
-import MediaResponse from '../../../../../src/idv_service/session/retrieve/media.response';
+import IdentityProfileReportResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.report.response.js';
+import IdentityProfileReportSchemesComplianceResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.report.schemes.compliance.response.js';
+import MediaResponse from '../../../../../src/idv_service/session/retrieve/media.response.js';
 
 describe('IdentityProfileResponseReport', () => {
   let identityProfileReportResponse;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import CreateSessionOverviewPdfPayload from '../../../../../src/idv_service/session/create/pdf/create.session.overview.pdf.payload';
+import CreateSessionOverviewPdfPayload from '../../../../../src/idv_service/session/create/pdf/create.session.overview.pdf.payload.js';
 
 describe('CreateSessionOverviewPdfPayload', () => {
   it('should build with default values', () => {

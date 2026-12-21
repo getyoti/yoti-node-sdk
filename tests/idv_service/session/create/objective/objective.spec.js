@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import Objective from '../../../../../src/idv_service/session/create/objective/objective';
+import Objective from '../../../../../src/idv_service/session/create/objective/objective.js';
 
 describe('Objective', () => {
   it('cannot be instantiated', () => {

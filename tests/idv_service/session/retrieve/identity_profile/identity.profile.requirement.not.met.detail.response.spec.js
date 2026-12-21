@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import IdentityProfileRequirementsNotMetDetailResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.requirements.not.met.detail.response';
+import IdentityProfileRequirementsNotMetDetailResponse from '../../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.requirements.not.met.detail.response.js';
 
 describe('IdentityProfileRequirementsNotMetDetailResponse', () => {
   let requirementsNotMetDetailResponse;

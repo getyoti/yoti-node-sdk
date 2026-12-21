@@ -1,4 +1,5 @@
 export { default as IDVConstants } from './idv.constants.js';
+export { default as IDVError } from './idv.error.js';
 export { default as IDVService } from './idv.service.js';
 export { default as RequestedCustomAccountWatchlistAdvancedCaConfigBuilder } from './session/create/check/requested.custom.account.watchlist.advanced.ca.config.builder.js';
 export { default as RequestedDocumentAuthenticityCheckBuilder } from './session/create/check/requested.document.authenticity.check.builder.js';
