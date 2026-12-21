@@ -10,5 +10,4 @@ export { default as Payload } from './src/request/payload.js';
 export { default as RequestBuilder } from './src/request/request.builder.js';
 export { default as YotiRequest } from './src/request/request.js';
 export { default as constants } from './src/yoti_common/constants.js';
-
-export * as internals from './src/yoti_common/index.js';
+export * as YotiCommon from './src/yoti_common/index.js';
