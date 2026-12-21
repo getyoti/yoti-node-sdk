@@ -82,12 +82,7 @@
         "useParseIntRadix": "error",
         "noInnerDeclarations": "error",
         "noInvalidUseBeforeDeclaration": "error",
-        "useImportExtensions": {
-          "level": "on",
-          "options": {
-            "forceJsExtensions": true
-          }
-        },
+        "useImportExtensions": "error",
         "noUnusedFunctionParameters": "error",
         "noUndeclaredDependencies": "error"
       },
