@@ -5,6 +5,6 @@ const useCasesList = [...CasesMap.values()].map(({ name, path }) => ({
   href: `/use-cases${path}`,
 }));
 
-module.exports = async (req, res) => {
+module.exports = async (_req, res) => {
   res.render('pages/index', { useCasesList });
 };

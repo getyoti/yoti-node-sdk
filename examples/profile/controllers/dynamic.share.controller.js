@@ -1,9 +1,9 @@
 const Yoti = require('yoti');
 const config = require('../config');
 
-const yotiClient = new Yoti.Client(config.CLIENT_SDK_ID, config.PEM_KEY);
+const shareClient = new Yoti.ShareClient(config.CLIENT_SDK_ID, config.PEM_KEY);
 
-module.exports = (req, res) => {
+module.exports = (_req, res) => {
   const locationExtension = new Yoti.LocationConstraintExtensionBuilder()
     .withLatitude(51.5074)
     .withLongitude(-0.1278)
@@ -25,7 +25,7 @@ module.exports = (req, res) => {
     .withExtension(locationExtension)
     .build();
 
-  yotiClient
+  shareClient
     .createShareUrl(dynamicScenario)
     .then((shareUrlResult) => {
       res.render('pages/dynamic-share', {

@@ -1,7 +1,7 @@
 const Yoti = require('yoti');
 const config = require('../config');
 
-const yotiClient = new Yoti.Client(config.CLIENT_SDK_ID, config.PEM_KEY);
+const yotiClient = new Yoti.ShareClient(config.CLIENT_SDK_ID, config.PEM_KEY);
 
 const identityProfileRequirementsDescriptors = {
   RTW: {

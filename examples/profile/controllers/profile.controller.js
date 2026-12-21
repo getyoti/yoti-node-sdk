@@ -20,7 +20,7 @@ const {
 } = require('yoti');
 const config = require('../config');
 
-const yotiClient = new Yoti.Client(config.CLIENT_SDK_ID, config.PEM_KEY);
+const shareClient = new Yoti.ShareClient(config.CLIENT_SDK_ID, config.PEM_KEY);
 
 const displayAttributesMapping = {
   [ATTR_SELFIE]: {
@@ -174,7 +174,7 @@ module.exports = (req, res) => {
     });
   }
 
-  const promise = yotiClient.getActivityDetails(token);
+  const promise = shareClient.getActivityDetails(token);
   promise
     .then((activityDetails) => {
       const profile = activityDetails.getProfile();

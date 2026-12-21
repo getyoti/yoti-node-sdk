@@ -263,7 +263,21 @@
       "quoteStyle": "single"
     }
   },
-  "overrides": [],
+  "overrides": [
+    {
+      "includes": ["./examples/**/*.js"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useImportExtensions": "off"
+          },
+          "suspicious": {
+            "noConsole": "off"
+          }
+        }
+      }
+    }
+  ],
   "assist": {
     "enabled": true,
     "actions": {

@@ -53,7 +53,7 @@ const advancedIdentityRequirement = {
 
 const router = Router();
 
-router.get('/', (req, res) => {
+router.get('/', (_req, res) => {
   res.render('pages/share', {
     yotiClientSdkId: config.CLIENT_SDK_ID,
   });

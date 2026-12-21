@@ -45,6 +45,6 @@ casesEntries.forEach(([caseId, caseDescription]) => {
   }
 });
 
-router.use((req, res) => res.send('Unknown use case!'));
+router.use((_req, res) => res.send('Unknown use case!'));
 
 module.exports = router;
