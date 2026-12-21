@@ -25,7 +25,7 @@
     "lint:fix": "npm run lint -- --fix",
     "lint:examples": "biome check --assist-enabled=true --formatter-enabled=true --linter-enabled=true ./examples",
     "lint:examples:fix": "npm run lint:examples -- --fix",
-    "pre-commit": "npm run lint && npm run test && npm run types:refresh"
+    "pre-commit": "npm run lint && npm run lint:examples && npm run test && npm run types:refresh"
   },
   "dependencies": {
     "form-data": "4.0.7",
