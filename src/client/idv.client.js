@@ -242,6 +242,17 @@ class IDVClient {
 
   /**
    *
+   * @param {string} applicantId
+   * @param {string} faceId
+   *
+   * @returns {Promise<void>}
+   */
+  removeApplicantFace(applicantId, faceId) {
+    return this.idvService.removeApplicantFace(applicantId, faceId);
+  }
+
+  /**
+   *
    * @typedef {import('../idv_service/applicant/create/pool.description.js').default} PoolDescription
    * @param {PoolDescription} poolDescription
    *
@@ -284,17 +295,6 @@ class IDVClient {
    */
   addApplicantToPool(poolId, applicantId) {
     return this.idvService.addApplicantToPool(poolId, applicantId);
-  }
-
-  /**
-   *
-   * @param {string} applicantId
-   * @param {string} faceId
-   *
-   * @returns {Promise<void>}
-   */
-  removeApplicantFace(applicantId, faceId) {
-    return this.idvService.removeApplicantFace(applicantId, faceId);
   }
 
   /**

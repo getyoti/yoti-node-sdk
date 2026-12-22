@@ -179,6 +179,14 @@ declare class IDVClient {
     addApplicantFace(applicantId: string, applicantFace: import("../idv_service/applicant/create/applicant.face.js").default): Promise<import("../idv_service/applicant/create/add.applicant.face.result.js").default>;
     /**
      *
+     * @param {string} applicantId
+     * @param {string} faceId
+     *
+     * @returns {Promise<void>}
+     */
+    removeApplicantFace(applicantId: string, faceId: string): Promise<void>;
+    /**
+     *
      * @typedef {import('../idv_service/applicant/create/pool.description.js').default} PoolDescription
      * @param {PoolDescription} poolDescription
      *
@@ -211,14 +219,6 @@ declare class IDVClient {
      * @returns {Promise<void>}
      */
     addApplicantToPool(poolId: string, applicantId: string): Promise<void>;
-    /**
-     *
-     * @param {string} applicantId
-     * @param {string} faceId
-     *
-     * @returns {Promise<void>}
-     */
-    removeApplicantFace(applicantId: string, faceId: string): Promise<void>;
     /**
      *
      * @param {string} poolId

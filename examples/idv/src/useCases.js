@@ -9,6 +9,7 @@ const Cases = {
   SUPPRESSED_SCREENS: 'suppressedScreens',
   WITH_DID_DOCUMENTS: 'withDigitalIdDocuments',
   WITH_COMPANY_NAME: 'withCompanyName',
+  WITH_FAMILIAR_FACE_SEARCH: 'withFamiliarFaceSearch',
 };
 
 const CasesMap = new Map([
@@ -80,6 +81,13 @@ const CasesMap = new Map([
     {
       name: 'Add company name',
       path: '/with-company-name',
+    },
+  ],
+  [
+    Cases.WITH_FAMILIAR_FACE_SEARCH,
+    {
+      name: 'Perform familiar face search',
+      path: '/with-familiar-face-search',
     },
   ],
 ]);
