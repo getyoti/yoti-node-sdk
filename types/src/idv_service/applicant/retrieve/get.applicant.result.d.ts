@@ -14,6 +14,8 @@ declare class GetApplicantResult {
     private id;
     /** @private */
     private pools;
+    /** @private */
+    private faces;
     /**
      * Returns the applicant id
      *
@@ -23,7 +25,15 @@ declare class GetApplicantResult {
     /**
      * Returns the applicant pools
      *
-     * @returns {array}
+     * @returns {PoolItemResult[]}
      */
-    getPools(): any[];
+    getPools(): PoolItemResult[];
+    /**
+     * Returns the applicant faces
+     *
+     * @returns {ApplicantFacesResult}
+     */
+    getFaces(): ApplicantFacesResult;
 }
+import PoolItemResult from '../pool.item.result.js';
+import ApplicantFacesResult from '../applicant.faces.result.js';

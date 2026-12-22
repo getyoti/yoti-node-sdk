@@ -13,7 +13,7 @@ declare class ApplicantFaceBuilder {
      * @returns {this}
      */
     withData(data: string): this;
-    data: string;
+    sourceOrData: string | ApplicantFaceSource;
     /**
      * Sets the source of the face
      *
@@ -22,7 +22,6 @@ declare class ApplicantFaceBuilder {
      * @returns {this}
      */
     withApplicantFaceSource(source: ApplicantFaceSource): this;
-    source: ApplicantFaceSource;
     /**
      * Builds the {@link ApplicantFace} based on the values supplied to the builder
      *

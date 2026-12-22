@@ -1,6 +1,6 @@
 export default ApplicantFace;
 /**
- * Definition for the IDV Session to be created
+ * Definition for the applicant face to be created
  *
  * @class ApplicantFace
  */
@@ -17,11 +17,8 @@ declare class ApplicantFace {
      * Returns serialized data for JSON.stringify()
      */
     toJSON(): {
-        source: ApplicantFaceSource;
-        data?: undefined;
-    } | {
         data: string;
-        source?: undefined;
+        source: ApplicantFaceSource;
     };
 }
 import ApplicantFaceSource from './applicant.face.source.js';

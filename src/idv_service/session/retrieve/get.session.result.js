@@ -308,6 +308,17 @@ class GetSessionResult {
   }
 
   /**
+   * @returns {FamiliarFaceSearchCheckResponse[]}
+   */
+  getFamiliarFaceSearchChecks() {
+    return /** @type FamiliarFaceSearchCheckResponse[] */ (
+      this.getChecks().filter(
+        (check) => check instanceof FamiliarFaceSearchCheckResponse,
+      )
+    );
+  }
+
+  /**
    * @returns {ResourceContainer}
    */
   getResources() {

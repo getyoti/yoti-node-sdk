@@ -471,7 +471,7 @@ class IDVService {
   }
 
   /**
-   * Uses the supplied session specification to create a session
+   * Uses the supplied applicant description to create an applicant
    *
    * @param {ApplicantDescription} applicantDescription
    *
@@ -488,6 +488,7 @@ class IDVService {
       .withPemString(this.pem.toString())
       .withBaseUrl(this.apiUrl)
       .withEndpoint('/applicants')
+      .withQueryParam('sdkId', this.sdkId)
       .withPost()
       .withPayload(new Payload(applicantDescription))
       .withHeader('Content-Type', 'application/json')
@@ -523,6 +524,7 @@ class IDVService {
       .withPemString(this.pem.toString())
       .withBaseUrl(this.apiUrl)
       .withEndpoint(`/applicants/${applicantId}`)
+      .withQueryParam('sdkId', this.sdkId)
       .withGet()
       .build();
 
@@ -543,7 +545,6 @@ class IDVService {
   }
 
   /**
-   * Uses the supplied session specification to create a session
    *
    * @param {string} applicantId
    *
@@ -557,6 +558,7 @@ class IDVService {
       .withPemString(this.pem.toString())
       .withBaseUrl(this.apiUrl)
       .withEndpoint(`/applicants/${applicantId}`)
+      .withQueryParam('sdkId', this.sdkId)
       .withMethod('DELETE')
       .build();
 
@@ -584,6 +586,7 @@ class IDVService {
       .withPemString(this.pem.toString())
       .withBaseUrl(this.apiUrl)
       .withEndpoint(`/applicants/${applicantId}/faces`)
+      .withQueryParam('sdkId', this.sdkId)
       .withPost()
       .withPayload(new Payload({ face: applicantFace }))
       .withHeader('Content-Type', 'application/json')
@@ -622,6 +625,7 @@ class IDVService {
       .withPemString(this.pem.toString())
       .withBaseUrl(this.apiUrl)
       .withEndpoint(`/applicants/${applicantId}/faces/${faceId}`)
+      .withQueryParam('sdkId', this.sdkId)
       .withMethod('DELETE')
       .build();
 
@@ -634,8 +638,6 @@ class IDVService {
   }
 
   /**
-   * Uses the supplied session specification to create a session
-   *
    * @param {PoolDescription} poolDescription
    *
    * @returns {Promise<CreatePoolResult>}
@@ -647,6 +649,7 @@ class IDVService {
       .withPemString(this.pem.toString())
       .withBaseUrl(this.apiUrl)
       .withEndpoint('/pools')
+      .withQueryParam('sdkId', this.sdkId)
       .withPost()
       .withPayload(new Payload(poolDescription))
       .withHeader('Content-Type', 'application/json')
@@ -680,6 +683,7 @@ class IDVService {
       .withPemString(this.pem.toString())
       .withBaseUrl(this.apiUrl)
       .withEndpoint(`/pools/${poolId}`)
+      .withQueryParam('sdkId', this.sdkId)
       .withMethod('DELETE')
       .build();
 
@@ -691,6 +695,11 @@ class IDVService {
     });
   }
 
+  /**
+   *
+   * @param {string} poolId
+   * @return {Promise<GetPoolResult>}
+   */
   getPool(poolId) {
     Validation.isString(poolId, 'poolId');
     Validation.notNullOrEmpty(poolId, 'poolId');
@@ -699,6 +708,7 @@ class IDVService {
       .withPemString(this.pem.toString())
       .withBaseUrl(this.apiUrl)
       .withEndpoint(`/pools/${poolId}`)
+      .withQueryParam('sdkId', this.sdkId)
       .withMethod('GET')
       .build();
 
@@ -733,6 +743,7 @@ class IDVService {
       .withPemString(this.pem.toString())
       .withBaseUrl(this.apiUrl)
       .withEndpoint(`/pools/${poolId}/applicants`)
+      .withQueryParam('sdkId', this.sdkId)
       .withPost()
       .withPayload(new Payload({ applicant_id: applicantId }))
       .withHeader('Content-Type', 'application/json')
@@ -763,6 +774,7 @@ class IDVService {
       .withPemString(this.pem.toString())
       .withBaseUrl(this.apiUrl)
       .withEndpoint(`/pools/${poolId}/applicants/${applicantId}`)
+      .withQueryParam('sdkId', this.sdkId)
       .withMethod('DELETE')
       .build();
 

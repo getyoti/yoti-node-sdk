@@ -25,7 +25,7 @@ class RequestedFamiliarFaceSearchCheckBuilder {
   }
 
   /**
-   * Sets pool id
+   * Sets the approval criteria
    *
    * @param {typeof IDVConstants.MATCH | typeof IDVConstants.NO_MATCH} approvalCriteria
    *

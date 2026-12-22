@@ -16,6 +16,10 @@ declare class CreateApplicantResult {
     private createdAt;
     /** @private */
     private lastUpdated;
+    /** @private */
+    private pools;
+    /** @private */
+    private faces;
     /**
      * Returns the applicant id
      *
@@ -34,5 +38,19 @@ declare class CreateApplicantResult {
      * @returns {YotiDate}
      */
     getLastUpdated(): YotiDate;
+    /**
+     * Returns the applicant pools
+     *
+     * @returns {PoolItemResult[]}
+     */
+    getPools(): PoolItemResult[];
+    /**
+     * Returns the applicant faces
+     *
+     * @returns {ApplicantFacesResult}
+     */
+    getFaces(): ApplicantFacesResult;
 }
 import YotiDate from '../../../data_type/date.js';
+import PoolItemResult from '../pool.item.result.js';
+import ApplicantFacesResult from '../applicant.faces.result.js';

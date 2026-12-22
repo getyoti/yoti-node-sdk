@@ -17,7 +17,7 @@ class ApplicantFaceBuilder {
    */
   withData(data) {
     Validation.isString(data, 'data');
-    this.data = data;
+    this.sourceOrData = data;
     return this;
   }
 
@@ -30,7 +30,7 @@ class ApplicantFaceBuilder {
    */
   withApplicantFaceSource(source) {
     Validation.instanceOf(source, ApplicantFaceSource, 'source');
-    this.source = source;
+    this.sourceOrData = source;
     return this;
   }
 
@@ -40,7 +40,7 @@ class ApplicantFaceBuilder {
    * @returns {ApplicantFace}
    */
   build() {
-    return new ApplicantFace(this.data || this.source);
+    return new ApplicantFace(this.sourceOrData);
   }
 }
 

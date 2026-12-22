@@ -2,18 +2,20 @@ import Validation from '../../../yoti_common/validation.js';
 import ApplicantFace from './applicant.face.js';
 
 /**
- * Definition for the IDV Session to be created
+ * Definition for the applicant to be created
  *
  * @class ApplicantDescription
  */
 class ApplicantDescription {
   /**
-   * @param {ApplicantFace} applicantFace
+   * @param {ApplicantFace} [applicantFace]
    */
   constructor(applicantFace) {
-    Validation.instanceOf(applicantFace, ApplicantFace, 'applicantFace');
-    /** @private */
-    this.face = applicantFace;
+    if (applicantFace) {
+      Validation.instanceOf(applicantFace, ApplicantFace, 'applicantFace');
+      /** @private */
+      this.face = applicantFace;
+    }
   }
 
   /**

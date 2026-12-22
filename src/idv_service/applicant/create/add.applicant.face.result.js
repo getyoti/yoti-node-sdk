@@ -17,7 +17,7 @@ class AddApplicantFaceResult {
   }
 
   /**
-   * Returns the applicant id
+   * Returns the applicant face id
    *
    * @returns {string}
    */

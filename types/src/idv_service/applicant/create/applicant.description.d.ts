@@ -1,14 +1,14 @@
 export default ApplicantDescription;
 /**
- * Definition for the IDV Session to be created
+ * Definition for the applicant to be created
  *
  * @class ApplicantDescription
  */
 declare class ApplicantDescription {
     /**
-     * @param {ApplicantFace} applicantFace
+     * @param {ApplicantFace} [applicantFace]
      */
-    constructor(applicantFace: ApplicantFace);
+    constructor(applicantFace?: ApplicantFace);
     /** @private */
     private face;
     /**

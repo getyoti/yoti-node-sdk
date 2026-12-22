@@ -2,7 +2,7 @@ import Validation from '../../../yoti_common/validation.js';
 import ApplicantFaceSource from './applicant.face.source.js';
 
 /**
- * Definition for the IDV Session to be created
+ * Definition for the applicant face to be created
  *
  * @class ApplicantFace
  */
@@ -26,15 +26,10 @@ class ApplicantFace {
    * Returns serialized data for JSON.stringify()
    */
   toJSON() {
-    if (this.source) {
-      return { source: this.source };
-    }
-
-    if (this.data) {
-      return { data: this.data };
-    }
-
-    return null;
+    return {
+      data: this.data,
+      source: this.source,
+    };
   }
 }
 

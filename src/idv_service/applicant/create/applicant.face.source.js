@@ -1,10 +1,10 @@
 import Validation from '../../../yoti_common/validation.js';
 
-/**
- * @param {string} sessionId
- * @param {string} mediaId
- */
 class ApplicantFaceSource {
+  /**
+   * @param {string} sessionId
+   * @param {string} mediaId
+   */
   constructor(sessionId, mediaId) {
     Validation.isString(sessionId, 'sessionId');
     /** @private */

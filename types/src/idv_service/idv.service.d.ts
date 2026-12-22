@@ -114,7 +114,7 @@ declare class IDVService {
      */
     createSessionOverviewPdf(sessionId: string, createSessionOverviewPdfPayload: CreateSessionOverviewPdfPayload): Promise<Media>;
     /**
-     * Uses the supplied session specification to create a session
+     * Uses the supplied applicant description to create an applicant
      *
      * @param {ApplicantDescription} applicantDescription
      *
@@ -129,7 +129,6 @@ declare class IDVService {
      */
     getApplicant(applicantId: string): Promise<GetApplicantResult>;
     /**
-     * Uses the supplied session specification to create a session
      *
      * @param {string} applicantId
      *
@@ -153,8 +152,6 @@ declare class IDVService {
      */
     removeApplicantFace(applicantId: string, faceId: string): Promise<void>;
     /**
-     * Uses the supplied session specification to create a session
-     *
      * @param {PoolDescription} poolDescription
      *
      * @returns {Promise<CreatePoolResult>}
@@ -167,7 +164,12 @@ declare class IDVService {
      * @returns {Promise<void>}
      */
     deletePool(poolId: string): Promise<void>;
-    getPool(poolId: any): Promise<any>;
+    /**
+     *
+     * @param {string} poolId
+     * @return {Promise<GetPoolResult>}
+     */
+    getPool(poolId: string): Promise<GetPoolResult>;
     /**
      *
      * @param {string} poolId
@@ -203,3 +205,4 @@ import ApplicantFace from './applicant/create/applicant.face.js';
 import AddApplicantFaceResult from './applicant/create/add.applicant.face.result.js';
 import PoolDescription from './applicant/create/pool.description.js';
 import CreatePoolResult from './applicant/create/create.pool.result.js';
+import GetPoolResult from './applicant/retrieve/get.pool.result.js';

@@ -800,7 +800,7 @@ describe('IDVService', () => {
         .build();
     });
 
-    describe('when a valid response is returned', () => {
+    describe('when a valid response is returned (created with face)', () => {
       it('should return a create applicant result', async () => {
         nock(config.yoti.idvApi)
           .post(APPLICANTS_URI, JSON.stringify(applicantDescription))
@@ -810,6 +810,8 @@ describe('IDVService', () => {
               id: APPLICANT_ID,
               created_at: '2026-10-16T12:00:00.000Z',
               last_updated: '2026-11-18T20:00:00.000Z',
+              faces: { archetype_face: 'first-face-id', faces: [] },
+              pools: [],
             }),
           );
 
@@ -822,8 +824,43 @@ describe('IDVService', () => {
         expect(result.getLastUpdated().toISOString()).toBe(
           '2026-11-18T20:00:00.000Z',
         );
+        expect(result.getFaces().getArchetypeFace()).toBe('first-face-id');
+        expect(result.getFaces().getFaces()).toHaveLength(0);
+        expect(result.getPools()).toHaveLength(0);
       });
     });
+
+    describe('when a valid response is returned (created without face)', () => {
+      it('should return a create applicant result', async () => {
+        nock(config.yoti.idvApi)
+          .post(APPLICANTS_URI)
+          .reply(
+            200,
+            JSON.stringify({
+              id: APPLICANT_ID,
+              created_at: '2026-10-16T12:00:00.000Z',
+              last_updated: '2026-11-18T20:00:00.000Z',
+              faces: { faces: [] },
+              pools: [],
+            }),
+          );
+
+        applicantDescription = new ApplicantDescriptionBuilder().build();
+        const result = await idvService.createApplicant(applicantDescription);
+        expect(result).toBeInstanceOf(CreateApplicantResult);
+        expect(result.getId()).toBe(APPLICANT_ID);
+        expect(result.getCreatedAt().toISOString()).toBe(
+          '2026-10-16T12:00:00.000Z',
+        );
+        expect(result.getLastUpdated().toISOString()).toBe(
+          '2026-11-18T20:00:00.000Z',
+        );
+        expect(result.getFaces().getArchetypeFace()).toBeUndefined();
+        expect(result.getFaces().getFaces()).toHaveLength(0);
+        expect(result.getPools()).toHaveLength(0);
+      });
+    });
+
     describe('when an invalid response code is returned', () => {
       it('should log error and reject', async () => {
         nock(config.yoti.idvApi)
@@ -870,12 +907,30 @@ describe('IDVService', () => {
       it('should return an applicant', async () => {
         nock(config.yoti.idvApi)
           .get(APPLICANT_URI)
-          .reply(200, JSON.stringify({ id: APPLICANT_ID, pools: [POOL_ID] }));
+          .reply(
+            200,
+            JSON.stringify({
+              id: APPLICANT_ID,
+              faces: { archetype_face: 'first-face', faces: ['other-face'] },
+              pools: [
+                { id: 'pool-1', label: 'Pool 1' },
+                { id: 'pool-2', label: 'Pool 2' },
+              ],
+            }),
+          );
 
         const result = await idvService.getApplicant(APPLICANT_ID);
         expect(result).toBeInstanceOf(GetApplicantResult);
         expect(result.getId()).toBe(APPLICANT_ID);
-        expect(result.getPools()).toEqual([POOL_ID]);
+
+        expect(result.getFaces().getArchetypeFace()).toBe('first-face');
+        expect(result.getFaces().getFaces()).toStrictEqual(['other-face']);
+
+        expect(result.getPools()).toHaveLength(2);
+        expect(result.getPools()[0].getId()).toBe('pool-1');
+        expect(result.getPools()[0].getLabel()).toBe('Pool 1');
+        expect(result.getPools()[1].getId()).toBe('pool-2');
+        expect(result.getPools()[1].getLabel()).toBe('Pool 2');
       });
     });
     describe('when response content is invalid', () => {

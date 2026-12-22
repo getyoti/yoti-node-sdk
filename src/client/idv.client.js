@@ -207,7 +207,6 @@ class IDVClient {
   }
 
   /**
-   *
    * @param {string} applicantId
    *
    * @typedef {import('../idv_service/applicant/retrieve/get.applicant.result.js').default} GetApplicantResult
@@ -216,6 +215,15 @@ class IDVClient {
    */
   getApplicant(applicantId) {
     return this.idvService.getApplicant(applicantId);
+  }
+
+  /**
+   * @param {string} applicantId
+   *
+   * @returns {Promise<void>}
+   */
+  deleteApplicant(applicantId) {
+    return this.idvService.deleteApplicant(applicantId);
   }
 
   /**
@@ -280,14 +288,15 @@ class IDVClient {
 
   /**
    *
-   * @param {string} poolId
+   * @param {string} applicantId
    * @param {string} faceId
    *
    * @returns {Promise<void>}
    */
-  removeApplicantFace(poolId, faceId) {
-    return this.idvService.removeApplicantFace(poolId, faceId);
+  removeApplicantFace(applicantId, faceId) {
+    return this.idvService.removeApplicantFace(applicantId, faceId);
   }
+
   /**
    *
    * @param {string} poolId

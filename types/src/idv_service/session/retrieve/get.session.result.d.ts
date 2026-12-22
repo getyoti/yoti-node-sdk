@@ -104,6 +104,10 @@ declare class GetSessionResult {
      */
     getFaceComparisonChecks(): FaceComparisonCheckResponse[];
     /**
+     * @returns {FamiliarFaceSearchCheckResponse[]}
+     */
+    getFamiliarFaceSearchChecks(): FamiliarFaceSearchCheckResponse[];
+    /**
      * @returns {ResourceContainer}
      */
     getResources(): ResourceContainer;
@@ -153,6 +157,7 @@ import WatchlistScreeningCheckResponse from './watchlist.screening.check.respons
 import WatchlistAdvancedCaCheckResponse from './watchlist.advanced.ca.check.response.js';
 import ThirdPartyIdentityFraud1CheckResponse from './third.party.identity.fraud.1.check.response.js';
 import FaceComparisonCheckResponse from './face.comparison.check.response.js';
+import FamiliarFaceSearchCheckResponse from './familiar.face.search.check.response.js';
 import ResourceContainer from './resource.container.js';
 import YotiDate from '../../../data_type/date.js';
 import IdentityProfileResponse from './identity_profile/identity.profile.response.js';

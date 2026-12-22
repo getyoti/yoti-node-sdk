@@ -23,7 +23,7 @@ declare class GetPoolResult {
     /**
      * Returns the pool applicants
      *
-     * @returns {array}
+     * @returns {string[]}
      */
-    getApplicants(): any[];
+    getApplicants(): string[];
 }

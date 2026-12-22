@@ -13,7 +13,7 @@ declare class AddApplicantFaceResult {
     /** @private */
     private id;
     /**
-     * Returns the applicant id
+     * Returns the applicant face id
      *
      * @returns {string}
      */

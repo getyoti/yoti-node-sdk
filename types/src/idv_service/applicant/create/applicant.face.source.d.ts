@@ -1,10 +1,10 @@
 export default ApplicantFaceSource;
-/**
- * @param {string} sessionId
- * @param {string} mediaId
- */
 declare class ApplicantFaceSource {
-    constructor(sessionId: any, mediaId: any);
+    /**
+     * @param {string} sessionId
+     * @param {string} mediaId
+     */
+    constructor(sessionId: string, mediaId: string);
     /** @private */
     private sessionId;
     /** @private */
@@ -13,7 +13,7 @@ declare class ApplicantFaceSource {
      * Returns serialized data for JSON.stringify()
      */
     toJSON(): {
-        session_id: any;
-        media_id: any;
+        session_id: string;
+        media_id: string;
     };
 }

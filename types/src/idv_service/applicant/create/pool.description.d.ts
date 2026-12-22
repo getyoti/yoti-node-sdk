@@ -1,6 +1,6 @@
 export default PoolDescription;
 /**
- * Definition for the IDV Session to be created
+ * Definition for the pool to be created
  *
  * @class PoolDescription
  */

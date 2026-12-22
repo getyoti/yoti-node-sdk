@@ -8,7 +8,7 @@ declare class RequestedFamiliarFaceSearchConfig {
     /**
      * @param {string} poolId
      * @param {typeof IDVConstants.MATCH | typeof IDVConstants.NO_MATCH} approvalCriteria
-     *   The value for a manual check for a given face match.
+     *   The value for the approval criteria
      */
     constructor(poolId: string, approvalCriteria: typeof IDVConstants.MATCH | typeof IDVConstants.NO_MATCH);
     /** @private */

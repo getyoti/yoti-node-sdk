@@ -455,6 +455,8 @@ describe.each([
             id: APPLICANT_ID,
             created_at: '2026-10-16T12:00:00.000Z',
             last_updated: '2026-11-18T20:00:00.000Z',
+            faces: { archetype_face: 'face-id', faces: [] },
+            pools: [],
           }),
         );
       });
@@ -473,7 +475,13 @@ describe.each([
       };
 
       beforeEach(() => {
-        setupResponse(JSON.stringify({ id: APPLICANT_ID, pools: [] }));
+        setupResponse(
+          JSON.stringify({
+            id: APPLICANT_ID,
+            faces: { archetype_face: 'face-id', faces: ['face-1'] },
+            pools: [],
+          }),
+        );
       });
 
       it('should return an applicant', async () => {

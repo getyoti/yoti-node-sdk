@@ -1,5 +1,7 @@
 import YotiDate from '../../../data_type/date.js';
 import Validation from '../../../yoti_common/validation.js';
+import ApplicantFacesResult from '../applicant.faces.result.js';
+import PoolItemResult from '../pool.item.result.js';
 
 /**
  * The response to a successful CreateApplicant call
@@ -24,7 +26,13 @@ class CreateApplicantResult {
     /** @private */
     this.lastUpdated = YotiDate.fromDateString(response.last_updated);
 
-    // Add faces, pools
+    Validation.isArray(response.pools, 'pools');
+    /** @private */
+    this.pools = response.pools.map((pool) => new PoolItemResult(pool));
+
+    Validation.isPlainObject(response.faces, 'faces');
+    /** @private */
+    this.faces = new ApplicantFacesResult(response.faces);
   }
 
   /**
@@ -52,6 +60,24 @@ class CreateApplicantResult {
    */
   getLastUpdated() {
     return this.lastUpdated;
+  }
+
+  /**
+   * Returns the applicant pools
+   *
+   * @returns {PoolItemResult[]}
+   */
+  getPools() {
+    return this.pools;
+  }
+
+  /**
+   * Returns the applicant faces
+   *
+   * @returns {ApplicantFacesResult}
+   */
+  getFaces() {
+    return this.faces;
   }
 }
 

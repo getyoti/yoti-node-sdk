@@ -15,7 +15,7 @@ class GetPoolResult {
     /** @private */
     this.label = response.label;
 
-    Validation.isArray(response.applicants, 'applicants');
+    Validation.isArrayOfStrings(response.applicants, 'applicants');
     /** @private */
     this.applicants = response.applicants;
   }
@@ -32,7 +32,7 @@ class GetPoolResult {
   /**
    * Returns the pool applicants
    *
-   * @returns {array}
+   * @returns {string[]}
    */
   getApplicants() {
     return this.applicants;

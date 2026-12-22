@@ -1,4 +1,6 @@
 import Validation from '../../../yoti_common/validation.js';
+import ApplicantFacesResult from '../applicant.faces.result.js';
+import PoolItemResult from '../pool.item.result.js';
 
 /**
  * The response to a successful GetApplicant call
@@ -11,27 +13,17 @@ class GetApplicantResult {
    *   The parsed JSON response.
    */
   constructor(response) {
-    /**
-     *  response
-     *  {
-     *     id: '65a6891d-4828-4262-8697-58d5887f73d8',
-     *     faces: {
-     *       archetype_face: '69e6e804-c8d4-42a7-924a-1c3e9274b8f8',
-     *       faces: []
-     *     },
-     *     pools: []
-     *   },
-     */
-
     Validation.isString(response.id, 'id');
     /** @private */
     this.id = response.id;
-    //
+
     Validation.isArray(response.pools, 'pools');
     /** @private */
-    this.pools = response.pools;
+    this.pools = response.pools.map((pool) => new PoolItemResult(pool));
 
-    // TODO faces
+    Validation.isPlainObject(response.faces, 'faces');
+    /** @private */
+    this.faces = new ApplicantFacesResult(response.faces);
   }
 
   /**
@@ -46,10 +38,19 @@ class GetApplicantResult {
   /**
    * Returns the applicant pools
    *
-   * @returns {array}
+   * @returns {PoolItemResult[]}
    */
   getPools() {
     return this.pools;
+  }
+
+  /**
+   * Returns the applicant faces
+   *
+   * @returns {ApplicantFacesResult}
+   */
+  getFaces() {
+    return this.faces;
   }
 }
 

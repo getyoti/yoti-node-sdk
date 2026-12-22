@@ -1,7 +1,7 @@
 import Validation from '../../../yoti_common/validation.js';
 
 /**
- * Definition for the IDV Session to be created
+ * Definition for the pool to be created
  *
  * @class PoolDescription
  */
