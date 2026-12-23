@@ -1,25 +1,26 @@
-const fs = require('fs');
-const path = require('path');
-const ProtoBuf = require('protobufjs');
+import { readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { loadSync } from 'protobufjs';
 
 function getFilesPathsRecursively(directory, origin) {
-  return fs.readdirSync(directory)
+  return readdirSync(directory)
     .reduce((files, file) => {
-      const absolute = path.join(directory, file);
+      const absolute = join(directory, file);
       return [
         ...files,
-        ...(fs.statSync(absolute).isDirectory()
+        ...(statSync(absolute).isDirectory()
           ? getFilesPathsRecursively(absolute, origin || directory)
-          : [path.relative(origin || directory, absolute)]),
+          : [relative(origin || directory, absolute)]),
       ];
     }, [])
     .filter((file) => file.endsWith('.proto'));
 }
 
-const definitionsPath = path.join(__dirname, 'definitions');
-const definitionsFiles = getFilesPathsRecursively(definitionsPath)
-  .map((file) => path.join(definitionsPath, file));
+const definitionsPath = join(import.meta.dirname, 'definitions');
+const definitionsFiles = getFilesPathsRecursively(definitionsPath).map((file) =>
+  join(definitionsPath, file),
+);
 
-const root = ProtoBuf.loadSync(definitionsFiles);
+const root = loadSync(definitionsFiles);
 
-module.exports = root;
+export default root;

@@ -1,6 +1,7 @@
-const { ActivityDetails } = require('../../src/profile_service/activity.details');
-const { Profile } = require('../../src/profile_service/profile');
-const { ApplicationProfile } = require('../../src/profile_service/application.profile');
+import { describe, expect, it } from 'vitest';
+import ActivityDetails from '../../src/profile_service/activity.details.js';
+import ApplicationProfile from '../../src/profile_service/application.profile.js';
+import Profile from '../../src/profile_service/profile.js';
 
 describe('ActivityDetails', () => {
   describe('#getRememberMeId', () => {
@@ -41,7 +42,9 @@ describe('ActivityDetails', () => {
             parent_remember_me_id: 'test_parent_remember_me_id',
           },
         });
-        expect(activityDetails.getParentRememberMeId()).toBe('test_parent_remember_me_id');
+        expect(activityDetails.getParentRememberMeId()).toBe(
+          'test_parent_remember_me_id',
+        );
       });
     });
     describe('when parent_remember_me_id is undefined', () => {
@@ -65,24 +68,8 @@ describe('ActivityDetails', () => {
   });
   describe('#getProfile', () => {
     it('should return Profile object', () => {
-      const activityDetails = new ActivityDetails({}, {
-        attributes: [
-          {
-            name: 'attr_name',
-            value: 'attr_value',
-          },
-        ],
-      });
-      const profile = activityDetails.getProfile();
-      expect(profile).toBeInstanceOf(Profile);
-      expect(profile.getAttribute('attr_name').getValue()).toBe('attr_value');
-    });
-  });
-  describe('#getApplicationProfile', () => {
-    it('should return ApplicationProfile object', () => {
       const activityDetails = new ActivityDetails(
         {},
-        [],
         {
           attributes: [
             {
@@ -90,11 +77,28 @@ describe('ActivityDetails', () => {
               value: 'attr_value',
             },
           ],
-        }
+        },
       );
+      const profile = activityDetails.getProfile();
+      expect(profile).toBeInstanceOf(Profile);
+      expect(profile.getAttribute('attr_name').getValue()).toBe('attr_value');
+    });
+  });
+  describe('#getApplicationProfile', () => {
+    it('should return ApplicationProfile object', () => {
+      const activityDetails = new ActivityDetails({}, [], {
+        attributes: [
+          {
+            name: 'attr_name',
+            value: 'attr_value',
+          },
+        ],
+      });
       const applicationProfile = activityDetails.getApplicationProfile();
       expect(applicationProfile).toBeInstanceOf(ApplicationProfile);
-      expect(applicationProfile.getAttribute('attr_name').getValue()).toBe('attr_value');
+      expect(applicationProfile.getAttribute('attr_name').getValue()).toBe(
+        'attr_value',
+      );
     });
   });
   describe('#getOutcome', () => {
@@ -182,7 +186,9 @@ describe('ActivityDetails', () => {
           timestamp: '2003-11-04T12:51:07Z',
         },
       });
-      expect(activityDetails.getTimestamp().toUTCString()).toBe('Tue, 04 Nov 2003 12:51:07 GMT');
+      expect(activityDetails.getTimestamp().toUTCString()).toBe(
+        'Tue, 04 Nov 2003 12:51:07 GMT',
+      );
     });
   });
 });

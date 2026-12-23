@@ -1,7 +1,5 @@
-'use strict';
-
-const BaseContent = require('./base.content');
-const UserProfile = require('./user.profile');
+import BaseContent from './base.content.js';
+import UserProfile from './user.profile.js';
 
 class UserContent extends BaseContent {
   /**
@@ -23,4 +21,4 @@ class UserContent extends BaseContent {
   }
 }
 
-module.exports = UserContent;
+export default UserContent;

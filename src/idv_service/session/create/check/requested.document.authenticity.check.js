@@ -1,9 +1,7 @@
-'use strict';
-
-const RequestedCheck = require('./requested.check');
-const IDVConstants = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
-const RequestedDocumentAuthenticityConfig = require('./requested.document.authenticity.config');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import RequestedCheck from './requested.check.js';
+import RequestedDocumentAuthenticityConfig from './requested.document.authenticity.config.js';
 
 /**
  * Requests creation of a DocumentAuthenticityCheck
@@ -15,9 +13,13 @@ class RequestedDocumentAuthenticityCheck extends RequestedCheck {
    * @param {RequestedDocumentAuthenticityConfig} config
    */
   constructor(config) {
-    Validation.instanceOf(config, RequestedDocumentAuthenticityConfig, 'config');
+    Validation.instanceOf(
+      config,
+      RequestedDocumentAuthenticityConfig,
+      'config',
+    );
     super(IDVConstants.ID_DOCUMENT_AUTHENTICITY, config);
   }
 }
 
-module.exports = RequestedDocumentAuthenticityCheck;
+export default RequestedDocumentAuthenticityCheck;

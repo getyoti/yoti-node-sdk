@@ -1,12 +1,10 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
-const GeneratedCheckResponse = require('./generated.check.response');
-const GeneratedTextDataCheckResponse = require('./generated.text.data.check.response');
-const GeneratedSupplementaryDocumentTextDataCheckResponse = require('./generated.supplementary.document.text.data.check.response');
-const GeneratedMedia = require('./generated.media');
-const IDVConstants = require('../../idv.constants');
-const { YotiDate } = require('../../../data_type/date');
+import YotiDate from '../../../data_type/date.js';
+import Validation from '../../../yoti_common/validation.js';
+import IDVConstants from '../../idv.constants.js';
+import GeneratedCheckResponse from './generated.check.response.js';
+import GeneratedMedia from './generated.media.js';
+import GeneratedSupplementaryDocumentTextDataCheckResponse from './generated.supplementary.document.text.data.check.response.js';
+import GeneratedTextDataCheckResponse from './generated.text.data.check.response.js';
 
 class TaskResponse {
   constructor(task) {
@@ -37,17 +35,18 @@ class TaskResponse {
     if (task.generated_checks) {
       Validation.isArray(task.generated_checks, 'generated_checks');
       /** @private */
-      this.generatedChecks = task.generated_checks
-        .map((check) => {
-          switch (check.type) {
-            case IDVConstants.ID_DOCUMENT_TEXT_DATA_CHECK:
-              return new GeneratedTextDataCheckResponse(check);
-            case IDVConstants.SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK:
-              return new GeneratedSupplementaryDocumentTextDataCheckResponse(check);
-            default:
-              return new GeneratedCheckResponse(check);
-          }
-        });
+      this.generatedChecks = task.generated_checks.map((check) => {
+        switch (check.type) {
+          case IDVConstants.ID_DOCUMENT_TEXT_DATA_CHECK:
+            return new GeneratedTextDataCheckResponse(check);
+          case IDVConstants.SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK:
+            return new GeneratedSupplementaryDocumentTextDataCheckResponse(
+              check,
+            );
+          default:
+            return new GeneratedCheckResponse(check);
+        }
+      });
     } else {
       /** @private */
       this.generatedChecks = [];
@@ -56,7 +55,9 @@ class TaskResponse {
     if (task.generated_media) {
       Validation.isArray(task.generated_media, 'generated_media');
       /** @private */
-      this.generatedMedia = task.generated_media.map((media) => new GeneratedMedia(media));
+      this.generatedMedia = task.generated_media.map(
+        (media) => new GeneratedMedia(media),
+      );
     } else {
       /** @private */
       this.generatedMedia = [];
@@ -111,9 +112,9 @@ class TaskResponse {
    * @returns {GeneratedTextDataCheckResponse[]}
    */
   getGeneratedTextDataChecks() {
-    return this
-      .getGeneratedChecks()
-      .filter((check) => check instanceof GeneratedTextDataCheckResponse);
+    return this.getGeneratedChecks().filter(
+      (check) => check instanceof GeneratedTextDataCheckResponse,
+    );
   }
 
   /**
@@ -124,4 +125,4 @@ class TaskResponse {
   }
 }
 
-module.exports = TaskResponse;
+export default TaskResponse;

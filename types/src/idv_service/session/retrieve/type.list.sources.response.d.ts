@@ -1,4 +1,4 @@
-export = TypeListSourcesResponse;
+export default TypeListSourcesResponse;
 declare class TypeListSourcesResponse extends CaSourcesResponse {
     /** @private */
     private types;
@@ -8,4 +8,4 @@ declare class TypeListSourcesResponse extends CaSourcesResponse {
      */
     getTypes(): string[];
 }
-import CaSourcesResponse = require("./ca.sources.response");
+import CaSourcesResponse from './ca.sources.response.js';

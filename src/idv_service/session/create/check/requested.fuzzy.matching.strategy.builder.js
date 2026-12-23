@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const RequestedFuzzyMatchingStrategy = require('./requested.fuzzy.matching.strategy');
+import Validation from '../../../../yoti_common/validation.js';
+import RequestedFuzzyMatchingStrategy from './requested.fuzzy.matching.strategy.js';
 
 /**
  * Builder to assist creation of {@link RequestedFuzzyMatchingStrategy}.
@@ -32,4 +30,4 @@ class RequestedFuzzyMatchingStrategyBuilder {
   }
 }
 
-module.exports = RequestedFuzzyMatchingStrategyBuilder;
+export default RequestedFuzzyMatchingStrategyBuilder;

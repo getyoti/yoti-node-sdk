@@ -1,4 +1,4 @@
-export = ReceiptItemKeyResponse;
+export default ReceiptItemKeyResponse;
 /**
  * The receipt item key response
  *

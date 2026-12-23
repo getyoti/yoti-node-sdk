@@ -1,4 +1,5 @@
-const CompanyProfileResponse = require('../../../../src/idv_service/session/retrieve/company.profile.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import CompanyProfileResponse from '../../../../src/idv_service/session/retrieve/company.profile.response.js';
 
 describe('CompanyProfileResponse', () => {
   let companyProfileResponse;

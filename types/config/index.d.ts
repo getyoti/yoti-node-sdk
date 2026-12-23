@@ -1,5 +1,1 @@
-export const yoti: {
-    connectApi: string;
-    idvApi: string;
-    digitalIdentityApi: string;
-};
+export { default as yoti } from "./yoti.js";

@@ -1,4 +1,4 @@
-export = DeviceDescriptionResponse;
+export default DeviceDescriptionResponse;
 declare class DeviceDescriptionResponse {
     constructor(payload: any);
     /** @private */

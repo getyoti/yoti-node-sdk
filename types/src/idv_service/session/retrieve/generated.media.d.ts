@@ -1,4 +1,4 @@
-export = GeneratedMedia;
+export default GeneratedMedia;
 declare class GeneratedMedia {
     constructor(media: any);
     /** @private */

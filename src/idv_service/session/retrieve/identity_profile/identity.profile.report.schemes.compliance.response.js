@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const IdentityProfileSchemeResponse = require('./identity.profile.scheme.response');
+import Validation from '../../../../yoti_common/validation.js';
+import IdentityProfileSchemeResponse from './identity.profile.scheme.response.js';
 
 class IdentityProfileReportSchemesComplianceResponse {
   constructor(schemesCompliance) {
@@ -9,11 +7,18 @@ class IdentityProfileReportSchemesComplianceResponse {
     /** @private {IdentityProfileSchemeResponse} */
     this.scheme = new IdentityProfileSchemeResponse(schemesCompliance.scheme);
 
-    Validation.isBoolean(schemesCompliance.requirements_met, 'requirements_met');
+    Validation.isBoolean(
+      schemesCompliance.requirements_met,
+      'requirements_met',
+    );
     /** @private {boolean} */
     this.requirementsMet = schemesCompliance.requirements_met;
 
-    Validation.isString(schemesCompliance.requirements_not_met_info, 'requirements_not_met_info', true);
+    Validation.isString(
+      schemesCompliance.requirements_not_met_info,
+      'requirements_not_met_info',
+      true,
+    );
     /** @private {string|undefined} */
     this.requirementsNotMetInfo = schemesCompliance.requirements_not_met_info;
   }
@@ -40,4 +45,4 @@ class IdentityProfileReportSchemesComplianceResponse {
   }
 }
 
-module.exports = IdentityProfileReportSchemesComplianceResponse;
+export default IdentityProfileReportSchemesComplianceResponse;

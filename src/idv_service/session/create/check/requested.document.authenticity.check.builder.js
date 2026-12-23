@@ -1,8 +1,6 @@
-'use strict';
-
-const RequestedDocumentAuthenticityCheck = require('./requested.document.authenticity.check');
-const RequestedDocumentAuthenticityConfig = require('./requested.document.authenticity.config');
-const IDVConstants = require('../../../idv.constants');
+import IDVConstants from '../../../idv.constants.js';
+import RequestedDocumentAuthenticityCheck from './requested.document.authenticity.check.js';
+import RequestedDocumentAuthenticityConfig from './requested.document.authenticity.config.js';
 
 /**
  * Builder to assist the creation of {@link RequestedDocumentAuthenticityCheck}.
@@ -53,4 +51,4 @@ class RequestedDocumentAuthenticityCheckBuilder {
   }
 }
 
-module.exports = RequestedDocumentAuthenticityCheckBuilder;
+export default RequestedDocumentAuthenticityCheckBuilder;

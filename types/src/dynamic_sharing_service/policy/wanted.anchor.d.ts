@@ -1,5 +1,9 @@
-export = WantedAnchor;
-declare class WantedAnchor {
+/**
+ * Defines the wanted anchor value and sub type.
+ *
+ * @class WantedAnchor
+ */
+export default class WantedAnchor {
     /**
      * @param {string} value
      * @param {string} subType

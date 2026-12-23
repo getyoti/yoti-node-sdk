@@ -1,9 +1,6 @@
 const { Router } = require('express');
 const {
-  DigitalIdentityBuilders: {
-    PolicyBuilder,
-    ShareSessionConfigurationBuilder,
-  },
+  DigitalIdentityBuilders: { PolicyBuilder, ShareSessionConfigurationBuilder },
 } = require('yoti');
 
 const config = require('../config');
@@ -56,7 +53,7 @@ const advancedIdentityRequirement = {
 
 const router = Router();
 
-router.get('/', (req, res) => {
+router.get('/', (_req, res) => {
   res.render('pages/share', {
     yotiClientSdkId: config.CLIENT_SDK_ID,
   });
@@ -70,17 +67,18 @@ router.get('/get-new-session-id', async (req, res) => {
 
   switch (policyType) {
     case SIMPLE_CASE_IDENTIFIER:
-      policyBuilder
-        .withIdentityProfileRequirements(simpleIdentityRequirement);
+      policyBuilder.withIdentityProfileRequirements(simpleIdentityRequirement);
       break;
 
     case ADVANCED_CASE_IDENTIFIER:
-      policyBuilder
-        .withAdvancedIdentityProfileRequirements(advancedIdentityRequirement);
+      policyBuilder.withAdvancedIdentityProfileRequirements(
+        advancedIdentityRequirement,
+      );
       break;
 
     default:
-      policyBuilder.withFullName()
+      policyBuilder
+        .withFullName()
         .withEmail()
         .withPhoneNumber()
         .withSelfie()
@@ -106,8 +104,8 @@ router.get('/get-new-session-id', async (req, res) => {
     .withSubject(subject)
     .build();
 
-  const createShareSessionResult = await sdkDigitalIdentityClient
-    .createShareSession(shareSessionConfig);
+  const createShareSessionResult =
+    await sdkDigitalIdentityClient.createShareSession(shareSessionConfig);
   return res.send(createShareSessionResult.getId());
 });
 
@@ -139,13 +137,16 @@ router.get('/get-receipt', async (req, res) => {
         error: receiptError,
       };
     } else if (hasIdentityProfile) {
-      const identityProfileReport = profile.getIdentityProfileReport().getValue();
+      const identityProfileReport = profile
+        .getIdentityProfileReport()
+        .getValue();
       const {
         verification_report: verificationReport,
         verification_reports: verificationReports,
       } = identityProfileReport;
 
-      const isAdvancedIdentityProfile = verificationReports && verificationReports.length;
+      const isAdvancedIdentityProfile =
+        verificationReports && verificationReports.length;
 
       if (isAdvancedIdentityProfile) {
         let schemesCount = 0;

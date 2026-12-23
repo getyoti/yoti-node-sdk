@@ -1,4 +1,5 @@
-const CreateShareQrCodeResult = require('../../src/digital_identity_service/create.share.qr.code.result');
+import { beforeEach, describe, expect, it } from 'vitest';
+import CreateShareQrCodeResult from '../../src/digital_identity_service/create.share.qr.code.result.js';
 
 describe('CreateShareQrCodeResult', () => {
   let createShareQrCodeResult;

@@ -1,13 +1,11 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
-const NotificationConfig = require('./notification.config');
-const SdkConfig = require('./sdk.config');
-const RequestedTask = require('./task/requested.task');
-const RequestedCheck = require('./check/requested.check');
-const RequiredDocument = require('./filters/required.document');
-const AdvancedIdentityProfileRequirements = require('./identity_profile/advanced/advanced.identity.profile.requirements');
-const CompanyProfile = require('./company.profile');
+import Validation from '../../../yoti_common/validation.js';
+import RequestedCheck from './check/requested.check.js';
+import CompanyProfile from './company.profile.js';
+import RequiredDocument from './filters/required.document.js';
+import AdvancedIdentityProfileRequirements from './identity_profile/advanced/advanced.identity.profile.requirements.js';
+import NotificationConfig from './notification.config.js';
+import SdkConfig from './sdk.config.js';
+import RequestedTask from './task/requested.task.js';
 
 /**
  * Definition for the IDV Session to be created
@@ -56,7 +54,7 @@ class SessionSpecification {
     identityProfileRequirements,
     subject,
     advancedIdentityProfileRequirements,
-    companyProfile
+    companyProfile,
   ) {
     Validation.isInteger(clientSessionTokenTtl, 'clientSessionTokenTtl', true);
     /** @private */
@@ -89,15 +87,23 @@ class SessionSpecification {
     }
 
     if (identityProfileRequirements) {
-      Validation.isPlainObject(identityProfileRequirements, 'identityProfileRequirements');
+      Validation.isPlainObject(
+        identityProfileRequirements,
+        'identityProfileRequirements',
+      );
       /** @private */
       this.identityProfileRequirements = identityProfileRequirements;
     }
 
     if (advancedIdentityProfileRequirements) {
-      Validation.instanceOf(advancedIdentityProfileRequirements, AdvancedIdentityProfileRequirements, 'advancedIdentityProfileRequirements');
+      Validation.instanceOf(
+        advancedIdentityProfileRequirements,
+        AdvancedIdentityProfileRequirements,
+        'advancedIdentityProfileRequirements',
+      );
       /** @private */
-      this.advancedIdentityProfileRequirements = advancedIdentityProfileRequirements;
+      this.advancedIdentityProfileRequirements =
+        advancedIdentityProfileRequirements;
     }
 
     if (companyProfile) {
@@ -112,7 +118,11 @@ class SessionSpecification {
       this.subject = subject;
     }
 
-    Validation.isArrayOfType(requestedChecks, RequestedCheck, 'requestedChecks');
+    Validation.isArrayOfType(
+      requestedChecks,
+      RequestedCheck,
+      'requestedChecks',
+    );
     /** @private */
     this.requestedChecks = requestedChecks;
 
@@ -121,7 +131,11 @@ class SessionSpecification {
     this.requestedTasks = requestedTasks;
 
     if (requiredDocuments) {
-      Validation.isArrayOfType(requiredDocuments, RequiredDocument, 'requiredDocuments');
+      Validation.isArrayOfType(
+        requiredDocuments,
+        RequiredDocument,
+        'requiredDocuments',
+      );
       /** @private */
       this.requiredDocuments = requiredDocuments;
     }
@@ -137,7 +151,8 @@ class SessionSpecification {
   toJSON() {
     return {
       client_session_token_ttl: this.clientSessionTokenTtl,
-      session_deadline: this.sessionDeadline && this.sessionDeadline.toISOString(),
+      session_deadline:
+        this.sessionDeadline && this.sessionDeadline.toISOString(),
       resources_ttl: this.resourcesTtl,
       user_tracking_id: this.userTrackingId,
       notifications: this.notifications,
@@ -148,10 +163,11 @@ class SessionSpecification {
       block_biometric_consent: this.blockBiometricConsent,
       identity_profile_requirements: this.identityProfileRequirements,
       subject: this.subject,
-      advanced_identity_profile_requirements: this.advancedIdentityProfileRequirements,
+      advanced_identity_profile_requirements:
+        this.advancedIdentityProfileRequirements,
       company_profile: this.companyProfile,
     };
   }
 }
 
-module.exports = SessionSpecification;
+export default SessionSpecification;

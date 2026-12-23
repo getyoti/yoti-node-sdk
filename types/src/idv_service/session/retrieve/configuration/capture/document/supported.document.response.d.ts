@@ -1,4 +1,4 @@
-export = SupportedDocumentResponse;
+export default SupportedDocumentResponse;
 declare class SupportedDocumentResponse {
     /**
      * @param {object} supportedDocument

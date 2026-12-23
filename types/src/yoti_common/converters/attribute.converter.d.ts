@@ -1,6 +1,7 @@
-export class AttributeConverter {
-    static convertValueBasedOnAttributeName(value: any, name: any): any;
-    static convertValueBasedOnContentType(value: any, contentType: any): any;
-    static convertMultiValue(value: any): MultiValue;
-}
-import MultiValue = require("../../data_type/multi.value");
+export const AttributeConverter: {
+    new (): {};
+    convertValueBasedOnAttributeName(value: any, name: any): any;
+    convertValueBasedOnContentType(value: any, contentType: any): any;
+    convertMultiValue(value: any): MultiValue;
+};
+import MultiValue from '../../data_type/multi.value.js';

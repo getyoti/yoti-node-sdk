@@ -1,4 +1,5 @@
-const IDVError = require('../../src/idv_service/idv.error');
+import { beforeEach, describe, expect, it } from 'vitest';
+import IDVError from '../../src/idv_service/idv.error.js';
 
 const SOME_CODE = 'SOME_CODE';
 const SOME_MESSAGE = 'SOME_MESSAGE';
@@ -101,8 +102,9 @@ describe('IDVError', () => {
 
     describe('#message', () => {
       it('should return the error message', () => {
-        expect(idvError.message)
-          .toBe(`${SOME_CODE} - ${SOME_MESSAGE}: ${SOME_PROPERTY} "${SOME_PROPERTY_MESSAGE}", ${SOME_OTHER_PROPERTY} "${SOME_OTHER_PROPERTY_MESSAGE}"`);
+        expect(idvError.message).toBe(
+          `${SOME_CODE} - ${SOME_MESSAGE}: ${SOME_PROPERTY} "${SOME_PROPERTY_MESSAGE}", ${SOME_OTHER_PROPERTY} "${SOME_OTHER_PROPERTY_MESSAGE}"`,
+        );
       });
     });
 
@@ -139,8 +141,7 @@ describe('IDVError', () => {
 
     describe('#message', () => {
       it('should exclude unknown errors', () => {
-        expect(idvError.message)
-          .toBe(`${SOME_CODE} - ${SOME_MESSAGE}`);
+        expect(idvError.message).toBe(`${SOME_CODE} - ${SOME_MESSAGE}`);
       });
     });
   });

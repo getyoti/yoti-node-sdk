@@ -1,7 +1,6 @@
-const {
-  DigitalIdentityBuilders: { ExtensionBuilder },
-} = require('../../..');
-const Extension = require('../../../src/digital_identity_service/extension/extension');
+import { describe, expect, it } from 'vitest';
+import ExtensionBuilder from '../../../src/digital_identity_service/extension/extension.builder.js';
+import Extension from '../../../src/digital_identity_service/extension/extension.js';
 
 describe('ExtensionBuilder', () => {
   it('should build an extension', () => {

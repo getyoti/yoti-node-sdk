@@ -21,19 +21,19 @@ async function createSession() {
     .withUserTrackingId('some-user-tracking-id')
 
     .withRequestedCheck(
-      new RequestedLivenessCheckBuilder()
-        .forStaticLiveness()
-        .build()
+      new RequestedLivenessCheckBuilder().forStaticLiveness().build(),
     )
-    .withRequestedCheck(new RequestedFaceComparisonCheckBuilder()
-      .withManualCheckNever()
-      .build())
-    .withSdkConfig(new SdkConfigBuilder()
-      .withSuccessUrl(`${config.YOTI_APP_BASE_URL}/success`)
-      .withErrorUrl(`${config.YOTI_APP_BASE_URL}/error`)
-      .withPrivacyPolicyUrl(`${config.YOTI_APP_BASE_URL}/privacy-policy`)
-      .withJustInTimeBiometricConsentFlow() // or withEarlyBiometricConsentFlow()
-      .build())
+    .withRequestedCheck(
+      new RequestedFaceComparisonCheckBuilder().withManualCheckNever().build(),
+    )
+    .withSdkConfig(
+      new SdkConfigBuilder()
+        .withSuccessUrl(`${config.YOTI_APP_BASE_URL}/success`)
+        .withErrorUrl(`${config.YOTI_APP_BASE_URL}/error`)
+        .withPrivacyPolicyUrl(`${config.YOTI_APP_BASE_URL}/privacy-policy`)
+        .withJustInTimeBiometricConsentFlow() // or withEarlyBiometricConsentFlow()
+        .build(),
+    )
     .build();
 
   return idvClient.createSession(sessionSpec);
@@ -42,33 +42,45 @@ async function createSession() {
 async function addFaceCaptureResourceToSession(sessionId) {
   const idvClient = new IDVClient(config.YOTI_CLIENT_SDK_ID, config.YOTI_PEM);
 
-  const sessionConfiguration = await idvClient.getSessionConfiguration(sessionId);
+  const sessionConfiguration =
+    await idvClient.getSessionConfiguration(sessionId);
 
-  const faceCaptureResourceRequirements = sessionConfiguration.getCapture().getFaceCaptureResourceRequirements();
+  const faceCaptureResourceRequirements = sessionConfiguration
+    .getCapture()
+    .getFaceCaptureResourceRequirements();
 
   if (faceCaptureResourceRequirements.length) {
     const [firstRequirement] = faceCaptureResourceRequirements;
 
-    const createFaceCaptureResourcePayload = new CreateFaceCaptureResourcePayloadBuilder()
-      .withRequirementId(firstRequirement.getId())
-      .build();
+    const createFaceCaptureResourcePayload =
+      new CreateFaceCaptureResourcePayloadBuilder()
+        .withRequirementId(firstRequirement.getId())
+        .build();
 
-    const faceCaptureResource = await idvClient.createFaceCaptureResource(sessionId, createFaceCaptureResourcePayload);
+    const faceCaptureResource = await idvClient.createFaceCaptureResource(
+      sessionId,
+      createFaceCaptureResourcePayload,
+    );
 
-    // eslint-disable-next-line max-len
-    const base64PngImage = 'iVBORw0KGgoAAAANSUhEUgAAAsAAAAGMAQMAAADuk4YmAAAAA1BMVEX///+nxBvIAAAAAXRSTlMAQObYZgAAADlJREFUeF7twDEBAAAAwiD7p7bGDlgYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAGJrAABgPqdWQAAAABJRU5ErkJggg==';
+    const base64PngImage =
+      'iVBORw0KGgoAAAANSUhEUgAAAsAAAAGMAQMAAADuk4YmAAAAA1BMVEX///+nxBvIAAAAAXRSTlMAQObYZgAAADlJREFUeF7twDEBAAAAwiD7p7bGDlgYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAGJrAABgPqdWQAAAABJRU5ErkJggg==';
     const imageBuffer = Buffer.from(base64PngImage, 'base64');
 
     // Note: below describes how to directly get the image buffer, while the example uses a white pixel in base64 format, then converted into a buffer
     // const base64PngImage = fs.readFileSync(`path-to-image.png`).toString('base64')
     // const imageBuffer = Buffer.from(base64PngImage, 'base64');
 
-    const uploadFaceCaptureImagePayload = new UploadFaceCaptureImagePayloadBuilder()
-      .forPngImage()
-      .withImageContents(imageBuffer)
-      .build();
+    const uploadFaceCaptureImagePayload =
+      new UploadFaceCaptureImagePayloadBuilder()
+        .forPngImage()
+        .withImageContents(imageBuffer)
+        .build();
 
-    await idvClient.uploadFaceCaptureImage(sessionId, faceCaptureResource.getId(), uploadFaceCaptureImagePayload);
+    await idvClient.uploadFaceCaptureImage(
+      sessionId,
+      faceCaptureResource.getId(),
+      uploadFaceCaptureImagePayload,
+    );
   }
 }
 

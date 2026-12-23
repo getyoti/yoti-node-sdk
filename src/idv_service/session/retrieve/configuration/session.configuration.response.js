@@ -1,11 +1,12 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const CaptureResponse = require('./capture/capture.response');
+import Validation from '../../../../yoti_common/validation.js';
+import CaptureResponse from './capture/capture.response.js';
 
 class SessionConfigurationResponse {
   constructor(payload) {
-    Validation.isNumber(payload.client_session_token_ttl, 'client_session_token_ttl');
+    Validation.isNumber(
+      payload.client_session_token_ttl,
+      'client_session_token_ttl',
+    );
     /** @private */
     this.clientSessionTokenTtl = payload.client_session_token_ttl;
 
@@ -62,4 +63,4 @@ class SessionConfigurationResponse {
   }
 }
 
-module.exports = SessionConfigurationResponse;
+export default SessionConfigurationResponse;

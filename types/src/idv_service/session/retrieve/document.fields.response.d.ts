@@ -1,4 +1,4 @@
-export = DocumentFieldsResponse;
+export default DocumentFieldsResponse;
 declare class DocumentFieldsResponse {
     constructor(documentFields: any);
     /** @private */
@@ -8,4 +8,4 @@ declare class DocumentFieldsResponse {
      */
     getMedia(): MediaResponse;
 }
-import MediaResponse = require("./media.response");
+import MediaResponse from './media.response.js';

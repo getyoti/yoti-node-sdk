@@ -1,8 +1,5 @@
-'use strict';
+import CheckResponse from './check.response.js';
 
-const CheckResponse = require('./check.response');
+class TextDataCheckResponse extends CheckResponse {}
 
-class TextDataCheckResponse extends CheckResponse {
-}
-
-module.exports = TextDataCheckResponse;
+export default TextDataCheckResponse;

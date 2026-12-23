@@ -1,7 +1,8 @@
+export default YotiResponse;
 /**
  * @class YotiResponse
  */
-export class YotiResponse {
+declare class YotiResponse {
     /**
      * @param {*} parsedResponse
      * @param {number} statusCode

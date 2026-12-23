@@ -1,10 +1,6 @@
-const {
-  DigitalIdentityBuilders: {
-    ShareSessionNotificationBuilder,
-  },
-} = require('../..');
-
-const ShareSessionNotification = require('../../src/digital_identity_service/share.session.notification');
+import { describe, expect, it } from 'vitest';
+import ShareSessionNotificationBuilder from '../../src/digital_identity_service/share.session.notification.builder.js';
+import ShareSessionNotification from '../../src/digital_identity_service/share.session.notification.js';
 
 describe('ShareSessionNotificationBuilder', () => {
   it('should build ShareSessionNotification', () => {
@@ -21,7 +17,10 @@ describe('ShareSessionNotificationBuilder', () => {
     expect(notification.getVerifyTls()).toEqual(true);
 
     const expectedJsonData = {
-      url: '/abc', method: 'some-method', headers: { a: 'b' }, verifyTls: true,
+      url: '/abc',
+      method: 'some-method',
+      headers: { a: 'b' },
+      verifyTls: true,
     };
     const expectedJson = JSON.stringify(expectedJsonData);
 

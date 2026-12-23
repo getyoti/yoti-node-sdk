@@ -1,4 +1,4 @@
-export = SessionSpecification;
+export default SessionSpecification;
 /**
  * Definition for the IDV Session to be created
  *
@@ -81,10 +81,10 @@ declare class SessionSpecification {
         company_profile: CompanyProfile;
     };
 }
-import NotificationConfig = require("./notification.config");
-import RequestedCheck = require("./check/requested.check");
-import RequestedTask = require("./task/requested.task");
-import SdkConfig = require("./sdk.config");
-import RequiredDocument = require("./filters/required.document");
-import AdvancedIdentityProfileRequirements = require("./identity_profile/advanced/advanced.identity.profile.requirements");
-import CompanyProfile = require("./company.profile");
+import NotificationConfig from './notification.config.js';
+import RequestedCheck from './check/requested.check.js';
+import RequestedTask from './task/requested.task.js';
+import SdkConfig from './sdk.config.js';
+import RequiredDocument from './filters/required.document.js';
+import AdvancedIdentityProfileRequirements from './identity_profile/advanced/advanced.identity.profile.requirements.js';
+import CompanyProfile from './company.profile.js';

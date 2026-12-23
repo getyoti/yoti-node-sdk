@@ -1,7 +1,5 @@
-'use strict';
-
-const CreateFaceCaptureResourcePayload = require('./create.face.capture.resource.payload');
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
+import CreateFaceCaptureResourcePayload from './create.face.capture.resource.payload.js';
 
 /**
  *
@@ -25,4 +23,4 @@ class CreateFaceCaptureResourcePayloadBuilder {
   }
 }
 
-module.exports = CreateFaceCaptureResourcePayloadBuilder;
+export default CreateFaceCaptureResourcePayloadBuilder;

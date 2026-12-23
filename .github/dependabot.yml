@@ -1,14 +1,18 @@
 version: 2
 updates:
-- package-ecosystem: npm
-  directory: "/"
-  schedule:
-    interval: daily
-  open-pull-requests-limit: 3
-  target-branch: development
-  reviewers:
-  - laurent-yoti
-  - khalifah-marfadi
-  - abdalmajeed-yoti
-  assignees:
-  - laurent-yoti
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 3
+    target-branch: development
+    reviewers:
+      - laurent-yoti
+      - khalifah-marfadi
+      - abdalmajeed-yoti
+    assignees:
+      - laurent-yoti
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

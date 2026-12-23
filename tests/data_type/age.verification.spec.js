@@ -1,5 +1,9 @@
-const { AgeVerification } = require('../../src/data_type/age.verification');
-const { ATTR_AGE_OVER, ATTR_AGE_UNDER } = require('../../src/yoti_common/constants');
+import { describe, expect, it } from 'vitest';
+import AgeVerification from '../../src/data_type/age.verification.js';
+import {
+  ATTR_AGE_OVER,
+  ATTR_AGE_UNDER,
+} from '../../src/yoti_common/constants.js';
 
 const EXPECTED_PATTERN = /^[^:]+:[0-9]+(?::[0-9]+)?$/;
 
@@ -17,8 +21,11 @@ describe('AgeVerification', () => {
         'age_over:18:',
         'age_over:18:21:',
       ].forEach((name) => {
-        expect(() => new AgeVerification(name, 'true'))
-          .toThrow(new TypeError(`'attribute.name' value '${name}' does not match format '${EXPECTED_PATTERN}'`));
+        expect(() => new AgeVerification(name, 'true')).toThrow(
+          new TypeError(
+            `'attribute.name' value '${name}' does not match format '${EXPECTED_PATTERN}'`,
+          ),
+        );
       });
     });
   });

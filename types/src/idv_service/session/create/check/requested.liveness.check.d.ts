@@ -1,4 +1,4 @@
-export = RequestedLivenessCheck;
+export default RequestedLivenessCheck;
 /**
  * Requests creation of a LivenessCheck
  *
@@ -10,5 +10,5 @@ declare class RequestedLivenessCheck extends RequestedCheck {
      */
     constructor(config: RequestedLivenessConfig);
 }
-import RequestedCheck = require("./requested.check");
-import RequestedLivenessConfig = require("./requested.liveness.config");
+import RequestedCheck from './requested.check.js';
+import RequestedLivenessConfig from './requested.liveness.config.js';

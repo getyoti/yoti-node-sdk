@@ -1,8 +1,6 @@
-'use strict';
-
-const RecommendationResponse = require('./recommendation.response');
-const BreakdownResponse = require('./breakdown.response');
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
+import BreakdownResponse from './breakdown.response.js';
+import RecommendationResponse from './recommendation.response.js';
 
 class ReportResponse {
   constructor(report) {
@@ -14,7 +12,9 @@ class ReportResponse {
     if (report.breakdown) {
       Validation.isArray(report.breakdown, 'breakdown');
       /** @private */
-      this.breakdown = report.breakdown.map((breakdown) => new BreakdownResponse(breakdown));
+      this.breakdown = report.breakdown.map(
+        (breakdown) => new BreakdownResponse(breakdown),
+      );
     } else {
       /** @private */
       this.breakdown = [];
@@ -36,4 +36,4 @@ class ReportResponse {
   }
 }
 
-module.exports = ReportResponse;
+export default ReportResponse;

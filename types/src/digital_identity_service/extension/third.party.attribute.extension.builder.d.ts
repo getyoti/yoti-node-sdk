@@ -1,4 +1,4 @@
-export = ThirdPartyAttributeExtensionBuilder;
+export default ThirdPartyAttributeExtensionBuilder;
 /**
  * Builds a third party attribute Extension.
  *
@@ -13,4 +13,4 @@ declare class ThirdPartyAttributeExtensionBuilder {
     withDefinitions(definitions: any): this;
     build(): Extension;
 }
-import Extension = require("./extension");
+import Extension from './extension.js';

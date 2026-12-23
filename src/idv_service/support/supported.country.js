@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../yoti_common/validation');
-const SupportedDocument = require('./supported.document');
+import Validation from '../../yoti_common/validation.js';
+import SupportedDocument from './supported.document.js';
 
 class SupportedCountry {
   constructor(country) {
@@ -11,8 +9,9 @@ class SupportedCountry {
 
     if (country.supported_documents) {
       /** @private */
-      this.supportedDocuments = country.supported_documents
-        .map((document) => new SupportedDocument(document));
+      this.supportedDocuments = country.supported_documents.map(
+        (document) => new SupportedDocument(document),
+      );
     } else {
       /** @private */
       this.supportedDocuments = [];
@@ -28,4 +27,4 @@ class SupportedCountry {
   }
 }
 
-module.exports = SupportedCountry;
+export default SupportedCountry;

@@ -1,8 +1,6 @@
-'use strict';
-
-const Validation = require('../../../../../yoti_common/validation');
-const AdvancedIdentityProfile = require('./advanced.identity.profile');
-const AdvancedIdentityProfileRequirements = require('./advanced.identity.profile.requirements');
+import Validation from '../../../../../yoti_common/validation.js';
+import AdvancedIdentityProfile from './advanced.identity.profile.js';
+import AdvancedIdentityProfileRequirements from './advanced.identity.profile.requirements.js';
 
 class AdvancedIdentityProfileRequirementsBuilder {
   constructor() {
@@ -28,4 +26,4 @@ class AdvancedIdentityProfileRequirementsBuilder {
   }
 }
 
-module.exports = AdvancedIdentityProfileRequirementsBuilder;
+export default AdvancedIdentityProfileRequirementsBuilder;

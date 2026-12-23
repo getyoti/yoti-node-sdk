@@ -1,7 +1,5 @@
-'use strict';
-
-const { PROFILE, TYPE_LIST } = require('../../idv.constants');
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
+import { PROFILE, TYPE_LIST } from '../../idv.constants.js';
 
 const types = {
   PROFILE,
@@ -32,4 +30,4 @@ class CaSourcesResponse {
 
 CaSourcesResponse.types = types;
 
-module.exports = CaSourcesResponse;
+export default CaSourcesResponse;

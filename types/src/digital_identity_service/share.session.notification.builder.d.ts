@@ -1,5 +1,9 @@
-export = ShareSessionNotificationBuilder;
-declare class ShareSessionNotificationBuilder {
+/**
+ * Builder for Share session notifications.
+ *
+ * @class ShareSessionNotificationBuilder
+ */
+export default class ShareSessionNotificationBuilder {
     /** @private */
     private headers;
     /**
@@ -24,4 +28,4 @@ declare class ShareSessionNotificationBuilder {
     verifyTls: boolean;
     build(): ShareSessionNotification;
 }
-import ShareSessionNotification = require("./share.session.notification");
+import ShareSessionNotification from './share.session.notification.js';

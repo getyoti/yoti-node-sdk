@@ -1,6 +1,4 @@
-'use strict';
-
-const RequestedExactMatchingStrategy = require('./requested.exact.matching.strategy');
+import RequestedExactMatchingStrategy from './requested.exact.matching.strategy.js';
 
 /**
  *
@@ -13,10 +11,10 @@ class RequestedExactMatchingStrategyBuilder {
    *
    * @return {RequestedExactMatchingStrategy}
    */
-  // eslint-disable-next-line class-methods-use-this
+  // biome-ignore lint/style/useThisInClassMethods: acceptable
   build() {
     return new RequestedExactMatchingStrategy();
   }
 }
 
-module.exports = RequestedExactMatchingStrategyBuilder;
+export default RequestedExactMatchingStrategyBuilder;

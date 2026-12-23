@@ -1,9 +1,7 @@
-'use strict';
-
-const RequestedTask = require('./requested.task');
-const RequestedTextExtractionConfig = require('./requested.text.extraction.config');
-const IDVConstants = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import RequestedTask from './requested.task.js';
+import RequestedTextExtractionConfig from './requested.text.extraction.config.js';
 
 /**
  * Requests that a TextExtractionTask be applied to each Document
@@ -20,4 +18,4 @@ class RequestedTextExtractionTask extends RequestedTask {
   }
 }
 
-module.exports = RequestedTextExtractionTask;
+export default RequestedTextExtractionTask;

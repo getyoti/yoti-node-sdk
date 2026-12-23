@@ -1,6 +1,4 @@
-'use strict';
-
-const MediaResponse = require('./media.response');
+import MediaResponse from './media.response.js';
 
 class FileResponse {
   constructor(file) {
@@ -18,4 +16,4 @@ class FileResponse {
   }
 }
 
-module.exports = FileResponse;
+export default FileResponse;

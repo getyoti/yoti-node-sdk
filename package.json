@@ -1,6 +1,6 @@
 {
   "name": "yoti",
-  "version": "4.16.2",
+  "version": "5.0.0",
   "description": "Yoti NodeJS SDK for back-end integration",
   "author": "Yoti LTD <tech@yoti.com> (https://www.yoti.com/developers)",
   "license": "MIT",
@@ -8,47 +8,40 @@
     "type": "git",
     "url": "https://github.com/getyoti/yoti-node-sdk.git"
   },
+  "type": "module",
   "engines": {
-    "node": ">=14.17.0"
+    "node": ">=22.23.4"
   },
+  "main": "index.js",
   "types": "./types/index.d.ts",
   "scripts": {
-    "lint": "eslint .",
-    "test": "jest",
     "audit": "audit-ci --config ./audit-ci.jsonc",
-    "types:generate": "tsc index.js --declaration --allowJs --checkJs --resolveJsonModule --emitDeclarationOnly --skipLibCheck --outDir types",
+    "test": "vitest run --project all",
+    "test:idv_service": "vitest --project idv_service --coverage=false",
+    "test:digital_identity_service": "vitest --project digital_identity_service --coverage=false",
+    "types:generate": "tsc index.js --declaration --allowJs --checkJs --resolveJsonModule --emitDeclarationOnly --skipLibCheck --esModuleInterop --module nodenext --outDir types",
     "types:refresh": "rm -rf types && npm run types:generate && git add types",
-    "pre-commit": "npm run test && npm run types:refresh"
-  },
-  "jest": {
-    "verbose": true,
-    "collectCoverage": true,
-    "collectCoverageFrom": [
-      "./*.js",
-      "./src/**/*.js",
-      "./config/**/*.js",
-      "!**/node_modules/**",
-      "!**/vendor/**"
-    ],
-    "coverageDirectory": "./coverage"
+    "lint": "biome check --assist-enabled=true --formatter-enabled=true --linter-enabled=true index.js ./src ./tests ./config",
+    "lint:quiet": "npm run lint -- --diagnostic-level=error",
+    "lint:fix": "npm run lint -- --fix",
+    "lint:examples": "biome check --assist-enabled=true --formatter-enabled=true --linter-enabled=true ./examples",
+    "lint:examples:fix": "npm run lint:examples -- --fix",
+    "pre-commit": "npm run lint && npm run lint:examples && npm run test && npm run types:refresh"
   },
   "dependencies": {
-    "form-data": "4.0.6",
+    "form-data": "4.0.7",
     "node-forge": "1.4.4",
     "protobufjs": "8.8.1",
     "superagent": "10.4.2"
   },
   "devDependencies": {
-    "@eslint/compat": "2.1.1",
-    "@eslint/js": "9.39.5",
-    "@types/jest": "30.0.0",
-    "audit-ci": "7.1.0",
-    "eslint": "9.39.5",
-    "eslint-config-airbnb-extended": "3.3.0",
-    "eslint-plugin-jest": "29.17.0",
+    "@biomejs/biome": "2.6.8",
+    "@types/node": "26.6.6",
+    "@vitest/coverage-v8": "5.1.2",
+    "audit-ci": "8.1.0",
     "husky": "9.1.7",
-    "jest": "30.5.2",
     "nock": "13.5.6",
-    "typescript": "5.3.3"
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
   }
 }

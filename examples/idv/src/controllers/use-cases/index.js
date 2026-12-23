@@ -8,6 +8,7 @@ const watchlistCheckController = require('./watchlist.check.controller');
 const suppressedScreensCheckController = require('./suppressed.screens.check.controller');
 const didDocumentsCheckController = require('./did.documents.check.controller');
 const companyNameDemoController = require('./company.name.demo.controller');
+const withFamiliarFaceSearchCheckController = require('./with.familiar.face.search.check.controller');
 
 module.exports = {
   authenticityAndIdentityCheckController,
@@ -20,4 +21,5 @@ module.exports = {
   suppressedScreensCheckController,
   didDocumentsCheckController,
   companyNameDemoController,
+  withFamiliarFaceSearchCheckController,
 };

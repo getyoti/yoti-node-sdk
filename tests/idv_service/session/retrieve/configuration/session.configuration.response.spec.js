@@ -1,5 +1,6 @@
-const CaptureResponse = require('../../../../../src/idv_service/session/retrieve/configuration/capture/capture.response');
-const SessionConfigurationResponse = require('../../../../../src/idv_service/session/retrieve/configuration/session.configuration.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import CaptureResponse from '../../../../../src/idv_service/session/retrieve/configuration/capture/capture.response.js';
+import SessionConfigurationResponse from '../../../../../src/idv_service/session/retrieve/configuration/session.configuration.response.js';
 
 describe('SessionConfigurationResponse', () => {
   let sessionConfigurationResponse;
@@ -8,9 +9,7 @@ describe('SessionConfigurationResponse', () => {
     sessionConfigurationResponse = new SessionConfigurationResponse({
       client_session_token_ttl: 123,
       session_id: 'some_id',
-      requested_checks: [
-        '',
-      ],
+      requested_checks: [''],
       capture: {
         biometric_consent: '',
         required_resources: [],
@@ -38,7 +37,9 @@ describe('SessionConfigurationResponse', () => {
 
   describe('#getCapture', () => {
     it('should return capture', () => {
-      expect(sessionConfigurationResponse.getCapture()).toBeInstanceOf(CaptureResponse);
+      expect(sessionConfigurationResponse.getCapture()).toBeInstanceOf(
+        CaptureResponse,
+      );
     });
   });
 });

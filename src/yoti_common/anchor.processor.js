@@ -1,11 +1,8 @@
-'use strict';
-
-const forge = require('node-forge');
-
-const { messages } = require('../proto');
-const { YotiAnchor } = require('../data_type/anchor');
-const { YotiSignedTimeStamp } = require('../data_type/signed.timestamp');
-const { YotiDate } = require('../data_type/date');
+import forge from 'node-forge';
+import YotiAnchor from '../data_type/anchor.js';
+import YotiDate from '../data_type/date.js';
+import YotiSignedTimeStamp from '../data_type/signed.timestamp.js';
+import { Messages } from '../proto/index.js';
 
 /**
  * @typedef {object} Certificate - defined in forge, see X.509v3 RSA certificate (mocked here)
@@ -46,15 +43,18 @@ class AnchorProcessor {
     const anchorsData = this.getResultFormat();
     for (let i = 0; i < anchors.length; i += 1) {
       const certificatesList = anchors[i].originServerCerts;
-      const signedTimestamp = this.processSignedTimeStamp(anchors[i].signedTimeStamp);
-      const originServerCerts = AnchorProcessor.convertCertsListToX509(certificatesList);
+      const signedTimestamp = this.processSignedTimeStamp(
+        anchors[i].signedTimeStamp,
+      );
+      const originServerCerts =
+        AnchorProcessor.convertCertsListToX509(certificatesList);
       const { subType } = anchors[i];
 
       const yotiAnchor = this.getAnchorFromCerts(
         certificatesList,
         signedTimestamp,
         originServerCerts,
-        subType
+        subType,
       );
 
       const key = this.getAnchorListKeyByType(yotiAnchor.getType());
@@ -73,10 +73,16 @@ class AnchorProcessor {
    *
    * @returns {YotiAnchor}
    */
-  static getAnchorFromCerts(certificatesList, signedTimestamp, originServerCerts, subType) {
+  static getAnchorFromCerts(
+    certificatesList,
+    signedTimestamp,
+    originServerCerts,
+    subType,
+  ) {
     for (let i = 0; i < certificatesList.length; i += 1) {
       const certificate = certificatesList[i];
-      const extensionsData = AnchorProcessor.convertCertToX509(certificate).extensions;
+      const extensionsData =
+        AnchorProcessor.convertCertToX509(certificate).extensions;
 
       const anchorTypeKeys = Object.keys(ANCHOR_TYPES);
       for (let k = 0; k < anchorTypeKeys.length; k += 1) {
@@ -90,13 +96,19 @@ class AnchorProcessor {
             extension.value[0].value,
             subType,
             signedTimestamp,
-            originServerCerts
+            originServerCerts,
           );
         }
       }
     }
 
-    return new YotiAnchor('UNKNOWN', '', subType, signedTimestamp, originServerCerts);
+    return new YotiAnchor(
+      'UNKNOWN',
+      '',
+      subType,
+      signedTimestamp,
+      originServerCerts,
+    );
   }
 
   /**
@@ -116,8 +128,12 @@ class AnchorProcessor {
     }
 
     const certificatesList = anchorObj.originServerCerts;
-    const yotiSignedTimestamp = this.processSignedTimeStamp(anchorObj.signedTimeStamp);
-    const serverX509Certs = AnchorProcessor.convertCertsListToX509(anchorObj.originServerCerts);
+    const yotiSignedTimestamp = this.processSignedTimeStamp(
+      anchorObj.signedTimeStamp,
+    );
+    const serverX509Certs = AnchorProcessor.convertCertsListToX509(
+      anchorObj.originServerCerts,
+    );
     const { subType } = anchorObj;
 
     for (let j = 0; j < certificatesList.length; j += 1) {
@@ -125,11 +141,11 @@ class AnchorProcessor {
         certificatesList[j],
         subType,
         yotiSignedTimestamp,
-        serverX509Certs
+        serverX509Certs,
       );
       anchorsList = this.mergeAnchorsLists(
-        /** @type AnchorsGroup */(anchorsList),
-        /** @type AnchorsGroup */(certAnchors)
+        /** @type AnchorsGroup */ (anchorsList),
+        /** @type AnchorsGroup */ (certAnchors),
       );
     }
 
@@ -148,7 +164,12 @@ class AnchorProcessor {
    *
    * @returns {Object.<string, YotiAnchor[]>}
    */
-  static getAnchorsByCertificate(certArrayBuffer, subType, signedTimestamp, originServerCerts) {
+  static getAnchorsByCertificate(
+    certArrayBuffer,
+    subType,
+    signedTimestamp,
+    originServerCerts,
+  ) {
     const anchorsList = this.getResultFormat();
 
     if (!certArrayBuffer) {
@@ -159,7 +180,7 @@ class AnchorProcessor {
       [certArrayBuffer],
       signedTimestamp,
       originServerCerts,
-      subType
+      subType,
     );
 
     const key = this.getAnchorListKeyByType(yotiAnchor.getType());
@@ -180,7 +201,13 @@ class AnchorProcessor {
    *
    * @returns {YotiAnchor|null}
    */
-  static getAnchorByOid(extensionsData, subType, signedTimestamp, originServerCerts, oid) {
+  static getAnchorByOid(
+    extensionsData,
+    subType,
+    signedTimestamp,
+    originServerCerts,
+    oid,
+  ) {
     let yotiAnchor = null;
     if (extensionsData && oid) {
       const anchorValue = this.getAnchorValueByOid(extensionsData, oid);
@@ -190,7 +217,7 @@ class AnchorProcessor {
           anchorValue,
           subType,
           signedTimestamp,
-          originServerCerts
+          originServerCerts,
         );
       }
     }
@@ -249,7 +276,9 @@ class AnchorProcessor {
     let timestamp = new YotiDate(0);
 
     if (signedTimestampBuffer) {
-      const signedTimestamp = messages.decodeSignedTimeStamp(signedTimestampBuffer);
+      const signedTimestamp = Messages.SignedTimestamp.decodeSignedTimeStamp(
+        signedTimestampBuffer,
+      );
       version = signedTimestamp.version;
       timestamp = new YotiDate(Number(signedTimestamp.timestamp.toString()));
     }
@@ -284,7 +313,9 @@ class AnchorProcessor {
   static convertCertsListToX509(certificatesList) {
     const X509Certificates = [];
     for (let j = 0; j < certificatesList.length; j += 1) {
-      const certificateObj = AnchorProcessor.convertCertToX509(certificatesList[j]);
+      const certificateObj = AnchorProcessor.convertCertToX509(
+        certificatesList[j],
+      );
       if (certificateObj) {
         X509Certificates.push(certificateObj);
       }
@@ -300,7 +331,9 @@ class AnchorProcessor {
    * @returns {Certificate}
    */
   static convertCertToX509(certArrayBuffer) {
-    const anchorAsn1Obj = forge.asn1.fromDer(certArrayBuffer.toString('binary'));
+    const anchorAsn1Obj = forge.asn1.fromDer(
+      certArrayBuffer.toString('binary'),
+    );
     return forge.pki.certificateFromAsn1(anchorAsn1Obj);
   }
 
@@ -317,7 +350,7 @@ class AnchorProcessor {
     array.forEach((el, index) => {
       const match = Object.keys(anchorOidObj).reduce(
         (soFar, key) => soFar && el[key] === anchorOidObj[key],
-        true
+        true,
       );
       if (match) {
         result = index;
@@ -356,8 +389,9 @@ class AnchorProcessor {
    */
   static getAnchorListKeyByType(type) {
     const anchorTypesMap = this.getAnchorTypesMap();
-    return Object.keys(anchorTypesMap)
-      .find((key) => ANCHOR_TYPES[type] === anchorTypesMap[key]);
+    return Object.keys(anchorTypesMap).find(
+      (key) => ANCHOR_TYPES[type] === anchorTypesMap[key],
+    );
   }
 
   /**
@@ -366,8 +400,10 @@ class AnchorProcessor {
    * @param {string} oid
    */
   static getAnchorTypeByOid(oid) {
-    return Object.keys(ANCHOR_TYPES)
-      .find((key) => oid === ANCHOR_TYPES[key]) || 'UNKNOWN';
+    return (
+      Object.keys(ANCHOR_TYPES).find((key) => oid === ANCHOR_TYPES[key]) ||
+      'UNKNOWN'
+    );
   }
 
   /**
@@ -380,6 +416,4 @@ class AnchorProcessor {
   }
 }
 
-module.exports = {
-  AnchorProcessor,
-};
+export default AnchorProcessor;

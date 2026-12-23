@@ -1,9 +1,7 @@
-'use strict';
-
-const Extension = require('./extension');
-const ThirdPartyAttributeExtensionContent = require('./third.party.attribute.extension.content');
-const AttributeDefinition = require('../../data_type/attribute.definition');
-const Validation = require('../../yoti_common/validation');
+import AttributeDefinition from '../../data_type/attribute.definition.js';
+import Validation from '../../yoti_common/validation.js';
+import Extension from './extension.js';
+import ThirdPartyAttributeExtensionContent from './third.party.attribute.extension.content.js';
 
 const THIRD_PARTY_ATTRIBUTE_EXTENSION_TYPE = 'THIRD_PARTY_ATTRIBUTE';
 
@@ -34,10 +32,10 @@ class ThirdPartyAttributeExtensionBuilder {
   build() {
     const content = new ThirdPartyAttributeExtensionContent(
       this.expiryDate,
-      this.definitions
+      this.definitions,
     );
     return new Extension(THIRD_PARTY_ATTRIBUTE_EXTENSION_TYPE, content);
   }
 }
 
-module.exports = ThirdPartyAttributeExtensionBuilder;
+export default ThirdPartyAttributeExtensionBuilder;

@@ -1,27 +1,30 @@
-const GetSessionResult = require('../../../../src/idv_service/session/retrieve/get.session.result');
-const CheckResponse = require('../../../../src/idv_service/session/retrieve/check.response');
-const AuthenticityCheckResponse = require('../../../../src/idv_service/session/retrieve/authenticity.check.response');
-const FaceMatchCheckResponse = require('../../../../src/idv_service/session/retrieve/face.match.check.response');
-const TextDataCheckResponse = require('../../../../src/idv_service/session/retrieve/text.data.check.response');
-const SupplementaryDocumentTextDataCheckResponse = require('../../../../src/idv_service/session/retrieve/supplementary.document.text.data.check.response');
-const LivenessCheckResponse = require('../../../../src/idv_service/session/retrieve/liveness.check.response');
-const ResourceContainer = require('../../../../src/idv_service/session/retrieve/resource.container');
-const IdDocumentComparisonCheckResponse = require('../../../../src/idv_service/session/retrieve/id.document.comparison.check.response');
-const ThirdPartyIdentityCheckResponse = require('../../../../src/idv_service/session/retrieve/third.party.identity.check.response');
-const WatchlistScreeningCheckResponse = require('../../../../src/idv_service/session/retrieve/watchlist.screening.check.response');
-const WatchlistAdvancedCaCheckResponse = require('../../../../src/idv_service/session/retrieve/watchlist.advanced.ca.check.response');
-const ThirdPartyIdentityFraud1CheckResponse = require('../../../../src/idv_service/session/retrieve/third.party.identity.fraud.1.check.response');
-const FaceComparisonCheckResponse = require('../../../../src/idv_service/session/retrieve/face.comparison.check.response');
-const IdentityProfileResponse = require('../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.response');
-const AdvancedIdentityProfileResponse = require('../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.response');
-const DigitalIdShareResponse = require('../../../../src/idv_service/session/retrieve/digital.id.share.response');
-const CompanyProfileResponse = require('../../../../src/idv_service/session/retrieve/company.profile.response');
-const { YotiDate } = require('../../../..');
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { YotiDate } from '../../../../index.js';
+import AuthenticityCheckResponse from '../../../../src/idv_service/session/retrieve/authenticity.check.response.js';
+import CheckResponse from '../../../../src/idv_service/session/retrieve/check.response.js';
+import CompanyProfileResponse from '../../../../src/idv_service/session/retrieve/company.profile.response.js';
+import DigitalIdShareResponse from '../../../../src/idv_service/session/retrieve/digital.id.share.response.js';
+import FaceComparisonCheckResponse from '../../../../src/idv_service/session/retrieve/face.comparison.check.response.js';
+import FaceMatchCheckResponse from '../../../../src/idv_service/session/retrieve/face.match.check.response.js';
+import FamiliarFaceSearchCheckResponse from '../../../../src/idv_service/session/retrieve/familiar.face.search.check.response.js';
+import GetSessionResult from '../../../../src/idv_service/session/retrieve/get.session.result.js';
+import IdDocumentComparisonCheckResponse from '../../../../src/idv_service/session/retrieve/id.document.comparison.check.response.js';
+import AdvancedIdentityProfileResponse from '../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.response.js';
+import IdentityProfileResponse from '../../../../src/idv_service/session/retrieve/identity_profile/identity.profile.response.js';
+import LivenessCheckResponse from '../../../../src/idv_service/session/retrieve/liveness.check.response.js';
+import ResourceContainer from '../../../../src/idv_service/session/retrieve/resource.container.js';
+import SupplementaryDocumentTextDataCheckResponse from '../../../../src/idv_service/session/retrieve/supplementary.document.text.data.check.response.js';
+import TextDataCheckResponse from '../../../../src/idv_service/session/retrieve/text.data.check.response.js';
+import ThirdPartyIdentityCheckResponse from '../../../../src/idv_service/session/retrieve/third.party.identity.check.response.js';
+import ThirdPartyIdentityFraud1CheckResponse from '../../../../src/idv_service/session/retrieve/third.party.identity.fraud.1.check.response.js';
+import WatchlistAdvancedCaCheckResponse from '../../../../src/idv_service/session/retrieve/watchlist.advanced.ca.check.response.js';
+import WatchlistScreeningCheckResponse from '../../../../src/idv_service/session/retrieve/watchlist.screening.check.response.js';
 
 const ID_DOCUMENT_AUTHENTICITY = 'ID_DOCUMENT_AUTHENTICITY';
 const ID_DOCUMENT_FACE_MATCH = 'ID_DOCUMENT_FACE_MATCH';
 const ID_DOCUMENT_TEXT_DATA_CHECK = 'ID_DOCUMENT_TEXT_DATA_CHECK';
-const SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK = 'SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK';
+const SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK =
+  'SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK';
 const LIVENESS = 'LIVENESS';
 const ID_DOCUMENT_COMPARISON = 'ID_DOCUMENT_COMPARISON';
 const THIRD_PARTY_IDENTITY = 'THIRD_PARTY_IDENTITY';
@@ -30,6 +33,7 @@ const WATCHLIST_ADVANCED_CA = 'WATCHLIST_ADVANCED_CA';
 const SOME_UNKNOWN_CHECK = 'SOME_UNKNOWN_CHECK';
 const THIRD_PARTY_IDENTITY_FRAUD_1 = 'THIRD_PARTY_IDENTITY_FRAUD_1';
 const FACE_COMPARISON = 'FACE_COMPARISON';
+const FAMILIAR_FACE_SEARCH = 'FAMILIAR_FACE_SEARCH';
 const SOME_DATE_STRING = '2019-12-02T12:00:00.123Z';
 
 describe('GetSessionResult', () => {
@@ -80,6 +84,9 @@ describe('GetSessionResult', () => {
         },
         {
           type: FACE_COMPARISON,
+        },
+        {
+          type: FAMILIAR_FACE_SEARCH,
         },
       ],
       biometric_consent: SOME_DATE_STRING,
@@ -232,19 +239,24 @@ describe('GetSessionResult', () => {
     describe('when checks are available', () => {
       it('should return array of checks', () => {
         const checks = session.getChecks();
-        expect(checks).toHaveLength(11);
+        expect(checks).toHaveLength(12);
         expect(checks[0]).toBeInstanceOf(AuthenticityCheckResponse);
         expect(checks[1]).toBeInstanceOf(LivenessCheckResponse);
         expect(checks[2]).toBeInstanceOf(FaceMatchCheckResponse);
         expect(checks[3]).toBeInstanceOf(TextDataCheckResponse);
         expect(checks[4]).toBeInstanceOf(IdDocumentComparisonCheckResponse);
-        expect(checks[5]).toBeInstanceOf(SupplementaryDocumentTextDataCheckResponse);
+        expect(checks[5]).toBeInstanceOf(
+          SupplementaryDocumentTextDataCheckResponse,
+        );
         expect(checks[6]).toBeInstanceOf(ThirdPartyIdentityCheckResponse);
         expect(checks[7]).toBeInstanceOf(WatchlistScreeningCheckResponse);
         expect(checks[8]).toBeInstanceOf(WatchlistAdvancedCaCheckResponse);
         expect(checks[9]).toBeInstanceOf(ThirdPartyIdentityFraud1CheckResponse);
         expect(checks[10]).toBeInstanceOf(FaceComparisonCheckResponse);
-        checks.forEach((check) => expect(check).toBeInstanceOf(CheckResponse));
+        expect(checks[11]).toBeInstanceOf(FamiliarFaceSearchCheckResponse);
+        checks.forEach((check) => {
+          expect(check).toBeInstanceOf(CheckResponse);
+        });
       });
     });
     describe('when checks are not available', () => {
@@ -306,7 +318,9 @@ describe('GetSessionResult', () => {
     it('should return array of SupplementaryDocumentTextDataCheckResponse', () => {
       const checks = session.getSupplementaryDocumentTextDataChecks();
       expect(checks).toHaveLength(1);
-      expect(checks[0]).toBeInstanceOf(SupplementaryDocumentTextDataCheckResponse);
+      expect(checks[0]).toBeInstanceOf(
+        SupplementaryDocumentTextDataCheckResponse,
+      );
       expect(checks[0].getType()).toBe(SUPPLEMENTARY_DOCUMENT_TEXT_DATA_CHECK);
     });
   });
@@ -365,6 +379,15 @@ describe('GetSessionResult', () => {
     });
   });
 
+  describe('#getFamiliarFaceSearchChecks', () => {
+    it('should return array of FamiliarFaceSearchCheckResponse', () => {
+      const checks = session.getFamiliarFaceSearchChecks();
+      expect(checks).toHaveLength(1);
+      expect(checks[0]).toBeInstanceOf(FamiliarFaceSearchCheckResponse);
+      expect(checks[0].getType()).toBe(FAMILIAR_FACE_SEARCH);
+    });
+  });
+
   describe('#getResources', () => {
     it('should return resource container', () => {
       const resources = session.getResources();
@@ -410,7 +433,9 @@ describe('GetSessionResult', () => {
     it('should return instance of AdvancedIdentityProfileResponse', () => {
       const advancedIdentityProfile = session.getAdvancedIdentityProfile();
 
-      expect(advancedIdentityProfile).toBeInstanceOf(AdvancedIdentityProfileResponse);
+      expect(advancedIdentityProfile).toBeInstanceOf(
+        AdvancedIdentityProfileResponse,
+      );
     });
   });
 
@@ -425,15 +450,24 @@ describe('GetSessionResult', () => {
 
   describe('#getResourcesForCheck', () => {
     it('should throw if there are no checks corresponding to the checkId', () => {
-      expect(() => session.getResourcesForCheck('check-2')).toThrow('Check not found (check-2)');
+      expect(() => session.getResourcesForCheck('check-2')).toThrow(
+        'Check not found (check-2)',
+      );
     });
 
     it('should call and return the session.resources.filterForCheck() method', () => {
       const mockedResult = 'mocked-result';
-      const spySessionResourcesFilterForCheck = jest.spyOn(session.resources, 'filterForCheck').mockImplementationOnce(() => mockedResult);
+      const spySessionResourcesFilterForCheck = vi
+        .spyOn(session.resources, 'filterForCheck')
+        .mockImplementationOnce(() => mockedResult);
       const result = session.getResourcesForCheck('check-1');
       expect(spySessionResourcesFilterForCheck).toHaveBeenCalledTimes(1);
-      expect(spySessionResourcesFilterForCheck).toHaveBeenCalledWith(expect.objectContaining({ id: 'check-1', type: 'ID_DOCUMENT_AUTHENTICITY' }));
+      expect(spySessionResourcesFilterForCheck).toHaveBeenCalledWith(
+        expect.objectContaining({
+          id: 'check-1',
+          type: 'ID_DOCUMENT_AUTHENTICITY',
+        }),
+      );
 
       expect(result).toBe(mockedResult);
     });

@@ -1,18 +1,15 @@
-'use strict';
-
-const crypto = require('crypto');
-
-const Policy = require('./policy');
-const WantedAttributeBuilder = require('./wanted.attribute.builder');
-const WantedAttribute = require('./wanted.attribute');
-const constants = require('../../yoti_common/constants');
-const Validation = require('../../yoti_common/validation');
+import { createHash } from 'node:crypto';
+import Constants from '../../yoti_common/constants.js';
+import Validation from '../../yoti_common/validation.js';
+import Policy from './policy.js';
+import WantedAttributeBuilder from './wanted.attribute.builder.js';
+import WantedAttribute from './wanted.attribute.js';
 
 const SELFIE_AUTH_TYPE = 1;
 const PIN_AUTH_TYPE = 2;
 
 /**
- * @typedef {import('./constraints')} Constraints
+ * @typedef {import('./constraints.js').default} Constraints
  */
 
 /**
@@ -20,7 +17,7 @@ const PIN_AUTH_TYPE = 2;
  *
  * @class PolicyBuilder
  */
-module.exports = class PolicyBuilder {
+export default class PolicyBuilder {
   constructor() {
     /** @private */
     this.wantedAttributes = {};
@@ -40,8 +37,7 @@ module.exports = class PolicyBuilder {
       key = wantedAttribute.getDerivation();
     }
     if (wantedAttribute.getConstraints()) {
-      const hash = crypto
-        .createHash('sha256')
+      const hash = createHash('sha256')
         .update(JSON.stringify(wantedAttribute.getConstraints()), 'utf8')
         .digest('hex');
 
@@ -59,9 +55,12 @@ module.exports = class PolicyBuilder {
    * @param {boolean} [acceptSelfAsserted]
    * @returns this
    */
-  withWantedAttributeByName(name, constraints = null, acceptSelfAsserted = undefined) {
-    const wantedAttributeBuilder = new WantedAttributeBuilder()
-      .withName(name);
+  withWantedAttributeByName(
+    name,
+    constraints = null,
+    acceptSelfAsserted = undefined,
+  ) {
+    const wantedAttributeBuilder = new WantedAttributeBuilder().withName(name);
 
     if (constraints !== null) {
       wantedAttributeBuilder.withConstraints(constraints);
@@ -81,9 +80,9 @@ module.exports = class PolicyBuilder {
    */
   withFamilyName(constraints = null, acceptSelfAsserted = undefined) {
     return this.withWantedAttributeByName(
-      constants.ATTR_FAMILY_NAME,
+      Constants.ATTR_FAMILY_NAME,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -94,9 +93,9 @@ module.exports = class PolicyBuilder {
    */
   withGivenNames(constraints = null, acceptSelfAsserted = undefined) {
     return this.withWantedAttributeByName(
-      constants.ATTR_GIVEN_NAMES,
+      Constants.ATTR_GIVEN_NAMES,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -107,9 +106,9 @@ module.exports = class PolicyBuilder {
    */
   withFullName(constraints = null, acceptSelfAsserted = undefined) {
     return this.withWantedAttributeByName(
-      constants.ATTR_FULL_NAME,
+      Constants.ATTR_FULL_NAME,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -120,9 +119,9 @@ module.exports = class PolicyBuilder {
    */
   withDateOfBirth(constraints = null, acceptSelfAsserted = undefined) {
     return this.withWantedAttributeByName(
-      constants.ATTR_DATE_OF_BIRTH,
+      Constants.ATTR_DATE_OF_BIRTH,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -135,9 +134,9 @@ module.exports = class PolicyBuilder {
   withAgeOver(age, constraints = null, acceptSelfAsserted = undefined) {
     Validation.isInteger(age, 'age');
     return this.withAgeDerivedAttribute(
-      constants.ATTR_AGE_OVER + age,
+      Constants.ATTR_AGE_OVER + age,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -150,9 +149,9 @@ module.exports = class PolicyBuilder {
   withAgeUnder(age, constraints = null, acceptSelfAsserted = undefined) {
     Validation.isInteger(age, 'age');
     return this.withAgeDerivedAttribute(
-      constants.ATTR_AGE_UNDER + age,
+      Constants.ATTR_AGE_UNDER + age,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -162,9 +161,13 @@ module.exports = class PolicyBuilder {
    * @param {boolean} [acceptSelfAsserted]
    * @returns this
    */
-  withAgeDerivedAttribute(derivation, constraints = null, acceptSelfAsserted = undefined) {
+  withAgeDerivedAttribute(
+    derivation,
+    constraints = null,
+    acceptSelfAsserted = undefined,
+  ) {
     const wantedAttributeBuilder = new WantedAttributeBuilder()
-      .withName(constants.ATTR_DATE_OF_BIRTH)
+      .withName(Constants.ATTR_DATE_OF_BIRTH)
       .withDerivation(derivation);
 
     if (constraints !== null) {
@@ -185,9 +188,9 @@ module.exports = class PolicyBuilder {
    */
   withGender(constraints = null, acceptSelfAsserted = undefined) {
     return this.withWantedAttributeByName(
-      constants.ATTR_GENDER,
+      Constants.ATTR_GENDER,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -198,9 +201,9 @@ module.exports = class PolicyBuilder {
    */
   withPostalAddress(constraints = null, acceptSelfAsserted = undefined) {
     return this.withWantedAttributeByName(
-      constants.ATTR_POSTAL_ADDRESS,
+      Constants.ATTR_POSTAL_ADDRESS,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -209,11 +212,14 @@ module.exports = class PolicyBuilder {
    * @param {boolean} [acceptSelfAsserted]
    * @returns this
    */
-  withStructuredPostalAddress(constraints = null, acceptSelfAsserted = undefined) {
+  withStructuredPostalAddress(
+    constraints = null,
+    acceptSelfAsserted = undefined,
+  ) {
     return this.withWantedAttributeByName(
-      constants.ATTR_STRUCTURED_POSTAL_ADDRESS,
+      Constants.ATTR_STRUCTURED_POSTAL_ADDRESS,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -224,9 +230,9 @@ module.exports = class PolicyBuilder {
    */
   withNationality(constraints = null, acceptSelfAsserted = undefined) {
     return this.withWantedAttributeByName(
-      constants.ATTR_NATIONALITY,
+      Constants.ATTR_NATIONALITY,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -237,9 +243,9 @@ module.exports = class PolicyBuilder {
    */
   withPhoneNumber(constraints = null, acceptSelfAsserted = undefined) {
     return this.withWantedAttributeByName(
-      constants.ATTR_PHONE_NUMBER,
+      Constants.ATTR_PHONE_NUMBER,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -250,9 +256,9 @@ module.exports = class PolicyBuilder {
    */
   withSelfie(constraints = null, acceptSelfAsserted = undefined) {
     return this.withWantedAttributeByName(
-      constants.ATTR_SELFIE,
+      Constants.ATTR_SELFIE,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -263,9 +269,9 @@ module.exports = class PolicyBuilder {
    */
   withDocumentDetails(constraints = null, acceptSelfAsserted = undefined) {
     return this.withWantedAttributeByName(
-      constants.ATTR_DOCUMENT_DETAILS,
+      Constants.ATTR_DOCUMENT_DETAILS,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -276,9 +282,9 @@ module.exports = class PolicyBuilder {
    */
   withDocumentImages(constraints = null, acceptSelfAsserted = undefined) {
     return this.withWantedAttributeByName(
-      constants.ATTR_DOCUMENT_IMAGES,
+      Constants.ATTR_DOCUMENT_IMAGES,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -289,9 +295,9 @@ module.exports = class PolicyBuilder {
    */
   withEmail(constraints = null, acceptSelfAsserted = undefined) {
     return this.withWantedAttributeByName(
-      constants.ATTR_EMAIL_ADDRESS,
+      Constants.ATTR_EMAIL_ADDRESS,
       constraints,
-      acceptSelfAsserted
+      acceptSelfAsserted,
     );
   }
 
@@ -320,7 +326,9 @@ module.exports = class PolicyBuilder {
     if (enabled) {
       this.wantedAuthTypes.push(wantedAuthType);
     } else {
-      this.wantedAuthTypes = this.wantedAuthTypes.filter((value) => value !== wantedAuthType);
+      this.wantedAuthTypes = this.wantedAuthTypes.filter(
+        (value) => value !== wantedAuthType,
+      );
     }
 
     return this;
@@ -363,7 +371,8 @@ module.exports = class PolicyBuilder {
    * @param {Array<AdvancedProfileRequirements>} advancedIdentityProfileRequirements.profiles
    */
   withAdvancedIdentityProfileRequirements(advancedIdentityProfileRequirements) {
-    this.advancedIdentityProfileRequirements = advancedIdentityProfileRequirements;
+    this.advancedIdentityProfileRequirements =
+      advancedIdentityProfileRequirements;
     return this;
   }
 
@@ -373,10 +382,12 @@ module.exports = class PolicyBuilder {
   build() {
     return new Policy(
       Object.keys(this.wantedAttributes).map((k) => this.wantedAttributes[k]),
-      this.wantedAuthTypes.filter((value, index, self) => self.indexOf(value) === index),
+      this.wantedAuthTypes.filter(
+        (value, index, self) => self.indexOf(value) === index,
+      ),
       this.wantedRememberMe,
       this.identityProfileRequirements,
-      this.advancedIdentityProfileRequirements
+      this.advancedIdentityProfileRequirements,
     );
   }
-};
+}

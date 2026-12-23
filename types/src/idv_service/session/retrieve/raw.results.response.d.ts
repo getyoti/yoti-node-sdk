@@ -1,4 +1,4 @@
-export = RawResultsResponse;
+export default RawResultsResponse;
 declare class RawResultsResponse {
     constructor(rawResults: any);
     /** @private */
@@ -8,4 +8,4 @@ declare class RawResultsResponse {
      */
     getMedia(): MediaResponse;
 }
-import MediaResponse = require("./media.response");
+import MediaResponse from './media.response.js';

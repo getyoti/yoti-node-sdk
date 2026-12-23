@@ -1,12 +1,10 @@
-'use strict';
-
-const OrthogonalRestrictionsFilter = require('./orthogonal.restrictions.filter');
-const TypeRestriction = require('./type.restriction');
-const CountryRestriction = require('./country.restriction');
-const IDVConstants = require('../../../../idv.constants');
+import IDVConstants from '../../../../idv.constants.js';
+import CountryRestriction from './country.restriction.js';
+import OrthogonalRestrictionsFilter from './orthogonal.restrictions.filter.js';
+import TypeRestriction from './type.restriction.js';
 
 /**
- * @typedef {import('./../allowed.provider')} AllowedProvider
+ * @typedef {import('./../allowed.provider.js').default} AllowedProvider
  */
 
 class OrthogonalRestrictionsFilterBuilder {
@@ -18,7 +16,7 @@ class OrthogonalRestrictionsFilterBuilder {
   withWhitelistedCountries(countryCodes) {
     this.countryRestriction = new CountryRestriction(
       IDVConstants.INCLUSION_WHITELIST,
-      countryCodes
+      countryCodes,
     );
     return this;
   }
@@ -31,7 +29,7 @@ class OrthogonalRestrictionsFilterBuilder {
   withBlacklistedCountries(countryCodes) {
     this.countryRestriction = new CountryRestriction(
       IDVConstants.INCLUSION_BLACKLIST,
-      countryCodes
+      countryCodes,
     );
     return this;
   }
@@ -44,7 +42,7 @@ class OrthogonalRestrictionsFilterBuilder {
   withWhitelistedDocumentTypes(documentTypes) {
     this.typeRestriction = new TypeRestriction(
       IDVConstants.INCLUSION_WHITELIST,
-      documentTypes
+      documentTypes,
     );
     return this;
   }
@@ -57,7 +55,7 @@ class OrthogonalRestrictionsFilterBuilder {
   withBlacklistedDocumentTypes(documentTypes) {
     this.typeRestriction = new TypeRestriction(
       IDVConstants.INCLUSION_BLACKLIST,
-      documentTypes
+      documentTypes,
     );
     return this;
   }
@@ -112,9 +110,9 @@ class OrthogonalRestrictionsFilterBuilder {
       this.allowExpiredDocuments,
       this.allowNonLatinDocuments,
       this.allowDigitalIds,
-      this.allowedProviders
+      this.allowedProviders,
     );
   }
 }
 
-module.exports = OrthogonalRestrictionsFilterBuilder;
+export default OrthogonalRestrictionsFilterBuilder;

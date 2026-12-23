@@ -1,4 +1,4 @@
-export = WatchlistReportResponse;
+export default WatchlistReportResponse;
 declare class WatchlistReportResponse extends ReportResponse {
 }
-import ReportResponse = require("./report.response");
+import ReportResponse from './report.response.js';

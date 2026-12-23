@@ -1,7 +1,5 @@
-'use strict';
-
-const CompanyProfile = require('./company.profile');
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
+import CompanyProfile from './company.profile.js';
 
 /**
  * Builder to assist in the creation of {@link CompanyProfile}.
@@ -28,10 +26,8 @@ class CompanyProfileBuilder {
    * @returns {CompanyProfile}
    */
   build() {
-    return new CompanyProfile(
-      this.companyName
-    );
+    return new CompanyProfile(this.companyName);
   }
 }
 
-module.exports = CompanyProfileBuilder;
+export default CompanyProfileBuilder;

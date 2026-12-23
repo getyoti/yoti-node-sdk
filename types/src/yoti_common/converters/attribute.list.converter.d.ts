@@ -1,12 +1,13 @@
-export class AttributeListConverter {
-    static convertAttributeList(attributes?: any[]): {
+export const AttributeListConverter: {
+    new (): {};
+    convertAttributeList(attributes?: any[]): {
         name: any;
         value: any;
-        sources: import("../../data_type/anchor").YotiAnchor[];
-        verifiers: import("../../data_type/anchor").YotiAnchor[];
+        sources: import("../../data_type/anchor.js").default[];
+        verifiers: import("../../data_type/anchor.js").default[];
         anchors: {
-            [x: string]: import("../../data_type/anchor").YotiAnchor[];
+            [x: string]: import("../../data_type/anchor.js").default[];
         };
         id: any;
     }[];
-}
+};

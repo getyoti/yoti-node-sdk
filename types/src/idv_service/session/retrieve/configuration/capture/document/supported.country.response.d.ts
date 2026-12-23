@@ -1,4 +1,4 @@
-export = SupportedCountryResponse;
+export default SupportedCountryResponse;
 declare class SupportedCountryResponse {
     /**
      * @param {object} supportedCountry
@@ -21,4 +21,4 @@ declare class SupportedCountryResponse {
      */
     getSupportedDocuments(): SupportedDocumentResponse[] | null;
 }
-import SupportedDocumentResponse = require("./supported.document.response");
+import SupportedDocumentResponse from './supported.document.response.js';

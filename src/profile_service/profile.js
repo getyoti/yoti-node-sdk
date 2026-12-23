@@ -1,10 +1,8 @@
-'use strict';
-
-const constants = require('../yoti_common/constants');
-const { BaseProfile } = require('./base.profile');
-const { AgeVerification } = require('../data_type/age.verification');
-const { Attribute } = require('../data_type/attribute');
-const Validation = require('../yoti_common/validation');
+import AgeVerification from '../data_type/age.verification.js';
+import Attribute from '../data_type/attribute.js';
+import Constants from '../yoti_common/constants.js';
+import Validation from '../yoti_common/validation.js';
+import BaseProfile from './base.profile.js';
 
 /**
  * Profile of a human user with convenience methods to access well-known attributes.
@@ -18,10 +16,13 @@ class Profile extends BaseProfile {
     /** @private */
     this.ageVerifications = this.attributes
       .filter((attribute) => attribute.getValue() instanceof AgeVerification)
-      .reduce((acc, attribute) => ({
-        ...acc,
-        [attribute.getName()]: attribute,
-      }), {});
+      .reduce(
+        (acc, attribute) => ({
+          ...acc,
+          [attribute.getName()]: attribute,
+        }),
+        {},
+      );
   }
 
   /**
@@ -30,7 +31,7 @@ class Profile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getFullName() {
-    return this.getAttribute(constants.ATTR_FULL_NAME);
+    return this.getAttribute(Constants.ATTR_FULL_NAME);
   }
 
   /**
@@ -39,7 +40,7 @@ class Profile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getGivenNames() {
-    return this.getAttribute(constants.ATTR_GIVEN_NAMES);
+    return this.getAttribute(Constants.ATTR_GIVEN_NAMES);
   }
 
   /**
@@ -48,7 +49,7 @@ class Profile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getFamilyName() {
-    return this.getAttribute(constants.ATTR_FAMILY_NAME);
+    return this.getAttribute(Constants.ATTR_FAMILY_NAME);
   }
 
   /**
@@ -57,7 +58,7 @@ class Profile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getDateOfBirth() {
-    return this.getAttribute(constants.ATTR_DATE_OF_BIRTH);
+    return this.getAttribute(Constants.ATTR_DATE_OF_BIRTH);
   }
 
   /**
@@ -78,7 +79,7 @@ class Profile extends BaseProfile {
    * @returns {AgeVerification|null}
    */
   findAgeOverVerification(age) {
-    return this.findAgeVerification(constants.ATTR_AGE_OVER, age);
+    return this.findAgeVerification(Constants.ATTR_AGE_OVER, age);
   }
 
   /**
@@ -89,7 +90,7 @@ class Profile extends BaseProfile {
    * @returns {AgeVerification|null}
    */
   findAgeUnderVerification(age) {
-    return this.findAgeVerification(constants.ATTR_AGE_UNDER, age);
+    return this.findAgeVerification(Constants.ATTR_AGE_UNDER, age);
   }
 
   /**
@@ -113,7 +114,7 @@ class Profile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getGender() {
-    return this.getAttribute(constants.ATTR_GENDER);
+    return this.getAttribute(Constants.ATTR_GENDER);
   }
 
   /**
@@ -122,7 +123,7 @@ class Profile extends BaseProfile {
    * @returns {Attribute|null}
    */
   getNationality() {
-    return this.getAttribute(constants.ATTR_NATIONALITY);
+    return this.getAttribute(Constants.ATTR_NATIONALITY);
   }
 
   /**
@@ -132,7 +133,7 @@ class Profile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getPhoneNumber() {
-    return this.getAttribute(constants.ATTR_PHONE_NUMBER);
+    return this.getAttribute(Constants.ATTR_PHONE_NUMBER);
   }
 
   /**
@@ -141,7 +142,7 @@ class Profile extends BaseProfile {
    * @returns {Attribute}
    */
   getSelfie() {
-    return this.getAttribute(constants.ATTR_SELFIE);
+    return this.getAttribute(Constants.ATTR_SELFIE);
   }
 
   /**
@@ -150,7 +151,7 @@ class Profile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getEmailAddress() {
-    return this.getAttribute(constants.ATTR_EMAIL_ADDRESS);
+    return this.getAttribute(Constants.ATTR_EMAIL_ADDRESS);
   }
 
   /**
@@ -160,7 +161,7 @@ class Profile extends BaseProfile {
    */
   getPostalAddress() {
     // Return postal address if available.
-    const postalAddress = this.getAttribute(constants.ATTR_POSTAL_ADDRESS);
+    const postalAddress = this.getAttribute(Constants.ATTR_POSTAL_ADDRESS);
     if (postalAddress !== null) {
       return postalAddress;
     }
@@ -169,7 +170,7 @@ class Profile extends BaseProfile {
     if (structuredPostalAddress) {
       return new Attribute({
         ...structuredPostalAddress,
-        name: constants.ATTR_POSTAL_ADDRESS,
+        name: Constants.ATTR_POSTAL_ADDRESS,
         value: structuredPostalAddress.value.formatted_address,
       });
     }
@@ -183,7 +184,7 @@ class Profile extends BaseProfile {
    * @returns {null|*}
    */
   getStructuredPostalAddress() {
-    return this.getAttribute(constants.ATTR_STRUCTURED_POSTAL_ADDRESS);
+    return this.getAttribute(Constants.ATTR_STRUCTURED_POSTAL_ADDRESS);
   }
 
   /**
@@ -192,7 +193,7 @@ class Profile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getDocumentDetails() {
-    return this.getAttribute(constants.ATTR_DOCUMENT_DETAILS);
+    return this.getAttribute(Constants.ATTR_DOCUMENT_DETAILS);
   }
 
   /**
@@ -201,7 +202,7 @@ class Profile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getDocumentImages() {
-    return this.getAttribute(constants.ATTR_DOCUMENT_IMAGES);
+    return this.getAttribute(Constants.ATTR_DOCUMENT_IMAGES);
   }
 
   /**
@@ -210,10 +211,8 @@ class Profile extends BaseProfile {
    * @returns {null|Attribute}
    */
   getIdentityProfileReport() {
-    return this.getAttribute(constants.ATTR_IDENTITY_PROFILE_REPORT);
+    return this.getAttribute(Constants.ATTR_IDENTITY_PROFILE_REPORT);
   }
 }
 
-module.exports = {
-  Profile,
-};
+export default Profile;

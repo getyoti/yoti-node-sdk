@@ -1,4 +1,4 @@
-export = RequestedLivenessCheckBuilder;
+export default RequestedLivenessCheckBuilder;
 /**
  * Builder to assist the creation of {@link RequestedLivenessCheck}.
  */
@@ -43,4 +43,4 @@ declare class RequestedLivenessCheckBuilder {
      */
     build(): RequestedLivenessCheck;
 }
-import RequestedLivenessCheck = require("./requested.liveness.check");
+import RequestedLivenessCheck from './requested.liveness.check.js';

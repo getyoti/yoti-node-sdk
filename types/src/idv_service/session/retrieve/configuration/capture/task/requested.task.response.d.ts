@@ -1,4 +1,4 @@
-export = RequestedTaskResponse;
+export default RequestedTaskResponse;
 declare class RequestedTaskResponse {
     /** @protected {string|null} */
     protected type: any;

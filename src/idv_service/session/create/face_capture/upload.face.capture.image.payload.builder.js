@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const UploadFaceCaptureImagePayload = require('./upload.face.capture.image.payload');
+import Validation from '../../../../yoti_common/validation.js';
+import UploadFaceCaptureImagePayload from './upload.face.capture.image.payload.js';
 
 const JPG_CONTENT_TYPE = 'image/jpg';
 const PNG_CONTENT_TYPE = 'image/png';
@@ -12,10 +10,10 @@ const PNG_CONTENT_TYPE = 'image/png';
  */
 class UploadFaceCaptureImagePayloadBuilder {
   /**
-     * Sets the content type for uploading a JPEG image
-     *
-     * @return this
-     */
+   * Sets the content type for uploading a JPEG image
+   *
+   * @return this
+   */
   forJpegImage() {
     this.imageContentType = JPG_CONTENT_TYPE;
     return this;
@@ -47,8 +45,11 @@ class UploadFaceCaptureImagePayloadBuilder {
    * @return UploadFaceCaptureImagePayload
    */
   build() {
-    return new UploadFaceCaptureImagePayload(this.imageContentType, this.imageContents);
+    return new UploadFaceCaptureImagePayload(
+      this.imageContentType,
+      this.imageContents,
+    );
   }
 }
 
-module.exports = UploadFaceCaptureImagePayloadBuilder;
+export default UploadFaceCaptureImagePayloadBuilder;

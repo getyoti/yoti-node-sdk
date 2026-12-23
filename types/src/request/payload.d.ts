@@ -1,4 +1,5 @@
-export class Payload {
+export default Payload;
+declare class Payload {
     constructor(data: any, type?: string);
     /** @private */
     private contentType;

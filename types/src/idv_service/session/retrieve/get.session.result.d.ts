@@ -1,4 +1,4 @@
-export = GetSessionResult;
+export default GetSessionResult;
 declare class GetSessionResult {
     constructor(response: any);
     /** @private */
@@ -104,6 +104,10 @@ declare class GetSessionResult {
      */
     getFaceComparisonChecks(): FaceComparisonCheckResponse[];
     /**
+     * @returns {FamiliarFaceSearchCheckResponse[]}
+     */
+    getFamiliarFaceSearchChecks(): FamiliarFaceSearchCheckResponse[];
+    /**
      * @returns {ResourceContainer}
      */
     getResources(): ResourceContainer;
@@ -141,21 +145,22 @@ declare class GetSessionResult {
      */
     getCompanyProfile(): CompanyProfileResponse | undefined;
 }
-import CheckResponse = require("./check.response");
-import AuthenticityCheckResponse = require("./authenticity.check.response");
-import FaceMatchCheckResponse = require("./face.match.check.response");
-import TextDataCheckResponse = require("./text.data.check.response");
-import SupplementaryDocumentTextDataCheckResponse = require("./supplementary.document.text.data.check.response");
-import LivenessCheckResponse = require("./liveness.check.response");
-import IdDocumentComparisonCheckResponse = require("./id.document.comparison.check.response");
-import ThirdPartyIdentityCheckResponse = require("./third.party.identity.check.response");
-import WatchlistScreeningCheckResponse = require("./watchlist.screening.check.response");
-import WatchlistAdvancedCaCheckResponse = require("./watchlist.advanced.ca.check.response");
-import ThirdPartyIdentityFraud1CheckResponse = require("./third.party.identity.fraud.1.check.response");
-import FaceComparisonCheckResponse = require("./face.comparison.check.response");
-import ResourceContainer = require("./resource.container");
-import { YotiDate } from "../../../data_type/date";
-import IdentityProfileResponse = require("./identity_profile/identity.profile.response");
-import AdvancedIdentityProfileResponse = require("./identity_profile/advanced/advanced.identity.profile.response");
-import DigitalIdShareResponse = require("./digital.id.share.response");
-import CompanyProfileResponse = require("./company.profile.response");
+import CheckResponse from './check.response.js';
+import AuthenticityCheckResponse from './authenticity.check.response.js';
+import FaceMatchCheckResponse from './face.match.check.response.js';
+import TextDataCheckResponse from './text.data.check.response.js';
+import SupplementaryDocumentTextDataCheckResponse from './supplementary.document.text.data.check.response.js';
+import LivenessCheckResponse from './liveness.check.response.js';
+import IdDocumentComparisonCheckResponse from './id.document.comparison.check.response.js';
+import ThirdPartyIdentityCheckResponse from './third.party.identity.check.response.js';
+import WatchlistScreeningCheckResponse from './watchlist.screening.check.response.js';
+import WatchlistAdvancedCaCheckResponse from './watchlist.advanced.ca.check.response.js';
+import ThirdPartyIdentityFraud1CheckResponse from './third.party.identity.fraud.1.check.response.js';
+import FaceComparisonCheckResponse from './face.comparison.check.response.js';
+import FamiliarFaceSearchCheckResponse from './familiar.face.search.check.response.js';
+import ResourceContainer from './resource.container.js';
+import YotiDate from '../../../data_type/date.js';
+import IdentityProfileResponse from './identity_profile/identity.profile.response.js';
+import AdvancedIdentityProfileResponse from './identity_profile/advanced/advanced.identity.profile.response.js';
+import DigitalIdShareResponse from './digital.id.share.response.js';
+import CompanyProfileResponse from './company.profile.response.js';

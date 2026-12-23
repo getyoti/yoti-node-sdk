@@ -1,4 +1,4 @@
-export = ProfileCheckResponse;
+export default ProfileCheckResponse;
 declare class ProfileCheckResponse extends CheckResponse {
     /** @private */
     private generatedProfile;
@@ -7,5 +7,5 @@ declare class ProfileCheckResponse extends CheckResponse {
      */
     getGeneratedProfile(): GeneratedProfileResponse;
 }
-import CheckResponse = require("./check.response");
-import GeneratedProfileResponse = require("./generated.profile.response");
+import CheckResponse from './check.response.js';
+import GeneratedProfileResponse from './generated.profile.response.js';

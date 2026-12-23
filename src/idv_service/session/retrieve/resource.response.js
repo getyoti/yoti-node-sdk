@@ -1,10 +1,8 @@
-'use strict';
-
-const TaskResponse = require('./task.response');
-const TextExtractionTaskResponse = require('./text.extraction.task.response');
-const IDVConstants = require('../../idv.constants');
-const Validation = require('../../../yoti_common/validation');
-const SupplementaryTextExtractionTaskResponse = require('./supplementary.document.text.extraction.task.response');
+import Validation from '../../../yoti_common/validation.js';
+import IDVConstants from '../../idv.constants.js';
+import SupplementaryTextExtractionTaskResponse from './supplementary.document.text.extraction.task.response.js';
+import TaskResponse from './task.response.js';
+import TextExtractionTaskResponse from './text.extraction.task.response.js';
 
 class ResourceResponse {
   constructor(resource) {
@@ -14,17 +12,16 @@ class ResourceResponse {
 
     if (resource.tasks) {
       /** @private */
-      this.tasks = resource.tasks
-        .map((task) => {
-          switch (task.type) {
-            case IDVConstants.ID_DOCUMENT_TEXT_DATA_EXTRACTION:
-              return new TextExtractionTaskResponse(task);
-            case IDVConstants.SUPPLEMENTARY_DOCUMENT_TEXT_DATA_EXTRACTION:
-              return new SupplementaryTextExtractionTaskResponse(task);
-            default:
-              return new TaskResponse(task);
-          }
-        });
+      this.tasks = resource.tasks.map((task) => {
+        switch (task.type) {
+          case IDVConstants.ID_DOCUMENT_TEXT_DATA_EXTRACTION:
+            return new TextExtractionTaskResponse(task);
+          case IDVConstants.SUPPLEMENTARY_DOCUMENT_TEXT_DATA_EXTRACTION:
+            return new SupplementaryTextExtractionTaskResponse(task);
+          default:
+            return new TaskResponse(task);
+        }
+      });
     } else {
       /** @private */
       this.tasks = [];
@@ -46,4 +43,4 @@ class ResourceResponse {
   }
 }
 
-module.exports = ResourceResponse;
+export default ResourceResponse;

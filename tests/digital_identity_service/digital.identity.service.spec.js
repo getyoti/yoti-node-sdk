@@ -1,24 +1,23 @@
-const fs = require('fs');
-const nock = require('nock');
-// eslint-disable-next-line n/no-unsupported-features/node-builtins
-const { randomUUID } = require('crypto');
+import { randomUUID } from 'node:crypto';
+import fs from 'node:fs';
+import nock from 'nock';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-jest.mock('../../src/digital_identity_service/receipts/decryption.utils');
-jest.mock('../../src/digital_identity_service/receipts/content.factory');
+import DigitalIdentityServiceError from '../../src/digital_identity_service/digital.identity.service.error.js';
+import DigitalIdentityService from '../../src/digital_identity_service/digital.identity.service.js';
+import { DigitalIdentityBuilders } from '../../src/digital_identity_service/index.js';
+import ApplicationContent from '../../src/digital_identity_service/receipts/application.content.js';
+import * as ContentFactory from '../../src/digital_identity_service/receipts/content.factory.js';
+import * as DecryptionUtils from '../../src/digital_identity_service/receipts/decryption.utils.js';
+import UserContent from '../../src/digital_identity_service/receipts/user.content.js';
 
-const {
-  DigitalIdentityService,
-} = require('../../src/digital_identity_service');
-const {
-  DigitalIdentityBuilders: { ShareSessionConfigurationBuilder, PolicyBuilder },
-} = require('../..');
-const DigitalIdentityServiceError = require('../../src/digital_identity_service/digital.identity.service.error');
-const DecryptionUtils = require('../../src/digital_identity_service/receipts/decryption.utils');
-const UserContent = require('../../src/digital_identity_service/receipts/user.content');
-const ApplicationContent = require('../../src/digital_identity_service/receipts/application.content');
-const ContentFactory = require('../../src/digital_identity_service/receipts/content.factory');
+vi.mock('../../src/digital_identity_service/receipts/decryption.utils');
+vi.mock('../../src/digital_identity_service/receipts/content.factory');
 
-const privateKeyFile = fs.readFileSync('./tests/sample-data/keys/node-sdk-test.pem', 'utf8');
+const privateKeyFile = fs.readFileSync(
+  './tests/sample-data/keys/node-sdk-test.pem',
+  'utf8',
+);
 
 const APP_ID = randomUUID();
 
@@ -30,7 +29,13 @@ describe('DigitalIdentityService', () => {
   let digitalIdentityService;
 
   beforeAll(() => {
-    digitalIdentityService = new DigitalIdentityService(APP_ID, privateKeyFile, { apiUrl });
+    digitalIdentityService = new DigitalIdentityService(
+      APP_ID,
+      privateKeyFile,
+      {
+        apiUrl,
+      },
+    );
   });
 
   describe('#fetchReceipt', () => {
@@ -49,7 +54,9 @@ describe('DigitalIdentityService', () => {
 
         expect(receipt.getId()).toEqual('test_receipt_id');
         expect(receipt.getSessionId()).toEqual('test_receipt_session_id');
-        expect(receipt.getTimestamp().toUTCString()).toEqual('Tue, 04 Nov 2003 12:51:07 GMT');
+        expect(receipt.getTimestamp().toUTCString()).toEqual(
+          'Tue, 04 Nov 2003 12:51:07 GMT',
+        );
       });
     });
 
@@ -110,7 +117,8 @@ describe('DigitalIdentityService', () => {
             value: 'test_receipt_item_key_value',
           });
 
-        const receipt = await digitalIdentityService.fetchReceiptItemKey(receiptItemKeyId);
+        const receipt =
+          await digitalIdentityService.fetchReceiptItemKey(receiptItemKeyId);
 
         expect(receipt.getId()).toEqual('test_receipt_item_key_id');
         expect(receipt.getIv()).toEqual('test_receipt_item_key_iv');
@@ -197,20 +205,29 @@ describe('DigitalIdentityService', () => {
 
       const userContent = new UserContent();
       const applicationContent = new ApplicationContent();
-      ContentFactory.buildUserContentFromEncryptedContent
-        .mockReturnValue(userContent);
-      ContentFactory.buildApplicationContentFromEncryptedContent
-        .mockReturnValue(applicationContent);
+      ContentFactory.buildUserContentFromEncryptedContent.mockReturnValue(
+        userContent,
+      );
+      ContentFactory.buildApplicationContentFromEncryptedContent.mockReturnValue(
+        applicationContent,
+      );
 
-      const receipt = await digitalIdentityService.getShareReceipt('test_receipt_id');
+      const receipt =
+        await digitalIdentityService.getShareReceipt('test_receipt_id');
 
-      expect(ContentFactory.buildUserContentFromEncryptedContent).toHaveBeenCalledTimes(1);
-      expect(ContentFactory.buildUserContentFromEncryptedContent)
-        .toHaveBeenCalledWith(mockReceiptOtherPartyContent, mockReceiptKey);
+      expect(
+        ContentFactory.buildUserContentFromEncryptedContent,
+      ).toHaveBeenCalledTimes(1);
+      expect(
+        ContentFactory.buildUserContentFromEncryptedContent,
+      ).toHaveBeenCalledWith(mockReceiptOtherPartyContent, mockReceiptKey);
 
-      expect(ContentFactory.buildApplicationContentFromEncryptedContent).toHaveBeenCalledTimes(1);
-      expect(ContentFactory.buildApplicationContentFromEncryptedContent)
-        .toHaveBeenCalledWith(mockReceiptContent, mockReceiptKey);
+      expect(
+        ContentFactory.buildApplicationContentFromEncryptedContent,
+      ).toHaveBeenCalledTimes(1);
+      expect(
+        ContentFactory.buildApplicationContentFromEncryptedContent,
+      ).toHaveBeenCalledWith(mockReceiptContent, mockReceiptKey);
 
       expect(receipt.getReceiptId()).toEqual('test_receipt_id');
       expect(receipt.getSessionId()).toEqual('test_receipt_session_id');
@@ -236,34 +253,40 @@ describe('DigitalIdentityService', () => {
         setupResponse(content);
       });
 
-      it('should get the correct response', (done) => {
-        const policy = new PolicyBuilder()
+      it('should get the correct response', async () => {
+        const policy = new DigitalIdentityBuilders.PolicyBuilder()
           .withFullName()
           .withWantedRememberMe(false)
           .build();
 
-        const shareSessionConfig = new ShareSessionConfigurationBuilder()
-          .withRedirectUri('/test-callback-url')
-          .withPolicy(policy)
-          .build();
+        const shareSessionConfig =
+          new DigitalIdentityBuilders.ShareSessionConfigurationBuilder()
+            .withRedirectUri('/test-callback-url')
+            .withPolicy(policy)
+            .build();
 
-        digitalIdentityService.createShareSession(shareSessionConfig)
-          .then((result) => {
-            expect(result.getId()).toBe('1');
-            expect(result.getStatus()).toBe('a');
-            expect(result.getExpiry().toString()).toBe(new Date('2000-02-03').toString());
-            done();
-          })
-          .catch(done);
+        const result =
+          await digitalIdentityService.createShareSession(shareSessionConfig);
+        expect(result.getId()).toBe('1');
+        expect(result.getStatus()).toBe('a');
+        expect(result.getExpiry().toString()).toBe(
+          new Date('2000-02-03').toString(),
+        );
       });
     });
 
     describe('when a ShareSessionConfig is not provided', () => {
       it('should throw error', async () => {
         try {
-          await digitalIdentityService.createShareSession('invalid share session');
+          await digitalIdentityService.createShareSession(
+            'invalid share session',
+          );
         } catch (error) {
-          expect(error).toEqual(new TypeError('shareSessionConfig must be instance of ShareSession'));
+          expect(error).toEqual(
+            new TypeError(
+              'shareSessionConfig must be instance of ShareSession',
+            ),
+          );
         }
       });
     });
@@ -281,20 +304,18 @@ describe('DigitalIdentityService', () => {
           status: 200,
         },
       ].forEach((invalidResponse) => {
-        it('promise should reject', (done) => {
+        it('promise should reject', async () => {
           setupResponse(invalidResponse.json, invalidResponse.status);
 
-          const shareSessionConfig = new ShareSessionConfigurationBuilder()
-            .withRedirectUri('/test-callback-url')
-            .withPolicy(new PolicyBuilder().build())
-            .build();
+          const shareSessionConfig =
+            new DigitalIdentityBuilders.ShareSessionConfigurationBuilder()
+              .withRedirectUri('/test-callback-url')
+              .withPolicy(new DigitalIdentityBuilders.PolicyBuilder().build())
+              .build();
 
-          digitalIdentityService.createShareSession(shareSessionConfig)
-            .catch((err) => {
-              expect(err.message).toBe(invalidResponse.error);
-              done();
-            })
-            .catch(done);
+          await expect(
+            digitalIdentityService.createShareSession(shareSessionConfig),
+          ).rejects.toThrow(invalidResponse.error);
         });
       });
     });
@@ -303,7 +324,10 @@ describe('DigitalIdentityService', () => {
       [
         {
           error: 'Bad Request',
-          json: { error: 'INVALID_PAYLOAD', message: 'This is not quite right' },
+          json: {
+            error: 'INVALID_PAYLOAD',
+            message: 'This is not quite right',
+          },
           status: 400,
         },
         {
@@ -317,25 +341,26 @@ describe('DigitalIdentityService', () => {
           status: 500,
         },
       ].forEach((invalidResponse) => {
-        it('promise should reject', (done) => {
+        it('promise should reject', async () => {
           setupResponse(invalidResponse.json, invalidResponse.status);
 
-          const shareSessionConfig = new ShareSessionConfigurationBuilder()
-            .withRedirectUri('/test-callback-url')
-            .withPolicy(new PolicyBuilder().build())
-            .build();
+          const shareSessionConfig =
+            new DigitalIdentityBuilders.ShareSessionConfigurationBuilder()
+              .withRedirectUri('/test-callback-url')
+              .withPolicy(new DigitalIdentityBuilders.PolicyBuilder().build())
+              .build();
 
-          digitalIdentityService.createShareSession(shareSessionConfig)
-            .catch((err) => {
-              expect(err.message).toBe(invalidResponse.error);
-              expect(err.status).toBe(invalidResponse.status);
-              if (invalidResponse.json) {
-                expect(err.code).toBe(invalidResponse.json.error);
-                expect(err.reason).toBe(invalidResponse.json.message);
-              }
-              done();
-            })
-            .catch(done);
+          try {
+            await digitalIdentityService.createShareSession(shareSessionConfig);
+            expect.fail('should have failed but has not');
+          } catch (err) {
+            expect(err.message).toBe(invalidResponse.error);
+            expect(err.status).toBe(invalidResponse.status);
+            if (invalidResponse.json) {
+              expect(err.code).toBe(invalidResponse.json.error);
+              expect(err.reason).toBe(invalidResponse.json.message);
+            }
+          }
         });
       });
     });
@@ -368,19 +393,21 @@ describe('DigitalIdentityService', () => {
         setupResponse(content);
       });
 
-      it('should get the correct response', (done) => {
-        digitalIdentityService.getShareSession(SESSION_ID)
-          .then((result) => {
-            expect(result.getId()).toBe('123');
-            expect(result.getStatus()).toBe('');
-            expect(result.getExpiry().toString()).toBe(new Date('2023-02-03').toString());
-            expect(result.getUpdated().toString()).toBe(new Date('2023-02-01').toString());
-            expect(result.getCreated().toString()).toBe(new Date('2023-02-01').toString());
-            expect(result.getScannedQrCodeId()).toEqual('1');
-            expect(result.getReceiptId()).toEqual('2');
-            done();
-          })
-          .catch(done);
+      it('should get the correct response', async () => {
+        const result = await digitalIdentityService.getShareSession(SESSION_ID);
+        expect(result.getId()).toBe('123');
+        expect(result.getStatus()).toBe('');
+        expect(result.getExpiry().toString()).toBe(
+          new Date('2023-02-03').toString(),
+        );
+        expect(result.getUpdated().toString()).toBe(
+          new Date('2023-02-01').toString(),
+        );
+        expect(result.getCreated().toString()).toBe(
+          new Date('2023-02-01').toString(),
+        );
+        expect(result.getScannedQrCodeId()).toEqual('1');
+        expect(result.getReceiptId()).toEqual('2');
       });
     });
 
@@ -422,15 +449,12 @@ describe('DigitalIdentityService', () => {
           status: 500,
         },
       ].forEach((invalidResponse) => {
-        it('promise should reject', (done) => {
+        it('promise should reject', async () => {
           setupResponse(invalidResponse.json, invalidResponse.status);
 
-          digitalIdentityService.getShareSession(SESSION_ID)
-            .catch((err) => {
-              expect(err.message).toBe(invalidResponse.error);
-              done();
-            })
-            .catch(done);
+          await expect(
+            digitalIdentityService.getShareSession(SESSION_ID),
+          ).rejects.toThrow(invalidResponse.error);
         });
       });
     });
@@ -439,7 +463,10 @@ describe('DigitalIdentityService', () => {
       [
         {
           error: 'Bad Request',
-          json: { error: 'INVALID_PAYLOAD', message: 'This is not quite right' },
+          json: {
+            error: 'INVALID_PAYLOAD',
+            message: 'This is not quite right',
+          },
           status: 400,
         },
         {
@@ -453,20 +480,20 @@ describe('DigitalIdentityService', () => {
           status: 500,
         },
       ].forEach((invalidResponse) => {
-        it('promise should reject', (done) => {
+        it('promise should reject', async () => {
           setupResponse(invalidResponse.json, invalidResponse.status);
 
-          digitalIdentityService.getShareSession(SESSION_ID)
-            .catch((err) => {
-              expect(err.message).toBe(invalidResponse.error);
-              expect(err.status).toBe(invalidResponse.status);
-              if (invalidResponse.json) {
-                expect(err.code).toBe(invalidResponse.json.error);
-                expect(err.reason).toBe(invalidResponse.json.message);
-              }
-              done();
-            })
-            .catch(done);
+          try {
+            await digitalIdentityService.getShareSession(SESSION_ID);
+            expect.fail('should have failed but has not');
+          } catch (err) {
+            expect(err.message).toBe(invalidResponse.error);
+            expect(err.status).toBe(invalidResponse.status);
+            if (invalidResponse.json) {
+              expect(err.code).toBe(invalidResponse.json.error);
+              expect(err.reason).toBe(invalidResponse.json.message);
+            }
+          }
         });
       });
     });
@@ -490,14 +517,11 @@ describe('DigitalIdentityService', () => {
         setupResponse(content);
       });
 
-      it('should get the correct response', (done) => {
-        digitalIdentityService.createShareQrCode(sessionId)
-          .then((result) => {
-            expect(result.getId()).toBe('qr-code-id');
-            expect(result.getUri()).toBe('https://test.com');
-            done();
-          })
-          .catch(done);
+      it('should get the correct response', async () => {
+        const result =
+          await digitalIdentityService.createShareQrCode(sessionId);
+        expect(result.getId()).toBe('qr-code-id');
+        expect(result.getUri()).toBe('https://test.com');
       });
     });
 
@@ -523,13 +547,10 @@ describe('DigitalIdentityService', () => {
           setupResponse(invalidResponse.json, invalidResponse.status);
         });
 
-        it('promise should reject', (done) => {
-          digitalIdentityService.createShareQrCode(sessionId)
-            .catch((err) => {
-              expect(err.message).toBe(invalidResponse.error);
-              done();
-            })
-            .catch(done);
+        it('promise should reject', async () => {
+          await expect(
+            digitalIdentityService.createShareQrCode(sessionId),
+          ).rejects.toThrow(invalidResponse.error);
         });
       });
     });
@@ -538,7 +559,10 @@ describe('DigitalIdentityService', () => {
       [
         {
           error: 'Bad Request',
-          json: { error: 'INVALID_PAYLOAD', message: 'This is not quite right' },
+          json: {
+            error: 'INVALID_PAYLOAD',
+            message: 'This is not quite right',
+          },
           status: 400,
         },
         {
@@ -552,20 +576,20 @@ describe('DigitalIdentityService', () => {
           status: 500,
         },
       ].forEach((invalidResponse) => {
-        it('promise should reject', (done) => {
+        it('promise should reject', async () => {
           setupResponse(invalidResponse.json, invalidResponse.status);
 
-          digitalIdentityService.createShareQrCode(sessionId)
-            .catch((err) => {
-              expect(err.message).toBe(invalidResponse.error);
-              expect(err.status).toBe(invalidResponse.status);
-              if (invalidResponse.json) {
-                expect(err.code).toBe(invalidResponse.json.error);
-                expect(err.reason).toBe(invalidResponse.json.message);
-              }
-              done();
-            })
-            .catch(done);
+          try {
+            await digitalIdentityService.createShareQrCode(sessionId);
+            expect.fail('should have failed but has not');
+          } catch (err) {
+            expect(err.message).toBe(invalidResponse.error);
+            expect(err.status).toBe(invalidResponse.status);
+            if (invalidResponse.json) {
+              expect(err.code).toBe(invalidResponse.json.error);
+              expect(err.reason).toBe(invalidResponse.json.message);
+            }
+          }
         });
       });
     });
@@ -595,16 +619,14 @@ describe('DigitalIdentityService', () => {
         setupResponse(content);
       });
 
-      it('should get the correct response', (done) => {
-        digitalIdentityService.getShareQrCode(qrCodeId)
-          .then((result) => {
-            expect(result.getId()).toBe('qr-code-id');
-            expect(result.getExpiry()).toStrictEqual(new Date('2023-02-16T11:30:20.432Z'));
-            expect(result.getSessionId()).toBe('session-id');
-            expect(result.getRedirectUri()).toBe('https://test.com');
-            done();
-          })
-          .catch(done);
+      it('should get the correct response', async () => {
+        const result = await digitalIdentityService.getShareQrCode(qrCodeId);
+        expect(result.getId()).toBe('qr-code-id');
+        expect(result.getExpiry()).toStrictEqual(
+          new Date('2023-02-16T11:30:20.432Z'),
+        );
+        expect(result.getSessionId()).toBe('session-id');
+        expect(result.getRedirectUri()).toBe('https://test.com');
       });
     });
 
@@ -630,13 +652,10 @@ describe('DigitalIdentityService', () => {
           setupResponse(invalidResponse.json, invalidResponse.status);
         });
 
-        it('promise should reject', (done) => {
-          digitalIdentityService.getShareQrCode(qrCodeId)
-            .catch((err) => {
-              expect(err.message).toBe(invalidResponse.error);
-              done();
-            })
-            .catch(done);
+        it('promise should reject', async () => {
+          await expect(
+            digitalIdentityService.getShareQrCode(qrCodeId),
+          ).rejects.toThrow(invalidResponse.error);
         });
       });
     });
@@ -645,7 +664,10 @@ describe('DigitalIdentityService', () => {
       [
         {
           error: 'Bad Request',
-          json: { error: 'INVALID_PAYLOAD', message: 'This is not quite right' },
+          json: {
+            error: 'INVALID_PAYLOAD',
+            message: 'This is not quite right',
+          },
           status: 400,
         },
         {
@@ -659,20 +681,20 @@ describe('DigitalIdentityService', () => {
           status: 500,
         },
       ].forEach((invalidResponse) => {
-        it('promise should reject', (done) => {
+        it('promise should reject', async () => {
           setupResponse(invalidResponse.json, invalidResponse.status);
 
-          digitalIdentityService.getShareQrCode(qrCodeId)
-            .catch((err) => {
-              expect(err.message).toBe(invalidResponse.error);
-              expect(err.status).toBe(invalidResponse.status);
-              if (invalidResponse.json) {
-                expect(err.code).toBe(invalidResponse.json.error);
-                expect(err.reason).toBe(invalidResponse.json.message);
-              }
-              done();
-            })
-            .catch(done);
+          try {
+            await digitalIdentityService.getShareQrCode(qrCodeId);
+            expect.fail('should have failed but has not');
+          } catch (err) {
+            expect(err.message).toBe(invalidResponse.error);
+            expect(err.status).toBe(invalidResponse.status);
+            if (invalidResponse.json) {
+              expect(err.code).toBe(invalidResponse.json.error);
+              expect(err.reason).toBe(invalidResponse.json.message);
+            }
+          }
         });
       });
     });

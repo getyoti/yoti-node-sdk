@@ -1,4 +1,4 @@
-export = RequestedLivenessConfig;
+export default RequestedLivenessConfig;
 /**
  * The configuration applied when creating a LivenessCheck
  *

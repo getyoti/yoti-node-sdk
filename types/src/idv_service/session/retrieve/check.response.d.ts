@@ -1,4 +1,4 @@
-export = CheckResponse;
+export default CheckResponse;
 declare class CheckResponse {
     constructor(check: any);
     /** @private */
@@ -50,6 +50,6 @@ declare class CheckResponse {
      */
     getLastUpdated(): YotiDate;
 }
-import ReportResponse = require("./report.response");
-import GeneratedMedia = require("./generated.media");
-import { YotiDate } from "../../../data_type/date";
+import ReportResponse from './report.response.js';
+import GeneratedMedia from './generated.media.js';
+import YotiDate from '../../../data_type/date.js';
