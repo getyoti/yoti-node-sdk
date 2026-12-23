@@ -379,6 +379,15 @@ describe('GetSessionResult', () => {
     });
   });
 
+  describe('#getFamiliarFaceSearchChecks', () => {
+    it('should return array of FamiliarFaceSearchCheckResponse', () => {
+      const checks = session.getFamiliarFaceSearchChecks();
+      expect(checks).toHaveLength(1);
+      expect(checks[0]).toBeInstanceOf(FamiliarFaceSearchCheckResponse);
+      expect(checks[0].getType()).toBe(FAMILIAR_FACE_SEARCH);
+    });
+  });
+
   describe('#getResources', () => {
     it('should return resource container', () => {
       const resources = session.getResources();

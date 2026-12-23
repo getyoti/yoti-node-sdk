@@ -156,7 +156,7 @@ declare class IDVService {
      */
     removeApplicantFace(applicantId: string, faceId: string): Promise<void>;
     /**
-     * Uses a pool payload to create an applicant
+     * Uses a pool payload to create a pool
      *
      * @param {PoolPayload} poolPayload
      *
@@ -164,7 +164,7 @@ declare class IDVService {
      */
     createPool(poolPayload: PoolPayload): Promise<CreatePoolResult>;
     /**
-     * Deletes a existing pool
+     * Deletes an existing pool
      *
      * @param {string} poolId
      *
@@ -175,7 +175,7 @@ declare class IDVService {
      * Fetches and returns a pool
      *
      * @param {string} poolId
-     * @return {Promise<GetPoolResult>}
+     * @returns {Promise<GetPoolResult>}
      */
     getPool(poolId: string): Promise<GetPoolResult>;
     /**

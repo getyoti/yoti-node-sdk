@@ -62,21 +62,23 @@ const OVERVIEW_PDF_URI = new RegExp(
   `^/idverify/v1/sessions/${SESSION_ID}/pdf\\?sdkId=${APP_ID}`,
 );
 const SUPPORTED_DOCUMENTS_URI = /^\/idverify\/v1\/supported-documents/;
-const APPLICANTS_URI = /^\/idverify\/v1\/applicants\?/;
-const APPLICANT_URI = new RegExp(`^/idverify/v1/applicants/${APPLICANT_ID}\\?`);
+const APPLICANTS_URI = new RegExp(`^/idverify/v1/applicants\\?sdkId=${APP_ID}`);
+const APPLICANT_URI = new RegExp(
+  `^/idverify/v1/applicants/${APPLICANT_ID}\\?sdkId=${APP_ID}`,
+);
 const APPLICANT_FACES_URI = new RegExp(
-  `^/idverify/v1/applicants/${APPLICANT_ID}/faces\\?`,
+  `^/idverify/v1/applicants/${APPLICANT_ID}/faces\\?sdkId=${APP_ID}`,
 );
 const APPLICANT_FACE_URI = new RegExp(
-  `^/idverify/v1/applicants/${APPLICANT_ID}/faces/${FACE_ID}\\?`,
+  `^/idverify/v1/applicants/${APPLICANT_ID}/faces/${FACE_ID}\\?sdkId=${APP_ID}`,
 );
-const POOLS_URI = /^\/idverify\/v1\/pools\?/;
-const POOL_URI = new RegExp(`^/idverify/v1/pools/${POOL_ID}\\?`);
+const POOLS_URI = new RegExp(`^/idverify/v1/pools\\?sdkId=${APP_ID}`);
+const POOL_URI = new RegExp(`^/idverify/v1/pools/${POOL_ID}\\?sdkId=${APP_ID}`);
 const POOL_APPLICANTS_URI = new RegExp(
-  `^/idverify/v1/pools/${POOL_ID}/applicants\\?`,
+  `^/idverify/v1/pools/${POOL_ID}/applicants\\?sdkId=${APP_ID}`,
 );
 const POOL_APPLICANT_URI = new RegExp(
-  `^/idverify/v1/pools/${POOL_ID}/applicants/${APPLICANT_ID}\\?`,
+  `^/idverify/v1/pools/${POOL_ID}/applicants/${APPLICANT_ID}\\?sdkId=${APP_ID}`,
 );
 const SOME_CODE = 'SOME_CODE';
 const SOME_MESSAGE = 'SOME_MESSAGE';

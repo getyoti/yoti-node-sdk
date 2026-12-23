@@ -12,12 +12,6 @@ module.exports = async (req, res) => {
   try {
     const sessionResult = await idvClient.getSession(sessionId);
 
-    console.log(
-      `>>>>`,
-      JSON.stringify(sessionResult, null, 2),
-      `<<<< sessionResult`,
-    );
-
     res.render('pages/success', { sessionResult });
   } catch (error) {
     res.render('pages/error', { error });

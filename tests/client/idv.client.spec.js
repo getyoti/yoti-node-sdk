@@ -87,23 +87,27 @@ describe.each([
     const uploadFaceCaptureImageUri = new RegExp(
       `^/idverify/v1/sessions/${SESSION_ID}/resources/face-capture/${RESOURCE_ID}/image`,
     );
-    const applicantsUriRegExp = new RegExp(`${apiUrlPath}/applicants\\?`);
+    const applicantsUriRegExp = new RegExp(
+      `${apiUrlPath}/applicants\\?sdkId=${APP_ID}`,
+    );
     const applicantUriRegExp = new RegExp(
-      `${apiUrlPath}/applicants/${APPLICANT_ID}\\?`,
+      `${apiUrlPath}/applicants/${APPLICANT_ID}\\?sdkId=${APP_ID}`,
     );
     const applicantFacesUriRegExp = new RegExp(
-      `${apiUrlPath}/applicants/${APPLICANT_ID}/faces\\?`,
+      `${apiUrlPath}/applicants/${APPLICANT_ID}/faces\\?sdkId=${APP_ID}`,
     );
     const applicantFaceUriRegExp = new RegExp(
-      `${apiUrlPath}/applicants/${APPLICANT_ID}/faces/${FACE_ID}\\?`,
+      `${apiUrlPath}/applicants/${APPLICANT_ID}/faces/${FACE_ID}\\?sdkId=${APP_ID}`,
     );
-    const poolsUriRegExp = new RegExp(`${apiUrlPath}/pools\\?`);
-    const poolUriRegExp = new RegExp(`${apiUrlPath}/pools/${POOL_ID}\\?`);
+    const poolsUriRegExp = new RegExp(`${apiUrlPath}/pools\\?sdkId=${APP_ID}`);
+    const poolUriRegExp = new RegExp(
+      `${apiUrlPath}/pools/${POOL_ID}\\?sdkId=${APP_ID}`,
+    );
     const poolApplicantsUriRegExp = new RegExp(
-      `${apiUrlPath}/pools/${POOL_ID}/applicants\\?`,
+      `${apiUrlPath}/pools/${POOL_ID}/applicants\\?sdkId=${APP_ID}`,
     );
     const poolApplicantUriRegExp = new RegExp(
-      `${apiUrlPath}/pools/${POOL_ID}/applicants/${APPLICANT_ID}\\?`,
+      `${apiUrlPath}/pools/${POOL_ID}/applicants/${APPLICANT_ID}\\?sdkId=${APP_ID}`,
     );
 
     let idvClient;
@@ -484,6 +488,21 @@ describe.each([
         const result = await idvClient.getApplicant(APPLICANT_ID);
         expect(result).toBeInstanceOf(GetApplicantResult);
         expect(result.getId()).toBe(APPLICANT_ID);
+      });
+    });
+
+    describe('#deleteApplicant', () => {
+      const setupResponse = (responseStatusCode = 204) => {
+        nock(apiUrlDomain).delete(applicantUriRegExp).reply(responseStatusCode);
+      };
+
+      beforeEach(() => {
+        setupResponse();
+      });
+
+      it('should have no response', async () => {
+        const result = await idvClient.deleteApplicant(APPLICANT_ID);
+        expect(result).toBeUndefined();
       });
     });
 

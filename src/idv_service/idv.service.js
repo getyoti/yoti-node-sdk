@@ -642,7 +642,7 @@ class IDVService {
   }
 
   /**
-   * Uses a pool payload to create an applicant
+   * Uses a pool payload to create a pool
    *
    * @param {PoolPayload} poolPayload
    *
@@ -676,7 +676,7 @@ class IDVService {
   }
 
   /**
-   * Deletes a existing pool
+   * Deletes an existing pool
    *
    * @param {string} poolId
    *
@@ -706,7 +706,7 @@ class IDVService {
    * Fetches and returns a pool
    *
    * @param {string} poolId
-   * @return {Promise<GetPoolResult>}
+   * @returns {Promise<GetPoolResult>}
    */
   getPool(poolId) {
     Validation.isString(poolId, 'poolId');
@@ -717,7 +717,7 @@ class IDVService {
       .withBaseUrl(this.apiUrl)
       .withEndpoint(`/pools/${poolId}`)
       .withQueryParam('sdkId', this.sdkId)
-      .withMethod('GET')
+      .withGet()
       .build();
 
     return new Promise((resolve, reject) => {

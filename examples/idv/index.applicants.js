@@ -141,9 +141,9 @@ async function main() {
 
   try {
     getPoolResult = await idvClient.getPool(poolId);
-    console.assert(!!getPoolResult, '❌ pool should not exist anymore!');
-  } catch (e) {
-    console.assert(!!e, '❌ fetching pool should have errored!');
+    console.assert(!getPoolResult, '❌ pool should not exist anymore!');
+  } catch {
+    console.log('✅ pool no longer exists');
   }
 }
 
