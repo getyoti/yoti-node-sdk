@@ -1,7 +1,7 @@
-export { default as ApplicantDescriptionBuilder } from './applicant/create/applicant.description.builder.js';
 export { default as ApplicantFaceBuilder } from './applicant/create/applicant.face.builder.js';
 export { default as ApplicantFaceSourceBuilder } from './applicant/create/applicant.face.source.builder.js';
-export { default as PoolDescriptionBuilder } from './applicant/create/pool.description.builder.js';
+export { default as ApplicantPayloadBuilder } from './applicant/create/applicant.payload.builder.js';
+export { default as PoolPayloadBuilder } from './applicant/create/pool.payload.builder.js';
 export { default as IDVConstants } from './idv.constants.js';
 export { default as IDVError } from './idv.error.js';
 export { default as IDVService } from './idv.service.js';

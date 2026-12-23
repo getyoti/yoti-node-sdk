@@ -5,11 +5,11 @@ import Payload from '../request/payload.js';
 import RequestBuilder from '../request/request.builder.js';
 import Validation from '../yoti_common/validation.js';
 import AddApplicantFaceResult from './applicant/create/add.applicant.face.result.js';
-import ApplicantDescription from './applicant/create/applicant.description.js';
 import ApplicantFace from './applicant/create/applicant.face.js';
+import ApplicantPayload from './applicant/create/applicant.payload.js';
 import CreateApplicantResult from './applicant/create/create.applicant.result.js';
 import CreatePoolResult from './applicant/create/create.pool.result.js';
-import PoolDescription from './applicant/create/pool.description.js';
+import PoolPayload from './applicant/create/pool.payload.js';
 import GetApplicantResult from './applicant/retrieve/get.applicant.result.js';
 import GetPoolResult from './applicant/retrieve/get.pool.result.js';
 import IDVError from './idv.error.js';
@@ -471,17 +471,17 @@ class IDVService {
   }
 
   /**
-   * Uses the supplied applicant description to create an applicant
+   * Uses the supplied applicant payload to create an applicant
    *
-   * @param {ApplicantDescription} applicantDescription
+   * @param {ApplicantPayload} applicantPayload
    *
    * @returns {Promise<CreateApplicantResult>}
    */
-  createApplicant(applicantDescription) {
+  createApplicant(applicantPayload) {
     Validation.instanceOf(
-      applicantDescription,
-      ApplicantDescription,
-      'applicantDescription',
+      applicantPayload,
+      ApplicantPayload,
+      'applicantPayload',
     );
 
     const request = new RequestBuilder()
@@ -490,7 +490,7 @@ class IDVService {
       .withEndpoint('/applicants')
       .withQueryParam('sdkId', this.sdkId)
       .withPost()
-      .withPayload(new Payload(applicantDescription))
+      .withPayload(new Payload(applicantPayload))
       .withHeader('Content-Type', 'application/json')
       .build();
 
@@ -511,6 +511,7 @@ class IDVService {
   }
 
   /**
+   * Fetches and returns an applicant
    *
    * @param {string} applicantId
    *
@@ -545,6 +546,7 @@ class IDVService {
   }
 
   /**
+   * Deletes an applicant
    *
    * @param {string} applicantId
    *
@@ -571,6 +573,7 @@ class IDVService {
   }
 
   /**
+   * Adds a face to an applicant
    *
    * @param {string} applicantId
    * @param {ApplicantFace} applicantFace
@@ -609,6 +612,7 @@ class IDVService {
   }
 
   /**
+   * Removes a face from an applicant
    *
    * @param {string} applicantId
    * @param {string} faceId
@@ -638,12 +642,14 @@ class IDVService {
   }
 
   /**
-   * @param {PoolDescription} poolDescription
+   * Uses a pool payload to create an applicant
+   *
+   * @param {PoolPayload} poolPayload
    *
    * @returns {Promise<CreatePoolResult>}
    */
-  createPool(poolDescription) {
-    Validation.instanceOf(poolDescription, PoolDescription, 'poolDescription');
+  createPool(poolPayload) {
+    Validation.instanceOf(poolPayload, PoolPayload, 'poolPayload');
 
     const request = new RequestBuilder()
       .withPemString(this.pem.toString())
@@ -651,7 +657,7 @@ class IDVService {
       .withEndpoint('/pools')
       .withQueryParam('sdkId', this.sdkId)
       .withPost()
-      .withPayload(new Payload(poolDescription))
+      .withPayload(new Payload(poolPayload))
       .withHeader('Content-Type', 'application/json')
       .build();
 
@@ -670,6 +676,7 @@ class IDVService {
   }
 
   /**
+   * Deletes a existing pool
    *
    * @param {string} poolId
    *
@@ -696,6 +703,7 @@ class IDVService {
   }
 
   /**
+   * Fetches and returns a pool
    *
    * @param {string} poolId
    * @return {Promise<GetPoolResult>}
@@ -727,6 +735,7 @@ class IDVService {
   }
 
   /**
+   * Adds an applicant to a pool
    *
    * @param {string} poolId
    * @param {string} applicantId
@@ -758,6 +767,7 @@ class IDVService {
   }
 
   /**
+   * Removes an applicant from a pool
    *
    * @param {string} poolId
    * @param {string} applicantId

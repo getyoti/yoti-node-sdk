@@ -2,27 +2,23 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import nock from 'nock';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as config from '../../config/index.js';
-import {
-  CreateFaceCaptureResourcePayloadBuilder,
-  CreateSessionOverviewPdfPayloadBuilder,
-  IDVClient,
-  SessionSpecificationBuilder,
-  UploadFaceCaptureImagePayloadBuilder,
-} from '../../index.js';
+import { yoti } from '../../config/index.js';
+import { IDVClient } from '../../src/client/index.js';
 import Media from '../../src/data_type/media.js';
 import AddApplicantFaceResult from '../../src/idv_service/applicant/create/add.applicant.face.result.js';
+import ApplicantFaceBuilder from '../../src/idv_service/applicant/create/applicant.face.builder.js';
+import ApplicantPayloadBuilder from '../../src/idv_service/applicant/create/applicant.payload.builder.js';
 import CreateApplicantResult from '../../src/idv_service/applicant/create/create.applicant.result.js';
 import CreatePoolResult from '../../src/idv_service/applicant/create/create.pool.result.js';
+import PoolPayloadBuilder from '../../src/idv_service/applicant/create/pool.payload.builder.js';
 import GetApplicantResult from '../../src/idv_service/applicant/retrieve/get.applicant.result.js';
 import GetPoolResult from '../../src/idv_service/applicant/retrieve/get.pool.result.js';
-import {
-  ApplicantDescriptionBuilder,
-  ApplicantFaceBuilder,
-  IDVService,
-  PoolDescriptionBuilder,
-} from '../../src/idv_service/index.js';
+import IDVService from '../../src/idv_service/idv.service.js';
 import CreateSessionResult from '../../src/idv_service/session/create/create.session.result.js';
+import CreateFaceCaptureResourcePayloadBuilder from '../../src/idv_service/session/create/face_capture/create.face.capture.resource.payload.builder.js';
+import UploadFaceCaptureImagePayloadBuilder from '../../src/idv_service/session/create/face_capture/upload.face.capture.image.payload.builder.js';
+import CreateSessionOverviewPdfPayloadBuilder from '../../src/idv_service/session/create/pdf/create.session.overview.pdf.payload.builder.js';
+import SessionSpecificationBuilder from '../../src/idv_service/session/create/session.specification.builder.js';
 import CaptureResponse from '../../src/idv_service/session/retrieve/configuration/capture/capture.response.js';
 import SessionConfigurationResponse from '../../src/idv_service/session/retrieve/configuration/session.configuration.response.js';
 import CreateFaceCaptureResourceResponse from '../../src/idv_service/session/retrieve/create.face.capture.resource.response.js';
@@ -48,7 +44,7 @@ describe.each([
   [
     'default',
     {
-      apiUrlDomain: config.yoti.idvApi.replace(GENERIC_API_PATH, ''),
+      apiUrlDomain: yoti.idvApi.replace(GENERIC_API_PATH, ''),
       apiUrlPath: GENERIC_API_PATH,
       useDefaultApiUrl: true,
     },
@@ -439,13 +435,13 @@ describe.each([
       const applicantFace = new ApplicantFaceBuilder()
         .withData('some-data')
         .build();
-      const applicantDescription = new ApplicantDescriptionBuilder()
+      const applicantPayload = new ApplicantPayloadBuilder()
         .withApplicantFace(applicantFace)
         .build();
 
       const setupResponse = (responseBody, responseStatusCode = 200) => {
         nock(apiUrlDomain)
-          .post(applicantsUriRegExp, JSON.stringify(applicantDescription))
+          .post(applicantsUriRegExp, JSON.stringify(applicantPayload))
           .reply(responseStatusCode, responseBody);
       };
 
@@ -462,7 +458,7 @@ describe.each([
       });
 
       it('should return a create applicant result', async () => {
-        const result = await idvClient.createApplicant(applicantDescription);
+        const result = await idvClient.createApplicant(applicantPayload);
         expect(result).toBeInstanceOf(CreateApplicantResult);
       });
     });
@@ -519,13 +515,13 @@ describe.each([
     });
 
     describe('#createPool', () => {
-      const poolDescription = new PoolDescriptionBuilder()
+      const poolPayload = new PoolPayloadBuilder()
         .withLabel('some-label')
         .build();
 
       const setupResponse = (responseBody, responseStatusCode = 200) => {
         nock(apiUrlDomain)
-          .post(poolsUriRegExp, JSON.stringify(poolDescription))
+          .post(poolsUriRegExp, JSON.stringify(poolPayload))
           .reply(responseStatusCode, responseBody);
       };
 
@@ -534,7 +530,7 @@ describe.each([
       });
 
       it('should return a create pool result', async () => {
-        const result = await idvClient.createPool(poolDescription);
+        const result = await idvClient.createPool(poolPayload);
         expect(result).toBeInstanceOf(CreatePoolResult);
       });
     });

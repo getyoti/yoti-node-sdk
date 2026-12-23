@@ -144,14 +144,14 @@ declare class IDVClient {
     createSessionOverviewPdf(sessionId: string, createSessionOverviewPdfPayload: import("../idv_service/session/create/pdf/create.session.overview.pdf.payload.js").default): Promise<import("../data_type/media.js").default | null>;
     /**
      *
-     * @typedef {import('../idv_service/applicant/create/applicant.description.js').default} ApplicantDescription
-     * @param {ApplicantDescription} applicantDescription
+     * @typedef {import('../idv_service/applicant/create/applicant.payload.js').default} ApplicantPayload
+     * @param {ApplicantPayload} applicantPayload
      *
      * @typedef {import('../idv_service/applicant/create/create.applicant.result.js').default} CreateApplicantResult
      *
      * @returns {Promise<CreateApplicantResult>}
      */
-    createApplicant(applicantDescription: import("../idv_service/applicant/create/applicant.description.js").default): Promise<import("../idv_service/applicant/create/create.applicant.result.js").default>;
+    createApplicant(applicantPayload: import("../idv_service/applicant/create/applicant.payload.js").default): Promise<import("../idv_service/applicant/create/create.applicant.result.js").default>;
     /**
      * @param {string} applicantId
      *
@@ -187,14 +187,14 @@ declare class IDVClient {
     removeApplicantFace(applicantId: string, faceId: string): Promise<void>;
     /**
      *
-     * @typedef {import('../idv_service/applicant/create/pool.description.js').default} PoolDescription
-     * @param {PoolDescription} poolDescription
+     * @typedef {import('../idv_service/applicant/create/pool.payload.js').default} PoolPayload
+     * @param {PoolPayload} poolPayload
      *
      * @typedef {import('../idv_service/applicant/create/create.pool.result.js').default} CreatePoolResult
      *
      * @returns {Promise<CreatePoolResult>}
      */
-    createPool(poolDescription: import("../idv_service/applicant/create/pool.description.js").default): Promise<import("../idv_service/applicant/create/create.pool.result.js").default>;
+    createPool(poolPayload: import("../idv_service/applicant/create/pool.payload.js").default): Promise<import("../idv_service/applicant/create/create.pool.result.js").default>;
     /**
      *
      * @param {string} poolId

@@ -4,9 +4,9 @@ import ApplicantFace from './applicant.face.js';
 /**
  * Definition for the applicant to be created
  *
- * @class ApplicantDescription
+ * @class ApplicantPayload
  */
-class ApplicantDescription {
+class ApplicantPayload {
   /**
    * @param {ApplicantFace} [applicantFace]
    */
@@ -28,4 +28,4 @@ class ApplicantDescription {
   }
 }
 
-export default ApplicantDescription;
+export default ApplicantPayload;

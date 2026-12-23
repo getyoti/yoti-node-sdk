@@ -1,10 +1,10 @@
-export default ApplicantDescription;
+export default ApplicantPayload;
 /**
  * Definition for the applicant to be created
  *
- * @class ApplicantDescription
+ * @class ApplicantPayload
  */
-declare class ApplicantDescription {
+declare class ApplicantPayload {
     /**
      * @param {ApplicantFace} [applicantFace]
      */

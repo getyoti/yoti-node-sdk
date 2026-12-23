@@ -1,10 +1,10 @@
-export default PoolDescription;
+export default PoolPayload;
 /**
  * Definition for the pool to be created
  *
- * @class PoolDescription
+ * @class PoolPayload
  */
-declare class PoolDescription {
+declare class PoolPayload {
     /**
      * @param {string} label
      */

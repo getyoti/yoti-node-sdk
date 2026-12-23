@@ -195,15 +195,15 @@ class IDVClient {
 
   /**
    *
-   * @typedef {import('../idv_service/applicant/create/applicant.description.js').default} ApplicantDescription
-   * @param {ApplicantDescription} applicantDescription
+   * @typedef {import('../idv_service/applicant/create/applicant.payload.js').default} ApplicantPayload
+   * @param {ApplicantPayload} applicantPayload
    *
    * @typedef {import('../idv_service/applicant/create/create.applicant.result.js').default} CreateApplicantResult
    *
    * @returns {Promise<CreateApplicantResult>}
    */
-  createApplicant(applicantDescription) {
-    return this.idvService.createApplicant(applicantDescription);
+  createApplicant(applicantPayload) {
+    return this.idvService.createApplicant(applicantPayload);
   }
 
   /**
@@ -253,15 +253,15 @@ class IDVClient {
 
   /**
    *
-   * @typedef {import('../idv_service/applicant/create/pool.description.js').default} PoolDescription
-   * @param {PoolDescription} poolDescription
+   * @typedef {import('../idv_service/applicant/create/pool.payload.js').default} PoolPayload
+   * @param {PoolPayload} poolPayload
    *
    * @typedef {import('../idv_service/applicant/create/create.pool.result.js').default} CreatePoolResult
    *
    * @returns {Promise<CreatePoolResult>}
    */
-  createPool(poolDescription) {
-    return this.idvService.createPool(poolDescription);
+  createPool(poolPayload) {
+    return this.idvService.createPool(poolPayload);
   }
 
   /**

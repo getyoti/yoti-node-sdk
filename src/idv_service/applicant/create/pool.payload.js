@@ -3,9 +3,9 @@ import Validation from '../../../yoti_common/validation.js';
 /**
  * Definition for the pool to be created
  *
- * @class PoolDescription
+ * @class PoolPayload
  */
-class PoolDescription {
+class PoolPayload {
   /**
    * @param {string} label
    */
@@ -26,4 +26,4 @@ class PoolDescription {
   }
 }
 
-export default PoolDescription;
+export default PoolPayload;

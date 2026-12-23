@@ -2,24 +2,22 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import nock from 'nock';
 import { afterEach, beforeEach, describe, expect, it, test, vi } from 'vitest';
-import * as config from '../../config/index.js';
-import { UploadFaceCaptureImagePayloadBuilder } from '../../index.js';
+import { yoti } from '../../config/index.js';
 import Media from '../../src/data_type/media.js';
 import AddApplicantFaceResult from '../../src/idv_service/applicant/create/add.applicant.face.result.js';
+import ApplicantFaceBuilder from '../../src/idv_service/applicant/create/applicant.face.builder.js';
+import ApplicantPayloadBuilder from '../../src/idv_service/applicant/create/applicant.payload.builder.js';
 import CreateApplicantResult from '../../src/idv_service/applicant/create/create.applicant.result.js';
 import CreatePoolResult from '../../src/idv_service/applicant/create/create.pool.result.js';
+import PoolPayloadBuilder from '../../src/idv_service/applicant/create/pool.payload.builder.js';
 import GetApplicantResult from '../../src/idv_service/applicant/retrieve/get.applicant.result.js';
 import GetPoolResult from '../../src/idv_service/applicant/retrieve/get.pool.result.js';
-import {
-  ApplicantDescriptionBuilder,
-  ApplicantFaceBuilder,
-  CreateFaceCaptureResourcePayloadBuilder,
-  CreateSessionOverviewPdfPayloadBuilder,
-  IDVService,
-  PoolDescriptionBuilder,
-  SessionSpecificationBuilder,
-} from '../../src/idv_service/index.js';
+import IDVService from '../../src/idv_service/idv.service.js';
 import CreateSessionResult from '../../src/idv_service/session/create/create.session.result.js';
+import CreateFaceCaptureResourcePayloadBuilder from '../../src/idv_service/session/create/face_capture/create.face.capture.resource.payload.builder.js';
+import UploadFaceCaptureImagePayloadBuilder from '../../src/idv_service/session/create/face_capture/upload.face.capture.image.payload.builder.js';
+import CreateSessionOverviewPdfPayloadBuilder from '../../src/idv_service/session/create/pdf/create.session.overview.pdf.payload.builder.js';
+import SessionSpecificationBuilder from '../../src/idv_service/session/create/session.specification.builder.js';
 import CaptureResponse from '../../src/idv_service/session/retrieve/configuration/capture/capture.response.js';
 import SessionConfigurationResponse from '../../src/idv_service/session/retrieve/configuration/session.configuration.response.js';
 import CreateFaceCaptureResourceResponse from '../../src/idv_service/session/retrieve/create.face.capture.resource.response.js';
@@ -111,7 +109,7 @@ describe('IDVService', () => {
 
     describe('when a valid response is returned', () => {
       it('should return a session response', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(SESSION_CREATE_URI, JSON.stringify(sessionSpec))
           .reply(
             200,
@@ -131,7 +129,7 @@ describe('IDVService', () => {
     });
     describe('when an invalid response code is returned', () => {
       it('should log error and reject', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(SESSION_CREATE_URI, JSON.stringify(sessionSpec))
           .reply(400);
 
@@ -145,7 +143,7 @@ describe('IDVService', () => {
     });
     describe('when an invalid response code is returned with body', () => {
       it('should log error and reject with response body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(SESSION_CREATE_URI, JSON.stringify(sessionSpec))
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -159,7 +157,7 @@ describe('IDVService', () => {
     });
     describe('when an invalid response body is returned', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(SESSION_CREATE_URI, JSON.stringify(sessionSpec))
           .reply(200, { client_session_token_ttl: { some: 'invalid ttl' } });
 
@@ -173,7 +171,7 @@ describe('IDVService', () => {
   describe('#getSession', () => {
     describe('when a valid response is returned', () => {
       it('should return a IDV session', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(SESSION_URI)
           .reply(200, JSON.stringify({ session_id: 'some-session-id' }));
 
@@ -184,9 +182,7 @@ describe('IDVService', () => {
     });
     describe('when response content is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi)
-          .get(SESSION_URI)
-          .reply(200, { session_id: {} });
+        nock(yoti.idvApi).get(SESSION_URI).reply(200, { session_id: {} });
 
         await expect(idvService.getSession(SESSION_ID)).rejects.toThrow(
           'session_id must be a string',
@@ -195,7 +191,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).get(SESSION_URI).reply(400);
+        nock(yoti.idvApi).get(SESSION_URI).reply(400);
 
         await expect(idvService.getSession(SESSION_ID)).rejects.toThrow(
           'Bad Request',
@@ -204,7 +200,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with body', () => {
       it('should reject with response body and message', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(SESSION_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -218,7 +214,7 @@ describe('IDVService', () => {
   describe('#deleteSession', () => {
     describe('when a valid response is returned', () => {
       it('should have no response', async () => {
-        nock(config.yoti.idvApi).delete(SESSION_URI).reply(204);
+        nock(yoti.idvApi).delete(SESSION_URI).reply(204);
 
         const result = await idvService.deleteSession(SESSION_ID);
         expect(result).toBeUndefined();
@@ -226,7 +222,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).delete(SESSION_URI).reply(400);
+        nock(yoti.idvApi).delete(SESSION_URI).reply(400);
 
         await expect(idvService.deleteSession(SESSION_ID)).rejects.toThrow(
           'Bad Request',
@@ -235,7 +231,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with body', () => {
       it('should reject with response message and body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .delete(SESSION_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -257,7 +253,7 @@ describe('IDVService', () => {
       ])(
         '"%s" content type should return correct media type',
         async (contentType) => {
-          nock(config.yoti.idvApi).get(MEDIA_URI).reply(200, '', {
+          nock(yoti.idvApi).get(MEDIA_URI).reply(200, '', {
             'Content-Type': contentType,
           });
 
@@ -269,7 +265,7 @@ describe('IDVService', () => {
       test.each([['content-type'], ['Content-Type']])(
         '%s header should be case-insensitive',
         async (contentType) => {
-          nock(config.yoti.idvApi)
+          nock(yoti.idvApi)
             .get(MEDIA_URI)
             .reply(200, '', {
               [contentType]: 'image/png',
@@ -283,7 +279,7 @@ describe('IDVService', () => {
 
     describe('when response has no content', () => {
       it('should return null', async () => {
-        nock(config.yoti.idvApi).get(MEDIA_URI).reply(204, '');
+        nock(yoti.idvApi).get(MEDIA_URI).reply(204, '');
 
         const result = await idvService.getMediaContent(SESSION_ID, MEDIA_ID);
 
@@ -292,7 +288,7 @@ describe('IDVService', () => {
     });
     describe('when response is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).get(MEDIA_URI).reply(400);
+        nock(yoti.idvApi).get(MEDIA_URI).reply(400);
 
         await expect(
           idvService.getMediaContent(SESSION_ID, MEDIA_ID),
@@ -301,7 +297,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with response body', () => {
       it('should reject with response message and body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(MEDIA_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -315,7 +311,7 @@ describe('IDVService', () => {
   describe('#deleteMediaContent', () => {
     describe('when a valid response is returned', () => {
       it('should have no response', async () => {
-        nock(config.yoti.idvApi).delete(MEDIA_URI).reply(204);
+        nock(yoti.idvApi).delete(MEDIA_URI).reply(204);
 
         const result = await idvService.deleteMediaContent(
           SESSION_ID,
@@ -326,7 +322,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).delete(MEDIA_URI).reply(400);
+        nock(yoti.idvApi).delete(MEDIA_URI).reply(400);
 
         await expect(
           idvService.deleteMediaContent(SESSION_ID, MEDIA_ID),
@@ -335,7 +331,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with response body', () => {
       it('should reject with response message and body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .delete(MEDIA_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -349,7 +345,7 @@ describe('IDVService', () => {
   describe('#getSupportedDocuments', () => {
     describe('when a valid response is returned', () => {
       it('should return SupportedDocumentResponse', async () => {
-        nock(config.yoti.idvApi).get(SUPPORTED_DOCUMENTS_URI).reply(200, '{}');
+        nock(yoti.idvApi).get(SUPPORTED_DOCUMENTS_URI).reply(200, '{}');
 
         const result = await idvService.getSupportedDocuments();
         expect(result).toBeInstanceOf(SupportedDocumentResponse);
@@ -357,7 +353,7 @@ describe('IDVService', () => {
     });
     describe('when includeNonLatin is passed', () => {
       it('should return SupportedDocumentResponse', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(SUPPORTED_DOCUMENTS_URI)
           .query((queryParams) => queryParams.includeNonLatin === 'true')
           .reply(200, '{}');
@@ -368,7 +364,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).get(SUPPORTED_DOCUMENTS_URI).reply(400);
+        nock(yoti.idvApi).get(SUPPORTED_DOCUMENTS_URI).reply(400);
 
         await expect(idvService.getSupportedDocuments()).rejects.toThrow(
           'Bad Request',
@@ -377,7 +373,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with response body', () => {
       it('should reject with response message and body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(SUPPORTED_DOCUMENTS_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -391,7 +387,7 @@ describe('IDVService', () => {
   describe('#getSessionConfiguration', () => {
     describe('when a valid response is returned', () => {
       it('should return a session configuration', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(SESSION_CONFIG_URI)
           .reply(
             200,
@@ -415,7 +411,7 @@ describe('IDVService', () => {
     });
     describe('when response content is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(SESSION_CONFIG_URI)
           .reply(200, { client_session_token_ttl: {} });
 
@@ -426,7 +422,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).get(SESSION_CONFIG_URI).reply(400);
+        nock(yoti.idvApi).get(SESSION_CONFIG_URI).reply(400);
 
         await expect(
           idvService.getSessionConfiguration(SESSION_ID),
@@ -435,7 +431,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with body', () => {
       it('should reject with response body and message', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(SESSION_CONFIG_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -449,7 +445,7 @@ describe('IDVService', () => {
   describe('#getSessionTrackedDevices', () => {
     describe('when a valid response is returned', () => {
       it('should return a session tracked devices response', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(SESSION_TRACKED_DEVICES_URI)
           .reply(
             200,
@@ -513,7 +509,7 @@ describe('IDVService', () => {
     });
     describe('when response content is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(SESSION_TRACKED_DEVICES_URI)
           .reply(200, { rubbish: 'garbage' });
 
@@ -524,7 +520,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).get(SESSION_TRACKED_DEVICES_URI).reply(400);
+        nock(yoti.idvApi).get(SESSION_TRACKED_DEVICES_URI).reply(400);
 
         await expect(
           idvService.getSessionTrackedDevices(SESSION_ID),
@@ -533,7 +529,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with body', () => {
       it('should reject with response body and message', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(SESSION_TRACKED_DEVICES_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -547,7 +543,7 @@ describe('IDVService', () => {
   describe('#deleteSessionTrackedDevices', () => {
     describe('when a valid response is returned', () => {
       it('should have no response', async () => {
-        nock(config.yoti.idvApi).delete(SESSION_TRACKED_DEVICES_URI).reply(204);
+        nock(yoti.idvApi).delete(SESSION_TRACKED_DEVICES_URI).reply(204);
 
         const result = await idvService.deleteSessionTrackedDevices(SESSION_ID);
         expect(result).toBeUndefined();
@@ -555,7 +551,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).delete(SESSION_TRACKED_DEVICES_URI).reply(400);
+        nock(yoti.idvApi).delete(SESSION_TRACKED_DEVICES_URI).reply(400);
 
         await expect(
           idvService.deleteSessionTrackedDevices(SESSION_ID),
@@ -564,7 +560,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with response body', () => {
       it('should reject with response message and body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .delete(SESSION_TRACKED_DEVICES_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -587,7 +583,7 @@ describe('IDVService', () => {
 
     describe('when a valid response is returned', () => {
       it('should return a session response', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(
             FACE_CAPTURE_CREATE_URI,
             JSON.stringify(createFaceCaptureResourcePayload),
@@ -611,7 +607,7 @@ describe('IDVService', () => {
     });
     describe('when an invalid response code is returned', () => {
       it('should log error and reject', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(
             FACE_CAPTURE_CREATE_URI,
             JSON.stringify(createFaceCaptureResourcePayload),
@@ -632,7 +628,7 @@ describe('IDVService', () => {
     });
     describe('when an invalid response code is returned with body', () => {
       it('should log error and reject with response body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(
             FACE_CAPTURE_CREATE_URI,
             JSON.stringify(createFaceCaptureResourcePayload),
@@ -653,7 +649,7 @@ describe('IDVService', () => {
     });
     describe('when an invalid response body is returned', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(
             FACE_CAPTURE_CREATE_URI,
             JSON.stringify(createFaceCaptureResourcePayload),
@@ -682,7 +678,7 @@ describe('IDVService', () => {
 
     describe('when a valid response is returned', () => {
       it('should return a session response', async () => {
-        nock(config.yoti.idvApi).put(UPLOAD_FACE_CAPTURE_IMAGE_URI).reply(200);
+        nock(yoti.idvApi).put(UPLOAD_FACE_CAPTURE_IMAGE_URI).reply(200);
 
         const result = await idvService.uploadFaceCaptureImage(
           SESSION_ID,
@@ -694,7 +690,7 @@ describe('IDVService', () => {
     });
     describe('when an invalid response code is returned', () => {
       it('should log error and reject', async () => {
-        nock(config.yoti.idvApi).put(UPLOAD_FACE_CAPTURE_IMAGE_URI).reply(400);
+        nock(yoti.idvApi).put(UPLOAD_FACE_CAPTURE_IMAGE_URI).reply(400);
 
         await expect(
           idvService.uploadFaceCaptureImage(
@@ -711,7 +707,7 @@ describe('IDVService', () => {
     });
     describe('when an invalid response code is returned with body', () => {
       it('should log error and reject with response body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .put(UPLOAD_FACE_CAPTURE_IMAGE_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -738,7 +734,7 @@ describe('IDVService', () => {
 
     describe('when a valid response is returned', () => {
       test('should return correct media', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(OVERVIEW_PDF_URI, JSON.stringify(payload))
           .reply(200, Buffer.from('a string instead of a PDF, for the test'), {
             'Content-Type': 'application/pdf',
@@ -761,7 +757,7 @@ describe('IDVService', () => {
 
     describe('when response is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(OVERVIEW_PDF_URI, JSON.stringify(payload))
           .reply(400);
 
@@ -777,7 +773,7 @@ describe('IDVService', () => {
 
     describe('when response code is invalid with response body', () => {
       it('should reject with response message and body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(OVERVIEW_PDF_URI, JSON.stringify(payload))
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -789,21 +785,21 @@ describe('IDVService', () => {
   });
 
   describe('#createApplicant', () => {
-    let applicantDescription;
+    let applicantPayload;
 
     beforeEach(() => {
       const applicantFace = new ApplicantFaceBuilder()
         .withData('some-data')
         .build();
-      applicantDescription = new ApplicantDescriptionBuilder()
+      applicantPayload = new ApplicantPayloadBuilder()
         .withApplicantFace(applicantFace)
         .build();
     });
 
     describe('when a valid response is returned (created with face)', () => {
       it('should return a create applicant result', async () => {
-        nock(config.yoti.idvApi)
-          .post(APPLICANTS_URI, JSON.stringify(applicantDescription))
+        nock(yoti.idvApi)
+          .post(APPLICANTS_URI, JSON.stringify(applicantPayload))
           .reply(
             200,
             JSON.stringify({
@@ -815,7 +811,7 @@ describe('IDVService', () => {
             }),
           );
 
-        const result = await idvService.createApplicant(applicantDescription);
+        const result = await idvService.createApplicant(applicantPayload);
         expect(result).toBeInstanceOf(CreateApplicantResult);
         expect(result.getId()).toBe(APPLICANT_ID);
         expect(result.getCreatedAt().toISOString()).toBe(
@@ -832,7 +828,7 @@ describe('IDVService', () => {
 
     describe('when a valid response is returned (created without face)', () => {
       it('should return a create applicant result', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(APPLICANTS_URI)
           .reply(
             200,
@@ -845,8 +841,8 @@ describe('IDVService', () => {
             }),
           );
 
-        applicantDescription = new ApplicantDescriptionBuilder().build();
-        const result = await idvService.createApplicant(applicantDescription);
+        applicantPayload = new ApplicantPayloadBuilder().build();
+        const result = await idvService.createApplicant(applicantPayload);
         expect(result).toBeInstanceOf(CreateApplicantResult);
         expect(result.getId()).toBe(APPLICANT_ID);
         expect(result.getCreatedAt().toISOString()).toBe(
@@ -863,12 +859,12 @@ describe('IDVService', () => {
 
     describe('when an invalid response code is returned', () => {
       it('should log error and reject', async () => {
-        nock(config.yoti.idvApi)
-          .post(APPLICANTS_URI, JSON.stringify(applicantDescription))
+        nock(yoti.idvApi)
+          .post(APPLICANTS_URI, JSON.stringify(applicantPayload))
           .reply(400);
 
         await expect(
-          idvService.createApplicant(applicantDescription),
+          idvService.createApplicant(applicantPayload),
         ).rejects.toThrow('Bad Request');
         expect(consoleLog).toHaveBeenCalledWith(
           'Error getting data from Yoti API: Bad Request',
@@ -877,12 +873,12 @@ describe('IDVService', () => {
     });
     describe('when an invalid response code is returned with body', () => {
       it('should log error and reject with response body', async () => {
-        nock(config.yoti.idvApi)
-          .post(APPLICANTS_URI, JSON.stringify(applicantDescription))
+        nock(yoti.idvApi)
+          .post(APPLICANTS_URI, JSON.stringify(applicantPayload))
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
         await expect(
-          idvService.createApplicant(applicantDescription),
+          idvService.createApplicant(applicantPayload),
         ).rejects.toThrow(SOME_ERROR_MESSAGE);
         expect(consoleLog).toHaveBeenCalledWith(
           'Error getting data from Yoti API: Bad Request',
@@ -891,12 +887,12 @@ describe('IDVService', () => {
     });
     describe('when an invalid response body is returned', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi)
-          .post(APPLICANTS_URI, JSON.stringify(applicantDescription))
+        nock(yoti.idvApi)
+          .post(APPLICANTS_URI, JSON.stringify(applicantPayload))
           .reply(200, { id: {} });
 
         await expect(
-          idvService.createApplicant(applicantDescription),
+          idvService.createApplicant(applicantPayload),
         ).rejects.toThrow('id must be a string');
       });
     });
@@ -905,7 +901,7 @@ describe('IDVService', () => {
   describe('#getApplicant', () => {
     describe('when a valid response is returned', () => {
       it('should return an applicant', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(APPLICANT_URI)
           .reply(
             200,
@@ -935,7 +931,7 @@ describe('IDVService', () => {
     });
     describe('when response content is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).get(APPLICANT_URI).reply(200, { id: {} });
+        nock(yoti.idvApi).get(APPLICANT_URI).reply(200, { id: {} });
 
         await expect(idvService.getApplicant(APPLICANT_ID)).rejects.toThrow(
           'id must be a string',
@@ -944,7 +940,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).get(APPLICANT_URI).reply(400);
+        nock(yoti.idvApi).get(APPLICANT_URI).reply(400);
 
         await expect(idvService.getApplicant(APPLICANT_ID)).rejects.toThrow(
           'Bad Request',
@@ -953,7 +949,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with body', () => {
       it('should reject with response body and message', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(APPLICANT_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -967,7 +963,7 @@ describe('IDVService', () => {
   describe('#deleteApplicant', () => {
     describe('when a valid response is returned', () => {
       it('should have no response', async () => {
-        nock(config.yoti.idvApi).delete(APPLICANT_URI).reply(204);
+        nock(yoti.idvApi).delete(APPLICANT_URI).reply(204);
 
         const result = await idvService.deleteApplicant(APPLICANT_ID);
         expect(result).toBeUndefined();
@@ -975,7 +971,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).delete(APPLICANT_URI).reply(400);
+        nock(yoti.idvApi).delete(APPLICANT_URI).reply(400);
 
         await expect(idvService.deleteApplicant(APPLICANT_ID)).rejects.toThrow(
           'Bad Request',
@@ -984,7 +980,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with body', () => {
       it('should reject with response message and body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .delete(APPLICANT_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -1004,7 +1000,7 @@ describe('IDVService', () => {
 
     describe('when a valid response is returned', () => {
       it('should return an add applicant face result', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(APPLICANT_FACES_URI, JSON.stringify({ face: applicantFace }))
           .reply(200, JSON.stringify({ id: FACE_ID }));
 
@@ -1018,7 +1014,7 @@ describe('IDVService', () => {
     });
     describe('when an invalid response code is returned', () => {
       it('should log error and reject', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(APPLICANT_FACES_URI, JSON.stringify({ face: applicantFace }))
           .reply(400);
 
@@ -1032,7 +1028,7 @@ describe('IDVService', () => {
     });
     describe('when an invalid response code is returned with body', () => {
       it('should log error and reject with response body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(APPLICANT_FACES_URI, JSON.stringify({ face: applicantFace }))
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -1046,7 +1042,7 @@ describe('IDVService', () => {
     });
     describe('when an invalid response body is returned', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(APPLICANT_FACES_URI, JSON.stringify({ face: applicantFace }))
           .reply(200, { id: {} });
 
@@ -1060,7 +1056,7 @@ describe('IDVService', () => {
   describe('#removeApplicantFace', () => {
     describe('when a valid response is returned', () => {
       it('should have no response', async () => {
-        nock(config.yoti.idvApi).delete(APPLICANT_FACE_URI).reply(204);
+        nock(yoti.idvApi).delete(APPLICANT_FACE_URI).reply(204);
 
         const result = await idvService.removeApplicantFace(
           APPLICANT_ID,
@@ -1071,7 +1067,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).delete(APPLICANT_FACE_URI).reply(400);
+        nock(yoti.idvApi).delete(APPLICANT_FACE_URI).reply(400);
 
         await expect(
           idvService.removeApplicantFace(APPLICANT_ID, FACE_ID),
@@ -1080,7 +1076,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with body', () => {
       it('should reject with response message and body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .delete(APPLICANT_FACE_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -1092,21 +1088,19 @@ describe('IDVService', () => {
   });
 
   describe('#createPool', () => {
-    let poolDescription;
+    let poolPayload;
 
     beforeEach(() => {
-      poolDescription = new PoolDescriptionBuilder()
-        .withLabel('some-label')
-        .build();
+      poolPayload = new PoolPayloadBuilder().withLabel('some-label').build();
     });
 
     describe('when a valid response is returned', () => {
       it('should return a create pool result', async () => {
-        nock(config.yoti.idvApi)
-          .post(POOLS_URI, JSON.stringify(poolDescription))
+        nock(yoti.idvApi)
+          .post(POOLS_URI, JSON.stringify(poolPayload))
           .reply(200, JSON.stringify({ id: POOL_ID, label: 'some-label' }));
 
-        const result = await idvService.createPool(poolDescription);
+        const result = await idvService.createPool(poolPayload);
         expect(result).toBeInstanceOf(CreatePoolResult);
         expect(result.getId()).toBe(POOL_ID);
         expect(result.getLabel()).toBe('some-label');
@@ -1114,11 +1108,11 @@ describe('IDVService', () => {
     });
     describe('when an invalid response code is returned', () => {
       it('should log error and reject', async () => {
-        nock(config.yoti.idvApi)
-          .post(POOLS_URI, JSON.stringify(poolDescription))
+        nock(yoti.idvApi)
+          .post(POOLS_URI, JSON.stringify(poolPayload))
           .reply(400);
 
-        await expect(idvService.createPool(poolDescription)).rejects.toThrow(
+        await expect(idvService.createPool(poolPayload)).rejects.toThrow(
           'Bad Request',
         );
         expect(consoleLog).toHaveBeenCalledWith(
@@ -1128,11 +1122,11 @@ describe('IDVService', () => {
     });
     describe('when an invalid response code is returned with body', () => {
       it('should log error and reject with response body', async () => {
-        nock(config.yoti.idvApi)
-          .post(POOLS_URI, JSON.stringify(poolDescription))
+        nock(yoti.idvApi)
+          .post(POOLS_URI, JSON.stringify(poolPayload))
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
-        await expect(idvService.createPool(poolDescription)).rejects.toThrow(
+        await expect(idvService.createPool(poolPayload)).rejects.toThrow(
           SOME_ERROR_MESSAGE,
         );
         expect(consoleLog).toHaveBeenCalledWith(
@@ -1142,11 +1136,11 @@ describe('IDVService', () => {
     });
     describe('when an invalid response body is returned', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi)
-          .post(POOLS_URI, JSON.stringify(poolDescription))
+        nock(yoti.idvApi)
+          .post(POOLS_URI, JSON.stringify(poolPayload))
           .reply(200, { id: {} });
 
-        await expect(idvService.createPool(poolDescription)).rejects.toThrow(
+        await expect(idvService.createPool(poolPayload)).rejects.toThrow(
           'id must be a string',
         );
       });
@@ -1156,7 +1150,7 @@ describe('IDVService', () => {
   describe('#deletePool', () => {
     describe('when a valid response is returned', () => {
       it('should have no response', async () => {
-        nock(config.yoti.idvApi).delete(POOL_URI).reply(204);
+        nock(yoti.idvApi).delete(POOL_URI).reply(204);
 
         const result = await idvService.deletePool(POOL_ID);
         expect(result).toBeUndefined();
@@ -1164,7 +1158,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).delete(POOL_URI).reply(400);
+        nock(yoti.idvApi).delete(POOL_URI).reply(400);
 
         await expect(idvService.deletePool(POOL_ID)).rejects.toThrow(
           'Bad Request',
@@ -1173,7 +1167,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with body', () => {
       it('should reject with response message and body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .delete(POOL_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -1187,7 +1181,7 @@ describe('IDVService', () => {
   describe('#getPool', () => {
     describe('when a valid response is returned', () => {
       it('should return a pool', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(POOL_URI)
           .reply(
             200,
@@ -1202,7 +1196,7 @@ describe('IDVService', () => {
     });
     describe('when response content is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).get(POOL_URI).reply(200, { label: {} });
+        nock(yoti.idvApi).get(POOL_URI).reply(200, { label: {} });
 
         await expect(idvService.getPool(POOL_ID)).rejects.toThrow(
           'label must be a string',
@@ -1211,7 +1205,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).get(POOL_URI).reply(400);
+        nock(yoti.idvApi).get(POOL_URI).reply(400);
 
         await expect(idvService.getPool(POOL_ID)).rejects.toThrow(
           'Bad Request',
@@ -1220,7 +1214,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with body', () => {
       it('should reject with response body and message', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .get(POOL_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 
@@ -1234,7 +1228,7 @@ describe('IDVService', () => {
   describe('#addApplicantToPool', () => {
     describe('when a valid response is returned', () => {
       it('should have no response', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(
             POOL_APPLICANTS_URI,
             JSON.stringify({ applicant_id: APPLICANT_ID }),
@@ -1250,7 +1244,7 @@ describe('IDVService', () => {
     });
     describe('when an invalid response code is returned', () => {
       it('should log error and reject', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(
             POOL_APPLICANTS_URI,
             JSON.stringify({ applicant_id: APPLICANT_ID }),
@@ -1267,7 +1261,7 @@ describe('IDVService', () => {
     });
     describe('when an invalid response code is returned with body', () => {
       it('should log error and reject with response body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .post(
             POOL_APPLICANTS_URI,
             JSON.stringify({ applicant_id: APPLICANT_ID }),
@@ -1287,7 +1281,7 @@ describe('IDVService', () => {
   describe('#removeApplicantFromPool', () => {
     describe('when a valid response is returned', () => {
       it('should have no response', async () => {
-        nock(config.yoti.idvApi).delete(POOL_APPLICANT_URI).reply(204);
+        nock(yoti.idvApi).delete(POOL_APPLICANT_URI).reply(204);
 
         const result = await idvService.removeApplicantFromPool(
           POOL_ID,
@@ -1298,7 +1292,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid', () => {
       it('should reject', async () => {
-        nock(config.yoti.idvApi).delete(POOL_APPLICANT_URI).reply(400);
+        nock(yoti.idvApi).delete(POOL_APPLICANT_URI).reply(400);
 
         await expect(
           idvService.removeApplicantFromPool(POOL_ID, APPLICANT_ID),
@@ -1307,7 +1301,7 @@ describe('IDVService', () => {
     });
     describe('when response code is invalid with body', () => {
       it('should reject with response message and body', async () => {
-        nock(config.yoti.idvApi)
+        nock(yoti.idvApi)
           .delete(POOL_APPLICANT_URI)
           .reply(400, SOME_ERROR_RESPONSE, JSON_RESPONSE_HEADERS);
 

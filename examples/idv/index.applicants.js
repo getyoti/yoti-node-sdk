@@ -5,8 +5,8 @@ const {
   IDVClient,
   // ApplicantFaceSourceBuilder,
   ApplicantFaceBuilder,
-  ApplicantDescriptionBuilder,
-  PoolDescriptionBuilder,
+  ApplicantPayloadBuilder,
+  PoolPayloadBuilder,
 } = require('yoti');
 const config = require('./config');
 
@@ -16,7 +16,7 @@ const faceImage1 = fs.readFileSync('./faces/applicant-face-1.png');
 const faceImage2 = fs.readFileSync('./faces/applicant-face-2.png');
 
 async function main() {
-  // NOTE: you can create a face from a session, see below
+  // NOTE: you can create an applicant face from a session, see below
   //
   // const applicantFaceSource = new ApplicantFaceSourceBuilder()
   //   .withSessionId(sessionId)
@@ -32,12 +32,12 @@ async function main() {
     .withData(faceImage1.toString('base64'))
     .build();
 
-  const applicantDescription = new ApplicantDescriptionBuilder()
+  const applicantPayload = new ApplicantPayloadBuilder()
     .withApplicantFace(applicantFace)
     .build();
 
   const createApplicantResult =
-    await idvClient.createApplicant(applicantDescription);
+    await idvClient.createApplicant(applicantPayload);
   console.log(
     '✅ created applicant:\n',
     JSON.stringify(createApplicantResult, null, 2),
@@ -83,11 +83,9 @@ async function main() {
 
   const poolLabel = `my-pool-${Date.now()}`;
 
-  const poolDescription = new PoolDescriptionBuilder()
-    .withLabel(poolLabel)
-    .build();
+  const poolPayload = new PoolPayloadBuilder().withLabel(poolLabel).build();
 
-  const createPoolResult = await idvClient.createPool(poolDescription);
+  const createPoolResult = await idvClient.createPool(poolPayload);
   console.log('✅ created pool:\n', JSON.stringify(createPoolResult, null, 2));
 
   const poolId = createPoolResult.getId();

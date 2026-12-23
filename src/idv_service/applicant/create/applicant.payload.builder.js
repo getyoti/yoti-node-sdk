@@ -1,13 +1,13 @@
 import Validation from '../../../yoti_common/validation.js';
-import ApplicantDescription from './applicant.description.js';
 import ApplicantFace from './applicant.face.js';
+import ApplicantPayload from './applicant.payload.js';
 
 /**
- * Builder to assist the creation of {@link ApplicantDescription}.
+ * Builder to assist the creation of {@link ApplicantPayload}.
  *
- * @class ApplicantDescriptionBuilder
+ * @class ApplicantPayloadBuilder
  */
-class ApplicantDescriptionBuilder {
+class ApplicantPayloadBuilder {
   /**
    * Sets the applicant face
    *
@@ -22,13 +22,13 @@ class ApplicantDescriptionBuilder {
   }
 
   /**
-   * Builds the {@link ApplicantDescription} based on the values supplied to the builder
+   * Builds the {@link ApplicantPayload} based on the values supplied to the builder
    *
-   * @returns {ApplicantDescription}
+   * @returns {ApplicantPayload}
    */
   build() {
-    return new ApplicantDescription(this.applicantFace);
+    return new ApplicantPayload(this.applicantFace);
   }
 }
 
-export default ApplicantDescriptionBuilder;
+export default ApplicantPayloadBuilder;
