@@ -4,6 +4,14 @@ import { ContentType } from '../request/constants.js';
 import Payload from '../request/payload.js';
 import RequestBuilder from '../request/request.builder.js';
 import Validation from '../yoti_common/validation.js';
+import AddApplicantFaceResult from './applicant/create/add.applicant.face.result.js';
+import ApplicantFace from './applicant/create/applicant.face.js';
+import ApplicantPayload from './applicant/create/applicant.payload.js';
+import CreateApplicantResult from './applicant/create/create.applicant.result.js';
+import CreatePoolResult from './applicant/create/create.pool.result.js';
+import PoolPayload from './applicant/create/pool.payload.js';
+import GetApplicantResult from './applicant/retrieve/get.applicant.result.js';
+import GetPoolResult from './applicant/retrieve/get.pool.result.js';
 import IDVError from './idv.error.js';
 import CreateSessionResult from './session/create/create.session.result.js';
 import CreateFaceCaptureResourcePayload from './session/create/face_capture/create.face.capture.resource.payload.js';
@@ -458,6 +466,332 @@ class IDVService {
 
           return resolve(new Media(content, mimeType));
         })
+        .catch((err) => reject(new IDVError(err)));
+    });
+  }
+
+  /**
+   * Uses the supplied applicant payload to create an applicant
+   *
+   * @param {ApplicantPayload} applicantPayload
+   *
+   * @returns {Promise<CreateApplicantResult>}
+   */
+  createApplicant(applicantPayload) {
+    Validation.instanceOf(
+      applicantPayload,
+      ApplicantPayload,
+      'applicantPayload',
+    );
+
+    const request = new RequestBuilder()
+      .withPemString(this.pem.toString())
+      .withBaseUrl(this.apiUrl)
+      .withEndpoint('/applicants')
+      .withQueryParam('sdkId', this.sdkId)
+      .withPost()
+      .withPayload(new Payload(applicantPayload))
+      .withHeader('Content-Type', 'application/json')
+      .build();
+
+    return new Promise((resolve, reject) => {
+      request
+        .execute()
+        .then((response) => {
+          try {
+            return resolve(
+              new CreateApplicantResult(response.getParsedResponse()),
+            );
+          } catch (err) {
+            return reject(new IDVError(err));
+          }
+        })
+        .catch((err) => reject(new IDVError(err)));
+    });
+  }
+
+  /**
+   * Fetches and returns an applicant
+   *
+   * @param {string} applicantId
+   *
+   * @returns {Promise<GetApplicantResult>}
+   */
+  getApplicant(applicantId) {
+    Validation.isString(applicantId, 'applicantId');
+    Validation.notNullOrEmpty(applicantId, 'applicantId');
+
+    const request = new RequestBuilder()
+      .withPemString(this.pem.toString())
+      .withBaseUrl(this.apiUrl)
+      .withEndpoint(`/applicants/${applicantId}`)
+      .withQueryParam('sdkId', this.sdkId)
+      .withGet()
+      .build();
+
+    return new Promise((resolve, reject) => {
+      request
+        .execute()
+        .then((response) => {
+          try {
+            return resolve(
+              new GetApplicantResult(response.getParsedResponse()),
+            );
+          } catch (err) {
+            return reject(new IDVError(err));
+          }
+        })
+        .catch((err) => reject(new IDVError(err)));
+    });
+  }
+
+  /**
+   * Deletes an applicant
+   *
+   * @param {string} applicantId
+   *
+   * @returns {Promise<void>}
+   */
+  deleteApplicant(applicantId) {
+    Validation.isString(applicantId, 'applicantId');
+    Validation.notNullOrEmpty(applicantId, 'applicantId');
+
+    const request = new RequestBuilder()
+      .withPemString(this.pem.toString())
+      .withBaseUrl(this.apiUrl)
+      .withEndpoint(`/applicants/${applicantId}`)
+      .withQueryParam('sdkId', this.sdkId)
+      .withMethod('DELETE')
+      .build();
+
+    return new Promise((resolve, reject) => {
+      request
+        .execute()
+        .then(() => resolve())
+        .catch((err) => reject(new IDVError(err)));
+    });
+  }
+
+  /**
+   * Adds a face to an applicant
+   *
+   * @param {string} applicantId
+   * @param {ApplicantFace} applicantFace
+   *
+   * @returns {Promise<AddApplicantFaceResult>}
+   */
+  addApplicantFace(applicantId, applicantFace) {
+    Validation.isString(applicantId, 'applicantId');
+    Validation.notNullOrEmpty(applicantId, 'applicantId');
+    Validation.instanceOf(applicantFace, ApplicantFace, 'applicantFace');
+
+    const request = new RequestBuilder()
+      .withPemString(this.pem.toString())
+      .withBaseUrl(this.apiUrl)
+      .withEndpoint(`/applicants/${applicantId}/faces`)
+      .withQueryParam('sdkId', this.sdkId)
+      .withPost()
+      .withPayload(new Payload({ face: applicantFace }))
+      .withHeader('Content-Type', 'application/json')
+      .build();
+
+    return new Promise((resolve, reject) => {
+      request
+        .execute()
+        .then((response) => {
+          try {
+            return resolve(
+              new AddApplicantFaceResult(response.getParsedResponse()),
+            );
+          } catch (err) {
+            return reject(new IDVError(err));
+          }
+        })
+        .catch((err) => reject(new IDVError(err)));
+    });
+  }
+
+  /**
+   * Removes a face from an applicant
+   *
+   * @param {string} applicantId
+   * @param {string} faceId
+   *
+   * @returns {Promise<void>}
+   */
+  removeApplicantFace(applicantId, faceId) {
+    Validation.isString(applicantId, 'applicantId');
+    Validation.notNullOrEmpty(applicantId, 'applicantId');
+    Validation.isString(faceId, 'faceId');
+    Validation.notNullOrEmpty(faceId, 'faceId');
+
+    const request = new RequestBuilder()
+      .withPemString(this.pem.toString())
+      .withBaseUrl(this.apiUrl)
+      .withEndpoint(`/applicants/${applicantId}/faces/${faceId}`)
+      .withQueryParam('sdkId', this.sdkId)
+      .withMethod('DELETE')
+      .build();
+
+    return new Promise((resolve, reject) => {
+      request
+        .execute()
+        .then(() => resolve())
+        .catch((err) => reject(new IDVError(err)));
+    });
+  }
+
+  /**
+   * Uses a pool payload to create a pool
+   *
+   * @param {PoolPayload} poolPayload
+   *
+   * @returns {Promise<CreatePoolResult>}
+   */
+  createPool(poolPayload) {
+    Validation.instanceOf(poolPayload, PoolPayload, 'poolPayload');
+
+    const request = new RequestBuilder()
+      .withPemString(this.pem.toString())
+      .withBaseUrl(this.apiUrl)
+      .withEndpoint('/pools')
+      .withQueryParam('sdkId', this.sdkId)
+      .withPost()
+      .withPayload(new Payload(poolPayload))
+      .withHeader('Content-Type', 'application/json')
+      .build();
+
+    return new Promise((resolve, reject) => {
+      request
+        .execute()
+        .then((response) => {
+          try {
+            return resolve(new CreatePoolResult(response.getParsedResponse()));
+          } catch (err) {
+            return reject(new IDVError(err));
+          }
+        })
+        .catch((err) => reject(new IDVError(err)));
+    });
+  }
+
+  /**
+   * Deletes an existing pool
+   *
+   * @param {string} poolId
+   *
+   * @returns {Promise<void>}
+   */
+  deletePool(poolId) {
+    Validation.isString(poolId, 'poolId');
+    Validation.notNullOrEmpty(poolId, 'poolId');
+
+    const request = new RequestBuilder()
+      .withPemString(this.pem.toString())
+      .withBaseUrl(this.apiUrl)
+      .withEndpoint(`/pools/${poolId}`)
+      .withQueryParam('sdkId', this.sdkId)
+      .withMethod('DELETE')
+      .build();
+
+    return new Promise((resolve, reject) => {
+      request
+        .execute()
+        .then(() => resolve())
+        .catch((err) => reject(new IDVError(err)));
+    });
+  }
+
+  /**
+   * Fetches and returns a pool
+   *
+   * @param {string} poolId
+   * @returns {Promise<GetPoolResult>}
+   */
+  getPool(poolId) {
+    Validation.isString(poolId, 'poolId');
+    Validation.notNullOrEmpty(poolId, 'poolId');
+
+    const request = new RequestBuilder()
+      .withPemString(this.pem.toString())
+      .withBaseUrl(this.apiUrl)
+      .withEndpoint(`/pools/${poolId}`)
+      .withQueryParam('sdkId', this.sdkId)
+      .withGet()
+      .build();
+
+    return new Promise((resolve, reject) => {
+      request
+        .execute()
+        .then((response) => {
+          try {
+            return resolve(new GetPoolResult(response.getParsedResponse()));
+          } catch (err) {
+            return reject(new IDVError(err));
+          }
+        })
+        .catch((err) => reject(new IDVError(err)));
+    });
+  }
+
+  /**
+   * Adds an applicant to a pool
+   *
+   * @param {string} poolId
+   * @param {string} applicantId
+   *
+   * @returns {Promise<void>}
+   */
+  addApplicantToPool(poolId, applicantId) {
+    Validation.isString(poolId, 'poolId');
+    Validation.notNullOrEmpty(poolId, 'poolId');
+    Validation.isString(applicantId, 'applicantId');
+    Validation.notNullOrEmpty(applicantId, 'applicantId');
+
+    const request = new RequestBuilder()
+      .withPemString(this.pem.toString())
+      .withBaseUrl(this.apiUrl)
+      .withEndpoint(`/pools/${poolId}/applicants`)
+      .withQueryParam('sdkId', this.sdkId)
+      .withPost()
+      .withPayload(new Payload({ applicant_id: applicantId }))
+      .withHeader('Content-Type', 'application/json')
+      .build();
+
+    return new Promise((resolve, reject) => {
+      request
+        .execute()
+        .then(() => resolve())
+        .catch((err) => reject(new IDVError(err)));
+    });
+  }
+
+  /**
+   * Removes an applicant from a pool
+   *
+   * @param {string} poolId
+   * @param {string} applicantId
+   *
+   * @returns {Promise<void>}
+   */
+  removeApplicantFromPool(poolId, applicantId) {
+    Validation.isString(poolId, 'poolId');
+    Validation.notNullOrEmpty(poolId, 'poolId');
+    Validation.isString(applicantId, 'applicantId');
+    Validation.notNullOrEmpty(applicantId, 'applicantId');
+
+    const request = new RequestBuilder()
+      .withPemString(this.pem.toString())
+      .withBaseUrl(this.apiUrl)
+      .withEndpoint(`/pools/${poolId}/applicants/${applicantId}`)
+      .withQueryParam('sdkId', this.sdkId)
+      .withMethod('DELETE')
+      .build();
+
+    return new Promise((resolve, reject) => {
+      request
+        .execute()
+        .then(() => resolve())
         .catch((err) => reject(new IDVError(err)));
     });
   }

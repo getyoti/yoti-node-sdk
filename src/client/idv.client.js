@@ -192,6 +192,122 @@ class IDVClient {
       createSessionOverviewPdfPayload,
     );
   }
+
+  /**
+   *
+   * @typedef {import('../idv_service/applicant/create/applicant.payload.js').default} ApplicantPayload
+   * @param {ApplicantPayload} applicantPayload
+   *
+   * @typedef {import('../idv_service/applicant/create/create.applicant.result.js').default} CreateApplicantResult
+   *
+   * @returns {Promise<CreateApplicantResult>}
+   */
+  createApplicant(applicantPayload) {
+    return this.idvService.createApplicant(applicantPayload);
+  }
+
+  /**
+   * @param {string} applicantId
+   *
+   * @typedef {import('../idv_service/applicant/retrieve/get.applicant.result.js').default} GetApplicantResult
+   *
+   * @returns {Promise<GetApplicantResult>}
+   */
+  getApplicant(applicantId) {
+    return this.idvService.getApplicant(applicantId);
+  }
+
+  /**
+   * @param {string} applicantId
+   *
+   * @returns {Promise<void>}
+   */
+  deleteApplicant(applicantId) {
+    return this.idvService.deleteApplicant(applicantId);
+  }
+
+  /**
+   * @param {string} applicantId
+   *
+   * @typedef {import('../idv_service/applicant/create/applicant.face.js').default} ApplicantFace
+   * @param {ApplicantFace} applicantFace
+   *
+   * @typedef {import('../idv_service/applicant/create/add.applicant.face.result.js').default} AddApplicantFaceResult
+   *
+   * @returns {Promise<AddApplicantFaceResult>}
+   */
+  addApplicantFace(applicantId, applicantFace) {
+    return this.idvService.addApplicantFace(applicantId, applicantFace);
+  }
+
+  /**
+   *
+   * @param {string} applicantId
+   * @param {string} faceId
+   *
+   * @returns {Promise<void>}
+   */
+  removeApplicantFace(applicantId, faceId) {
+    return this.idvService.removeApplicantFace(applicantId, faceId);
+  }
+
+  /**
+   *
+   * @typedef {import('../idv_service/applicant/create/pool.payload.js').default} PoolPayload
+   * @param {PoolPayload} poolPayload
+   *
+   * @typedef {import('../idv_service/applicant/create/create.pool.result.js').default} CreatePoolResult
+   *
+   * @returns {Promise<CreatePoolResult>}
+   */
+  createPool(poolPayload) {
+    return this.idvService.createPool(poolPayload);
+  }
+
+  /**
+   *
+   * @param {string} poolId
+   *
+   * @typedef {import('../idv_service/applicant/retrieve/get.pool.result.js').default} GetPoolResult
+   *
+   * @returns {Promise<GetPoolResult>}
+   */
+  getPool(poolId) {
+    return this.idvService.getPool(poolId);
+  }
+
+  /**
+   *
+   * @param {string} poolId
+   *
+   * @returns {Promise<void>}
+   */
+  deletePool(poolId) {
+    return this.idvService.deletePool(poolId);
+  }
+
+  /**
+   *
+   * @param {string} poolId
+   * @param {string} applicantId
+   *
+   * @returns {Promise<void>}
+   */
+  addApplicantToPool(poolId, applicantId) {
+    return this.idvService.addApplicantToPool(poolId, applicantId);
+  }
+
+  /**
+   *
+   * @param {string} poolId
+   * @param {string} applicantId
+   *
+   * @returns {Promise<void>}
+   */
+
+  removeApplicantFromPool(poolId, applicantId) {
+    return this.idvService.removeApplicantFromPool(poolId, applicantId);
+  }
 }
 
 export default IDVClient;

@@ -142,4 +142,89 @@ declare class IDVClient {
      * @returns {Promise<import('../data_type/media.js').default | null>}
      */
     createSessionOverviewPdf(sessionId: string, createSessionOverviewPdfPayload: import("../idv_service/session/create/pdf/create.session.overview.pdf.payload.js").default): Promise<import("../data_type/media.js").default | null>;
+    /**
+     *
+     * @typedef {import('../idv_service/applicant/create/applicant.payload.js').default} ApplicantPayload
+     * @param {ApplicantPayload} applicantPayload
+     *
+     * @typedef {import('../idv_service/applicant/create/create.applicant.result.js').default} CreateApplicantResult
+     *
+     * @returns {Promise<CreateApplicantResult>}
+     */
+    createApplicant(applicantPayload: import("../idv_service/applicant/create/applicant.payload.js").default): Promise<import("../idv_service/applicant/create/create.applicant.result.js").default>;
+    /**
+     * @param {string} applicantId
+     *
+     * @typedef {import('../idv_service/applicant/retrieve/get.applicant.result.js').default} GetApplicantResult
+     *
+     * @returns {Promise<GetApplicantResult>}
+     */
+    getApplicant(applicantId: string): Promise<import("../idv_service/applicant/retrieve/get.applicant.result.js").default>;
+    /**
+     * @param {string} applicantId
+     *
+     * @returns {Promise<void>}
+     */
+    deleteApplicant(applicantId: string): Promise<void>;
+    /**
+     * @param {string} applicantId
+     *
+     * @typedef {import('../idv_service/applicant/create/applicant.face.js').default} ApplicantFace
+     * @param {ApplicantFace} applicantFace
+     *
+     * @typedef {import('../idv_service/applicant/create/add.applicant.face.result.js').default} AddApplicantFaceResult
+     *
+     * @returns {Promise<AddApplicantFaceResult>}
+     */
+    addApplicantFace(applicantId: string, applicantFace: import("../idv_service/applicant/create/applicant.face.js").default): Promise<import("../idv_service/applicant/create/add.applicant.face.result.js").default>;
+    /**
+     *
+     * @param {string} applicantId
+     * @param {string} faceId
+     *
+     * @returns {Promise<void>}
+     */
+    removeApplicantFace(applicantId: string, faceId: string): Promise<void>;
+    /**
+     *
+     * @typedef {import('../idv_service/applicant/create/pool.payload.js').default} PoolPayload
+     * @param {PoolPayload} poolPayload
+     *
+     * @typedef {import('../idv_service/applicant/create/create.pool.result.js').default} CreatePoolResult
+     *
+     * @returns {Promise<CreatePoolResult>}
+     */
+    createPool(poolPayload: import("../idv_service/applicant/create/pool.payload.js").default): Promise<import("../idv_service/applicant/create/create.pool.result.js").default>;
+    /**
+     *
+     * @param {string} poolId
+     *
+     * @typedef {import('../idv_service/applicant/retrieve/get.pool.result.js').default} GetPoolResult
+     *
+     * @returns {Promise<GetPoolResult>}
+     */
+    getPool(poolId: string): Promise<import("../idv_service/applicant/retrieve/get.pool.result.js").default>;
+    /**
+     *
+     * @param {string} poolId
+     *
+     * @returns {Promise<void>}
+     */
+    deletePool(poolId: string): Promise<void>;
+    /**
+     *
+     * @param {string} poolId
+     * @param {string} applicantId
+     *
+     * @returns {Promise<void>}
+     */
+    addApplicantToPool(poolId: string, applicantId: string): Promise<void>;
+    /**
+     *
+     * @param {string} poolId
+     * @param {string} applicantId
+     *
+     * @returns {Promise<void>}
+     */
+    removeApplicantFromPool(poolId: string, applicantId: string): Promise<void>;
 }

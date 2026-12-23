@@ -22,6 +22,7 @@
     "types:generate": "tsc index.js --declaration --allowJs --checkJs --resolveJsonModule --emitDeclarationOnly --skipLibCheck --esModuleInterop --module nodenext --outDir types",
     "types:refresh": "rm -rf types && npm run types:generate && git add types",
     "lint": "biome check --assist-enabled=true --formatter-enabled=true --linter-enabled=true index.js ./src ./tests ./config",
+    "lint:quiet": "npm run lint -- --diagnostic-level=error",
     "lint:fix": "npm run lint -- --fix",
     "lint:examples": "biome check --assist-enabled=true --formatter-enabled=true --linter-enabled=true ./examples",
     "lint:examples:fix": "npm run lint:examples -- --fix",

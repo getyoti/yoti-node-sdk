@@ -7,6 +7,7 @@ import CompanyProfileResponse from './company.profile.response.js';
 import DigitalIdShareResponse from './digital.id.share.response.js';
 import FaceComparisonCheckResponse from './face.comparison.check.response.js';
 import FaceMatchCheckResponse from './face.match.check.response.js';
+import FamiliarFaceSearchCheckResponse from './familiar.face.search.check.response.js';
 import IdDocumentComparisonCheckResponse from './id.document.comparison.check.response.js';
 import AdvancedIdentityProfileResponse from './identity_profile/advanced/advanced.identity.profile.response.js';
 import IdentityProfileResponse from './identity_profile/identity.profile.response.js';
@@ -79,6 +80,8 @@ class GetSessionResult {
             return new ThirdPartyIdentityFraud1CheckResponse(check);
           case IDVConstants.FACE_COMPARISON:
             return new FaceComparisonCheckResponse(check);
+          case IDVConstants.FAMILIAR_FACE_SEARCH:
+            return new FamiliarFaceSearchCheckResponse(check);
           default:
             return new CheckResponse(check);
         }
@@ -300,6 +303,17 @@ class GetSessionResult {
     return /** @type FaceComparisonCheckResponse[] */ (
       this.getChecks().filter(
         (check) => check instanceof FaceComparisonCheckResponse,
+      )
+    );
+  }
+
+  /**
+   * @returns {FamiliarFaceSearchCheckResponse[]}
+   */
+  getFamiliarFaceSearchChecks() {
+    return /** @type FamiliarFaceSearchCheckResponse[] */ (
+      this.getChecks().filter(
+        (check) => check instanceof FamiliarFaceSearchCheckResponse,
       )
     );
   }

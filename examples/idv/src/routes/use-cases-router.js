@@ -17,6 +17,7 @@ const {
   suppressedScreensCheckController,
   didDocumentsCheckController,
   companyNameDemoController,
+  withFamiliarFaceSearchCheckController,
 } = controllers.useCasesControllers;
 
 const caseIdToControllerMapping = {
@@ -31,6 +32,7 @@ const caseIdToControllerMapping = {
   [Cases.SUPPRESSED_SCREENS]: suppressedScreensCheckController,
   [Cases.WITH_DID_DOCUMENTS]: didDocumentsCheckController,
   [Cases.WITH_COMPANY_NAME]: companyNameDemoController,
+  [Cases.WITH_FAMILIAR_FACE_SEARCH]: withFamiliarFaceSearchCheckController,
 };
 
 const casesEntries = [...CasesMap.entries()];
