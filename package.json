@@ -35,7 +35,7 @@
     "superagent": "10.4.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.11",
     "@types/node": "26.6.6",
     "@vitest/coverage-v8": "5.1.2",
     "audit-ci": "8.1.0",
