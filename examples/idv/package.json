@@ -4,11 +4,12 @@
   "private": true,
   "license": "MIT",
   "engines": {
-    "node": ">=14"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "start": "node index.js",
-    "start:pdf": "node index.pdf.js"
+    "start:pdf": "node index.pdf.js",
+    "start:applicants": "node index.applicants.js"
   },
   "dependencies": {
     "body-parser": "1.20.9",

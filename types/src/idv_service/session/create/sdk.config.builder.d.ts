@@ -1,4 +1,4 @@
-export = SdkConfigBuilder;
+export default SdkConfigBuilder;
 /**
  * Builder to assist in the creation of {@link SdkConfig}.
  *
@@ -235,4 +235,4 @@ declare class SdkConfigBuilder {
      */
     build(): SdkConfig;
 }
-import SdkConfig = require("./sdk.config");
+import SdkConfig from './sdk.config.js';

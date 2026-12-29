@@ -1,4 +1,4 @@
-export = MultiValue;
+export default MultiValue;
 declare class MultiValue {
     /**
      * MultiValue constructor.

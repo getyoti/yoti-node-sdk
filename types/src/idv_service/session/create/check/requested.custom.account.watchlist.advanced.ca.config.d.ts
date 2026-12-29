@@ -1,8 +1,11 @@
-export = RequestedCustomAccountWatchlistAdvancedCaConfig;
+export default RequestedCustomAccountWatchlistAdvancedCaConfig;
+export type RequestedWatchlistAdvancedCaCheck = import("./requested.watchlist.advanced.ca.check.js").default;
+export type RequestedCaSources = import("./requested.ca.sources.js").default;
+export type RequestedCaMatchingStrategy = import("./requested.ca.matching.strategy.js").default;
 /**
- * @typedef {import('./requested.watchlist.advanced.ca.check')} RequestedWatchlistAdvancedCaCheck
- * @typedef {import('./requested.ca.sources')} RequestedCaSources
- * @typedef {import('./requested.ca.matching.strategy')} RequestedCaMatchingStrategy
+ * @typedef {import('./requested.watchlist.advanced.ca.check.js').default} RequestedWatchlistAdvancedCaCheck
+ * @typedef {import('./requested.ca.sources.js').default} RequestedCaSources
+ * @typedef {import('./requested.ca.matching.strategy.js').default} RequestedCaMatchingStrategy
  */
 /**
  * The configuration applied when creating a {@link RequestedWatchlistAdvancedCaCheck}
@@ -32,10 +35,4 @@ declare class RequestedCustomAccountWatchlistAdvancedCaConfig extends RequestedW
     /** @private */
     private clientRef;
 }
-declare namespace RequestedCustomAccountWatchlistAdvancedCaConfig {
-    export { RequestedWatchlistAdvancedCaCheck, RequestedCaSources, RequestedCaMatchingStrategy };
-}
-import RequestedWatchlistAdvancedCaConfig = require("./requested.watchlist.advanced.ca.config");
-type RequestedWatchlistAdvancedCaCheck = import('./requested.watchlist.advanced.ca.check');
-type RequestedCaSources = import('./requested.ca.sources');
-type RequestedCaMatchingStrategy = import('./requested.ca.matching.strategy');
+import RequestedWatchlistAdvancedCaConfig from './requested.watchlist.advanced.ca.config.js';

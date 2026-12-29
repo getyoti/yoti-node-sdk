@@ -1,10 +1,10 @@
-const {
-  DynamicScenarioBuilder,
+import { describe, expect, it } from 'vitest';
+import {
   DynamicPolicyBuilder,
+  DynamicScenarioBuilder,
   ExtensionBuilder,
-} = require('../..');
-
-const DynamicScenario = require('../../src/dynamic_sharing_service/dynamic.scenario');
+} from '../../index.js';
+import DynamicScenario from '../../src/dynamic_sharing_service/dynamic.scenario.js';
 
 describe('DynamicScenarioBuilder', () => {
   it('should build DynamicScenario', () => {

@@ -20,10 +20,7 @@ const config = require('../../../config');
  * Note: comment out one of the required document filter example below
  */
 async function createSession() {
-  const idvClient = new IDVClient(
-    config.YOTI_CLIENT_SDK_ID,
-    config.YOTI_PEM
-  );
+  const idvClient = new IDVClient(config.YOTI_CLIENT_SDK_ID, config.YOTI_PEM);
 
   const sessionSpec = new SessionSpecificationBuilder()
     .withClientSessionTokenTtl(600) // 10 minutes
@@ -32,18 +29,18 @@ async function createSession() {
     .withRequestedTask(
       new RequestedTextExtractionTaskBuilder()
         .withManualCheckFallback()
-        .build()
+        .build(),
     )
     // With OrthogonalRestrictionsFilterBuilder
     .withRequiredDocument(
-      (new RequiredIdDocumentBuilder())
+      new RequiredIdDocumentBuilder()
         .withFilter(
-          (new OrthogonalRestrictionsFilterBuilder())
+          new OrthogonalRestrictionsFilterBuilder()
             .withWhitelistedDocumentTypes(['DRIVING_LICENCE'])
             .withAllowNonLatinDocuments(true)
-            .build()
+            .build(),
         )
-        .build()
+        .build(),
     )
     // With DocumentRestrictionsFilterBuilder
     // .withRequiredDocument(
@@ -66,7 +63,7 @@ async function createSession() {
         .withPresetIssuingCountry('GBR')
         .withSuccessUrl(`${config.YOTI_APP_BASE_URL}/success`)
         .withErrorUrl(`${config.YOTI_APP_BASE_URL}/error`)
-        .build()
+        .build(),
     )
     .build();
 

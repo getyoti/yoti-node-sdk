@@ -1,4 +1,4 @@
-export = TrackedDevicesResponse;
+export default TrackedDevicesResponse;
 declare class TrackedDevicesResponse {
     /**
      * @param {{}[]} response
@@ -13,4 +13,4 @@ declare class TrackedDevicesResponse {
      */
     getDeviceEvents(): TrackedDeviceEventResponse[];
 }
-import TrackedDeviceEventResponse = require("./tracked.device.event.response");
+import TrackedDeviceEventResponse from './tracked.device.event.response.js';

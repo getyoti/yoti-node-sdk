@@ -1,4 +1,5 @@
-const GeneratedCheckResponse = require('../../../../src/idv_service/session/retrieve/generated.check.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import GeneratedCheckResponse from '../../../../src/idv_service/session/retrieve/generated.check.response.js';
 
 describe('GeneratedCheckResponse', () => {
   let generatedCheckResponse;

@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const TrackedDeviceEventResponse = require('./tracked.device.event.response');
+import Validation from '../../../../yoti_common/validation.js';
+import TrackedDeviceEventResponse from './tracked.device.event.response.js';
 
 class TrackedDevicesResponse {
   /**
@@ -10,7 +8,9 @@ class TrackedDevicesResponse {
   constructor(response) {
     Validation.isArray(response, 'tracked devices');
     /** @private */
-    this.deviceEvents = response.map((item) => new TrackedDeviceEventResponse(item));
+    this.deviceEvents = response.map(
+      (item) => new TrackedDeviceEventResponse(item),
+    );
   }
 
   /**
@@ -23,4 +23,4 @@ class TrackedDevicesResponse {
   }
 }
 
-module.exports = TrackedDevicesResponse;
+export default TrackedDevicesResponse;

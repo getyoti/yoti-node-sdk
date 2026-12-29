@@ -1,15 +1,19 @@
-export = SourceConstraintBuilder;
-declare class SourceConstraintBuilder {
+/**
+ * Builder for SourceConstraint.
+ *
+ * @class SourceConstraintBuilder
+ */
+export default class SourceConstraintBuilder {
     /** @private */
     private anchors;
     /** @private */
     private softPreference;
     /**
-     * @typedef {import('./wanted.anchor')} WantedAnchor
+     * @typedef {import('./wanted.anchor.js').default} WantedAnchor
      *
      * @param {WantedAnchor} anchor
      */
-    withAnchor(anchor: import("./wanted.anchor")): this;
+    withAnchor(anchor: import("./wanted.anchor.js").default): this;
     /**
      * @param {boolean} softPreference
      */
@@ -40,4 +44,4 @@ declare class SourceConstraintBuilder {
      */
     build(): SourceConstraint;
 }
-import SourceConstraint = require("./source.constraint");
+import SourceConstraint from './source.constraint.js';

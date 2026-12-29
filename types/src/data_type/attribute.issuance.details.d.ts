@@ -1,4 +1,4 @@
-export = AttributeIssuanceDetails;
+export default AttributeIssuanceDetails;
 declare class AttributeIssuanceDetails {
     /**
      * @param {string} token
@@ -16,4 +16,4 @@ declare class AttributeIssuanceDetails {
     getExpiryDate(): Date;
     getIssuingAttributes(): AttributeDefinition[];
 }
-import AttributeDefinition = require("./attribute.definition");
+import AttributeDefinition from './attribute.definition.js';

@@ -1,11 +1,3 @@
-'use strict';
-
-const YotiClient = require('./yoti.client');
-const IDVClient = require('./idv.client');
-const DigitalIdentityClient = require('./digital.identity.client');
-
-module.exports = {
-  YotiClient,
-  IDVClient,
-  DigitalIdentityClient,
-};
+export { default as DigitalIdentityClient } from './digital.identity.client.js';
+export { default as IDVClient } from './idv.client.js';
+export { default as ShareClient } from './share.client.js';

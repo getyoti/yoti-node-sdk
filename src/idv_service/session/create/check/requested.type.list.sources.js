@@ -1,8 +1,6 @@
-'use strict';
-
-const { TYPE_LIST } = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
-const RequestedCaSources = require('./requested.ca.sources');
+import Validation from '../../../../yoti_common/validation.js';
+import { TYPE_LIST } from '../../../idv.constants.js';
+import RequestedCaSources from './requested.ca.sources.js';
 
 /**
  *
@@ -31,4 +29,4 @@ class RequestedTypeListSources extends RequestedCaSources {
   }
 }
 
-module.exports = RequestedTypeListSources;
+export default RequestedTypeListSources;

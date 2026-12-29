@@ -1,4 +1,3 @@
-module.exports = (req, res) => {
-  res.render('pages/index', {
-  });
+module.exports = (_req, res) => {
+  res.render('pages/index', {});
 };

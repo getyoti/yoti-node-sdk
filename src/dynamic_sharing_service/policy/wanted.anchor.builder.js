@@ -1,13 +1,11 @@
-'use strict';
-
-const WantedAnchor = require('./wanted.anchor');
+import WantedAnchor from './wanted.anchor.js';
 
 /**
  * Builder for WantedAnchor.
  *
  * @class WantedAnchorBuilder
  */
-module.exports = class WantedAnchorBuilder {
+export default class WantedAnchorBuilder {
   /**
    * @param {string} value
    */
@@ -30,4 +28,4 @@ module.exports = class WantedAnchorBuilder {
   build() {
     return new WantedAnchor(this.value, this.subType);
   }
-};
+}

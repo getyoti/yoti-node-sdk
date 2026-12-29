@@ -13,9 +13,11 @@ const {
 const config = require('../../../config');
 
 const documentRestrictionsFilter = new DocumentRestrictionsFilterBuilder()
-  .withDocumentRestriction((new DocumentRestrictionBuilder())
-    .withDocumentTypes(['DIGITAL_AADHAAR'])
-    .build())
+  .withDocumentRestriction(
+    new DocumentRestrictionBuilder()
+      .withDocumentTypes(['DIGITAL_AADHAAR'])
+      .build(),
+  )
   .forWhitelist()
   .withAllowDigitalIds(true)
   .withAllowedProviders([
@@ -24,8 +26,7 @@ const documentRestrictionsFilter = new DocumentRestrictionsFilterBuilder()
   .build();
 
 // NOTE: can be used instead of documentRestrictionsFilter
-// eslint-disable-next-line no-unused-vars
-const orthogonalRestrictionsFilter = new OrthogonalRestrictionsFilterBuilder()
+const _orthogonalRestrictionsFilter = new OrthogonalRestrictionsFilterBuilder()
   .withAllowDigitalIds(true)
   .withAllowedProviders([
     new AllowedProviderBuilder().withName('DIGILOCKER').build(),
@@ -36,10 +37,7 @@ const orthogonalRestrictionsFilter = new OrthogonalRestrictionsFilterBuilder()
  * Create an IDV session.
  */
 async function createSession() {
-  const idvClient = new IDVClient(
-    config.YOTI_CLIENT_SDK_ID,
-    config.YOTI_PEM
-  );
+  const idvClient = new IDVClient(config.YOTI_CLIENT_SDK_ID, config.YOTI_PEM);
 
   const sessionSpec = new SessionSpecificationBuilder()
     .withClientSessionTokenTtl(600) // 10 minutes
@@ -48,18 +46,18 @@ async function createSession() {
     .withRequestedCheck(
       new RequestedDocumentAuthenticityCheckBuilder()
         .withManualCheckFallback()
-        .build()
+        .build(),
     )
     .withRequestedTask(
       new RequestedTextExtractionTaskBuilder()
         .withManualCheckFallback()
-        .build()
+        .build(),
     )
     .withRequiredDocument(
-      (new RequiredIdDocumentBuilder())
+      new RequiredIdDocumentBuilder()
         .withFilter(documentRestrictionsFilter)
         // .withFilter(orthogonalRestrictionsFilter)
-        .build()
+        .build(),
     )
     .withSdkConfig(
       new SdkConfigBuilder()
@@ -74,7 +72,7 @@ async function createSession() {
         .withAllowHandoff(true)
         .withIdDocumentTextExtractionGenericRetries(3)
         .withIdDocumentTextExtractionReclassificationRetries(3)
-        .build()
+        .build(),
     )
 
     .build();

@@ -1,4 +1,4 @@
-export = IdentityProfileRequirementsNotMetDetailResponse;
+export default IdentityProfileRequirementsNotMetDetailResponse;
 declare class IdentityProfileRequirementsNotMetDetailResponse {
     constructor(requirementsNotMetDetail: any);
     /** @private {string} */

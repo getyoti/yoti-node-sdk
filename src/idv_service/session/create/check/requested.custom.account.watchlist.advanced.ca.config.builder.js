@@ -1,8 +1,6 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const RequestedCustomAccountWatchlistAdvancedCaConfig = require('./requested.custom.account.watchlist.advanced.ca.config');
-const RequestedWatchlistAdvancedCaConfigBuilder = require('./requested.watchlist.advanced.ca.config.builder');
+import Validation from '../../../../yoti_common/validation.js';
+import RequestedCustomAccountWatchlistAdvancedCaConfig from './requested.custom.account.watchlist.advanced.ca.config.js';
+import RequestedWatchlistAdvancedCaConfigBuilder from './requested.watchlist.advanced.ca.config.builder.js';
 
 /**
  * Builder to assist creation of {@link RequestedCustomAccountWatchlistAdvancedCaConfig}.
@@ -81,9 +79,9 @@ class RequestedCustomAccountWatchlistAdvancedCaConfigBuilder extends RequestedWa
       this.apiKey,
       this.monitoring,
       this.tags,
-      this.clientRef
+      this.clientRef,
     );
   }
 }
 
-module.exports = RequestedCustomAccountWatchlistAdvancedCaConfigBuilder;
+export default RequestedCustomAccountWatchlistAdvancedCaConfigBuilder;

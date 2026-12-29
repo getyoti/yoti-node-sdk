@@ -1,4 +1,4 @@
-export = RequestedTask;
+export default RequestedTask;
 /**
  * Requests creation of a Task to be performed on each document
  *

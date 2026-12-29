@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const DeviceDescriptionResponse = require('./device.description.response');
+import Validation from '../../../../yoti_common/validation.js';
+import DeviceDescriptionResponse from './device.description.response.js';
 
 class TrackedDeviceEventResponse {
   constructor(payload) {
@@ -46,4 +44,4 @@ class TrackedDeviceEventResponse {
   }
 }
 
-module.exports = TrackedDeviceEventResponse;
+export default TrackedDeviceEventResponse;

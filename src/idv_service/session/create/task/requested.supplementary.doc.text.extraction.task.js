@@ -1,9 +1,7 @@
-'use strict';
-
-const RequestedTask = require('./requested.task');
-const IDVConstants = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
-const RequestedSupplementaryTextExtractionConfig = require('./requested.supplementary.doc.text.extraction.config');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import RequestedSupplementaryTextExtractionConfig from './requested.supplementary.doc.text.extraction.config.js';
+import RequestedTask from './requested.task.js';
 
 /**
  * Requests that a SupplementaryTextExtractionTask be applied to each Document
@@ -15,9 +13,13 @@ class RequestedSupplementaryDocTextExtractionTask extends RequestedTask {
    * @param {RequestedSupplementaryTextExtractionConfig} config
    */
   constructor(config) {
-    Validation.instanceOf(config, RequestedSupplementaryTextExtractionConfig, 'config');
+    Validation.instanceOf(
+      config,
+      RequestedSupplementaryTextExtractionConfig,
+      'config',
+    );
     super(IDVConstants.SUPPLEMENTARY_DOCUMENT_TEXT_DATA_EXTRACTION, config);
   }
 }
 
-module.exports = RequestedSupplementaryDocTextExtractionTask;
+export default RequestedSupplementaryDocTextExtractionTask;

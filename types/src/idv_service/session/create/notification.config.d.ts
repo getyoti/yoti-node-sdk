@@ -1,4 +1,4 @@
-export = NotificationConfig;
+export default NotificationConfig;
 /**
  * Configures call-back Notifications to some backend endpoint provided
  * by the Relying Business.

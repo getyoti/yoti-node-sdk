@@ -18,5 +18,5 @@ export function buildUserContentFromEncryptedContent(content: {
     profile: any;
     extraData: any;
 }, receiptContentKey: any): UserContent;
-import ApplicationContent = require("./application.content");
-import UserContent = require("./user.content");
+import ApplicationContent from './application.content.js';
+import UserContent from './user.content.js';

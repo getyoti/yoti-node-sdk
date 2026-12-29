@@ -1,15 +1,19 @@
-const fs = require('fs');
-const { AnchorProcessor } = require('../../src/yoti_common/anchor.processor');
-const { types } = require('../../src/proto');
+import fs from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { Types } from '../../src/proto/index.js';
+import AnchorProcessor from '../../src/yoti_common/anchor.processor.js';
 
 function parseAnchorData(anchorString) {
-  return types.Anchor.decode(Buffer.from(anchorString, 'base64'));
+  return Types.Anchor.decode(Buffer.from(anchorString, 'base64'));
 }
 
 describe('anchorProcessor', () => {
   describe('#process', () => {
     describe('when processing DL Source Anchor data', () => {
-      const dlSourceAnchor = fs.readFileSync('./tests/sample-data/yoti-common/dl-source-anchor.txt', 'utf8');
+      const dlSourceAnchor = fs.readFileSync(
+        './tests/sample-data/yoti-common/dl-source-anchor.txt',
+        'utf8',
+      );
 
       it('should return DRIVING_LICENCE as value', () => {
         const expectedSourceValue = 'DRIVING_LICENCE';
@@ -21,7 +25,10 @@ describe('anchorProcessor', () => {
     });
 
     describe('when processing Passport Source Anchor data', () => {
-      const ppSourceAnchor = fs.readFileSync('./tests/sample-data/yoti-common/pp-source-anchor.txt', 'utf8');
+      const ppSourceAnchor = fs.readFileSync(
+        './tests/sample-data/yoti-common/pp-source-anchor.txt',
+        'utf8',
+      );
       const ppAnchorObj = parseAnchorData(ppSourceAnchor);
       const anchorSources = AnchorProcessor.process([ppAnchorObj]);
       const firstSource = anchorSources.sources[0];
@@ -43,7 +50,9 @@ describe('anchorProcessor', () => {
         const timestamp = firstSource.getSignedTimeStamp().getTimestamp();
         expect(timestamp).toBeInstanceOf(Date);
         expect(timestamp.toUTCString()).toBe(expectedTimestamp);
-        expect(timestamp.getMicrosecondTimestamp()).toBe('2018-04-12T13:14:32.835537Z');
+        expect(timestamp.getMicrosecondTimestamp()).toBe(
+          '2018-04-12T13:14:32.835537Z',
+        );
       });
 
       it('should return 1.2.840.113549.1.1.11 as signature Oid', () => {
@@ -54,7 +63,10 @@ describe('anchorProcessor', () => {
     });
 
     describe('when processing Verifier Anchor data', () => {
-      const verifierAnchor = fs.readFileSync('./tests/sample-data/yoti-common/verifier-anchor.txt', 'utf8');
+      const verifierAnchor = fs.readFileSync(
+        './tests/sample-data/yoti-common/verifier-anchor.txt',
+        'utf8',
+      );
       const AnchorObj = parseAnchorData(verifierAnchor);
       const anchorVerifiers = AnchorProcessor.process([AnchorObj]);
       const firstVerifier = anchorVerifiers.verifiers[0];
@@ -76,7 +88,9 @@ describe('anchorProcessor', () => {
         const timestamp = firstVerifier.getSignedTimeStamp().getTimestamp();
         expect(timestamp).toBeInstanceOf(Date);
         expect(timestamp.toUTCString()).toBe(expectedTimestamp);
-        expect(timestamp.getMicrosecondTimestamp()).toBe('2018-04-11T12:13:04.095238Z');
+        expect(timestamp.getMicrosecondTimestamp()).toBe(
+          '2018-04-11T12:13:04.095238Z',
+        );
       });
 
       it('should return 1.2.840.113549.1.1.11 as signature Oid', () => {
@@ -87,7 +101,10 @@ describe('anchorProcessor', () => {
     });
 
     describe('when processing unknown anchor data', () => {
-      const unknownAnchorData = fs.readFileSync('./tests/sample-data/yoti-common/unknown-anchor.txt', 'utf8');
+      const unknownAnchorData = fs.readFileSync(
+        './tests/sample-data/yoti-common/unknown-anchor.txt',
+        'utf8',
+      );
       const unknownAnchorObj = parseAnchorData(unknownAnchorData);
       const anchors = AnchorProcessor.process([unknownAnchorObj]);
       const unknownAnchor = anchors.unknown[0];
@@ -101,8 +118,9 @@ describe('anchorProcessor', () => {
       });
 
       it('should return Wed, 11 Apr 2018 12:13:03 GMT as timestamp', () => {
-        expect(unknownAnchor.getSignedTimeStamp().getTimestamp().toUTCString())
-          .toBe('Tue, 05 Mar 2019 10:45:11 GMT');
+        expect(
+          unknownAnchor.getSignedTimeStamp().getTimestamp().toUTCString(),
+        ).toBe('Tue, 05 Mar 2019 10:45:11 GMT');
       });
 
       it('should return empty subType', () => {
@@ -117,9 +135,18 @@ describe('anchorProcessor', () => {
     });
 
     describe('when processing multiple anchors', () => {
-      const dlSourceAnchor = fs.readFileSync('./tests/sample-data/yoti-common/dl-source-anchor.txt', 'utf8');
-      const verifierAnchor = fs.readFileSync('./tests/sample-data/yoti-common/verifier-anchor.txt', 'utf8');
-      const unknownAnchor = fs.readFileSync('./tests/sample-data/yoti-common/unknown-anchor.txt', 'utf8');
+      const dlSourceAnchor = fs.readFileSync(
+        './tests/sample-data/yoti-common/dl-source-anchor.txt',
+        'utf8',
+      );
+      const verifierAnchor = fs.readFileSync(
+        './tests/sample-data/yoti-common/verifier-anchor.txt',
+        'utf8',
+      );
+      const unknownAnchor = fs.readFileSync(
+        './tests/sample-data/yoti-common/unknown-anchor.txt',
+        'utf8',
+      );
 
       const anchors = AnchorProcessor.process([
         parseAnchorData(dlSourceAnchor),
@@ -145,17 +172,22 @@ describe('anchorProcessor', () => {
   });
   describe('#getAnchorByOid', () => {
     describe('when processing DL Source Anchor data', () => {
-      const sourceAnchor = fs.readFileSync('./tests/sample-data/yoti-common/dl-source-anchor.txt', 'utf8');
+      const sourceAnchor = fs.readFileSync(
+        './tests/sample-data/yoti-common/dl-source-anchor.txt',
+        'utf8',
+      );
 
       it('should return DRIVING_LICENCE as value', () => {
         const data = parseAnchorData(sourceAnchor);
-        const certificateObj = AnchorProcessor.convertCertToX509(data.originServerCerts[0]);
+        const certificateObj = AnchorProcessor.convertCertToX509(
+          data.originServerCerts[0],
+        );
         const anchor = AnchorProcessor.getAnchorByOid(
           certificateObj.extensions,
           data.subType,
           AnchorProcessor.processSignedTimeStamp(data.signedTimeStamp),
           AnchorProcessor.convertCertsListToX509(data.originServerCerts),
-          '1.3.6.1.4.1.47127.1.1.1'
+          '1.3.6.1.4.1.47127.1.1.1',
         );
 
         expect(anchor.getValue()).toBe('DRIVING_LICENCE');
@@ -164,7 +196,10 @@ describe('anchorProcessor', () => {
   });
   describe('#processSingleAnchor', () => {
     describe('when processing a single anchor', () => {
-      const sourceAnchor = fs.readFileSync('./tests/sample-data/yoti-common/dl-source-anchor.txt', 'utf8');
+      const sourceAnchor = fs.readFileSync(
+        './tests/sample-data/yoti-common/dl-source-anchor.txt',
+        'utf8',
+      );
 
       it('should return a map of anchor types with 1 anchor', () => {
         const data = parseAnchorData(sourceAnchor);
@@ -179,7 +214,10 @@ describe('anchorProcessor', () => {
   });
   describe('#getAnchorsByCertificate', () => {
     describe('when processing a single anchor', () => {
-      const sourceAnchor = fs.readFileSync('./tests/sample-data/yoti-common/dl-source-anchor.txt', 'utf8');
+      const sourceAnchor = fs.readFileSync(
+        './tests/sample-data/yoti-common/dl-source-anchor.txt',
+        'utf8',
+      );
 
       it('should return a map of anchor types with 1 anchor', () => {
         const anchorObj = parseAnchorData(sourceAnchor);
@@ -187,7 +225,7 @@ describe('anchorProcessor', () => {
           anchorObj.originServerCerts[0],
           anchorObj.subType,
           AnchorProcessor.processSignedTimeStamp(anchorObj.signedTimeStamp),
-          AnchorProcessor.convertCertsListToX509(anchorObj.originServerCerts)
+          AnchorProcessor.convertCertsListToX509(anchorObj.originServerCerts),
         );
         expect(anchors.sources).toHaveLength(1);
         expect(anchors.verifiers).toHaveLength(0);

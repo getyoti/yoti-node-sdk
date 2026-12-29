@@ -1,4 +1,5 @@
-export = CaptureResponse;
+export default CaptureResponse;
+export type RequiredResourceResponse = import("./required.resource.response.js").default;
 declare class CaptureResponse {
     /**
      * @param {object} capture
@@ -62,13 +63,9 @@ declare class CaptureResponse {
      */
     getFaceCaptureResourceRequirements(): RequiredFaceCaptureResourceResponse[];
 }
-declare namespace CaptureResponse {
-    export { RequiredResourceResponse };
-}
-import RequiredDocumentResourceResponse = require("./document/required.document.resource.response");
-import RequiredIdDocumentResourceResponse = require("./document/required.id.document.resource.response");
-import RequiredSupplementaryDocumentResourceResponse = require("./document/required.supplementary.document.resource.response");
-import RequiredLivenessResourceResponse = require("./liveness/required.liveness.resource.response");
-import RequiredZoomLivenessResourceResponse = require("./liveness/required.zoom.liveness.resource.response");
-import RequiredFaceCaptureResourceResponse = require("./face_capture/required.face.capture.resource.response");
-type RequiredResourceResponse = import('./required.resource.response');
+import RequiredDocumentResourceResponse from './document/required.document.resource.response.js';
+import RequiredIdDocumentResourceResponse from './document/required.id.document.resource.response.js';
+import RequiredSupplementaryDocumentResourceResponse from './document/required.supplementary.document.resource.response.js';
+import RequiredLivenessResourceResponse from './liveness/required.liveness.resource.response.js';
+import RequiredZoomLivenessResourceResponse from './liveness/required.zoom.liveness.resource.response.js';
+import RequiredFaceCaptureResourceResponse from './face_capture/required.face.capture.resource.response.js';

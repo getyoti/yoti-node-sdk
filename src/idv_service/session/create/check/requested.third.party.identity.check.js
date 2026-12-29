@@ -1,9 +1,7 @@
-'use strict';
-
-const RequestedCheck = require('./requested.check');
-const IDVConstants = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
-const RequestedThirdPartyIdentityConfig = require('./requested.third.party.identity.config');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import RequestedCheck from './requested.check.js';
+import RequestedThirdPartyIdentityConfig from './requested.third.party.identity.config.js';
 
 /**
  * @class RequestedThirdPartyIdentityCheck
@@ -18,4 +16,4 @@ class RequestedThirdPartyIdentityCheck extends RequestedCheck {
   }
 }
 
-module.exports = RequestedThirdPartyIdentityCheck;
+export default RequestedThirdPartyIdentityCheck;

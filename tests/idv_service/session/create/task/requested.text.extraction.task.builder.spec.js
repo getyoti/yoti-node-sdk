@@ -1,4 +1,5 @@
-const { RequestedTextExtractionTaskBuilder } = require('../../../../../src/idv_service');
+import { describe, expect, it } from 'vitest';
+import { RequestedTextExtractionTaskBuilder } from '../../../../../src/idv_service/index.js';
 
 describe('RequestedTextExtractionBuilder', () => {
   it('should build RequestedTextExtractionTask with manual check always', () => {

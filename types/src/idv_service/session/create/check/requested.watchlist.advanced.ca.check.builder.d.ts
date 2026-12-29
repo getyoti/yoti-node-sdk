@@ -1,4 +1,4 @@
-export = RequestedWatchlistAdvancedCaCheckBuilder;
+export default RequestedWatchlistAdvancedCaCheckBuilder;
 /**
  * Builder to assist the creation of {@link RequestedWatchlistAdvancedCaCheck}.
  *
@@ -15,5 +15,5 @@ declare class RequestedWatchlistAdvancedCaCheckBuilder {
     config: RequestedWatchlistAdvancedCaConfig;
     build(): RequestedWatchlistAdvancedCaCheck;
 }
-import RequestedWatchlistAdvancedCaConfig = require("./requested.watchlist.advanced.ca.config");
-import RequestedWatchlistAdvancedCaCheck = require("./requested.watchlist.advanced.ca.check");
+import RequestedWatchlistAdvancedCaConfig from './requested.watchlist.advanced.ca.config.js';
+import RequestedWatchlistAdvancedCaCheck from './requested.watchlist.advanced.ca.check.js';

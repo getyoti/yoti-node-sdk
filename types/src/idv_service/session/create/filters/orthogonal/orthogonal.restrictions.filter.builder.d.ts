@@ -1,6 +1,7 @@
-export = OrthogonalRestrictionsFilterBuilder;
+export default OrthogonalRestrictionsFilterBuilder;
+export type AllowedProvider = import("./../allowed.provider.js").default;
 /**
- * @typedef {import('./../allowed.provider')} AllowedProvider
+ * @typedef {import('./../allowed.provider.js').default} AllowedProvider
  */
 declare class OrthogonalRestrictionsFilterBuilder {
     /**
@@ -56,16 +57,12 @@ declare class OrthogonalRestrictionsFilterBuilder {
      * @returns {this}
      */
     withAllowedProviders(allowedProviders: AllowedProvider[]): this;
-    allowedProviders: import("./../allowed.provider")[];
+    allowedProviders: import("./../allowed.provider.js").default[];
     /**
      * @returns {OrthogonalRestrictionsFilter}
      */
     build(): OrthogonalRestrictionsFilter;
 }
-declare namespace OrthogonalRestrictionsFilterBuilder {
-    export { AllowedProvider };
-}
-import CountryRestriction = require("./country.restriction");
-import TypeRestriction = require("./type.restriction");
-import OrthogonalRestrictionsFilter = require("./orthogonal.restrictions.filter");
-type AllowedProvider = import('./../allowed.provider');
+import CountryRestriction from './country.restriction.js';
+import TypeRestriction from './type.restriction.js';
+import OrthogonalRestrictionsFilter from './orthogonal.restrictions.filter.js';

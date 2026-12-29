@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
 
 class Objective {
   /**
@@ -8,7 +6,7 @@ class Objective {
    */
   constructor(type) {
     if (new.target === Objective) {
-      throw TypeError('Objective cannot be instantiated');
+      throw new TypeError('Objective cannot be instantiated');
     }
 
     Validation.isString(type, 'type');
@@ -23,4 +21,4 @@ class Objective {
   }
 }
 
-module.exports = Objective;
+export default Objective;

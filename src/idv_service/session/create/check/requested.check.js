@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
 
 /**
  * Requests creation of a Check to be performed on a document
@@ -16,7 +14,7 @@ class RequestedCheck {
    */
   constructor(type, config) {
     if (new.target === RequestedCheck) {
-      throw TypeError('RequestedCheck cannot be instantiated');
+      throw new TypeError('RequestedCheck cannot be instantiated');
     }
 
     Validation.isString(type, 'type');
@@ -39,4 +37,4 @@ class RequestedCheck {
   }
 }
 
-module.exports = RequestedCheck;
+export default RequestedCheck;

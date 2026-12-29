@@ -1,9 +1,9 @@
-const SessionSpecification = require('../../../../src/idv_service/session/create/session.specification');
-
-const {
+import { describe, expect, it } from 'vitest';
+import {
   NotificationConfigBuilder,
   SdkConfigBuilder,
-} = require('../../../..');
+} from '../../../../index.js';
+import SessionSpecification from '../../../../src/idv_service/session/create/session.specification.js';
 
 const SOME_TRACKING_ID = 'some-tracking-id';
 
@@ -16,7 +16,7 @@ describe('SessionSpecification', () => {
       new NotificationConfigBuilder().build(),
       [],
       [],
-      new SdkConfigBuilder().build()
+      new SdkConfigBuilder().build(),
     );
 
     const expectedJson = JSON.stringify({

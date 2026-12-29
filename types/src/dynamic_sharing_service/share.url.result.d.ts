@@ -1,5 +1,10 @@
-export = ShareUrlResult;
-declare class ShareUrlResult {
+/**
+ * The share result, containing the share URL
+ * and ref ID.
+ *
+ * @class ShareUrlResult
+ */
+export default class ShareUrlResult {
     /**
      * @param {Object} response
      */

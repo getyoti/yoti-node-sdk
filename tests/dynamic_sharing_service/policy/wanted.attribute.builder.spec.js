@@ -1,5 +1,10 @@
-const { WantedAttributeBuilder, SourceConstraintBuilder, ConstraintsBuilder } = require('../../..');
-const WantedAttribute = require('../../../src/dynamic_sharing_service/policy/wanted.attribute');
+import { describe, expect, it } from 'vitest';
+import {
+  ConstraintsBuilder,
+  SourceConstraintBuilder,
+  WantedAttributeBuilder,
+} from '../../../index.js';
+import WantedAttribute from '../../../src/dynamic_sharing_service/policy/wanted.attribute.js';
 
 const TEST_NAME = 'test_name';
 const TEST_DERIVATION = 'test_derivation';
@@ -25,18 +30,14 @@ describe('WantedAttributeBuilder', () => {
 
   it('should throw error when name is an empty string', () => {
     expect(() => {
-      new WantedAttributeBuilder()
-        .withName('')
-        .build();
+      new WantedAttributeBuilder().withName('').build();
     }).toThrow(new TypeError('name cannot be null or empty'));
   });
 
   it('should throw error when name is a non-string value', () => {
     [null, []].forEach((nonStringValue) => {
       expect(() => {
-        new WantedAttributeBuilder()
-          .withName(nonStringValue)
-          .build();
+        new WantedAttributeBuilder().withName(nonStringValue).build();
       }).toThrow(new TypeError('name must be a string'));
     });
   });
@@ -168,7 +169,11 @@ describe('WantedAttributeBuilder', () => {
     const expectedJson = JSON.stringify({
       name: TEST_NAME,
       optional: false,
-      alternative_names: [`${TEST_NAME}-alt1`, `${TEST_NAME}-alt2`, `${TEST_NAME}-extra`],
+      alternative_names: [
+        `${TEST_NAME}-alt1`,
+        `${TEST_NAME}-alt2`,
+        `${TEST_NAME}-extra`,
+      ],
     });
     expect(wantedAttribute).toBeInstanceOf(WantedAttribute);
     expect(JSON.stringify(wantedAttribute)).toBe(expectedJson);

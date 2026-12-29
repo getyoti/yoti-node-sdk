@@ -1,4 +1,4 @@
-export = CustomAccountWatchlistCaSearchConfigResponse;
+export default CustomAccountWatchlistCaSearchConfigResponse;
 declare class CustomAccountWatchlistCaSearchConfigResponse extends WatchlistAdvancedCaSearchConfigResponse {
     /** @private */
     private apiKey;
@@ -31,4 +31,4 @@ declare class CustomAccountWatchlistCaSearchConfigResponse extends WatchlistAdva
      */
     getClientRef(): string;
 }
-import WatchlistAdvancedCaSearchConfigResponse = require("./watchlist.advanced.ca.search.config.response");
+import WatchlistAdvancedCaSearchConfigResponse from './watchlist.advanced.ca.search.config.response.js';

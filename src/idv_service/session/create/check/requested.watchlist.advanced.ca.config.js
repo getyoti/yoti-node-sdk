@@ -1,13 +1,11 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const RequestedCaSources = require('./requested.ca.sources');
-const RequestedCaMatchingStrategy = require('./requested.ca.matching.strategy');
-const RequestedTypeListSources = require('./requested.type.list.sources');
-const RequestedExactMatchingStrategy = require('./requested.exact.matching.strategy');
+import Validation from '../../../../yoti_common/validation.js';
+import RequestedCaMatchingStrategy from './requested.ca.matching.strategy.js';
+import RequestedCaSources from './requested.ca.sources.js';
+import RequestedExactMatchingStrategy from './requested.exact.matching.strategy.js';
+import RequestedTypeListSources from './requested.type.list.sources.js';
 
 /**
- * @typedef {import('./requested.watchlist.advanced.ca.check')} RequestedWatchlistAdvancedCaCheck
+ * @typedef {import('./requested.watchlist.advanced.ca.check.js').default} RequestedWatchlistAdvancedCaCheck
  */
 
 /**
@@ -23,10 +21,17 @@ class RequestedWatchlistAdvancedCaConfig {
    * @param sources {RequestedCaSources}
    * @param matchingStrategy {RequestedCaMatchingStrategy}
    */
-  constructor(removeDeceased = false, shareUrl = false, sources, matchingStrategy) {
+  constructor(
+    removeDeceased = false,
+    shareUrl = false,
+    sources,
+    matchingStrategy,
+  ) {
     const currentClass = new.target;
     if (currentClass === RequestedWatchlistAdvancedCaConfig) {
-      throw new Error('RequestedWatchlistAdvancedCaConfig can not be instantiated');
+      throw new Error(
+        'RequestedWatchlistAdvancedCaConfig can not be instantiated',
+      );
     }
 
     Validation.isBoolean(removeDeceased, 'removeDeceased');
@@ -47,7 +52,11 @@ class RequestedWatchlistAdvancedCaConfig {
     }
 
     if (matchingStrategy) {
-      Validation.instanceOf(matchingStrategy, RequestedCaMatchingStrategy, 'matchingStrategy');
+      Validation.instanceOf(
+        matchingStrategy,
+        RequestedCaMatchingStrategy,
+        'matchingStrategy',
+      );
       /** @private */
       this.matchingStrategy = matchingStrategy;
     } else {
@@ -69,4 +78,4 @@ class RequestedWatchlistAdvancedCaConfig {
   }
 }
 
-module.exports = RequestedWatchlistAdvancedCaConfig;
+export default RequestedWatchlistAdvancedCaConfig;

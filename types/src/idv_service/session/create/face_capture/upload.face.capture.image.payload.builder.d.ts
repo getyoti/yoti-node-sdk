@@ -1,14 +1,14 @@
-export = UploadFaceCaptureImagePayloadBuilder;
+export default UploadFaceCaptureImagePayloadBuilder;
 /**
  *
  * @class UploadFaceCaptureImagePayloadBuilder
  */
 declare class UploadFaceCaptureImagePayloadBuilder {
     /**
-       * Sets the content type for uploading a JPEG image
-       *
-       * @return this
-       */
+     * Sets the content type for uploading a JPEG image
+     *
+     * @return this
+     */
     forJpegImage(): this;
     imageContentType: string;
     /**
@@ -24,10 +24,10 @@ declare class UploadFaceCaptureImagePayloadBuilder {
      * @return this
      */
     withImageContents(imageContents: Buffer): this;
-    imageContents: Buffer;
+    imageContents: Buffer<ArrayBufferLike>;
     /**
      * @return UploadFaceCaptureImagePayload
      */
     build(): UploadFaceCaptureImagePayload;
 }
-import UploadFaceCaptureImagePayload = require("./upload.face.capture.image.payload");
+import UploadFaceCaptureImagePayload from './upload.face.capture.image.payload.js';

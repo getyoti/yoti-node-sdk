@@ -1,29 +1,28 @@
-const {
-  SessionSpecificationBuilder,
-  RequestedTextExtractionTaskBuilder,
-  RequestedLivenessCheckBuilder,
-  RequestedFaceMatchCheckBuilder,
-  RequestedDocumentAuthenticityCheckBuilder,
-  RequestedIdDocumentComparisonCheckBuilder,
-  RequestedThirdPartyIdentityCheckBuilder,
-  RequestedWatchlistScreeningCheckBuilder,
-  RequestedWatchlistAdvancedCaCheckBuilder,
-  NotificationConfigBuilder,
-  SdkConfigBuilder,
+import { describe, expect, it } from 'vitest';
+import {
   CompanyProfileBuilder,
-  RequiredIdDocumentBuilder,
   DocumentRestrictionsFilterBuilder,
+  NotificationConfigBuilder,
   RequestedCustomAccountWatchlistAdvancedCaConfigBuilder,
-} = require('../../../..');
-const AdvancedIdentityProfile = require('../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile');
-const AdvancedIdentityProfileScheme = require('../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme');
-const AdvancedIdentityProfileRequirements = require('../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.requirements');
+  RequestedDocumentAuthenticityCheckBuilder,
+  RequestedFaceMatchCheckBuilder,
+  RequestedIdDocumentComparisonCheckBuilder,
+  RequestedLivenessCheckBuilder,
+  RequestedTextExtractionTaskBuilder,
+  RequestedThirdPartyIdentityCheckBuilder,
+  RequestedWatchlistAdvancedCaCheckBuilder,
+  RequestedWatchlistScreeningCheckBuilder,
+  RequiredIdDocumentBuilder,
+  SdkConfigBuilder,
+  SessionSpecificationBuilder,
+} from '../../../../index.js';
+import AdvancedIdentityProfile from '../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.js';
+import AdvancedIdentityProfileRequirements from '../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.requirements.js';
+import AdvancedIdentityProfileScheme from '../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.js';
 
 describe('SessionSpecificationBuilder', () => {
   it('should build SessionSpecification', () => {
-    const sdkConfig = new SdkConfigBuilder()
-      .withAllowsCamera()
-      .build();
+    const sdkConfig = new SdkConfigBuilder().withAllowsCamera().build();
 
     const notificationConfig = new NotificationConfigBuilder()
       .withEndpoint('some-endpoint')
@@ -42,23 +41,29 @@ describe('SessionSpecificationBuilder', () => {
       .forZoomLiveness()
       .build();
 
-    const docAuthenticityCheck = new RequestedDocumentAuthenticityCheckBuilder().build();
-    const idDocumentComparisonCheck = new RequestedIdDocumentComparisonCheckBuilder().build();
-    const thirdPartyIdentityCheck = new RequestedThirdPartyIdentityCheckBuilder().build();
-    const watchListScreeningCheck = new RequestedWatchlistScreeningCheckBuilder()
-      .withAdverseMediaCategory()
-      .withSanctionsCategory()
-      .build();
+    const docAuthenticityCheck =
+      new RequestedDocumentAuthenticityCheckBuilder().build();
+    const idDocumentComparisonCheck =
+      new RequestedIdDocumentComparisonCheckBuilder().build();
+    const thirdPartyIdentityCheck =
+      new RequestedThirdPartyIdentityCheckBuilder().build();
+    const watchListScreeningCheck =
+      new RequestedWatchlistScreeningCheckBuilder()
+        .withAdverseMediaCategory()
+        .withSanctionsCategory()
+        .build();
 
-    // eslint-disable-next-line max-len
-    const customAccountWatchlistAdvancedCaConfigBuilder = new RequestedCustomAccountWatchlistAdvancedCaConfigBuilder();
-    const customAccountWatchlistAdvancedCaConfig = customAccountWatchlistAdvancedCaConfigBuilder
-      .withApiKey('api-key')
-      .withClientRef('client-ref')
-      .build();
-    const watchListAdvancedCaCheck = new RequestedWatchlistAdvancedCaCheckBuilder()
-      .withConfig(customAccountWatchlistAdvancedCaConfig)
-      .build();
+    const customAccountWatchlistAdvancedCaConfigBuilder =
+      new RequestedCustomAccountWatchlistAdvancedCaConfigBuilder();
+    const customAccountWatchlistAdvancedCaConfig =
+      customAccountWatchlistAdvancedCaConfigBuilder
+        .withApiKey('api-key')
+        .withClientRef('client-ref')
+        .build();
+    const watchListAdvancedCaCheck =
+      new RequestedWatchlistAdvancedCaCheckBuilder()
+        .withConfig(customAccountWatchlistAdvancedCaConfig)
+        .build();
 
     const documentFilter = new DocumentRestrictionsFilterBuilder()
       .forWhitelist()
@@ -117,15 +122,11 @@ describe('SessionSpecificationBuilder', () => {
         watchListScreeningCheck,
         watchListAdvancedCaCheck,
       ],
-      requested_tasks: [
-        textExtractionTask,
-      ],
+      requested_tasks: [textExtractionTask],
       sdk_config: {
         allowed_capture_methods: 'CAMERA',
       },
-      required_documents: [
-        requiredDocument,
-      ],
+      required_documents: [requiredDocument],
       identity_profile_requirements: {
         trust_framework: 'UK_TFIDA',
         scheme: {
@@ -218,19 +219,30 @@ describe('SessionSpecificationBuilder', () => {
   });
 
   it('should build SessionSpecification with withAdvancedIdentityProfileRequirements', () => {
-    const advancedIdentityProfileRequirements = new AdvancedIdentityProfileRequirements([
-      new AdvancedIdentityProfile('UK_TFIDA', [
-        new AdvancedIdentityProfileScheme('DBS', 'STANDARD', 'dbs-standard'),
-        new AdvancedIdentityProfileScheme('RTW', undefined, 'some-rtw'),
-      ]),
-      new AdvancedIdentityProfile('YOTI_GLOBAL', [
-        new AdvancedIdentityProfileScheme('IDENTITY', 'AL_L1', 'identity-AL-L1'),
-        new AdvancedIdentityProfileScheme('IDENTITY', 'AL_M1', 'identity-AL-M1'),
-      ]),
-    ]);
+    const advancedIdentityProfileRequirements =
+      new AdvancedIdentityProfileRequirements([
+        new AdvancedIdentityProfile('UK_TFIDA', [
+          new AdvancedIdentityProfileScheme('DBS', 'STANDARD', 'dbs-standard'),
+          new AdvancedIdentityProfileScheme('RTW', undefined, 'some-rtw'),
+        ]),
+        new AdvancedIdentityProfile('YOTI_GLOBAL', [
+          new AdvancedIdentityProfileScheme(
+            'IDENTITY',
+            'AL_L1',
+            'identity-AL-L1',
+          ),
+          new AdvancedIdentityProfileScheme(
+            'IDENTITY',
+            'AL_M1',
+            'identity-AL-M1',
+          ),
+        ]),
+      ]);
 
     const sessionSpec = new SessionSpecificationBuilder()
-      .withAdvancedIdentityProfileRequirements(advancedIdentityProfileRequirements)
+      .withAdvancedIdentityProfileRequirements(
+        advancedIdentityProfileRequirements,
+      )
       .build();
 
     const expectedJson = JSON.stringify({
@@ -297,7 +309,9 @@ describe('SessionSpecificationBuilder', () => {
   });
 
   it('should build SessionSpecification with company profile', () => {
-    const companyProfile = new CompanyProfileBuilder().withCompanyName('My Company').build();
+    const companyProfile = new CompanyProfileBuilder()
+      .withCompanyName('My Company')
+      .build();
 
     const sessionSpec = new SessionSpecificationBuilder()
       .withCompanyProfile(companyProfile)

@@ -1,5 +1,9 @@
-export = Extension;
-declare class Extension {
+/**
+ * Defines Extension for Dynamic Scenario.
+ *
+ * @class Extension
+ */
+export default class Extension {
     /**
      * @param {string} type
      * @param {*} content

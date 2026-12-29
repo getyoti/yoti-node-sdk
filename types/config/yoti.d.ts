@@ -1,3 +1,6 @@
-export let connectApi: string;
-export let idvApi: string;
-export let digitalIdentityApi: string;
+export default yoti;
+declare namespace yoti {
+    let connectApi: string;
+    let idvApi: string;
+    let digitalIdentityApi: string;
+}

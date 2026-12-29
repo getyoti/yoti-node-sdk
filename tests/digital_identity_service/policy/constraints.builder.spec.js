@@ -1,9 +1,6 @@
-const {
-  DigitalIdentityBuilders: {
-    ConstraintsBuilder, SourceConstraintBuilder,
-  },
-} = require('../../..');
-const Constraints = require('../../../src/digital_identity_service/policy/constraints');
+import ConstraintsBuilder from '../../../src/digital_identity_service/policy/constraints.builder.js';
+import Constraints from '../../../src/digital_identity_service/policy/constraints.js';
+import SourceConstraintBuilder from '../../../src/digital_identity_service/policy/source.constraint.builder.js';
 
 describe('ConstraintsBuilder', () => {
   it('should build a constraint', () => {

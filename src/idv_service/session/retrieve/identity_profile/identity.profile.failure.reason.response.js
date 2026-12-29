@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const IdentityProfileRequirementsNotMetDetailResponse = require('./identity.profile.requirements.not.met.detail.response');
+import Validation from '../../../../yoti_common/validation.js';
+import IdentityProfileRequirementsNotMetDetailResponse from './identity.profile.requirements.not.met.detail.response.js';
 
 class IdentityProfileFailureReasonResponse {
   constructor(failureReason) {
@@ -12,12 +10,20 @@ class IdentityProfileFailureReasonResponse {
     /** @private {IdentityProfileRequirementsNotMetDetailResponse[]} */
     this.requirementsNotMetDetails = [];
 
-    const { requirements_not_met_details: requirementsNotMetDetails } = failureReason;
+    const { requirements_not_met_details: requirementsNotMetDetails } =
+      failureReason;
     if (requirementsNotMetDetails) {
-      Validation.isArray(requirementsNotMetDetails, 'requirements not met details');
+      Validation.isArray(
+        requirementsNotMetDetails,
+        'requirements not met details',
+      );
 
-      this.requirementsNotMetDetails = requirementsNotMetDetails
-        .map((requirementsNotMetDetail) => new IdentityProfileRequirementsNotMetDetailResponse(requirementsNotMetDetail));
+      this.requirementsNotMetDetails = requirementsNotMetDetails.map(
+        (requirementsNotMetDetail) =>
+          new IdentityProfileRequirementsNotMetDetailResponse(
+            requirementsNotMetDetail,
+          ),
+      );
     }
   }
 
@@ -36,4 +42,4 @@ class IdentityProfileFailureReasonResponse {
   }
 }
 
-module.exports = IdentityProfileFailureReasonResponse;
+export default IdentityProfileFailureReasonResponse;

@@ -1,4 +1,4 @@
-export = PageResponse;
+export default PageResponse;
 declare class PageResponse {
     constructor(page: any);
     /** @private */
@@ -26,5 +26,5 @@ declare class PageResponse {
      */
     getExtractionImageIds(): string[];
 }
-import MediaResponse = require("./media.response");
-import FrameResponse = require("./frame.response");
+import MediaResponse from './media.response.js';
+import FrameResponse from './frame.response.js';

@@ -1,4 +1,4 @@
-export = AdvancedIdentityProfileSchemeConfig;
+export default AdvancedIdentityProfileSchemeConfig;
 declare class AdvancedIdentityProfileSchemeConfig {
     /**
      * @param {DocumentFilter} filter
@@ -9,4 +9,4 @@ declare class AdvancedIdentityProfileSchemeConfig {
         filter: DocumentFilter;
     };
 }
-import DocumentFilter = require("../../filters/document.filter");
+import DocumentFilter from '../../filters/document.filter.js';

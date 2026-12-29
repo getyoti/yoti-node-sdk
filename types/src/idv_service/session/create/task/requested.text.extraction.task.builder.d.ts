@@ -1,4 +1,4 @@
-export = RequestedTextExtractionTaskBuilder;
+export default RequestedTextExtractionTaskBuilder;
 /**
  * Builder to assist creation of {@link RequestedTextExtractionTask}.
  *
@@ -46,4 +46,4 @@ declare class RequestedTextExtractionTaskBuilder {
      */
     build(): RequestedTextExtractionTask;
 }
-import RequestedTextExtractionTask = require("./requested.text.extraction.task");
+import RequestedTextExtractionTask from './requested.text.extraction.task.js';

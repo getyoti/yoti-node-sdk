@@ -1,4 +1,4 @@
-export = RequestedIdDocumentComparisonCheckBuilder;
+export default RequestedIdDocumentComparisonCheckBuilder;
 /**
  * Builder to assist the creation of {@link RequestedIdDocumentComparisonCheck}.
  *
@@ -7,4 +7,4 @@ export = RequestedIdDocumentComparisonCheckBuilder;
 declare class RequestedIdDocumentComparisonCheckBuilder {
     build(): RequestedIdDocumentComparisonCheck;
 }
-import RequestedIdDocumentComparisonCheck = require("./requested.id.document.comparison.check");
+import RequestedIdDocumentComparisonCheck from './requested.id.document.comparison.check.js';

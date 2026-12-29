@@ -1,4 +1,4 @@
-export = SupportedDocument;
+export default SupportedDocument;
 declare class SupportedDocument {
     constructor(document: any);
     /** @private */

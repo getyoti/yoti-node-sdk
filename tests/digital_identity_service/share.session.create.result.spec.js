@@ -1,4 +1,5 @@
-const CreateShareSessionResult = require('../../src/digital_identity_service/create.share.session.result');
+import { beforeEach, describe, expect, it } from 'vitest';
+import CreateShareSessionResult from '../../src/digital_identity_service/create.share.session.result.js';
 
 describe('CreateShareSessionResult', () => {
   let createShareSessionResult;
@@ -25,7 +26,9 @@ describe('CreateShareSessionResult', () => {
 
   describe('#getExpiry', () => {
     it('should return state', () => {
-      expect(createShareSessionResult.getExpiry().toString()).toBe(new Date('2000-03-12').toString());
+      expect(createShareSessionResult.getExpiry().toString()).toBe(
+        new Date('2000-03-12').toString(),
+      );
     });
   });
 });

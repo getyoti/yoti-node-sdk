@@ -1,6 +1,4 @@
-'use strict';
-
-const MediaResponse = require('./media.response');
+import MediaResponse from './media.response.js';
 
 class DocumentFieldsResponse {
   constructor(documentFields) {
@@ -18,4 +16,4 @@ class DocumentFieldsResponse {
   }
 }
 
-module.exports = DocumentFieldsResponse;
+export default DocumentFieldsResponse;

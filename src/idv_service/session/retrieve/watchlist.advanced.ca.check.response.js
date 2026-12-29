@@ -1,11 +1,5 @@
-'use strict';
-
-/**
- * @typedef {import('./report.response')} ReportResponse
- */
-
-const WatchlistCheckResponse = require('./watchlist.check.response');
-const WatchlistAdvancedCaReportResponse = require('./watchlist.advanced.ca.report.response');
+import WatchlistAdvancedCaReportResponse from './watchlist.advanced.ca.report.response.js';
+import WatchlistCheckResponse from './watchlist.check.response.js';
 
 class WatchlistAdvancedCaCheckResponse extends WatchlistCheckResponse {
   constructor(check) {
@@ -17,6 +11,9 @@ class WatchlistAdvancedCaCheckResponse extends WatchlistCheckResponse {
   }
 
   /**
+   *
+   * @typedef {import('./report.response.js').default} ReportResponse
+   *
    * @returns {ReportResponse|WatchlistAdvancedCaReportResponse}
    */
   getReport() {
@@ -24,4 +21,4 @@ class WatchlistAdvancedCaCheckResponse extends WatchlistCheckResponse {
   }
 }
 
-module.exports = WatchlistAdvancedCaCheckResponse;
+export default WatchlistAdvancedCaCheckResponse;

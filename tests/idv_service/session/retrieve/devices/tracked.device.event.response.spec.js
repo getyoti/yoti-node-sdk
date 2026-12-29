@@ -1,5 +1,6 @@
-const TrackedDeviceEventResponse = require('../../../../../src/idv_service/session/retrieve/devices/tracked.device.event.response');
-const DeviceDescriptionResponse = require('../../../../../src/idv_service/session/retrieve/devices/device.description.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import DeviceDescriptionResponse from '../../../../../src/idv_service/session/retrieve/devices/device.description.response.js';
+import TrackedDeviceEventResponse from '../../../../../src/idv_service/session/retrieve/devices/tracked.device.event.response.js';
 
 const payloadResponse = {
   event: 'CONFIG_FIRST_LOADED',
@@ -22,7 +23,9 @@ describe('TrackedDeviceEventResponse', () => {
   let trackedDeviceEventResponse;
 
   beforeEach(() => {
-    trackedDeviceEventResponse = new TrackedDeviceEventResponse(payloadResponse);
+    trackedDeviceEventResponse = new TrackedDeviceEventResponse(
+      payloadResponse,
+    );
   });
 
   describe('#getEvent', () => {
@@ -41,22 +44,33 @@ describe('TrackedDeviceEventResponse', () => {
 
   describe('#getDevice', () => {
     it('Should return the device description', () => {
-      expect(trackedDeviceEventResponse.getDevice()).toBeInstanceOf(DeviceDescriptionResponse);
+      expect(trackedDeviceEventResponse.getDevice()).toBeInstanceOf(
+        DeviceDescriptionResponse,
+      );
     });
   });
 
   describe('#constructor', () => {
     it.each([
       ['event', 123, 'event must be a string'],
-      ['created', '2021-06-11B11:39.24.000Z', 'created must be a date like string'],
+      [
+        'created',
+        '2021-06-11B11:39.24.000Z',
+        'created must be a date like string',
+      ],
       ['device', 'device-info', 'device must be a plain object'],
       ['device', { client_version: 123 }, 'client_version must be a string'],
-    ])('Should error when invalid %s', (propertyName, invalidValue, expectedError) => {
-      const invalidPayloadResponse = {
-        ...payloadResponse,
-        [propertyName]: invalidValue,
-      };
-      expect(() => new TrackedDeviceEventResponse(invalidPayloadResponse)).toThrow(expectedError);
-    });
+    ])(
+      'Should error when invalid %s',
+      (propertyName, invalidValue, expectedError) => {
+        const invalidPayloadResponse = {
+          ...payloadResponse,
+          [propertyName]: invalidValue,
+        };
+        expect(
+          () => new TrackedDeviceEventResponse(invalidPayloadResponse),
+        ).toThrow(expectedError);
+      },
+    );
   });
 });

@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
 
 class DeviceDescriptionResponse {
   constructor(payload) {
@@ -8,7 +6,11 @@ class DeviceDescriptionResponse {
     /** @private */
     this.ipAddress = payload.ip_address;
 
-    Validation.isString(payload.ip_iso_country_code, 'ip_iso_country_code', true);
+    Validation.isString(
+      payload.ip_iso_country_code,
+      'ip_iso_country_code',
+      true,
+    );
     /** @private */
     this.ipISOCountryCode = payload.ip_iso_country_code;
 
@@ -136,4 +138,4 @@ class DeviceDescriptionResponse {
   }
 }
 
-module.exports = DeviceDescriptionResponse;
+export default DeviceDescriptionResponse;

@@ -1,4 +1,4 @@
-export = Objective;
+export default Objective;
 declare class Objective {
     /**
      * @param {string} type

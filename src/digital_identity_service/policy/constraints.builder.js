@@ -1,15 +1,13 @@
-'use strict';
-
-const Validation = require('../../yoti_common/validation');
-const SourceConstraint = require('./source.constraint');
-const Constraints = require('./constraints');
+import Validation from '../../yoti_common/validation.js';
+import Constraints from './constraints.js';
+import SourceConstraint from './source.constraint.js';
 
 /**
  * Builder for Constraints.
  *
  * @class ConstraintsBuilder
  */
-module.exports = class ConstraintsBuilder {
+export default class ConstraintsBuilder {
   /**
    * Set default properties.
    */
@@ -34,4 +32,4 @@ module.exports = class ConstraintsBuilder {
   build() {
     return new Constraints(this.constraints);
   }
-};
+}

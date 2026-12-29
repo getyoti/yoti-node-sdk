@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../yoti_common/validation');
-const WantedAnchor = require('./wanted.anchor');
+import Validation from '../../yoti_common/validation.js';
+import WantedAnchor from './wanted.anchor.js';
 
 const CONSTRAINT_TYPE_SOURCE = 'SOURCE';
 
@@ -10,7 +8,7 @@ const CONSTRAINT_TYPE_SOURCE = 'SOURCE';
  *
  * @class SourceConstraint
  */
-module.exports = class SourceConstraint {
+export default class SourceConstraint {
   /**
    * @param {WantedAnchor[]} anchors
    * @param {boolean} softPreference
@@ -37,4 +35,4 @@ module.exports = class SourceConstraint {
       },
     };
   }
-};
+}

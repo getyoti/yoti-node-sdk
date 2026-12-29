@@ -1,13 +1,11 @@
-'use strict';
-
-const Extension = require('./extension');
+import Extension from './extension.js';
 
 /**
  * Builder for Extension.
  *
  * @class ExtensionBuilder
  */
-module.exports = class ExtensionBuilder {
+export default class ExtensionBuilder {
   /**
    * @param {string} type
    */
@@ -30,4 +28,4 @@ module.exports = class ExtensionBuilder {
   build() {
     return new Extension(this.type, this.content);
   }
-};
+}

@@ -1,4 +1,4 @@
-export = RequestedDocumentAuthenticityConfig;
+export default RequestedDocumentAuthenticityConfig;
 /**
  * The configuration applied when creating a DocumentAuthenticityCheck
  *

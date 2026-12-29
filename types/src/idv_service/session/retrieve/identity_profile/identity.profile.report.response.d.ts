@@ -1,4 +1,4 @@
-export = IdentityProfileReportResponse;
+export default IdentityProfileReportResponse;
 declare class IdentityProfileReportResponse {
     constructor(report: any);
     /** @private {string} */
@@ -20,5 +20,5 @@ declare class IdentityProfileReportResponse {
      */
     getMedia(): MediaResponse;
 }
-import IdentityProfileReportSchemesComplianceResponse = require("./identity.profile.report.schemes.compliance.response");
-import MediaResponse = require("../media.response");
+import IdentityProfileReportSchemesComplianceResponse from './identity.profile.report.schemes.compliance.response.js';
+import MediaResponse from '../media.response.js';

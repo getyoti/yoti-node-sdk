@@ -1,7 +1,5 @@
-'use strict';
-
-const Extension = require('./extension');
-const LocationConstraintExtensionContent = require('./location.constraint.extension.content');
+import Extension from './extension.js';
+import LocationConstraintExtensionContent from './location.constraint.extension.content.js';
 
 const LOCATION_CONSTRAINT = 'LOCATION_CONSTRAINT';
 
@@ -10,7 +8,7 @@ const LOCATION_CONSTRAINT = 'LOCATION_CONSTRAINT';
  *
  * @class LocationConstraintExtensionBuilder
  */
-module.exports = class LocationConstraintExtensionBuilder {
+export default class LocationConstraintExtensionBuilder {
   /**
    * Allows you to specify the Latitude of the user's expected location
    *
@@ -73,8 +71,8 @@ module.exports = class LocationConstraintExtensionBuilder {
       this.latitude,
       this.longitude,
       this.radius,
-      this.maxUncertainty
+      this.maxUncertainty,
     );
     return new Extension(LOCATION_CONSTRAINT, content);
   }
-};
+}

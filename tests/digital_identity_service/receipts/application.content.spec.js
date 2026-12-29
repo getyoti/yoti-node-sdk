@@ -1,21 +1,24 @@
-'use strict';
+import { describe, expect, it, vi } from 'vitest';
+import ApplicationContent from '../../../src/digital_identity_service/receipts/application.content.js';
+import ApplicationProfile from '../../../src/digital_identity_service/receipts/application.profile.js';
+import ExtraData from '../../../src/digital_identity_service/receipts/extra.data.js';
 
-jest.mock('../../../src/digital_identity_service/receipts/application.profile');
-jest.mock('../../../src/digital_identity_service/receipts/extra.data');
-
-const ApplicationContent = require('../../../src/digital_identity_service/receipts/application.content');
-const ApplicationProfile = require('../../../src/digital_identity_service/receipts/application.profile');
-const ExtraData = require('../../../src/digital_identity_service/receipts/extra.data');
-
+vi.mock('../../../src/digital_identity_service/receipts/application.profile');
+vi.mock('../../../src/digital_identity_service/receipts/extra.data');
 describe('ApplicationContent', () => {
   describe('#constructing new ApplicationContent', () => {
     it('should create an instance property applicationProfile and extraData', () => {
       const attributesContent = [];
       const extraDataContent = [];
 
-      const applicationContent = new ApplicationContent(attributesContent, extraDataContent);
+      const applicationContent = new ApplicationContent(
+        attributesContent,
+        extraDataContent,
+      );
 
-      expect(applicationContent.getProfile()).toBeInstanceOf(ApplicationProfile);
+      expect(applicationContent.getProfile()).toBeInstanceOf(
+        ApplicationProfile,
+      );
       expect(ApplicationProfile).toHaveBeenCalledTimes(1);
       expect(ApplicationProfile).toHaveBeenCalledWith(attributesContent);
       expect(applicationContent.getExtraData()).toBeInstanceOf(ExtraData);

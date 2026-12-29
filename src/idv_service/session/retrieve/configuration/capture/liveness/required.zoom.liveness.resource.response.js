@@ -1,7 +1,5 @@
-const RequiredLivenessResourceResponse = require('./required.liveness.resource.response');
+import RequiredLivenessResourceResponse from './required.liveness.resource.response.js';
 
-class RequiredZoomLivenessResourceResponse extends RequiredLivenessResourceResponse {
+class RequiredZoomLivenessResourceResponse extends RequiredLivenessResourceResponse {}
 
-}
-
-module.exports = RequiredZoomLivenessResourceResponse;
+export default RequiredZoomLivenessResourceResponse;

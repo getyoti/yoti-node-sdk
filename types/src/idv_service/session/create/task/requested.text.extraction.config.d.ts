@@ -1,4 +1,4 @@
-export = RequestedTextExtractionConfig;
+export default RequestedTextExtractionConfig;
 /**
  * The configuration applied when creating each TextExtractionTask
  *

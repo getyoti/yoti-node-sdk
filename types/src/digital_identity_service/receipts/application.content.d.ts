@@ -1,4 +1,4 @@
-export = ApplicationContent;
+export default ApplicationContent;
 declare class ApplicationContent extends BaseContent {
     /**
      * @param {{ [k: string]: any }[]} attributes
@@ -17,5 +17,5 @@ declare class ApplicationContent extends BaseContent {
      */
     getProfile(): ApplicationProfile;
 }
-import BaseContent = require("./base.content");
-import ApplicationProfile = require("./application.profile");
+import BaseContent from './base.content.js';
+import ApplicationProfile from './application.profile.js';

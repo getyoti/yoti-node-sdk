@@ -1,9 +1,7 @@
-'use strict';
-
-const RequestedCheck = require('./requested.check');
-const IDVConstants = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
-const RequestedWatchlistScreeningConfig = require('./requested.watchlist.screening.config');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import RequestedCheck from './requested.check.js';
+import RequestedWatchlistScreeningConfig from './requested.watchlist.screening.config.js';
 
 /**
  * @class RequestedWatchlistScreeningCheck
@@ -18,4 +16,4 @@ class RequestedWatchlistScreeningCheck extends RequestedCheck {
   }
 }
 
-module.exports = RequestedWatchlistScreeningCheck;
+export default RequestedWatchlistScreeningCheck;

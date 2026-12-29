@@ -1,0 +1,29 @@
+import Validation from '../../../yoti_common/validation.js';
+
+/**
+ * Definition for the pool to be created
+ *
+ * @class PoolPayload
+ */
+class PoolPayload {
+  /**
+   * @param {string} label
+   */
+  constructor(label) {
+    Validation.isString(label, 'label');
+    Validation.notNullOrEmpty(label, 'label');
+    /** @private */
+    this.label = label;
+  }
+
+  /**
+   * Returns serialized data for JSON.stringify()
+   */
+  toJSON() {
+    return {
+      label: this.label,
+    };
+  }
+}
+
+export default PoolPayload;

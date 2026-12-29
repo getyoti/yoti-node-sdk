@@ -1,4 +1,4 @@
-export = DigitalIdShareErrorResponse;
+export default DigitalIdShareErrorResponse;
 declare class DigitalIdShareErrorResponse {
     constructor(errorResponse: any);
     /** @private */

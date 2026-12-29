@@ -1,6 +1,5 @@
-'use strict';
+import Validation from '../../../../yoti_common/validation.js';
 
-const Validation = require('../../../../yoti_common/validation');
 /**
  *
  * @class RequestedCaSources
@@ -8,7 +7,7 @@ const Validation = require('../../../../yoti_common/validation');
 class RequestedCaSources {
   constructor(type) {
     if (new.target === RequestedCaSources) {
-      throw TypeError('RequestedCaSources cannot be instantiated');
+      throw new TypeError('RequestedCaSources cannot be instantiated');
     }
 
     Validation.notNullOrEmpty(type, 'type');
@@ -18,4 +17,4 @@ class RequestedCaSources {
   }
 }
 
-module.exports = RequestedCaSources;
+export default RequestedCaSources;

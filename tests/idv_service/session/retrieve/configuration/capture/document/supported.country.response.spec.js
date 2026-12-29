@@ -1,5 +1,6 @@
-const SupportedCountryResponse = require('../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/supported.country.response');
-const SupportedDocumentResponse = require('../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/supported.document.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import SupportedCountryResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/supported.country.response.js';
+import SupportedDocumentResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/document/supported.document.response.js';
 
 describe('SupportedCountryResponse', () => {
   let supportedCountryResponse;
@@ -28,7 +29,8 @@ describe('SupportedCountryResponse', () => {
     it('should return requested tasks', () => {
       expect(supportedCountryResponse.getSupportedDocuments()).toHaveLength(2);
 
-      const [firstResponse, secondResponse] = supportedCountryResponse.getSupportedDocuments();
+      const [firstResponse, secondResponse] =
+        supportedCountryResponse.getSupportedDocuments();
 
       expect(firstResponse).toBeInstanceOf(SupportedDocumentResponse);
       expect(firstResponse.getType()).toBe('DRIVING_LICENCE');

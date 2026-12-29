@@ -1,4 +1,4 @@
-export = ThirdPartyIdentityFraud1CheckResponse;
+export default ThirdPartyIdentityFraud1CheckResponse;
 declare class ThirdPartyIdentityFraud1CheckResponse extends ProfileCheckResponse {
 }
-import ProfileCheckResponse = require("./profile.check.response");
+import ProfileCheckResponse from './profile.check.response.js';

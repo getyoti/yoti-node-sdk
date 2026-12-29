@@ -1,7 +1,8 @@
-const AdvancedIdentityProfileRequirements = require('../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.requirements');
-const AdvancedIdentityProfileRequirementsBuilder = require('../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.requirements.builder');
-const AdvancedIdentityProfile = require('../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile');
-const AdvancedIdentityProfileScheme = require('../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme');
+import { describe, expect, it } from 'vitest';
+import AdvancedIdentityProfile from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.js';
+import AdvancedIdentityProfileRequirementsBuilder from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.requirements.builder.js';
+import AdvancedIdentityProfileRequirements from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.requirements.js';
+import AdvancedIdentityProfileScheme from '../../../../../../src/idv_service/session/create/identity_profile/advanced/advanced.identity.profile.scheme.js';
 
 const profile1 = new AdvancedIdentityProfile('UK_TFIDA', [
   new AdvancedIdentityProfileScheme('DBS', 'STANDARD', 'dbs-standard'),
@@ -14,27 +15,33 @@ const profile2 = new AdvancedIdentityProfile('YOTI_GLOBAL', [
 
 describe('AdvancedIdentityProfileSchemeBuilder', () => {
   it('should build AdvancedIdentityProfileScheme (1 profile)', () => {
-    const advancedIdentityProfileRequirements = new AdvancedIdentityProfileRequirementsBuilder()
-      .withProfile(profile1)
-      .build();
+    const advancedIdentityProfileRequirements =
+      new AdvancedIdentityProfileRequirementsBuilder()
+        .withProfile(profile1)
+        .build();
 
-    expect(advancedIdentityProfileRequirements).toBeInstanceOf(AdvancedIdentityProfileRequirements);
+    expect(advancedIdentityProfileRequirements).toBeInstanceOf(
+      AdvancedIdentityProfileRequirements,
+    );
 
     const expectedJson = JSON.stringify({
-      profiles: [
-        JSON.parse(JSON.stringify(profile1)),
-      ],
+      profiles: [JSON.parse(JSON.stringify(profile1))],
     });
 
-    expect(JSON.stringify(advancedIdentityProfileRequirements)).toBe(expectedJson);
+    expect(JSON.stringify(advancedIdentityProfileRequirements)).toBe(
+      expectedJson,
+    );
   });
   it('should build AdvancedIdentityProfileScheme (2 profiles)', () => {
-    const advancedIdentityProfileRequirements = new AdvancedIdentityProfileRequirementsBuilder()
-      .withProfile(profile1)
-      .withProfile(profile2)
-      .build();
+    const advancedIdentityProfileRequirements =
+      new AdvancedIdentityProfileRequirementsBuilder()
+        .withProfile(profile1)
+        .withProfile(profile2)
+        .build();
 
-    expect(advancedIdentityProfileRequirements).toBeInstanceOf(AdvancedIdentityProfileRequirements);
+    expect(advancedIdentityProfileRequirements).toBeInstanceOf(
+      AdvancedIdentityProfileRequirements,
+    );
 
     const expectedJson = JSON.stringify({
       profiles: [
@@ -43,14 +50,17 @@ describe('AdvancedIdentityProfileSchemeBuilder', () => {
       ],
     });
 
-    expect(JSON.stringify(advancedIdentityProfileRequirements)).toBe(expectedJson);
+    expect(JSON.stringify(advancedIdentityProfileRequirements)).toBe(
+      expectedJson,
+    );
   });
 
   describe('#withProfile', () => {
     it('should error when called with incorrect argument type', () => {
       expect(() => {
-        new AdvancedIdentityProfileRequirementsBuilder()
-          .withProfile({ not: 'a-profile' });
+        new AdvancedIdentityProfileRequirementsBuilder().withProfile({
+          not: 'a-profile',
+        });
       }).toThrow(TypeError);
     });
   });

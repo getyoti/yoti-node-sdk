@@ -1,8 +1,6 @@
-'use strict';
-
-const DynamicPolicy = require('./policy/dynamic.policy');
-const Extension = require('./extension/extension');
-const Validation = require('../yoti_common/validation');
+import Validation from '../yoti_common/validation.js';
+import Extension from './extension/extension.js';
+import DynamicPolicy from './policy/dynamic.policy.js';
 
 /**
  * Defines the Dynamic Scenario callback endpoint, policy
@@ -10,7 +8,7 @@ const Validation = require('../yoti_common/validation');
  *
  * @class DynamicScenario
  */
-module.exports = class DynamicScenario {
+export default class DynamicScenario {
   /**
    * @param {string} callbackEndpoint
    *   The device's callback endpoint. Must be a URL relative to the Application
@@ -81,4 +79,4 @@ module.exports = class DynamicScenario {
       subject: this.getSubject(),
     };
   }
-};
+}

@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
 
 /**
  * The configuration applied when creating each TextExtractionTask
@@ -25,7 +23,11 @@ class RequestedTextExtractionConfig {
     /** @private */
     this.chipData = chipData;
 
-    Validation.isBoolean(createExpandedDocumentFields, 'createExpandedDocumentFields', true);
+    Validation.isBoolean(
+      createExpandedDocumentFields,
+      'createExpandedDocumentFields',
+      true,
+    );
     /** @private */
     this.createExpandedDocumentFields = createExpandedDocumentFields;
   }
@@ -42,4 +44,4 @@ class RequestedTextExtractionConfig {
   }
 }
 
-module.exports = RequestedTextExtractionConfig;
+export default RequestedTextExtractionConfig;

@@ -1,4 +1,4 @@
-export = RequestedIdDocumentComparisonCheck;
+export default RequestedIdDocumentComparisonCheck;
 /**
  * @class RequestedIdDocumentComparisonCheck
  */
@@ -8,5 +8,5 @@ declare class RequestedIdDocumentComparisonCheck extends RequestedCheck {
      */
     constructor(config: RequestedIdDocumentComparisonConfig);
 }
-import RequestedCheck = require("./requested.check");
-import RequestedIdDocumentComparisonConfig = require("./requested.id.document.comparison.config");
+import RequestedCheck from './requested.check.js';
+import RequestedIdDocumentComparisonConfig from './requested.id.document.comparison.config.js';

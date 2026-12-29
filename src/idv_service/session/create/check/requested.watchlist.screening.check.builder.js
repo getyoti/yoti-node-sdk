@@ -1,16 +1,13 @@
-'use strict';
-
-const RequestedWatchlistScreeningCheck = require('./requested.watchlist.screening.check');
-const RequestedWatchlistScreeningConfig = require('./requested.watchlist.screening.config');
-const IDVConstants = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import RequestedWatchlistScreeningCheck from './requested.watchlist.screening.check.js';
+import RequestedWatchlistScreeningConfig from './requested.watchlist.screening.config.js';
 
 /**
  * Builder to assist the creation of {@link RequestedWatchlistScreeningCheck}.
  *
  * @class RequestedWatchlistScreeningCheckBuilder
  */
-/* eslint class-methods-use-this: ["error", { "exceptMethods": ["build"] }] */
 class RequestedWatchlistScreeningCheckBuilder {
   constructor() {
     /** @private */
@@ -55,4 +52,4 @@ class RequestedWatchlistScreeningCheckBuilder {
   }
 }
 
-module.exports = RequestedWatchlistScreeningCheckBuilder;
+export default RequestedWatchlistScreeningCheckBuilder;

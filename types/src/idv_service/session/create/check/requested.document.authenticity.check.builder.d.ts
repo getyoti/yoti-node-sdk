@@ -1,4 +1,4 @@
-export = RequestedDocumentAuthenticityCheckBuilder;
+export default RequestedDocumentAuthenticityCheckBuilder;
 /**
  * Builder to assist the creation of {@link RequestedDocumentAuthenticityCheck}.
  *
@@ -33,4 +33,4 @@ declare class RequestedDocumentAuthenticityCheckBuilder {
      */
     build(): RequestedDocumentAuthenticityCheck;
 }
-import RequestedDocumentAuthenticityCheck = require("./requested.document.authenticity.check");
+import RequestedDocumentAuthenticityCheck from './requested.document.authenticity.check.js';

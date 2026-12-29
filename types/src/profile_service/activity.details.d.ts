@@ -1,3 +1,4 @@
+export default ActivityDetails;
 export type RequirementsNotMetDetail = {
     failureType?: string;
     documentType?: string;
@@ -10,7 +11,7 @@ export type RequirementsNotMetDetail = {
  *
  * @class ActivityDetails
  */
-export class ActivityDetails {
+declare class ActivityDetails {
     /**
      * @param {object} parsedResponse
      *   Parsed JSON response.
@@ -92,7 +93,7 @@ export class ActivityDetails {
         errorReason?: {
             requirementsNotMetDetails?: RequirementsNotMetDetail[];
         };
-    };
+    } | undefined;
     /**
      * Receipt ID identifying a completed activity.
      *
@@ -112,6 +113,6 @@ export class ActivityDetails {
      */
     getExtraData(): ExtraData;
 }
-import { Profile } from "./profile";
-import { ApplicationProfile } from "./application.profile";
-import ExtraData = require("./extra.data");
+import Profile from './profile.js';
+import ApplicationProfile from './application.profile.js';
+import ExtraData from './extra.data.js';

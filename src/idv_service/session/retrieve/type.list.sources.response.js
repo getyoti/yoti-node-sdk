@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
-const CaSourcesResponse = require('./ca.sources.response');
+import Validation from '../../../yoti_common/validation.js';
+import CaSourcesResponse from './ca.sources.response.js';
 
 class TypeListSourcesResponse extends CaSourcesResponse {
   constructor(sources) {
@@ -21,4 +19,4 @@ class TypeListSourcesResponse extends CaSourcesResponse {
   }
 }
 
-module.exports = TypeListSourcesResponse;
+export default TypeListSourcesResponse;

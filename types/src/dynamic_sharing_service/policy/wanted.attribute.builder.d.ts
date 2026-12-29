@@ -1,5 +1,9 @@
-export = WantedAttributeBuilder;
-declare class WantedAttributeBuilder {
+/**
+ * Builder for WantedAttribute.
+ *
+ * @class WantedAttributeBuilder
+ */
+export default class WantedAttributeBuilder {
     /**
      * @param {string} name
      */
@@ -11,12 +15,12 @@ declare class WantedAttributeBuilder {
     withDerivation(derivation: string): this;
     derivation: string;
     /**
-     * @typedef {import('./constraints')} Constraints
+     * @typedef {import('./constraints.js').default} Constraints
      *
      * @param {Constraints} constraints
      */
-    withConstraints(constraints: import("./constraints")): this;
-    constraints: import("./constraints");
+    withConstraints(constraints: import("./constraints.js").default): this;
+    constraints: import("./constraints.js").default;
     /**
      * @param {boolean} acceptSelfAsserted
      */
@@ -41,4 +45,4 @@ declare class WantedAttributeBuilder {
      */
     build(): WantedAttribute;
 }
-import WantedAttribute = require("./wanted.attribute");
+import WantedAttribute from './wanted.attribute.js';

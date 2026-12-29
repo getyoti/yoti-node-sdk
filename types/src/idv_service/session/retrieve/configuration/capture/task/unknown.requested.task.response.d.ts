@@ -1,4 +1,4 @@
-export = UnknownRequestedTaskResponse;
+export default UnknownRequestedTaskResponse;
 declare class UnknownRequestedTaskResponse extends RequestedTaskResponse {
 }
-import RequestedTaskResponse = require("./requested.task.response");
+import RequestedTaskResponse from './requested.task.response.js';

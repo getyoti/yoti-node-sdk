@@ -1,19 +1,25 @@
-const { YotiAnchor } = require('../../src/data_type/anchor');
-const { YotiDate } = require('../../src/data_type/date');
-const { YotiSignedTimeStamp } = require('../../src/data_type/signed.timestamp');
+import { describe, expect, it } from 'vitest';
+import YotiAnchor from '../../src/data_type/anchor.js';
+import YotiDate from '../../src/data_type/date.js';
+import YotiSignedTimeStamp from '../../src/data_type/signed.timestamp.js';
 
 describe('YotiAnchor', () => {
-  const signedTimestamp = new YotiSignedTimeStamp(1, new YotiDate(1067950267923530));
-  const originServerCerts = [{
-    version: 2,
-    signatureOid: '1.2.840.113549.1.1.11',
-  }];
+  const signedTimestamp = new YotiSignedTimeStamp(
+    1,
+    new YotiDate(1067950267923530),
+  );
+  const originServerCerts = [
+    {
+      version: 2,
+      signatureOid: '1.2.840.113549.1.1.11',
+    },
+  ];
   const anchor = new YotiAnchor(
     'test_type',
     'test_value',
     'test_sub_type',
     signedTimestamp,
-    originServerCerts
+    originServerCerts,
   );
 
   describe('#getType()', () => {

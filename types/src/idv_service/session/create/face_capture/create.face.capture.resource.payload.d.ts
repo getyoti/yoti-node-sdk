@@ -1,4 +1,4 @@
-export = CreateFaceCaptureResourcePayload;
+export default CreateFaceCaptureResourcePayload;
 /**
  *
  * @class CreateFaceCaptureResourcePayload

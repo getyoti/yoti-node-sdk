@@ -1,11 +1,9 @@
-'use strict';
-
-const { decryptReceiptContent } = require('./decryption.utils');
-const { decodeAttributeList } = require('../../proto/messages');
-const { AttributeListConverter } = require('../../yoti_common/converters/attribute.list.converter');
-const ApplicationContent = require('./application.content');
-const UserContent = require('./user.content');
-const ExtraDataConverter = require('../../yoti_common/converters/extra.data.converter');
+import { attributeList } from '../../proto/messages/index.js';
+import { AttributeListConverter } from '../../yoti_common/converters/attribute.list.converter.js';
+import ExtraDataConverter from '../../yoti_common/converters/extra.data.converter.js';
+import ApplicationContent from './application.content.js';
+import { decryptReceiptContent } from './decryption.utils.js';
+import UserContent from './user.content.js';
 
 /**
  *
@@ -17,21 +15,28 @@ const ExtraDataConverter = require('../../yoti_common/converters/extra.data.conv
  */
 function decryptAndExtractContentData(
   { profile, extraData } = { profile: '', extraData: '' },
-  receiptContentKey
+  receiptContentKey,
 ) {
   const decryptedProfile = decryptReceiptContent(profile, receiptContentKey);
-  const decryptedExtraData = decryptReceiptContent(extraData, receiptContentKey);
+  const decryptedExtraData = decryptReceiptContent(
+    extraData,
+    receiptContentKey,
+  );
 
   let attributes;
   let extractedExtraData;
 
   if (decryptedProfile) {
-    const { attributes: decodedProfileAttributes } = decodeAttributeList(decryptedProfile);
-    attributes = AttributeListConverter.convertAttributeList(decodedProfileAttributes);
+    const { attributes: decodedProfileAttributes } =
+      attributeList.decodeAttributeList(decryptedProfile);
+    attributes = AttributeListConverter.convertAttributeList(
+      decodedProfileAttributes,
+    );
   }
 
   if (decryptedExtraData) {
-    extractedExtraData = ExtraDataConverter.convertExtraData(decryptedExtraData);
+    extractedExtraData =
+      ExtraDataConverter.convertExtraData(decryptedExtraData);
   }
 
   return {
@@ -46,10 +51,13 @@ function decryptAndExtractContentData(
  * @param receiptContentKey
  * @returns {ApplicationContent}
  */
-function buildApplicationContentFromEncryptedContent(content = { profile: '', extraData: '' }, receiptContentKey) {
+export function buildApplicationContentFromEncryptedContent(
+  content = { profile: '', extraData: '' },
+  receiptContentKey,
+) {
   const { attributes, extraData } = decryptAndExtractContentData(
     content,
-    receiptContentKey
+    receiptContentKey,
   );
   return new ApplicationContent(attributes, extraData);
 }
@@ -60,15 +68,13 @@ function buildApplicationContentFromEncryptedContent(content = { profile: '', ex
  * @param receiptContentKey
  * @returns {UserContent}
  */
-function buildUserContentFromEncryptedContent(content = { profile: '', extraData: '' }, receiptContentKey) {
+export function buildUserContentFromEncryptedContent(
+  content = { profile: '', extraData: '' },
+  receiptContentKey,
+) {
   const { attributes, extraData } = decryptAndExtractContentData(
     content,
-    receiptContentKey
+    receiptContentKey,
   );
   return new UserContent(attributes, extraData);
 }
-
-module.exports = {
-  buildApplicationContentFromEncryptedContent,
-  buildUserContentFromEncryptedContent,
-};

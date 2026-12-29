@@ -1,4 +1,4 @@
-export = ZoomLivenessResourceResponse;
+export default ZoomLivenessResourceResponse;
 declare class ZoomLivenessResourceResponse extends LivenessResourceResponse {
     /** @private */
     private faceMap;
@@ -13,6 +13,6 @@ declare class ZoomLivenessResourceResponse extends LivenessResourceResponse {
      */
     getFrames(): FrameResponse[];
 }
-import LivenessResourceResponse = require("./liveness.resource.response");
-import FaceMapResponse = require("./face.map.response");
-import FrameResponse = require("./frame.response");
+import LivenessResourceResponse from './liveness.resource.response.js';
+import FaceMapResponse from './face.map.response.js';
+import FrameResponse from './frame.response.js';

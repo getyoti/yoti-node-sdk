@@ -1,4 +1,4 @@
-export = ShareCodeFileResponse;
+export default ShareCodeFileResponse;
 declare class ShareCodeFileResponse {
     constructor(file: any);
     /** @private */
@@ -8,4 +8,4 @@ declare class ShareCodeFileResponse {
      */
     getMedia(): MediaResponse;
 }
-import MediaResponse = require("./media.response");
+import MediaResponse from './media.response.js';

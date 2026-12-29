@@ -1,4 +1,4 @@
-export = ExactMatchingStrategyResponse;
+export default ExactMatchingStrategyResponse;
 declare class ExactMatchingStrategyResponse extends CaMatchingStrategyResponse {
     /** @private */
     private exactMatch;
@@ -8,4 +8,4 @@ declare class ExactMatchingStrategyResponse extends CaMatchingStrategyResponse {
      */
     isExactMatch(): number;
 }
-import CaMatchingStrategyResponse = require("./ca.matching.strategy.response");
+import CaMatchingStrategyResponse from './ca.matching.strategy.response.js';

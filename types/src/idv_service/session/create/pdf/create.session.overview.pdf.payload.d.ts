@@ -1,4 +1,4 @@
-export = CreateSessionOverviewPdfPayload;
+export default CreateSessionOverviewPdfPayload;
 /**
  *
  * @class CreateSessionOverviewPdfPayload

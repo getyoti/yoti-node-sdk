@@ -1,12 +1,12 @@
-'use strict';
-
-const AttributeIssuanceDetails = require('../data_type/attribute.issuance.details');
+import AttributeIssuanceDetails from '../data_type/attribute.issuance.details.js';
 
 /**
  * @param {Object[]} dataEntries
  */
 function getAttributeIssuanceDetails(dataEntries) {
-  const filtered = dataEntries.filter((i) => i instanceof AttributeIssuanceDetails);
+  const filtered = dataEntries.filter(
+    (i) => i instanceof AttributeIssuanceDetails,
+  );
   if (filtered.length > 0) {
     return filtered[0];
   }
@@ -31,4 +31,4 @@ class ExtraData {
   }
 }
 
-module.exports = ExtraData;
+export default ExtraData;

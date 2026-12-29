@@ -1,11 +1,9 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const RequestedCaSources = require('./requested.ca.sources');
-const RequestedCaMatchingStrategy = require('./requested.ca.matching.strategy');
+import Validation from '../../../../yoti_common/validation.js';
+import RequestedCaMatchingStrategy from './requested.ca.matching.strategy.js';
+import RequestedCaSources from './requested.ca.sources.js';
 
 /**
- * @typedef {import('./requested.watchlist.advanced.ca.config')} RequestedWatchlistAdvancedCaConfig
+ * @typedef {import('./requested.watchlist.advanced.ca.config.js').default} RequestedWatchlistAdvancedCaConfig
  */
 
 /**
@@ -61,10 +59,14 @@ class RequestedWatchlistAdvancedCaConfigBuilder {
    * @returns {this}
    */
   withMatchingStrategy(matchingStrategy) {
-    Validation.instanceOf(matchingStrategy, RequestedCaMatchingStrategy, 'matchingStrategy');
+    Validation.instanceOf(
+      matchingStrategy,
+      RequestedCaMatchingStrategy,
+      'matchingStrategy',
+    );
     this.matchingStrategy = matchingStrategy;
     return this;
   }
 }
 
-module.exports = RequestedWatchlistAdvancedCaConfigBuilder;
+export default RequestedWatchlistAdvancedCaConfigBuilder;

@@ -1,7 +1,5 @@
-const RequiredLivenessResourceResponse = require('./required.liveness.resource.response');
+import RequiredLivenessResourceResponse from './required.liveness.resource.response.js';
 
-class UnknownRequiredLivenessResourceResponse extends RequiredLivenessResourceResponse {
+class UnknownRequiredLivenessResourceResponse extends RequiredLivenessResourceResponse {}
 
-}
-
-module.exports = UnknownRequiredLivenessResourceResponse;
+export default UnknownRequiredLivenessResourceResponse;

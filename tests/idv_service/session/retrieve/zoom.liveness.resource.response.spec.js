@@ -1,6 +1,7 @@
-const ZoomLivenessResourceResponse = require('../../../../src/idv_service/session/retrieve/zoom.liveness.resource.response');
-const FaceMapResponse = require('../../../../src/idv_service/session/retrieve/face.map.response');
-const FrameResponse = require('../../../../src/idv_service/session/retrieve/frame.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import FaceMapResponse from '../../../../src/idv_service/session/retrieve/face.map.response.js';
+import FrameResponse from '../../../../src/idv_service/session/retrieve/frame.response.js';
+import ZoomLivenessResourceResponse from '../../../../src/idv_service/session/retrieve/zoom.liveness.resource.response.js';
 
 describe('ZoomLivenessResourceResponse', () => {
   let zoomLivenessResourceResponse;
@@ -10,10 +11,7 @@ describe('ZoomLivenessResourceResponse', () => {
       liveness_type: 'some-liveness-type',
       id: 'some-id',
       facemap: {},
-      frames: [
-        {},
-        {},
-      ],
+      frames: [{}, {}],
     });
   });
 
@@ -25,13 +23,17 @@ describe('ZoomLivenessResourceResponse', () => {
 
   describe('#getLivenessType', () => {
     it('should return liveness type', () => {
-      expect(zoomLivenessResourceResponse.getLivenessType()).toBe('some-liveness-type');
+      expect(zoomLivenessResourceResponse.getLivenessType()).toBe(
+        'some-liveness-type',
+      );
     });
   });
 
   describe('#getFaceMap', () => {
     it('should return FaceMap', () => {
-      expect(zoomLivenessResourceResponse.getFaceMap()).toBeInstanceOf(FaceMapResponse);
+      expect(zoomLivenessResourceResponse.getFaceMap()).toBeInstanceOf(
+        FaceMapResponse,
+      );
     });
   });
 
@@ -39,7 +41,7 @@ describe('ZoomLivenessResourceResponse', () => {
     describe('when frames are available', () => {
       it('should return array of frames', () => {
         const frames = zoomLivenessResourceResponse.getFrames();
-        expect(frames.length).toBe(2);
+        expect(frames).toHaveLength(2);
         frames.forEach((frame) => {
           expect(frame).toBeInstanceOf(FrameResponse);
         });
@@ -50,7 +52,7 @@ describe('ZoomLivenessResourceResponse', () => {
         zoomLivenessResourceResponse = new ZoomLivenessResourceResponse({});
         const frames = zoomLivenessResourceResponse.getFrames();
         expect(frames).toBeInstanceOf(Array);
-        expect(frames.length).toBe(0);
+        expect(frames).toHaveLength(0);
       });
     });
   });

@@ -1,5 +1,12 @@
-export = DynamicPolicyBuilder;
-declare class DynamicPolicyBuilder {
+/**
+ * @typedef {import('./constraints.js').default} Constraints
+ */
+/**
+ * Builder for DynamicPolicy.
+ *
+ * @class DynamicPolicyBuilder
+ */
+export default class DynamicPolicyBuilder {
     /** @private */
     private wantedAttributes;
     /** @private */
@@ -152,39 +159,36 @@ declare class DynamicPolicyBuilder {
      * @param {Array<AdvancedProfileRequirements>} advancedIdentityProfileRequirements.profiles
      */
     withAdvancedIdentityProfileRequirements(advancedIdentityProfileRequirements: {
-        profiles: {
+        profiles: Array<{
             /**
              * - Expected: 'UK_TFIDA' | 'YOTI_GLOBAL'
              */
             trust_framework: string;
-            schemes: {
+            schemes: Array<{
                 type: string;
                 objective: string;
                 label: string;
-            }[];
-        }[];
+            }>;
+        }>;
     }): this;
     advancedIdentityProfileRequirements: {
-        profiles: {
+        profiles: Array<{
             /**
              * - Expected: 'UK_TFIDA' | 'YOTI_GLOBAL'
              */
             trust_framework: string;
-            schemes: {
+            schemes: Array<{
                 type: string;
                 objective: string;
                 label: string;
-            }[];
-        }[];
+            }>;
+        }>;
     };
     /**
      * @returns {DynamicPolicy}
      */
     build(): DynamicPolicy;
 }
-declare namespace DynamicPolicyBuilder {
-    export { Constraints };
-}
-import WantedAttribute = require("./wanted.attribute");
-import DynamicPolicy = require("./dynamic.policy");
-type Constraints = import('./constraints');
+export type Constraints = import("./constraints.js").default;
+import WantedAttribute from './wanted.attribute.js';
+import DynamicPolicy from './dynamic.policy.js';

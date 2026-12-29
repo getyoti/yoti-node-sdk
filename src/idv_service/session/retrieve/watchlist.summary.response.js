@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
-const RawResultsResponse = require('./raw.results.response');
+import Validation from '../../../yoti_common/validation.js';
+import RawResultsResponse from './raw.results.response.js';
 
 class WatchlistSummaryResponse {
   constructor(summary) {
@@ -20,7 +18,10 @@ class WatchlistSummaryResponse {
     }
 
     if (summary.associated_country_codes) {
-      Validation.isArrayOfStrings(summary.associated_country_codes, 'associated_country_codes');
+      Validation.isArrayOfStrings(
+        summary.associated_country_codes,
+        'associated_country_codes',
+      );
       /** @private */
       this.associatedCountryCodes = summary.associated_country_codes;
     } else {
@@ -56,4 +57,4 @@ class WatchlistSummaryResponse {
   }
 }
 
-module.exports = WatchlistSummaryResponse;
+export default WatchlistSummaryResponse;

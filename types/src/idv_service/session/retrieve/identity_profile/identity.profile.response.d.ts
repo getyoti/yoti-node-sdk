@@ -1,4 +1,4 @@
-export = IdentityProfileResponse;
+export default IdentityProfileResponse;
 declare class IdentityProfileResponse {
     constructor(identityProfile: any);
     /** @private {string|undefined} */
@@ -26,5 +26,5 @@ declare class IdentityProfileResponse {
      */
     getIdentityProfileReport(): IdentityProfileReportResponse | undefined;
 }
-import IdentityProfileFailureReasonResponse = require("./identity.profile.failure.reason.response");
-import IdentityProfileReportResponse = require("./identity.profile.report.response");
+import IdentityProfileFailureReasonResponse from './identity.profile.failure.reason.response.js';
+import IdentityProfileReportResponse from './identity.profile.report.response.js';

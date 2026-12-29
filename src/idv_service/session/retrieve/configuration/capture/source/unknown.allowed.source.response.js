@@ -1,4 +1,4 @@
-const AllowedSourceResponse = require('./allowed.source.response');
+import AllowedSourceResponse from './allowed.source.response.js';
 
 class UnknownAllowedSourceResponse extends AllowedSourceResponse {
   constructor() {
@@ -6,4 +6,4 @@ class UnknownAllowedSourceResponse extends AllowedSourceResponse {
   }
 }
 
-module.exports = UnknownAllowedSourceResponse;
+export default UnknownAllowedSourceResponse;

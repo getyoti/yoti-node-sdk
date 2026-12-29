@@ -1,4 +1,4 @@
-export = WatchlistScreeningSummaryResponse;
+export default WatchlistScreeningSummaryResponse;
 declare class WatchlistScreeningSummaryResponse extends WatchlistSummaryResponse {
     /** @private */
     private searchConfig;
@@ -7,5 +7,5 @@ declare class WatchlistScreeningSummaryResponse extends WatchlistSummaryResponse
      */
     getSearchConfig(): WatchlistScreeningSearchConfigResponse;
 }
-import WatchlistSummaryResponse = require("./watchlist.summary.response");
-import WatchlistScreeningSearchConfigResponse = require("./watchlist.screening.search.config.response");
+import WatchlistSummaryResponse from './watchlist.summary.response.js';
+import WatchlistScreeningSearchConfigResponse from './watchlist.screening.search.config.response.js';

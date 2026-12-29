@@ -1,4 +1,4 @@
-export = IdDocumentComparisonCheckResponse;
+export default IdDocumentComparisonCheckResponse;
 declare class IdDocumentComparisonCheckResponse extends CheckResponse {
 }
-import CheckResponse = require("./check.response");
+import CheckResponse from './check.response.js';

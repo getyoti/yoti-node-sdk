@@ -15,4 +15,4 @@ export function decomposeAESGCMCipherText(secret: Buffer, tagSize?: number): {
     cipherText: Buffer;
     tag: Buffer;
 };
-export type AttributeIssuanceDetails = import('./../data_type/attribute.issuance.details');
+export type AttributeIssuanceDetails = import("./../data_type/attribute.issuance.details.js").default;

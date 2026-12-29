@@ -1,4 +1,3 @@
-import YotiClient = require("./yoti.client");
-import IDVClient = require("./idv.client");
-import DigitalIdentityClient = require("./digital.identity.client");
-export { YotiClient, IDVClient, DigitalIdentityClient };
+export { default as DigitalIdentityClient } from "./digital.identity.client.js";
+export { default as IDVClient } from "./idv.client.js";
+export { default as ShareClient } from "./share.client.js";

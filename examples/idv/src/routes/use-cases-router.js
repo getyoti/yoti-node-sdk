@@ -17,10 +17,12 @@ const {
   suppressedScreensCheckController,
   didDocumentsCheckController,
   companyNameDemoController,
+  withFamiliarFaceSearchCheckController,
 } = controllers.useCasesControllers;
 
 const caseIdToControllerMapping = {
-  [Cases.DOCUMENT_AUTHENTICITY_AND_IDENTITY]: authenticityAndIdentityCheckController,
+  [Cases.DOCUMENT_AUTHENTICITY_AND_IDENTITY]:
+    authenticityAndIdentityCheckController,
   [Cases.DOCUMENT_COMPARISON]: documentComparisonCheckController,
   [Cases.AllOW_NON_LATIN_DOCUMENT]: allowNonLatinDocumentCheckController,
   [Cases.AllOW_EXPIRED_DOCUMENT]: allowExpiredDocumentCheckController,
@@ -30,6 +32,7 @@ const caseIdToControllerMapping = {
   [Cases.SUPPRESSED_SCREENS]: suppressedScreensCheckController,
   [Cases.WITH_DID_DOCUMENTS]: didDocumentsCheckController,
   [Cases.WITH_COMPANY_NAME]: companyNameDemoController,
+  [Cases.WITH_FAMILIAR_FACE_SEARCH]: withFamiliarFaceSearchCheckController,
 };
 
 const casesEntries = [...CasesMap.entries()];
@@ -44,6 +47,6 @@ casesEntries.forEach(([caseId, caseDescription]) => {
   }
 });
 
-router.use((req, res) => res.send('Unknown use case!'));
+router.use((_req, res) => res.send('Unknown use case!'));
 
 module.exports = router;

@@ -1,4 +1,4 @@
-export = RequiredSupplementaryDocumentResourceResponse;
+export default RequiredSupplementaryDocumentResourceResponse;
 declare class RequiredSupplementaryDocumentResourceResponse extends RequiredDocumentResourceResponse {
     /** @private */
     private documentTypes;
@@ -26,5 +26,5 @@ declare class RequiredSupplementaryDocumentResourceResponse extends RequiredDocu
      */
     getObjective(): ObjectiveResponse | null;
 }
-import RequiredDocumentResourceResponse = require("./required.document.resource.response");
-import ObjectiveResponse = require("./objective.response");
+import RequiredDocumentResourceResponse from './required.document.resource.response.js';
+import ObjectiveResponse from './objective.response.js';

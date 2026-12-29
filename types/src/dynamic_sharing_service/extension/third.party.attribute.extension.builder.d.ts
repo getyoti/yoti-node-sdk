@@ -1,4 +1,4 @@
-export = ThirdPartyAttributeExtensionBuilder;
+export default ThirdPartyAttributeExtensionBuilder;
 declare class ThirdPartyAttributeExtensionBuilder {
     /** @private */
     private definitions;
@@ -8,4 +8,4 @@ declare class ThirdPartyAttributeExtensionBuilder {
     withDefinitions(definitions: any): this;
     build(): Extension;
 }
-import Extension = require("./extension");
+import Extension from './extension.js';

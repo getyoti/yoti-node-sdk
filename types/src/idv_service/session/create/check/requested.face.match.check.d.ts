@@ -1,4 +1,4 @@
-export = RequestedFaceMatchCheck;
+export default RequestedFaceMatchCheck;
 /**
  * Requests creation of a FaceMatchCheck
  *
@@ -10,5 +10,5 @@ declare class RequestedFaceMatchCheck extends RequestedCheck {
      */
     constructor(config: RequestedFaceMatchCheckConfig);
 }
-import RequestedCheck = require("./requested.check");
-import RequestedFaceMatchCheckConfig = require("./requested.face.match.config");
+import RequestedCheck from './requested.check.js';
+import RequestedFaceMatchCheckConfig from './requested.face.match.config.js';

@@ -1,4 +1,4 @@
-export = BreakdownResponse;
+export default BreakdownResponse;
 declare class BreakdownResponse {
     constructor(breakdown: any);
     /** @private */
@@ -26,4 +26,4 @@ declare class BreakdownResponse {
      */
     getDetails(): DetailsResponse[];
 }
-import DetailsResponse = require("./details.response");
+import DetailsResponse from './details.response.js';

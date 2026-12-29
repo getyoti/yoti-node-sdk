@@ -1,8 +1,5 @@
-'use strict';
+import GeneratedCheckResponse from './generated.check.response.js';
 
-const GeneratedCheckResponse = require('./generated.check.response');
+class GeneratedTextDataCheckResponse extends GeneratedCheckResponse {}
 
-class GeneratedTextDataCheckResponse extends GeneratedCheckResponse {
-}
-
-module.exports = GeneratedTextDataCheckResponse;
+export default GeneratedTextDataCheckResponse;

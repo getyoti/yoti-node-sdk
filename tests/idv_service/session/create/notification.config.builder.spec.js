@@ -1,7 +1,6 @@
-const {
-  NotificationConfigBuilder,
-} = require('../../../../src/idv_service');
-const IDVConstants = require('../../../../src/idv_service/idv.constants');
+import { describe, expect, it } from 'vitest';
+import IDVConstants from '../../../../src/idv_service/idv.constants.js';
+import { NotificationConfigBuilder } from '../../../../src/idv_service/index.js';
 
 describe('NotificationConfigBuilder', () => {
   it('should build NotificationConfig', () => {
@@ -17,10 +16,7 @@ describe('NotificationConfigBuilder', () => {
       auth_token: 'some-auth-token',
       auth_type: IDVConstants.BEARER,
       endpoint: 'some-endpoint',
-      topics: [
-        'some-topic',
-        'some-other-topic',
-      ],
+      topics: ['some-topic', 'some-other-topic'],
     });
 
     expect(JSON.stringify(notificationConfig)).toBe(expectedJson);
@@ -32,9 +28,7 @@ describe('NotificationConfigBuilder', () => {
       .build();
 
     const expectedJson = JSON.stringify({
-      topics: [
-        'RESOURCE_UPDATE',
-      ],
+      topics: ['RESOURCE_UPDATE'],
     });
 
     expect(JSON.stringify(notificationConfig)).toBe(expectedJson);
@@ -46,9 +40,7 @@ describe('NotificationConfigBuilder', () => {
       .build();
 
     const expectedJson = JSON.stringify({
-      topics: [
-        'TASK_COMPLETION',
-      ],
+      topics: ['TASK_COMPLETION'],
     });
 
     expect(JSON.stringify(notificationConfig)).toBe(expectedJson);
@@ -60,9 +52,7 @@ describe('NotificationConfigBuilder', () => {
       .build();
 
     const expectedJson = JSON.stringify({
-      topics: [
-        'CHECK_COMPLETION',
-      ],
+      topics: ['CHECK_COMPLETION'],
     });
 
     expect(JSON.stringify(notificationConfig)).toBe(expectedJson);
@@ -74,9 +64,7 @@ describe('NotificationConfigBuilder', () => {
       .build();
 
     const expectedJson = JSON.stringify({
-      topics: [
-        'SESSION_COMPLETION',
-      ],
+      topics: ['SESSION_COMPLETION'],
     });
 
     expect(JSON.stringify(notificationConfig)).toBe(expectedJson);
@@ -89,9 +77,7 @@ describe('NotificationConfigBuilder', () => {
       .build();
 
     const expectedJson = JSON.stringify({
-      topics: [
-        'some-topic',
-      ],
+      topics: ['some-topic'],
     });
 
     expect(JSON.stringify(notificationConfig)).toBe(expectedJson);

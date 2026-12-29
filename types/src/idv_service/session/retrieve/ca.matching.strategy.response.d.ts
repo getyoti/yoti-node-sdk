@@ -1,4 +1,4 @@
-export = CaMatchingStrategyResponse;
+export default CaMatchingStrategyResponse;
 declare class CaMatchingStrategyResponse {
     constructor(matchingStrategy: any);
     /** @private */
@@ -16,5 +16,5 @@ declare namespace types {
     export { EXACT };
     export { FUZZY };
 }
-import { EXACT } from "../../idv.constants";
-import { FUZZY } from "../../idv.constants";
+import { EXACT } from '../../idv.constants.js';
+import { FUZZY } from '../../idv.constants.js';

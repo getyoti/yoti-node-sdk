@@ -1,6 +1,4 @@
-'use strict';
-
-const ReportResponse = require('./report.response');
+import ReportResponse from './report.response.js';
 
 class WatchlistReportResponse extends ReportResponse {
   constructor(report) {
@@ -13,4 +11,4 @@ class WatchlistReportResponse extends ReportResponse {
   }
 }
 
-module.exports = WatchlistReportResponse;
+export default WatchlistReportResponse;

@@ -1,8 +1,5 @@
-'use strict';
+import ProfileCheckResponse from './profile.check.response.js';
 
-const ProfileCheckResponse = require('./profile.check.response');
+class ThirdPartyIdentityFraud1CheckResponse extends ProfileCheckResponse {}
 
-class ThirdPartyIdentityFraud1CheckResponse extends ProfileCheckResponse {
-}
-
-module.exports = ThirdPartyIdentityFraud1CheckResponse;
+export default ThirdPartyIdentityFraud1CheckResponse;

@@ -1,20 +1,31 @@
-const fs = require('fs');
-const { types } = require('../../src/proto');
-const { AnchorProcessor } = require('../../src/yoti_common/anchor.processor');
-
-const { Attribute } = require('../../src/data_type/attribute');
-const { DocumentDetails } = require('../../src/data_type/document.details');
+import fs from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import Attribute from '../../src/data_type/attribute.js';
+import { DocumentDetails } from '../../src/data_type/document.details.js';
+import { Types } from '../../src/proto/index.js';
+import AnchorProcessor from '../../src/yoti_common/anchor.processor.js';
 
 function parseAnchorData(anchorString) {
-  const anchorObj = types.Anchor.decode(Buffer.from(anchorString, 'base64'));
+  const anchorObj = Types.Anchor.decode(Buffer.from(anchorString, 'base64'));
   return AnchorProcessor.process([anchorObj]);
 }
 
 describe('Attribute', () => {
-  const documentDetails = new DocumentDetails('PASSPORT GBR 01234567 2020-01-01');
-  const dlSourceAnchor = fs.readFileSync('./tests/sample-data/yoti-common/dl-source-anchor.txt', 'utf8');
-  const verifierAnchor = fs.readFileSync('./tests/sample-data/yoti-common/verifier-anchor.txt', 'utf8');
-  const unknownAnchor = fs.readFileSync('./tests/sample-data/yoti-common/unknown-anchor.txt', 'utf8');
+  const documentDetails = new DocumentDetails(
+    'PASSPORT GBR 01234567 2020-01-01',
+  );
+  const dlSourceAnchor = fs.readFileSync(
+    './tests/sample-data/yoti-common/dl-source-anchor.txt',
+    'utf8',
+  );
+  const verifierAnchor = fs.readFileSync(
+    './tests/sample-data/yoti-common/verifier-anchor.txt',
+    'utf8',
+  );
+  const unknownAnchor = fs.readFileSync(
+    './tests/sample-data/yoti-common/unknown-anchor.txt',
+    'utf8',
+  );
   const { sources } = parseAnchorData(dlSourceAnchor);
   const { verifiers } = parseAnchorData(verifierAnchor);
   const anchors = {
@@ -49,9 +60,12 @@ describe('Attribute', () => {
       expect(source.getType()).toBe('SOURCE');
       expect(source.getValue()).toBe('DRIVING_LICENCE');
       expect(source.getSubType()).toBe('');
-      expect(source.getSignedTimeStamp().getTimestamp()
-        .toUTCString()).toBe('Wed, 11 Apr 2018 12:13:03 GMT');
-      expect(source.getOriginServerCerts()[0].signatureOid).toBe('1.2.840.113549.1.1.11');
+      expect(source.getSignedTimeStamp().getTimestamp().toUTCString()).toBe(
+        'Wed, 11 Apr 2018 12:13:03 GMT',
+      );
+      expect(source.getOriginServerCerts()[0].signatureOid).toBe(
+        '1.2.840.113549.1.1.11',
+      );
     });
   });
   describe('Attribute.getVerifiers()[0]', () => {
@@ -61,9 +75,12 @@ describe('Attribute', () => {
       expect(verifier.getType()).toBe('VERIFIER');
       expect(verifier.getValue()).toBe('YOTI_ADMIN');
       expect(verifier.getSubType()).toBe('');
-      expect(verifier.getSignedTimeStamp().getTimestamp()
-        .toUTCString()).toBe('Wed, 11 Apr 2018 12:13:04 GMT');
-      expect(verifier.getOriginServerCerts()[0].signatureOid).toBe('1.2.840.113549.1.1.11');
+      expect(verifier.getSignedTimeStamp().getTimestamp().toUTCString()).toBe(
+        'Wed, 11 Apr 2018 12:13:04 GMT',
+      );
+      expect(verifier.getOriginServerCerts()[0].signatureOid).toBe(
+        '1.2.840.113549.1.1.11',
+      );
     });
   });
   describe('Attribute.getAnchors()', () => {
@@ -93,7 +110,9 @@ describe('Attribute', () => {
       expect(attributeObj.getValue().getDocumentNumber()).toBe('01234567');
     });
     it('it should return 2020-01-01 as expiration Date', () => {
-      expect(attributeObj.getValue().getExpirationDate().toISOString().slice(0, 10)).toBe('2020-01-01');
+      expect(
+        attributeObj.getValue().getExpirationDate().toISOString().slice(0, 10),
+      ).toBe('2020-01-01');
     });
   });
 });

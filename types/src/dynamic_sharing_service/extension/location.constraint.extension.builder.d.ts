@@ -1,5 +1,9 @@
-export = LocationConstraintExtensionBuilder;
-declare class LocationConstraintExtensionBuilder {
+/**
+ * Builds location constraint Extension.
+ *
+ * @class LocationConstraintExtensionBuilder
+ */
+export default class LocationConstraintExtensionBuilder {
     /**
      * Allows you to specify the Latitude of the user's expected location
      *
@@ -47,4 +51,4 @@ declare class LocationConstraintExtensionBuilder {
      */
     build(): Extension;
 }
-import Extension = require("./extension");
+import Extension from './extension.js';

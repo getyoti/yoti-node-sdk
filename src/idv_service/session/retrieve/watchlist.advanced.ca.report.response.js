@@ -1,7 +1,5 @@
-'use strict';
-
-const WatchlistReportResponse = require('./watchlist.report.response');
-const WatchlistAdvancedCaSummaryResponse = require('./watchlist.advanced.ca.summary.response');
+import WatchlistAdvancedCaSummaryResponse from './watchlist.advanced.ca.summary.response.js';
+import WatchlistReportResponse from './watchlist.report.response.js';
 
 class WatchlistAdvancedCaReportResponse extends WatchlistReportResponse {
   constructor(report) {
@@ -9,7 +7,9 @@ class WatchlistAdvancedCaReportResponse extends WatchlistReportResponse {
 
     if (report.watchlist_summary) {
       /** @private */
-      this.watchListSummary = new WatchlistAdvancedCaSummaryResponse(report.watchlist_summary);
+      this.watchListSummary = new WatchlistAdvancedCaSummaryResponse(
+        report.watchlist_summary,
+      );
     }
   }
 
@@ -22,4 +22,4 @@ class WatchlistAdvancedCaReportResponse extends WatchlistReportResponse {
   }
 }
 
-module.exports = WatchlistAdvancedCaReportResponse;
+export default WatchlistAdvancedCaReportResponse;

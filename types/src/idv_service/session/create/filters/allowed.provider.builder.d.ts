@@ -1,4 +1,4 @@
-export = AllowedProviderBuilder;
+export default AllowedProviderBuilder;
 declare class AllowedProviderBuilder {
     withName(provider: any): this;
     name: any;
@@ -7,4 +7,4 @@ declare class AllowedProviderBuilder {
      */
     build(): AllowedProvider;
 }
-import AllowedProvider = require("./allowed.provider");
+import AllowedProvider from './allowed.provider.js';

@@ -1,15 +1,11 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
 
 class CompanyProfile {
   /**
    * @param {string} companyName
    *   The company name
    */
-  constructor(
-    companyName
-  ) {
+  constructor(companyName) {
     Validation.isString(companyName, 'companyName');
     /** @private */
     this.companyName = companyName;
@@ -25,4 +21,4 @@ class CompanyProfile {
   }
 }
 
-module.exports = CompanyProfile;
+export default CompanyProfile;

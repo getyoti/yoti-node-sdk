@@ -1,11 +1,9 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
-const ShareCodeLookupProfileResponse = require('./share.code.lookup.profile.response');
-const ShareCodeReturnedProfileResponse = require('./share.code.returned.profile.response');
-const ShareCodeIdPhotoResponse = require('./share.code.id.photo.response');
-const ShareCodeFileResponse = require('./share.code.file.response');
-const ResourceResponse = require('./resource.response');
+import Validation from '../../../yoti_common/validation.js';
+import ResourceResponse from './resource.response.js';
+import ShareCodeFileResponse from './share.code.file.response.js';
+import ShareCodeIdPhotoResponse from './share.code.id.photo.response.js';
+import ShareCodeLookupProfileResponse from './share.code.lookup.profile.response.js';
+import ShareCodeReturnedProfileResponse from './share.code.returned.profile.response.js';
 
 class ShareCodeResourceResponse extends ResourceResponse {
   constructor(resource) {
@@ -14,13 +12,17 @@ class ShareCodeResourceResponse extends ResourceResponse {
     if (resource.lookup_profile) {
       Validation.isPlainObject(resource.lookup_profile, 'lookup_profile');
       /** @private */
-      this.lookupProfile = new ShareCodeLookupProfileResponse(resource.lookup_profile);
+      this.lookupProfile = new ShareCodeLookupProfileResponse(
+        resource.lookup_profile,
+      );
     }
 
     if (resource.returned_profile) {
       Validation.isPlainObject(resource.returned_profile, 'returned_profile');
       /** @private */
-      this.returnedProfile = new ShareCodeReturnedProfileResponse(resource.returned_profile);
+      this.returnedProfile = new ShareCodeReturnedProfileResponse(
+        resource.returned_profile,
+      );
     }
 
     if (resource.id_photo) {
@@ -65,4 +67,4 @@ class ShareCodeResourceResponse extends ResourceResponse {
   }
 }
 
-module.exports = ShareCodeResourceResponse;
+export default ShareCodeResourceResponse;

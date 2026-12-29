@@ -1,8 +1,6 @@
-'use strict';
-
-const SdkConfig = require('./sdk.config');
-const IDVConstants = require('../../idv.constants');
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
+import IDVConstants from '../../idv.constants.js';
+import SdkConfig from './sdk.config.js';
 
 /**
  * Builder to assist in the creation of {@link SdkConfig}.
@@ -228,7 +226,8 @@ class SdkConfigBuilder {
       this.attemptsConfiguration = {};
     }
 
-    const attemptsConfiguration = this.attemptsConfiguration[attemptsTarget] || {};
+    const attemptsConfiguration =
+      this.attemptsConfiguration[attemptsTarget] || {};
     attemptsConfiguration[category] = retries;
     this.attemptsConfiguration[attemptsTarget] = attemptsConfiguration;
     return this;
@@ -245,7 +244,7 @@ class SdkConfigBuilder {
   withIdDocumentTextExtractionReclassificationRetries(retries) {
     return this.withIdDocumentTextExtractionCategoryRetries(
       IDVConstants.RECLASSIFICATION,
-      retries
+      retries,
     );
   }
 
@@ -260,7 +259,7 @@ class SdkConfigBuilder {
   withIdDocumentTextExtractionGenericRetries(retries) {
     return this.withIdDocumentTextExtractionCategoryRetries(
       IDVConstants.GENERIC,
-      retries
+      retries,
     );
   }
 
@@ -369,9 +368,9 @@ class SdkConfigBuilder {
       this.suppressedScreens,
       this.darkMode,
       this.primaryColourDarkMode,
-      this.enforceHandoff
+      this.enforceHandoff,
     );
   }
 }
 
-module.exports = SdkConfigBuilder;
+export default SdkConfigBuilder;

@@ -1,4 +1,4 @@
-export = CompanyProfile;
+export default CompanyProfile;
 declare class CompanyProfile {
     /**
      * @param {string} companyName

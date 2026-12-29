@@ -1,5 +1,6 @@
-const AdvancedIdentityProfileSchemeResponse = require('../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.scheme.response');
-const AdvancedIdentityProfileReportSchemeComplianceResponse = require('../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.report.scheme.compliance.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import AdvancedIdentityProfileReportSchemeComplianceResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.report.scheme.compliance.response.js';
+import AdvancedIdentityProfileSchemeResponse from '../../../../../../src/idv_service/session/retrieve/identity_profile/advanced/advanced.identity.profile.scheme.response.js';
 
 const schemeResponse = {
   type: 'DBS',
@@ -16,13 +17,17 @@ describe('AdvancedIdentityProfileReportSchemeComplianceResponse', () => {
         requirements_met: true,
         scheme: schemeResponse,
       };
-      // eslint-disable-next-line max-len
-      advancedIdentityProfileReportSchemeComplianceResponse = new AdvancedIdentityProfileReportSchemeComplianceResponse(responseWithMetRequirements);
+
+      advancedIdentityProfileReportSchemeComplianceResponse =
+        new AdvancedIdentityProfileReportSchemeComplianceResponse(
+          responseWithMetRequirements,
+        );
     });
 
     describe('#getScheme', () => {
       it('should return scheme', () => {
-        const scheme = advancedIdentityProfileReportSchemeComplianceResponse.getScheme();
+        const scheme =
+          advancedIdentityProfileReportSchemeComplianceResponse.getScheme();
         expect(scheme).toBeInstanceOf(AdvancedIdentityProfileSchemeResponse);
         expect(scheme.getType()).toBe('DBS');
         expect(scheme.getObjective()).toBe('STANDARD');
@@ -32,8 +37,9 @@ describe('AdvancedIdentityProfileReportSchemeComplianceResponse', () => {
 
     describe('#getRequirementsMet', () => {
       it('should return requirements_met', () => {
-        // eslint-disable-next-line max-len
-        expect(advancedIdentityProfileReportSchemeComplianceResponse.getRequirementsMet()).toBe(true);
+        expect(
+          advancedIdentityProfileReportSchemeComplianceResponse.getRequirementsMet(),
+        ).toBe(true);
       });
     });
   });
@@ -44,13 +50,17 @@ describe('AdvancedIdentityProfileReportSchemeComplianceResponse', () => {
         requirements_not_met_info: 'SOMETHING_FAILED',
         scheme: schemeResponse,
       };
-      // eslint-disable-next-line max-len
-      advancedIdentityProfileReportSchemeComplianceResponse = new AdvancedIdentityProfileReportSchemeComplianceResponse(responseWithNotMetRequirements);
+
+      advancedIdentityProfileReportSchemeComplianceResponse =
+        new AdvancedIdentityProfileReportSchemeComplianceResponse(
+          responseWithNotMetRequirements,
+        );
     });
 
     describe('#getScheme', () => {
       it('should return scheme', () => {
-        const scheme = advancedIdentityProfileReportSchemeComplianceResponse.getScheme();
+        const scheme =
+          advancedIdentityProfileReportSchemeComplianceResponse.getScheme();
         expect(scheme).toBeInstanceOf(AdvancedIdentityProfileSchemeResponse);
         expect(scheme.getType()).toBe('DBS');
         expect(scheme.getObjective()).toBe('STANDARD');
@@ -60,12 +70,16 @@ describe('AdvancedIdentityProfileReportSchemeComplianceResponse', () => {
 
     describe('#getRequirementsMet', () => {
       it('should return requirements_met', () => {
-        expect(advancedIdentityProfileReportSchemeComplianceResponse.getRequirementsMet()).toBe(false);
+        expect(
+          advancedIdentityProfileReportSchemeComplianceResponse.getRequirementsMet(),
+        ).toBe(false);
       });
     });
     describe('#getRequiremengetRequirementsNotMetInfotsMet', () => {
       it('should return requirements_met_info', () => {
-        expect(advancedIdentityProfileReportSchemeComplianceResponse.getRequirementsNotMetInfo()).toBe('SOMETHING_FAILED');
+        expect(
+          advancedIdentityProfileReportSchemeComplianceResponse.getRequirementsNotMetInfo(),
+        ).toBe('SOMETHING_FAILED');
       });
     });
   });

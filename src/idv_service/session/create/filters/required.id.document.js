@@ -1,9 +1,7 @@
-'use strict';
-
-const RequiredDocument = require('./required.document');
-const DocumentFilter = require('./document.filter');
-const IDVConstants = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import DocumentFilter from './document.filter.js';
+import RequiredDocument from './required.document.js';
 
 class RequiredIdDocument extends RequiredDocument {
   /**
@@ -26,4 +24,4 @@ class RequiredIdDocument extends RequiredDocument {
   }
 }
 
-module.exports = RequiredIdDocument;
+export default RequiredIdDocument;

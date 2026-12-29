@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
 
 /**
  * The response to a successful CreateSession call
@@ -13,11 +11,19 @@ class CreateSessionResult {
    *   The parsed JSON response.
    */
   constructor(response) {
-    Validation.isInteger(response.client_session_token_ttl, 'client_session_token_ttl', true);
+    Validation.isInteger(
+      response.client_session_token_ttl,
+      'client_session_token_ttl',
+      true,
+    );
     /** @private */
     this.clientSessionTokenTtl = response.client_session_token_ttl;
 
-    Validation.isString(response.client_session_token, 'client_session_token', true);
+    Validation.isString(
+      response.client_session_token,
+      'client_session_token',
+      true,
+    );
     /** @private */
     this.clientSessionToken = response.client_session_token;
 
@@ -55,4 +61,4 @@ class CreateSessionResult {
   }
 }
 
-module.exports = CreateSessionResult;
+export default CreateSessionResult;

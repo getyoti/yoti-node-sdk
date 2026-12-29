@@ -1,4 +1,4 @@
-export = RequiredSupplementaryDocument;
+export default RequiredSupplementaryDocument;
 declare class RequiredSupplementaryDocument extends RequiredDocument {
     /**
      * @param {Objective} objective
@@ -13,12 +13,11 @@ declare class RequiredSupplementaryDocument extends RequiredDocument {
     /** @private */
     private countryCodes;
     toJSON(): {
-        type: string;
-    } & {
         objective: Objective;
         document_types: string[];
         country_codes: string[];
+        type: string;
     };
 }
-import RequiredDocument = require("./required.document");
-import Objective = require("../objective/objective");
+import RequiredDocument from './required.document.js';
+import Objective from '../objective/objective.js';

@@ -1,16 +1,14 @@
-'use strict';
-
-const Policy = require('./policy/policy');
-const Extension = require('./extension/extension');
-const Validation = require('../yoti_common/validation');
-const ShareSessionNotification = require('./share.session.notification');
+import Validation from '../yoti_common/validation.js';
+import Extension from './extension/extension.js';
+import Policy from './policy/policy.js';
+import ShareSessionNotification from './share.session.notification.js';
 
 /**
  * Defines the Share session.
  *
  * @class ShareSession
  */
-module.exports = class ShareSession {
+export default class ShareSession {
   /**
    * @param {Policy} policy
    * @param {Extension[]} extensions
@@ -38,7 +36,11 @@ module.exports = class ShareSession {
     }
 
     if (notification) {
-      Validation.instanceOf(notification, ShareSessionNotification, 'notification');
+      Validation.instanceOf(
+        notification,
+        ShareSessionNotification,
+        'notification',
+      );
       /** @private */
       this.notification = notification;
     }
@@ -91,4 +93,4 @@ module.exports = class ShareSession {
       redirectUri: this.getRedirectUri(),
     };
   }
-};
+}

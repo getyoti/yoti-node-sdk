@@ -1,4 +1,4 @@
-export = AdvancedIdentityProfileRequirementsBuilder;
+export default AdvancedIdentityProfileRequirementsBuilder;
 declare class AdvancedIdentityProfileRequirementsBuilder {
     /** @private {AdvancedIdentityProfile[]} */
     private profiles;
@@ -12,5 +12,5 @@ declare class AdvancedIdentityProfileRequirementsBuilder {
      */
     build(): AdvancedIdentityProfileRequirements;
 }
-import AdvancedIdentityProfile = require("./advanced.identity.profile");
-import AdvancedIdentityProfileRequirements = require("./advanced.identity.profile.requirements");
+import AdvancedIdentityProfile from './advanced.identity.profile.js';
+import AdvancedIdentityProfileRequirements from './advanced.identity.profile.requirements.js';

@@ -1,9 +1,12 @@
-const CaMatchingStrategyResponse = require('../../../../src/idv_service/session/retrieve/ca.matching.strategy.response');
-const ExactMatchingStrategyResponse = require('../../../../src/idv_service/session/retrieve/exact.matching.strategy.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import CaMatchingStrategyResponse from '../../../../src/idv_service/session/retrieve/ca.matching.strategy.response.js';
+import ExactMatchingStrategyResponse from '../../../../src/idv_service/session/retrieve/exact.matching.strategy.response.js';
 
 describe('ExactMatchingStrategyResponse', () => {
   it('is a class that extends CaMatchingStrategyResponse', () => {
-    expect(ExactMatchingStrategyResponse.prototype).toBeInstanceOf(CaMatchingStrategyResponse);
+    expect(ExactMatchingStrategyResponse.prototype).toBeInstanceOf(
+      CaMatchingStrategyResponse,
+    );
   });
   describe('given an instance of the class (exact match is true)', () => {
     let exactMatchingStrategyResponse;

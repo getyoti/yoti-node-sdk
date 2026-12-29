@@ -1,10 +1,12 @@
-const { YotiDate } = require('../../src/data_type/date');
+import { describe, expect, it, test } from 'vitest';
+import YotiDate from '../../src/data_type/date.js';
 
 describe('YotiDate', () => {
   describe('#toUTCString()', () => {
     it('should return Tue, 04 Nov 2003 12:51:07 GMT', () => {
-      expect(new YotiDate(1067950267923530).toUTCString())
-        .toBe('Tue, 04 Nov 2003 12:51:07 GMT');
+      expect(new YotiDate(1067950267923530).toUTCString()).toBe(
+        'Tue, 04 Nov 2003 12:51:07 GMT',
+      );
     });
   });
 
@@ -29,8 +31,9 @@ describe('YotiDate', () => {
       ['2006-01-02T22:04:05.654-01:00', '2006-01-02T23:04:05.654000Z'],
       ['2006-01-02T22:04:05-01:00', '2006-01-02T23:04:05.000000Z'],
     ])('%s should convert to RFC-3339 date/time %s', (dateString, expected) => {
-      expect(YotiDate.fromDateString(dateString).getMicrosecondTimestamp())
-        .toBe(expected);
+      expect(
+        YotiDate.fromDateString(dateString).getMicrosecondTimestamp(),
+      ).toBe(expected);
     });
   });
 
@@ -39,8 +42,9 @@ describe('YotiDate', () => {
       [-1571630945999999, '19:50:54.000001'],
       [1571630945999999, '04:09:05.999999'],
     ])('%s should have microsecond time %s', (timestamp, microsecondTime) => {
-      expect(new YotiDate(parseInt(timestamp, 10)).getMicrosecondTime())
-        .toBe(microsecondTime);
+      expect(new YotiDate(parseInt(timestamp, 10)).getMicrosecondTime()).toBe(
+        microsecondTime,
+      );
     });
   });
 
@@ -53,9 +57,10 @@ describe('YotiDate', () => {
     test.each(validTimestamps)(
       '%s unix timestamp should have RFC-3339 date/time string %s',
       (timestamp, dateTimeString) => {
-        expect(new YotiDate(timestamp).getMicrosecondTimestamp())
-          .toBe(dateTimeString);
-      }
+        expect(new YotiDate(timestamp).getMicrosecondTimestamp()).toBe(
+          dateTimeString,
+        );
+      },
     );
   });
 
@@ -63,9 +68,10 @@ describe('YotiDate', () => {
     test.each(validTimestamps)(
       '%s unix timestamp should be returned for RFC-3339 date/time string %s',
       (timestamp, dateTimeString) => {
-        expect(YotiDate.fromDateString(dateTimeString).getMicrosecondUnixTimestamp())
-          .toBe(timestamp);
-      }
+        expect(
+          YotiDate.fromDateString(dateTimeString).getMicrosecondUnixTimestamp(),
+        ).toBe(timestamp);
+      },
     );
   });
 
@@ -75,8 +81,7 @@ describe('YotiDate', () => {
       [1571630945999999, 999999],
       [1067950267923530, 923530],
     ])('%s should return %s', (timestamp, microseconds) => {
-      expect(new YotiDate(timestamp).getMicroseconds())
-        .toBe(microseconds);
+      expect(new YotiDate(timestamp).getMicroseconds()).toBe(microseconds);
     });
   });
 });

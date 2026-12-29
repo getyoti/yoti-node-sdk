@@ -1,4 +1,4 @@
-export = RequestedCustomAccountWatchlistAdvancedCaConfigBuilder;
+export default RequestedCustomAccountWatchlistAdvancedCaConfigBuilder;
 /**
  * Builder to assist creation of {@link RequestedCustomAccountWatchlistAdvancedCaConfig}.
  *
@@ -47,5 +47,5 @@ declare class RequestedCustomAccountWatchlistAdvancedCaConfigBuilder extends Req
      */
     build(): RequestedCustomAccountWatchlistAdvancedCaConfig;
 }
-import RequestedWatchlistAdvancedCaConfigBuilder = require("./requested.watchlist.advanced.ca.config.builder");
-import RequestedCustomAccountWatchlistAdvancedCaConfig = require("./requested.custom.account.watchlist.advanced.ca.config");
+import RequestedWatchlistAdvancedCaConfigBuilder from './requested.watchlist.advanced.ca.config.builder.js';
+import RequestedCustomAccountWatchlistAdvancedCaConfig from './requested.custom.account.watchlist.advanced.ca.config.js';

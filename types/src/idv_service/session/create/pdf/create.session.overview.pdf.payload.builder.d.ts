@@ -1,4 +1,4 @@
-export = CreateSessionOverviewPdfPayloadBuilder;
+export default CreateSessionOverviewPdfPayloadBuilder;
 /**
  *
  * @class CreateSessionOverviewPdfPayloadBuilder
@@ -33,4 +33,4 @@ declare class CreateSessionOverviewPdfPayloadBuilder {
     private includeDeviceTracking;
     build(): CreateSessionOverviewPdfPayload;
 }
-import CreateSessionOverviewPdfPayload = require("./create.session.overview.pdf.payload");
+import CreateSessionOverviewPdfPayload from './create.session.overview.pdf.payload.js';

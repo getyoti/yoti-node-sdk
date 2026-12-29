@@ -1,13 +1,11 @@
-'use strict';
-
-const Validation = require('../yoti_common/validation');
+import Validation from '../yoti_common/validation.js';
 
 /**
  * The share session fetch result
  *
  * @class GetShareSessionResult
  */
-module.exports = class GetShareSessionResult {
+export default class GetShareSessionResult {
   /**
    * @param {Object} response
    */
@@ -111,4 +109,4 @@ module.exports = class GetShareSessionResult {
   getReceiptId() {
     return this.receiptId;
   }
-};
+}

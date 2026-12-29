@@ -1,6 +1,7 @@
-export type Attribute = import('../data_type/attribute').Attribute;
+export default ApplicationProfile;
+export type Attribute = import("../data_type/attribute.js").default;
 /**
- * @typedef {import('../data_type/attribute').Attribute} Attribute
+ * @typedef {import('../data_type/attribute.js').default} Attribute
  */
 /**
  * Profile of an application with convenience methods to access well-known attributes.
@@ -8,7 +9,7 @@ export type Attribute = import('../data_type/attribute').Attribute;
  * @class ApplicationProfile
  *
  */
-export class ApplicationProfile extends BaseProfile {
+declare class ApplicationProfile extends BaseProfile {
     /**
      * The name of the application.
      *
@@ -35,4 +36,4 @@ export class ApplicationProfile extends BaseProfile {
      */
     getReceiptBgColor(): null | Attribute;
 }
-import { BaseProfile } from "./base.profile";
+import BaseProfile from './base.profile.js';

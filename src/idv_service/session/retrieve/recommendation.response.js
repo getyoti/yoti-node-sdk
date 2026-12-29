@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
 
 class RecommendationResponse {
   constructor(recommendation) {
@@ -12,7 +10,11 @@ class RecommendationResponse {
     /** @private */
     this.reason = recommendation.reason;
 
-    Validation.isString(recommendation.recovery_suggestion, 'recovery_suggestion', true);
+    Validation.isString(
+      recommendation.recovery_suggestion,
+      'recovery_suggestion',
+      true,
+    );
     /** @private */
     this.recoverySuggestion = recommendation.recovery_suggestion;
   }
@@ -39,4 +41,4 @@ class RecommendationResponse {
   }
 }
 
-module.exports = RecommendationResponse;
+export default RecommendationResponse;

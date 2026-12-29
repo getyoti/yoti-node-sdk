@@ -1,4 +1,4 @@
-export = WatchlistScreeningSearchConfigResponse;
+export default WatchlistScreeningSearchConfigResponse;
 declare class WatchlistScreeningSearchConfigResponse extends WatchlistSearchConfigResponse {
     constructor(searchConfig: any);
     /** @private */
@@ -8,4 +8,4 @@ declare class WatchlistScreeningSearchConfigResponse extends WatchlistSearchConf
      */
     getCategories(): string[];
 }
-import WatchlistSearchConfigResponse = require("./watchlist.search.config.response");
+import WatchlistSearchConfigResponse from './watchlist.search.config.response.js';

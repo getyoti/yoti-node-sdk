@@ -1,4 +1,4 @@
-export = BaseProfile;
+export default BaseProfile;
 declare class BaseProfile {
     /**
      * @param {Array} attributes
@@ -45,4 +45,4 @@ declare class BaseProfile {
      */
     toString(): string;
 }
-import { Attribute } from "../../data_type/attribute";
+import Attribute from '../../data_type/attribute.js';

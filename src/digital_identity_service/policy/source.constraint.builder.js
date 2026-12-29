@@ -1,7 +1,5 @@
-'use strict';
-
-const SourceConstraint = require('./source.constraint');
-const WantedAnchorBuilder = require('./wanted.anchor.builder');
+import SourceConstraint from './source.constraint.js';
+import WantedAnchorBuilder from './wanted.anchor.builder.js';
 
 const ANCHOR_VALUE_PASSPORT = 'PASSPORT';
 const ANCHOR_VALUE_DRIVING_LICENSE = 'DRIVING_LICENCE';
@@ -13,7 +11,7 @@ const ANCHOR_VALUE_PASSCARD = 'PASS_CARD';
  *
  * @class SourceConstraintBuilder
  */
-module.exports = class SourceConstraintBuilder {
+export default class SourceConstraintBuilder {
   /**
    * Set default properties.
    */
@@ -25,7 +23,7 @@ module.exports = class SourceConstraintBuilder {
   }
 
   /**
-   * @typedef {import('./wanted.anchor')} WantedAnchor
+   * @typedef {import('./wanted.anchor.js').default} WantedAnchor
    * @param {WantedAnchor} anchor
    * @returns this
    */
@@ -95,4 +93,4 @@ module.exports = class SourceConstraintBuilder {
   build() {
     return new SourceConstraint(this.anchors, this.softPreference);
   }
-};
+}

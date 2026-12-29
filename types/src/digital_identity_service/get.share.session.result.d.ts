@@ -1,5 +1,9 @@
-export = GetShareSessionResult;
-declare class GetShareSessionResult {
+/**
+ * The share session fetch result
+ *
+ * @class GetShareSessionResult
+ */
+export default class GetShareSessionResult {
     /**
      * @param {Object} response
      */

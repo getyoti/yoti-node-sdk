@@ -1,7 +1,6 @@
-'use strict';
-
-const AttributeIssuanceDetails = require('../../../src/data_type/attribute.issuance.details');
-const ExtraData = require('../../../src/digital_identity_service/receipts/extra.data');
+import { describe, expect, it } from 'vitest';
+import AttributeIssuanceDetails from '../../../src/data_type/attribute.issuance.details.js';
+import ExtraData from '../../../src/digital_identity_service/receipts/extra.data.js';
 
 describe('ExtraData', () => {
   describe('#getAttributeIssuanceDetails', () => {

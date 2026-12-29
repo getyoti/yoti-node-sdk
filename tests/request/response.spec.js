@@ -1,4 +1,5 @@
-const { YotiResponse } = require('../../src/request/response');
+import { describe, expect, it } from 'vitest';
+import YotiResponse from '../../src/request/response.js';
 
 const SOME_BODY = '{"some":"response"}';
 const SOME_RECEIPT = { some: 'receipt' };
@@ -12,7 +13,7 @@ const SOME_RESPONSE = new YotiResponse(
   200,
   SOME_RECEIPT,
   SOME_BODY,
-  SOME_HEADERS
+  SOME_HEADERS,
 );
 
 describe('YotiResponse', () => {
@@ -45,7 +46,7 @@ describe('YotiResponse', () => {
     it('should not require receipt', () => {
       const SOME_RESPONSE_WITHOUT_RECEIPT = new YotiResponse(
         SOME_PARSED_RESPONSE,
-        200
+        200,
       );
       expect(SOME_RESPONSE_WITHOUT_RECEIPT.getReceipt()).toBeNull();
     });
@@ -53,7 +54,7 @@ describe('YotiResponse', () => {
       const SOME_RESPONSE_WITHOUT_BODY = new YotiResponse(
         SOME_PARSED_RESPONSE,
         200,
-        SOME_RECEIPT
+        SOME_RECEIPT,
       );
       expect(SOME_RESPONSE_WITHOUT_BODY.getBody()).toBeNull();
     });
@@ -62,7 +63,7 @@ describe('YotiResponse', () => {
         SOME_PARSED_RESPONSE,
         200,
         SOME_RECEIPT,
-        SOME_BODY
+        SOME_BODY,
       );
       expect(SOME_RESPONSE_WITHOUT_HEADERS.getHeaders()).toBeNull();
     });

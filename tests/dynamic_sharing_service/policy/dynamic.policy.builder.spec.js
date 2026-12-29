@@ -1,12 +1,12 @@
-const {
-  DynamicPolicyBuilder,
-  WantedAttributeBuilder,
-  SourceConstraintBuilder,
+import { describe, expect, it } from 'vitest';
+import {
   ConstraintsBuilder,
-} = require('../../..');
-
-const DynamicPolicy = require('../../../src/dynamic_sharing_service/policy/dynamic.policy');
-const WantedAttribute = require('../../../src/dynamic_sharing_service/policy/wanted.attribute');
+  DynamicPolicyBuilder,
+  SourceConstraintBuilder,
+  WantedAttributeBuilder,
+} from '../../../index.js';
+import DynamicPolicy from '../../../src/dynamic_sharing_service/policy/dynamic.policy.js';
+import WantedAttribute from '../../../src/dynamic_sharing_service/policy/wanted.attribute.js';
 
 const CONSTRAINT_TYPE_SOURCE = 'SOURCE';
 
@@ -27,7 +27,10 @@ const expectDynamicPolicyJson = (dynamicPolicy, expectedJsonData) => {
  * @param {DynamicPolicy} dynamicPolicy dynamic policy to check.
  * @param {object} expectedWantedAttributeData expected wanted attribute data.
  */
-const expectDynamicPolicyAttributes = (dynamicPolicy, expectedWantedAttributeData) => {
+const expectDynamicPolicyAttributes = (
+  dynamicPolicy,
+  expectedWantedAttributeData,
+) => {
   // Assert that all items are instance of WantedAttribute.
   dynamicPolicy.getWantedAttributes().forEach((wantedAttribute) => {
     expect(wantedAttribute).toBeInstanceOf(WantedAttribute);
@@ -36,10 +39,9 @@ const expectDynamicPolicyAttributes = (dynamicPolicy, expectedWantedAttributeDat
   // Build an array of WantedAttribute to check.
   const expectedWantedAttributes = [];
   expectedWantedAttributeData.forEach((args) => {
-    expectedWantedAttributes.push(new WantedAttribute(
-      args.name,
-      args.derivation
-    ));
+    expectedWantedAttributes.push(
+      new WantedAttribute(args.name, args.derivation),
+    );
   });
 
   // Assert that expected wanted attributes match dynamic policy wanted attributes.
@@ -145,8 +147,9 @@ describe('DynamicPolicyBuilder', () => {
 
   it('should fail when invalid attribute objects are used', () => {
     const builder = new DynamicPolicyBuilder();
-    expect(() => builder.withWantedAttribute('invalid attribute'))
-      .toThrow(new TypeError('wantedAttribute must be instance of WantedAttribute'));
+    expect(() => builder.withWantedAttribute('invalid attribute')).toThrow(
+      new TypeError('wantedAttribute must be instance of WantedAttribute'),
+    );
   });
 
   it('should build with age derived attributes', () => {
@@ -176,17 +179,13 @@ describe('DynamicPolicyBuilder', () => {
 
   it('should only allow integers for age over', () => {
     expect(() => {
-      new DynamicPolicyBuilder()
-        .withDateOfBirth()
-        .withAgeOver('18');
+      new DynamicPolicyBuilder().withDateOfBirth().withAgeOver('18');
     }).toThrow(new TypeError('age must be an integer'));
   });
 
   it('should only allow integers for age under', () => {
     expect(() => {
-      new DynamicPolicyBuilder()
-        .withDateOfBirth()
-        .withAgeOver('30');
+      new DynamicPolicyBuilder().withDateOfBirth().withAgeOver('30');
     }).toThrow(new TypeError('age must be an integer'));
   });
 
@@ -217,7 +216,11 @@ describe('DynamicPolicyBuilder', () => {
       .withWantedAuthType(99)
       .build();
 
-    const expectedAuthTypes = [EXPECTED_SELFIE_AUTH_TYPE, EXPECTED_PIN_AUTH_TYPE, 99];
+    const expectedAuthTypes = [
+      EXPECTED_SELFIE_AUTH_TYPE,
+      EXPECTED_PIN_AUTH_TYPE,
+      99,
+    ];
 
     expect(dynamicPolicy.getWantedAuthTypes()).toEqual(expectedAuthTypes);
 
@@ -236,7 +239,11 @@ describe('DynamicPolicyBuilder', () => {
       .withWantedAuthType(99)
       .build();
 
-    const expectedAuthTypes = [EXPECTED_SELFIE_AUTH_TYPE, EXPECTED_PIN_AUTH_TYPE, 99];
+    const expectedAuthTypes = [
+      EXPECTED_SELFIE_AUTH_TYPE,
+      EXPECTED_PIN_AUTH_TYPE,
+      99,
+    ];
 
     expect(dynamicPolicy.getWantedAuthTypes()).toEqual(expectedAuthTypes);
 
@@ -321,7 +328,9 @@ describe('DynamicPolicyBuilder', () => {
       .withSelfieAuthentication(false)
       .build();
 
-    expect(dynamicPolicy.wantedAuthTypes).not.toContain(EXPECTED_SELFIE_AUTH_TYPE);
+    expect(dynamicPolicy.wantedAuthTypes).not.toContain(
+      EXPECTED_SELFIE_AUTH_TYPE,
+    );
   });
 
   it('should build with no pin authentication after having it added then removed', () => {
@@ -335,15 +344,15 @@ describe('DynamicPolicyBuilder', () => {
 
   it('should build with the same attribute with different constraints', () => {
     const passportConstraint = new ConstraintsBuilder()
-      .withSourceConstraint(new SourceConstraintBuilder()
-        .withPassport()
-        .build())
+      .withSourceConstraint(
+        new SourceConstraintBuilder().withPassport().build(),
+      )
       .build();
 
     const drivingLicenseConstraint = new ConstraintsBuilder()
-      .withSourceConstraint(new SourceConstraintBuilder()
-        .withDrivingLicence()
-        .build())
+      .withSourceConstraint(
+        new SourceConstraintBuilder().withDrivingLicence().build(),
+      )
       .build();
 
     const dynamicPolicy = new DynamicPolicyBuilder()
@@ -413,8 +422,9 @@ describe('DynamicPolicyBuilder', () => {
         .withIdentityProfileRequirements(identityProfileRequirementsDescriptor)
         .build();
 
-      expect(dynamicPolicy.getIdentityProfileRequirements())
-        .toEqual(identityProfileRequirementsDescriptor);
+      expect(dynamicPolicy.getIdentityProfileRequirements()).toEqual(
+        identityProfileRequirementsDescriptor,
+      );
 
       expectDynamicPolicyJson(dynamicPolicy, {
         wanted: [],
@@ -439,8 +449,9 @@ describe('DynamicPolicyBuilder', () => {
 
       expectDynamicPolicyAttributes(dynamicPolicy, expectedWantedAttributeData);
 
-      expect(dynamicPolicy.getIdentityProfileRequirements())
-        .toEqual(identityProfileRequirementsDescriptor);
+      expect(dynamicPolicy.getIdentityProfileRequirements()).toEqual(
+        identityProfileRequirementsDescriptor,
+      );
 
       expectDynamicPolicyJson(dynamicPolicy, {
         wanted: expectedWantedAttributeData,
@@ -484,18 +495,22 @@ describe('DynamicPolicyBuilder', () => {
 
     it('should build with identity profile requirements only', () => {
       const dynamicPolicy = new DynamicPolicyBuilder()
-        .withAdvancedIdentityProfileRequirements(advancedIdentityProfileRequirementsDescriptor)
+        .withAdvancedIdentityProfileRequirements(
+          advancedIdentityProfileRequirementsDescriptor,
+        )
         .build();
 
-      expect(dynamicPolicy.getAdvancedIdentityProfileRequirements())
-        .toEqual(advancedIdentityProfileRequirementsDescriptor);
+      expect(dynamicPolicy.getAdvancedIdentityProfileRequirements()).toEqual(
+        advancedIdentityProfileRequirementsDescriptor,
+      );
 
       expectDynamicPolicyJson(dynamicPolicy, {
         wanted: [],
         wanted_auth_types: [],
         wanted_remember_me: false,
         wanted_remember_me_optional: false,
-        advanced_identity_profile_requirements: advancedIdentityProfileRequirementsDescriptor,
+        advanced_identity_profile_requirements:
+          advancedIdentityProfileRequirementsDescriptor,
       });
     });
 
@@ -503,7 +518,9 @@ describe('DynamicPolicyBuilder', () => {
       const dynamicPolicy = new DynamicPolicyBuilder()
         .withGender()
         .withNationality()
-        .withAdvancedIdentityProfileRequirements(advancedIdentityProfileRequirementsDescriptor)
+        .withAdvancedIdentityProfileRequirements(
+          advancedIdentityProfileRequirementsDescriptor,
+        )
         .build();
 
       const expectedWantedAttributeData = [
@@ -513,15 +530,17 @@ describe('DynamicPolicyBuilder', () => {
 
       expectDynamicPolicyAttributes(dynamicPolicy, expectedWantedAttributeData);
 
-      expect(dynamicPolicy.getAdvancedIdentityProfileRequirements())
-        .toEqual(advancedIdentityProfileRequirementsDescriptor);
+      expect(dynamicPolicy.getAdvancedIdentityProfileRequirements()).toEqual(
+        advancedIdentityProfileRequirementsDescriptor,
+      );
 
       expectDynamicPolicyJson(dynamicPolicy, {
         wanted: expectedWantedAttributeData,
         wanted_auth_types: [],
         wanted_remember_me: false,
         wanted_remember_me_optional: false,
-        advanced_identity_profile_requirements: advancedIdentityProfileRequirementsDescriptor,
+        advanced_identity_profile_requirements:
+          advancedIdentityProfileRequirementsDescriptor,
       });
     });
   });

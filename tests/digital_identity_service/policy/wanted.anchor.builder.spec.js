@@ -1,9 +1,5 @@
-const {
-  DigitalIdentityBuilders: {
-    WantedAnchorBuilder,
-  },
-} = require('../../..');
-const WantedAnchor = require('../../../src/digital_identity_service/policy/wanted.anchor');
+import WantedAnchorBuilder from '../../../src/digital_identity_service/policy/wanted.anchor.builder.js';
+import WantedAnchor from '../../../src/digital_identity_service/policy/wanted.anchor.js';
 
 const TEST_VALUE = 'TEST_VALUE';
 const TEST_SUB_TYPE = 'TEST_SUB_TYPE';

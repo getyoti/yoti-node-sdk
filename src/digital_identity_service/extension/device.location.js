@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../yoti_common/validation');
+import Validation from '../../yoti_common/validation.js';
 
 /**
  * Defines a device location.
@@ -75,4 +73,4 @@ class DeviceLocation {
   }
 }
 
-module.exports = DeviceLocation;
+export default DeviceLocation;

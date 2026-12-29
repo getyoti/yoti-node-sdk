@@ -1,9 +1,7 @@
-'use strict';
-
-const forge = require('node-forge');
-const { DynamicShareService } = require('../dynamic_sharing_service');
-const { ProfileService } = require('../profile_service');
-const config = require('../../config');
+import forge from 'node-forge';
+import { yoti } from '../../config/index.js';
+import { DynamicShareService } from '../dynamic_sharing_service/index.js';
+import { ProfileService } from '../profile_service/index.js';
 
 /**
  * Decrypt the provided connect token.
@@ -15,19 +13,20 @@ function decryptToken(encryptedConnectToken, pem) {
   const privateKey = forge.pki.privateKeyFromPem(pem);
 
   try {
-    const encryptedConnectTokenBinary = Buffer
-      .from(encryptedConnectToken, 'base64')
-      .toString('binary');
+    const encryptedConnectTokenBinary = Buffer.from(
+      encryptedConnectToken,
+      'base64',
+    ).toString('binary');
     return privateKey.decrypt(encryptedConnectTokenBinary);
-  } catch (e) {
+  } catch (_e) {
     throw new Error(`Could not decrypt token: ${encryptedConnectToken}`);
   }
 }
 
 /**
- * @class YotiClient
+ * @class ShareClient
  */
-class YotiClient {
+class ShareClient {
   /**
    * @param {string} sdkId
    * @param {string} pem
@@ -40,7 +39,7 @@ class YotiClient {
     this.pem = pem;
 
     const options = {
-      apiUrl: apiUrl || config.yoti.connectApi,
+      apiUrl: apiUrl || yoti.connectApi,
     };
 
     /** @private */
@@ -79,8 +78,8 @@ class YotiClient {
    * Given a dynamic scenario, get a custom QR code denoted by the dynamic policy
    * provided in the request.
    *
-   * @typedef {import('./../dynamic_sharing_service/dynamic.scenario')} DynamicScenario
-   * @typedef {import('./../dynamic_sharing_service/share.url.result')} ShareUrlResult
+   * @typedef {import('./../dynamic_sharing_service/dynamic.scenario.js').default} DynamicScenario
+   * @typedef {import('./../dynamic_sharing_service/share.url.result.js').default} ShareUrlResult
    *
    * @param {DynamicScenario} dynamicScenario - defines the wanted attribute list
    *
@@ -91,4 +90,4 @@ class YotiClient {
   }
 }
 
-module.exports = YotiClient;
+export default ShareClient;

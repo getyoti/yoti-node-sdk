@@ -1,4 +1,4 @@
-export = RecommendationResponse;
+export default RecommendationResponse;
 declare class RecommendationResponse {
     constructor(recommendation: any);
     /** @private */

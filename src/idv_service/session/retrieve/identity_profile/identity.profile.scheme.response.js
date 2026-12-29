@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
 
 class IdentityProfileSchemeResponse {
   constructor(scheme) {
@@ -28,4 +26,4 @@ class IdentityProfileSchemeResponse {
   }
 }
 
-module.exports = IdentityProfileSchemeResponse;
+export default IdentityProfileSchemeResponse;

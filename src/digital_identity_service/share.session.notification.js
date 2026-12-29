@@ -1,13 +1,11 @@
-'use strict';
-
-const Validation = require('../yoti_common/validation');
+import Validation from '../yoti_common/validation.js';
 
 /**
  * Defines the Notification config for Share session.
  *
  * @class ShareSessionNotification
  */
-module.exports = class ShareSessionNotification {
+export default class ShareSessionNotification {
   /**
    * @param {string} url
    * @param {string} method
@@ -77,4 +75,4 @@ module.exports = class ShareSessionNotification {
       verifyTls: this.verifyTls || true,
     };
   }
-};
+}

@@ -1,5 +1,3 @@
-'use strict';
-
 class MultiValue {
   /**
    * MultiValue constructor.
@@ -48,16 +46,20 @@ class MultiValue {
     this.items = this.originalItems;
 
     if (this.hasFilters()) {
-      this.items = this
-        .items
-        .filter((value) => this.isAllowedType(value) || this.isAllowedInstance(value));
+      this.items = this.items.filter(
+        (value) => this.isAllowedType(value) || this.isAllowedInstance(value),
+      );
     }
 
     // Apply filters on all nested MultiValue items.
     this.items.forEach((value) => {
       if (value instanceof MultiValue) {
-        this.allowedInstances.forEach((type) => value.allowInstance(type));
-        this.allowedTypes.forEach((type) => value.allowType(type));
+        this.allowedInstances.forEach((type) => {
+          value.allowInstance(type);
+        });
+        this.allowedTypes.forEach((type) => {
+          value.allowType(type);
+        });
         value.applyFilters();
       }
     });
@@ -78,7 +80,9 @@ class MultiValue {
   isAllowedInstance(value) {
     let allowedInstance = false;
     if (this.allowedInstances.length > 0) {
-      allowedInstance = this.allowedInstances.find((type) => value instanceof type);
+      allowedInstance = this.allowedInstances.find(
+        (type) => value instanceof type,
+      );
     }
     return allowedInstance;
   }
@@ -91,7 +95,9 @@ class MultiValue {
   isAllowedType(value) {
     let allowedType = false;
     if (this.allowedTypes.length > 0) {
-      allowedType = this.allowedTypes.find((type) => value.constructor.name === type);
+      allowedType = this.allowedTypes.find(
+        (type) => value.constructor.name === type,
+      );
     }
     return allowedType;
   }
@@ -105,4 +111,4 @@ class MultiValue {
   }
 }
 
-module.exports = MultiValue;
+export default MultiValue;

@@ -16,49 +16,39 @@ const config = require('../../../config');
  * Create an IDV session.
  */
 async function createSession() {
-  const idvClient = new IDVClient(
-    config.YOTI_CLIENT_SDK_ID,
-    config.YOTI_PEM
-  );
+  const idvClient = new IDVClient(config.YOTI_CLIENT_SDK_ID, config.YOTI_PEM);
 
   const sessionSpec = new SessionSpecificationBuilder()
     .withClientSessionTokenTtl(600) // 10 minutes
     .withResourcesTtl(90000) // session TTL(10 minutes) + 24 hours(minimum required)
     .withUserTrackingId('some-user-tracking-id')
-    .withRequestedCheck(
-      new RequestedIdDocumentComparisonCheckBuilder()
-        .build()
-    )
+    .withRequestedCheck(new RequestedIdDocumentComparisonCheckBuilder().build())
     .withRequestedTask(
       new RequestedTextExtractionTaskBuilder()
         .withManualCheckFallback()
         .withChipDataDesired()
         .withCreateExpandedDocumentFields(true) // default is false
-        .build()
+        .build(),
     )
     .withRequestedTask(
       new RequestedSupplementaryDocTextExtractionTaskBuilder()
         .withManualCheckFallback()
-        .build()
+        .build(),
     )
     .withRequiredDocument(
-      (new RequiredIdDocumentBuilder())
+      new RequiredIdDocumentBuilder()
         .withFilter(
-          (new OrthogonalRestrictionsFilterBuilder())
+          new OrthogonalRestrictionsFilterBuilder()
             .withWhitelistedDocumentTypes(['PASSPORT'])
-            .build()
+            .build(),
         )
-        .build()
+        .build(),
     )
+    .withRequiredDocument(new RequiredIdDocumentBuilder().build())
     .withRequiredDocument(
-      (new RequiredIdDocumentBuilder()).build()
-    )
-    .withRequiredDocument(
-      (new RequiredSupplementaryDocumentBuilder())
-        .withObjective(
-          (new ProofOfAddressObjectiveBuilder()).build()
-        )
-        .build()
+      new RequiredSupplementaryDocumentBuilder()
+        .withObjective(new ProofOfAddressObjectiveBuilder().build())
+        .build(),
     )
     .withSdkConfig(
       new SdkConfigBuilder()
@@ -69,7 +59,7 @@ async function createSession() {
         .withErrorUrl(`${config.YOTI_APP_BASE_URL}/error`)
         .withIdDocumentTextExtractionGenericRetries(3)
         .withIdDocumentTextExtractionReclassificationRetries(3)
-        .build()
+        .build(),
     )
     .build();
 

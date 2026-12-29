@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
-const MediaResponse = require('./media.response');
+import Validation from '../../../yoti_common/validation.js';
+import MediaResponse from './media.response.js';
 
 class ShareCodeReturnedProfileResponse {
   constructor(returnedProfile) {
@@ -20,4 +18,4 @@ class ShareCodeReturnedProfileResponse {
   }
 }
 
-module.exports = ShareCodeReturnedProfileResponse;
+export default ShareCodeReturnedProfileResponse;

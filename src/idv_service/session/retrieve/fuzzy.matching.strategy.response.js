@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
-const CaMatchingStrategyResponse = require('./ca.matching.strategy.response');
+import Validation from '../../../yoti_common/validation.js';
+import CaMatchingStrategyResponse from './ca.matching.strategy.response.js';
 
 class FuzzyMatchingStrategyResponse extends CaMatchingStrategyResponse {
   constructor(matchingStrategy) {
@@ -21,4 +19,4 @@ class FuzzyMatchingStrategyResponse extends CaMatchingStrategyResponse {
   }
 }
 
-module.exports = FuzzyMatchingStrategyResponse;
+export default FuzzyMatchingStrategyResponse;

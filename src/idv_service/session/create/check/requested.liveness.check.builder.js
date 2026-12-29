@@ -1,9 +1,7 @@
-'use strict';
-
-const RequestedLivenessConfig = require('./requested.liveness.config');
-const RequestedLivenessCheck = require('./requested.liveness.check');
-const IDVConstants = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import RequestedLivenessCheck from './requested.liveness.check.js';
+import RequestedLivenessConfig from './requested.liveness.config.js';
 
 /**
  * Builder to assist the creation of {@link RequestedLivenessCheck}.
@@ -68,9 +66,12 @@ class RequestedLivenessCheckBuilder {
   build() {
     Validation.notNullOrEmpty(this.livenessType, 'livenessType');
 
-    const config = new RequestedLivenessConfig(this.maxRetries, this.livenessType);
+    const config = new RequestedLivenessConfig(
+      this.maxRetries,
+      this.livenessType,
+    );
     return new RequestedLivenessCheck(config);
   }
 }
 
-module.exports = RequestedLivenessCheckBuilder;
+export default RequestedLivenessCheckBuilder;

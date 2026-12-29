@@ -1,9 +1,7 @@
-'use strict';
-
-const RequestedCheck = require('./requested.check');
-const RequestedFaceMatchCheckConfig = require('./requested.face.match.config');
-const IDVConstants = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
+import IDVConstants from '../../../idv.constants.js';
+import RequestedCheck from './requested.check.js';
+import RequestedFaceMatchCheckConfig from './requested.face.match.config.js';
 
 /**
  * Requests creation of a FaceMatchCheck
@@ -20,4 +18,4 @@ class RequestedFaceMatchCheck extends RequestedCheck {
   }
 }
 
-module.exports = RequestedFaceMatchCheck;
+export default RequestedFaceMatchCheck;

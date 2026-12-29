@@ -1,4 +1,4 @@
-export = Media;
+export default Media;
 declare class Media {
     /**
      * @param {Buffer} content

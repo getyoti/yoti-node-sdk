@@ -1,4 +1,4 @@
-export = FaceMapResponse;
+export default FaceMapResponse;
 declare class FaceMapResponse {
     constructor(facemap: any);
     /** @private */
@@ -8,4 +8,4 @@ declare class FaceMapResponse {
      */
     getMedia(): MediaResponse;
 }
-import MediaResponse = require("./media.response");
+import MediaResponse from './media.response.js';

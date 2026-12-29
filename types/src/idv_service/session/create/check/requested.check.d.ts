@@ -1,4 +1,4 @@
-export = RequestedCheck;
+export default RequestedCheck;
 /**
  * Requests creation of a Check to be performed on a document
  *

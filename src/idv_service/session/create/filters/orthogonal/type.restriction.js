@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../../../yoti_common/validation');
+import Validation from '../../../../../yoti_common/validation.js';
 
 class TypeRestriction {
   /**
@@ -26,4 +24,4 @@ class TypeRestriction {
   }
 }
 
-module.exports = TypeRestriction;
+export default TypeRestriction;

@@ -1,6 +1,5 @@
-const RequestedTaskResponse = require('./requested.task.response');
+import RequestedTaskResponse from './requested.task.response.js';
 
-class UnknownRequestedTaskResponse extends RequestedTaskResponse {
-}
+class UnknownRequestedTaskResponse extends RequestedTaskResponse {}
 
-module.exports = UnknownRequestedTaskResponse;
+export default UnknownRequestedTaskResponse;

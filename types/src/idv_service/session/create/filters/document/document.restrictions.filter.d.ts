@@ -1,6 +1,7 @@
-export = DocumentRestrictionsFilter;
+export default DocumentRestrictionsFilter;
+export type AllowedProvider = import("./../allowed.provider.js").default;
 /**
- * @typedef {import('./../allowed.provider')} AllowedProvider
+ * @typedef {import('./../allowed.provider.js').default} AllowedProvider
  */
 declare class DocumentRestrictionsFilter extends DocumentFilter {
     /**
@@ -17,9 +18,5 @@ declare class DocumentRestrictionsFilter extends DocumentFilter {
     /** @private */
     private documents;
 }
-declare namespace DocumentRestrictionsFilter {
-    export { AllowedProvider };
-}
-import DocumentFilter = require("../document.filter");
-import DocumentRestriction = require("./document.restriction");
-type AllowedProvider = import('./../allowed.provider');
+import DocumentFilter from '../document.filter.js';
+import DocumentRestriction from './document.restriction.js';

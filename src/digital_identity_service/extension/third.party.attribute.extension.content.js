@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * Defines third party attribute extension content.
  *
@@ -32,4 +30,4 @@ class ThirdPartyAttributeExtensionContent {
   }
 }
 
-module.exports = ThirdPartyAttributeExtensionContent;
+export default ThirdPartyAttributeExtensionContent;

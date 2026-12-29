@@ -1,4 +1,4 @@
-export = RequestedSearchProfileSourcesBuilder;
+export default RequestedSearchProfileSourcesBuilder;
 /**
  * Builder to assist the creation of {@link RequestedSearchProfileSources}.
  *
@@ -20,4 +20,4 @@ declare class RequestedSearchProfileSourcesBuilder {
      */
     build(): RequestedSearchProfileSources;
 }
-import RequestedSearchProfileSources = require("./requested.search.profile.sources");
+import RequestedSearchProfileSources from './requested.search.profile.sources.js';

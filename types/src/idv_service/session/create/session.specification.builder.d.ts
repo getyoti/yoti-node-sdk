@@ -1,4 +1,4 @@
-export = SessionSpecificationBuilder;
+export default SessionSpecificationBuilder;
 /**
  * Builder to assist the creation of {@link SessionSpecification}.
  *
@@ -123,10 +123,10 @@ declare class SessionSpecificationBuilder {
      */
     build(): SessionSpecification;
 }
-import NotificationConfig = require("./notification.config");
-import RequestedCheck = require("./check/requested.check");
-import RequestedTask = require("./task/requested.task");
-import SdkConfig = require("./sdk.config");
-import RequiredDocument = require("./filters/required.document");
-import CompanyProfile = require("./company.profile");
-import SessionSpecification = require("./session.specification");
+import NotificationConfig from './notification.config.js';
+import RequestedCheck from './check/requested.check.js';
+import RequestedTask from './task/requested.task.js';
+import SdkConfig from './sdk.config.js';
+import RequiredDocument from './filters/required.document.js';
+import CompanyProfile from './company.profile.js';
+import SessionSpecification from './session.specification.js';

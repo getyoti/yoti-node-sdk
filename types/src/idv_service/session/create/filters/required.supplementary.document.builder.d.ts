@@ -1,4 +1,4 @@
-export = RequiredSupplementaryDocumentBuilder;
+export default RequiredSupplementaryDocumentBuilder;
 declare class RequiredSupplementaryDocumentBuilder {
     /**
      * @param {string[]} countryCodes
@@ -26,5 +26,5 @@ declare class RequiredSupplementaryDocumentBuilder {
      */
     build(): RequiredSupplementaryDocument;
 }
-import Objective = require("../objective/objective");
-import RequiredSupplementaryDocument = require("./required.supplementary.document");
+import Objective from '../objective/objective.js';
+import RequiredSupplementaryDocument from './required.supplementary.document.js';

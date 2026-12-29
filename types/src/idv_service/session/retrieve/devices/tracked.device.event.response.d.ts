@@ -1,4 +1,4 @@
-export = TrackedDeviceEventResponse;
+export default TrackedDeviceEventResponse;
 declare class TrackedDeviceEventResponse {
     constructor(payload: any);
     /** @private */
@@ -26,4 +26,4 @@ declare class TrackedDeviceEventResponse {
      */
     getDevice(): DeviceDescriptionResponse;
 }
-import DeviceDescriptionResponse = require("./device.description.response");
+import DeviceDescriptionResponse from './device.description.response.js';

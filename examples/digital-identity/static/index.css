@@ -1,67 +1,67 @@
 .visible {
-    visibility: visible;
+  visibility: visible;
 }
 
 .hidden {
-    visibility: hidden;
+  visibility: hidden;
 }
 
 .yoti-body {
-    margin: 0;
-    font-family: Roboto, sans-serif;
+  margin: 0;
+  font-family: Roboto, sans-serif;
 }
 
 .yoti-top-section {
-    display: flex;
-    flex-direction: column;
-    padding: 38px 0;
-    background-color: #f7f8f9;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  padding: 38px 0;
+  background-color: #f7f8f9;
+  align-items: center;
 }
 
 .yoti-logo-section {
-    margin-bottom: 25px;
+  margin-bottom: 25px;
 }
 
 .yoti-logo-image {
-    display: block;
+  display: block;
 }
 
 .yoti-top-header {
-    font-size: 40px;
-    font-weight: 700;
-    line-height: 1.2;
-    margin-top: 0;
-    margin-bottom: 80px;
-    text-align: center;
-    color: #000;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 0;
+  margin-bottom: 80px;
+  text-align: center;
+  color: #000;
 }
 
 @media (min-width: 600px) {
-    .yoti-top-header {
-        line-height: 1.4;
-    }
+  .yoti-top-header {
+    line-height: 1.4;
+  }
 }
 
 .yoti-share-buttons-section {
-    display: flex;
-    gap: 1em;
-    flex-wrap: wrap;
-    align-items: stretch;
-    justify-content: center;
+  display: flex;
+  gap: 1em;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
 }
 
 .yoti-share-button-container {
-    background: rgba(211, 211, 211, 0.5);
-    padding: 1em;
-    flex-basis: 335px;
-    max-width: fit-content;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
+  background: rgba(211, 211, 211, 0.5);
+  padding: 1em;
+  flex-basis: 335px;
+  max-width: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
 }
 
 #yoti-share-completion {
-    max-width: 80%;
+  max-width: 80%;
 }

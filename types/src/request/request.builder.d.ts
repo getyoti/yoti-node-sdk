@@ -1,9 +1,10 @@
+export default RequestBuilder;
 /**
  * Builds a request.
  *
  * @class RequestBuilder
  */
-export class RequestBuilder {
+declare class RequestBuilder {
     /** @private */
     private headers;
     /** @private */
@@ -62,12 +63,12 @@ export class RequestBuilder {
      */
     withPut(): RequestBuilder;
     /**
-     * @param {import('./payload').Payload} payload
+     * @param {import('./payload.js').default} payload
      *
      * @returns {RequestBuilder}
      */
-    withPayload(payload: import('./payload').Payload): RequestBuilder;
-    payload: import("./payload").Payload;
+    withPayload(payload: import("./payload.js").default): RequestBuilder;
+    payload: import("./payload.js").default;
     /**
      * @param {string} name
      * @param {string|boolean|number} value
@@ -91,4 +92,4 @@ export class RequestBuilder {
      */
     build(): YotiRequest;
 }
-import { YotiRequest } from "./request";
+import YotiRequest from './request.js';

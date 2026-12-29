@@ -1,17 +1,15 @@
-'use strict';
-
-const IdDocumentResourceResponse = require('./id.document.resource.response');
-const ZoomLivenessResourceResponse = require('./zoom.liveness.resource.response');
-const StaticLivenessResourceResponse = require('./static.liveness.resource.response');
-const LivenessResourceResponse = require('./liveness.resource.response');
-const FaceCaptureResourceResponse = require('./face.capture.resource.response');
-const ShareCodeResourceResponse = require('./share.code.resource.response');
-const IDVConstants = require('../../idv.constants');
-const Validation = require('../../../yoti_common/validation');
-const SupplementaryDocumentResourceResponse = require('./supplementary.document.resource.response');
+import Validation from '../../../yoti_common/validation.js';
+import IDVConstants from '../../idv.constants.js';
+import FaceCaptureResourceResponse from './face.capture.resource.response.js';
+import IdDocumentResourceResponse from './id.document.resource.response.js';
+import LivenessResourceResponse from './liveness.resource.response.js';
+import ShareCodeResourceResponse from './share.code.resource.response.js';
+import StaticLivenessResourceResponse from './static.liveness.resource.response.js';
+import SupplementaryDocumentResourceResponse from './supplementary.document.resource.response.js';
+import ZoomLivenessResourceResponse from './zoom.liveness.resource.response.js';
 
 /**
- * @typedef {import('./check.response')} CheckResponse
+ * @typedef {import('./check.response.js').default} CheckResponse
  */
 
 function filterResources(resources, resourceIds) {
@@ -26,20 +24,23 @@ class ResourceContainer {
     if (resources.id_documents) {
       Validation.isArray(resources.id_documents, 'id_documents');
       /** @private */
-      this.idDocuments = resources
-        .id_documents
-        .map((resource) => new IdDocumentResourceResponse(resource));
+      this.idDocuments = resources.id_documents.map(
+        (resource) => new IdDocumentResourceResponse(resource),
+      );
     } else {
       /** @private */
       this.idDocuments = [];
     }
 
     if (resources.supplementary_documents) {
-      Validation.isArray(resources.supplementary_documents, 'supplementary_documents');
+      Validation.isArray(
+        resources.supplementary_documents,
+        'supplementary_documents',
+      );
       /** @private */
-      this.supplementaryDocuments = resources
-        .supplementary_documents
-        .map((resource) => new SupplementaryDocumentResourceResponse(resource));
+      this.supplementaryDocuments = resources.supplementary_documents.map(
+        (resource) => new SupplementaryDocumentResourceResponse(resource),
+      );
     } else {
       /** @private */
       this.supplementaryDocuments = [];
@@ -48,18 +49,16 @@ class ResourceContainer {
     if (resources.liveness_capture) {
       Validation.isArray(resources.liveness_capture, 'liveness_capture');
       /** @private */
-      this.livenessCapture = resources
-        .liveness_capture
-        .map((resource) => {
-          switch (resource.liveness_type) {
-            case IDVConstants.ZOOM:
-              return new ZoomLivenessResourceResponse(resource);
-            case IDVConstants.STATIC:
-              return new StaticLivenessResourceResponse(resource);
-            default:
-              return new LivenessResourceResponse(resource);
-          }
-        });
+      this.livenessCapture = resources.liveness_capture.map((resource) => {
+        switch (resource.liveness_type) {
+          case IDVConstants.ZOOM:
+            return new ZoomLivenessResourceResponse(resource);
+          case IDVConstants.STATIC:
+            return new StaticLivenessResourceResponse(resource);
+          default:
+            return new LivenessResourceResponse(resource);
+        }
+      });
     } else {
       /** @private */
       this.livenessCapture = [];
@@ -70,7 +69,7 @@ class ResourceContainer {
 
       /** @private */
       this.faceCapture = resources.face_capture.map(
-        (resource) => new FaceCaptureResourceResponse(resource)
+        (resource) => new FaceCaptureResourceResponse(resource),
       );
     } else {
       /** @private */
@@ -82,7 +81,7 @@ class ResourceContainer {
 
       /** @private */
       this.shareCodes = resources.share_codes.map(
-        (resource) => new ShareCodeResourceResponse(resource)
+        (resource) => new ShareCodeResourceResponse(resource),
       );
     } else {
       /** @private */
@@ -125,9 +124,11 @@ class ResourceContainer {
    *   The list of Zoom liveness resources
    */
   getZoomLivenessResources() {
-    return /** @type ZoomLivenessResourceResponse[] */ (this
-      .getLivenessCapture()
-      .filter((resource) => resource instanceof ZoomLivenessResourceResponse));
+    return /** @type ZoomLivenessResourceResponse[] */ (
+      this.getLivenessCapture().filter(
+        (resource) => resource instanceof ZoomLivenessResourceResponse,
+      )
+    );
   }
 
   /**
@@ -135,9 +136,11 @@ class ResourceContainer {
    *   The list of Static liveness resources
    */
   getStaticLivenessResources() {
-    return /** @type StaticLivenessResourceResponse[] */ (this
-      .getLivenessCapture()
-      .filter((resource) => resource instanceof StaticLivenessResourceResponse));
+    return /** @type StaticLivenessResourceResponse[] */ (
+      this.getLivenessCapture().filter(
+        (resource) => resource instanceof StaticLivenessResourceResponse,
+      )
+    );
   }
 
   /**
@@ -175,4 +178,4 @@ class ResourceContainer {
   }
 }
 
-module.exports = ResourceContainer;
+export default ResourceContainer;

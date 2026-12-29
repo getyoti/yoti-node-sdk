@@ -1,4 +1,4 @@
-export = ResourceResponse;
+export default ResourceResponse;
 declare class ResourceResponse {
     constructor(resource: any);
     /** @private */
@@ -14,4 +14,4 @@ declare class ResourceResponse {
      */
     getId(): string;
 }
-import TaskResponse = require("./task.response");
+import TaskResponse from './task.response.js';

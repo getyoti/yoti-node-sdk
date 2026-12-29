@@ -1,4 +1,5 @@
-const WatchlistScreeningSearchConfigResponse = require('../../../../src/idv_service/session/retrieve/watchlist.screening.search.config.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import WatchlistScreeningSearchConfigResponse from '../../../../src/idv_service/session/retrieve/watchlist.screening.search.config.response.js';
 
 describe('WatchlistScreeningSearchConfigResponse', () => {
   let searchConfigResponse;
@@ -11,7 +12,11 @@ describe('WatchlistScreeningSearchConfigResponse', () => {
 
   describe('#getCategories', () => {
     it('should return categories', () => {
-      expect(searchConfigResponse.getCategories()).toEqual(['NEWS', 'SPORTS', 'HISTORY']);
+      expect(searchConfigResponse.getCategories()).toEqual([
+        'NEWS',
+        'SPORTS',
+        'HISTORY',
+      ]);
     });
   });
 

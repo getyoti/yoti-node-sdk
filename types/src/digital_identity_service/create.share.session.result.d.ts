@@ -1,5 +1,9 @@
-export = CreateShareSessionResult;
-declare class CreateShareSessionResult {
+/**
+ * Defines the Share session creation result.
+ *
+ * @class CreateShareSessionResult
+ */
+export default class CreateShareSessionResult {
     /**
      * @param {Object} response
      */

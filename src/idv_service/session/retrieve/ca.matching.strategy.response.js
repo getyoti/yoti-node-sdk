@@ -1,7 +1,5 @@
-'use strict';
-
-const { EXACT, FUZZY } = require('../../idv.constants');
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
+import { EXACT, FUZZY } from '../../idv.constants.js';
 
 const types = {
   EXACT,
@@ -32,4 +30,4 @@ class CaMatchingStrategyResponse {
 
 CaMatchingStrategyResponse.types = types;
 
-module.exports = CaMatchingStrategyResponse;
+export default CaMatchingStrategyResponse;

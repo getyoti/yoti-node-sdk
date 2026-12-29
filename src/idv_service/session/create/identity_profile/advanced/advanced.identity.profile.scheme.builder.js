@@ -1,8 +1,6 @@
-'use strict';
-
-const Validation = require('../../../../../yoti_common/validation');
-const AdvancedIdentityProfileSchemeConfig = require('./advanced.identity.profile.scheme.config');
-const AdvancedIdentityProfileScheme = require('./advanced.identity.profile.scheme');
+import Validation from '../../../../../yoti_common/validation.js';
+import AdvancedIdentityProfileSchemeConfig from './advanced.identity.profile.scheme.config.js';
+import AdvancedIdentityProfileScheme from './advanced.identity.profile.scheme.js';
 
 class AdvancedIdentityProfileSchemeBuilder {
   /**
@@ -40,7 +38,11 @@ class AdvancedIdentityProfileSchemeBuilder {
    * @returns {AdvancedIdentityProfileSchemeBuilder}
    */
   withConfig(config) {
-    Validation.instanceOf(config, AdvancedIdentityProfileSchemeConfig, 'config');
+    Validation.instanceOf(
+      config,
+      AdvancedIdentityProfileSchemeConfig,
+      'config',
+    );
     this.config = config;
     return this;
   }
@@ -49,8 +51,13 @@ class AdvancedIdentityProfileSchemeBuilder {
    * @returns {AdvancedIdentityProfileScheme}
    */
   build() {
-    return new AdvancedIdentityProfileScheme(this.type, this.objective, this.label, this.config);
+    return new AdvancedIdentityProfileScheme(
+      this.type,
+      this.objective,
+      this.label,
+      this.config,
+    );
   }
 }
 
-module.exports = AdvancedIdentityProfileSchemeBuilder;
+export default AdvancedIdentityProfileSchemeBuilder;

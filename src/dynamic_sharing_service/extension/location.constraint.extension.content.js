@@ -1,16 +1,19 @@
-'use strict';
-
-const DeviceLocation = require('./device.location');
+import DeviceLocation from './device.location.js';
 
 /**
  * Defines an expected device location constraint.
  *
  * @class LocationConstraintContent
  */
-module.exports = class LocationConstraintContent {
+export default class LocationConstraintContent {
   constructor(latitude, longitude, radius, maxUncertainty) {
     /** @private */
-    this.expectedDeviceLocation = new DeviceLocation(latitude, longitude, radius, maxUncertainty);
+    this.expectedDeviceLocation = new DeviceLocation(
+      latitude,
+      longitude,
+      radius,
+      maxUncertainty,
+    );
   }
 
   /**
@@ -28,4 +31,4 @@ module.exports = class LocationConstraintContent {
       expected_device_location: this.getExpectedDeviceLocation(),
     };
   }
-};
+}

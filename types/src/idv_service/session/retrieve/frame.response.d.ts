@@ -1,4 +1,4 @@
-export = FrameResponse;
+export default FrameResponse;
 declare class FrameResponse {
     constructor(frame: any);
     /** @private */
@@ -8,4 +8,4 @@ declare class FrameResponse {
      */
     getMedia(): MediaResponse;
 }
-import MediaResponse = require("./media.response");
+import MediaResponse from './media.response.js';

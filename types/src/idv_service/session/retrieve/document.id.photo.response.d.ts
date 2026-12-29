@@ -1,4 +1,4 @@
-export = DocumentIdPhotoResponse;
+export default DocumentIdPhotoResponse;
 declare class DocumentIdPhotoResponse {
     constructor(documentFields: any);
     /** @private */
@@ -8,4 +8,4 @@ declare class DocumentIdPhotoResponse {
      */
     getMedia(): MediaResponse;
 }
-import MediaResponse = require("./media.response");
+import MediaResponse from './media.response.js';

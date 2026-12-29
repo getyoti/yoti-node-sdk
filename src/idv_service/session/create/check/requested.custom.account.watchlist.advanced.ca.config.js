@@ -1,13 +1,11 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const { WITH_CUSTOM_ACCOUNT } = require('../../../idv.constants');
-const RequestedWatchlistAdvancedCaConfig = require('./requested.watchlist.advanced.ca.config');
+import Validation from '../../../../yoti_common/validation.js';
+import { WITH_CUSTOM_ACCOUNT } from '../../../idv.constants.js';
+import RequestedWatchlistAdvancedCaConfig from './requested.watchlist.advanced.ca.config.js';
 
 /**
- * @typedef {import('./requested.watchlist.advanced.ca.check')} RequestedWatchlistAdvancedCaCheck
- * @typedef {import('./requested.ca.sources')} RequestedCaSources
- * @typedef {import('./requested.ca.matching.strategy')} RequestedCaMatchingStrategy
+ * @typedef {import('./requested.watchlist.advanced.ca.check.js').default} RequestedWatchlistAdvancedCaCheck
+ * @typedef {import('./requested.ca.sources.js').default} RequestedCaSources
+ * @typedef {import('./requested.ca.matching.strategy.js').default} RequestedCaMatchingStrategy
  */
 
 /**
@@ -36,7 +34,7 @@ class RequestedCustomAccountWatchlistAdvancedCaConfig extends RequestedWatchlist
     apiKey,
     monitoring = false,
     tags,
-    clientRef
+    clientRef,
   ) {
     super(removeDeceased, shareUrl, sources, matchingStrategy);
     Validation.isString(apiKey, 'apiKey');
@@ -68,14 +66,15 @@ class RequestedCustomAccountWatchlistAdvancedCaConfig extends RequestedWatchlist
    * @returns {Object} data for JSON.stringify()
    */
   toJSON() {
-    return Object.assign({
+    return {
       type: WITH_CUSTOM_ACCOUNT,
       api_key: this.apiKey,
       monitoring: this.monitoring,
       tags: this.tags,
       client_ref: this.clientRef,
-    }, super.toJSON());
+      ...super.toJSON(),
+    };
   }
 }
 
-module.exports = RequestedCustomAccountWatchlistAdvancedCaConfig;
+export default RequestedCustomAccountWatchlistAdvancedCaConfig;

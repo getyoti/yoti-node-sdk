@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
 
 class CreateFaceCaptureResourceResponse {
   /**
@@ -35,4 +33,4 @@ class CreateFaceCaptureResourceResponse {
   }
 }
 
-module.exports = CreateFaceCaptureResourceResponse;
+export default CreateFaceCaptureResourceResponse;

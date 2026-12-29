@@ -1,5 +1,9 @@
-export = LocationConstraintContent;
-declare class LocationConstraintContent {
+/**
+ * Defines an expected device location constraint.
+ *
+ * @class LocationConstraintContent
+ */
+export default class LocationConstraintContent {
     constructor(latitude: any, longitude: any, radius: any, maxUncertainty: any);
     /** @private */
     private expectedDeviceLocation;
@@ -14,4 +18,4 @@ declare class LocationConstraintContent {
         expected_device_location: DeviceLocation;
     };
 }
-import DeviceLocation = require("./device.location");
+import DeviceLocation from './device.location.js';

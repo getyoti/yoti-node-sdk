@@ -1,12 +1,10 @@
-'use strict';
-
-const DocumentRestrictionsFilter = require('./document.restrictions.filter');
-const DocumentRestriction = require('./document.restriction');
-const Validation = require('../../../../../yoti_common/validation');
-const IDVConstants = require('../../../../idv.constants');
+import Validation from '../../../../../yoti_common/validation.js';
+import IDVConstants from '../../../../idv.constants.js';
+import DocumentRestriction from './document.restriction.js';
+import DocumentRestrictionsFilter from './document.restrictions.filter.js';
 
 /**
- * @typedef {import('./../allowed.provider')} AllowedProvider
+ * @typedef {import('./../allowed.provider.js').default} AllowedProvider
  */
 
 class DocumentRestrictionsFilterBuilder {
@@ -37,7 +35,11 @@ class DocumentRestrictionsFilterBuilder {
    * @returns {this}
    */
   withDocumentRestriction(documentRestriction) {
-    Validation.instanceOf(documentRestriction, DocumentRestriction, 'documentRestriction');
+    Validation.instanceOf(
+      documentRestriction,
+      DocumentRestriction,
+      'documentRestriction',
+    );
     this.documents.push(documentRestriction);
     return this;
   }
@@ -93,9 +95,9 @@ class DocumentRestrictionsFilterBuilder {
       this.allowExpiredDocuments,
       this.allowNonLatinDocuments,
       this.allowDigitalIds,
-      this.allowedProviders
+      this.allowedProviders,
     );
   }
 }
 
-module.exports = DocumentRestrictionsFilterBuilder;
+export default DocumentRestrictionsFilterBuilder;

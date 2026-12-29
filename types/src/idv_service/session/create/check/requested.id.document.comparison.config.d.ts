@@ -1,4 +1,4 @@
-export = RequestedIdDocumentComparisonConfig;
+export default RequestedIdDocumentComparisonConfig;
 /**
  * The configuration applied when creating a RequestedIdDocumentComparisonCheck
  *

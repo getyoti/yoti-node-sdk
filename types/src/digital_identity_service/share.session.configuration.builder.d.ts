@@ -1,5 +1,14 @@
-export = ShareSessionBuilder;
-declare class ShareSessionBuilder {
+/**
+ * @typedef {import('./policy/policy.js').default} Policy
+ * @typedef {import('./share.session.notification.js').default} ShareSessionNotification
+ * @typedef {import('./extension/extension.js').default} Extension
+ */
+/**
+ * Builder for Share sessions.
+ *
+ * @class ShareSessionBuilder
+ */
+export default class ShareSessionBuilder {
     /** @private */
     private extensions;
     /**
@@ -11,7 +20,7 @@ declare class ShareSessionBuilder {
      * @param {Policy} policy
      */
     withPolicy(policy: Policy): this;
-    policy: import("./policy/policy");
+    policy: import("./policy/policy.js").default;
     /**
      * @param {string} redirectUri
      */
@@ -25,16 +34,13 @@ declare class ShareSessionBuilder {
      * @param {ShareSessionNotification} notification
      */
     withNotification(notification: ShareSessionNotification): this;
-    notification: import("./share.session.notification");
+    notification: import("./share.session.notification.js").default;
     /**
      * @returns {ShareSessionConfiguration}
      */
     build(): ShareSessionConfiguration;
 }
-declare namespace ShareSessionBuilder {
-    export { Policy, ShareSessionNotification, Extension };
-}
-import ShareSessionConfiguration = require("./share.session.configuration");
-type Policy = import('./policy/policy');
-type ShareSessionNotification = import('./share.session.notification');
-type Extension = import('./extension/extension');
+export type Policy = import("./policy/policy.js").default;
+export type ShareSessionNotification = import("./share.session.notification.js").default;
+export type Extension = import("./extension/extension.js").default;
+import ShareSessionConfiguration from './share.session.configuration.js';

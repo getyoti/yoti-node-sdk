@@ -1,4 +1,4 @@
-export = CompanyProfileResponse;
+export default CompanyProfileResponse;
 declare class CompanyProfileResponse {
     constructor(response: any);
     /** @private */

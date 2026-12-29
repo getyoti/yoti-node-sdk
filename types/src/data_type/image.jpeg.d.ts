@@ -1,5 +1,7 @@
-export = ImageJpeg;
-declare class ImageJpeg extends Image {
+/**
+ * Image JPEG attribute value.
+ */
+export default class ImageJpeg extends Image {
     constructor(value: any);
 }
-import Image = require("./image");
+import Image from './image.js';

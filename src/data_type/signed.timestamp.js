@@ -1,6 +1,4 @@
-'use strict';
-
-const { YotiDate } = require('./date');
+import YotiDate from './date.js';
 
 /**
  * SignedTimestamp is a timestamp associated with a message that has a
@@ -29,16 +27,18 @@ class YotiSignedTimeStamp {
    *
    * @returns {number}
    */
-  getVersion() { return this.version; }
+  getVersion() {
+    return this.version;
+  }
 
   /**
    * The actual timestamp with microsecond-level accuracy.
    *
    * @returns {YotiDate}
    */
-  getTimestamp() { return this.timestamp; }
+  getTimestamp() {
+    return this.timestamp;
+  }
 }
 
-module.exports = {
-  YotiSignedTimeStamp,
-};
+export default YotiSignedTimeStamp;

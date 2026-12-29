@@ -1,4 +1,4 @@
-export = IdentityProfileFailureReasonResponse;
+export default IdentityProfileFailureReasonResponse;
 declare class IdentityProfileFailureReasonResponse {
     constructor(failureReason: any);
     /** @private {string} */
@@ -14,4 +14,4 @@ declare class IdentityProfileFailureReasonResponse {
      */
     getRequirementsNotMetDetails(): IdentityProfileRequirementsNotMetDetailResponse[];
 }
-import IdentityProfileRequirementsNotMetDetailResponse = require("./identity.profile.requirements.not.met.detail.response");
+import IdentityProfileRequirementsNotMetDetailResponse from './identity.profile.requirements.not.met.detail.response.js';

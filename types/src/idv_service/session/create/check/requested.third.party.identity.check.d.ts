@@ -1,4 +1,4 @@
-export = RequestedThirdPartyIdentityCheck;
+export default RequestedThirdPartyIdentityCheck;
 /**
  * @class RequestedThirdPartyIdentityCheck
  */
@@ -8,5 +8,5 @@ declare class RequestedThirdPartyIdentityCheck extends RequestedCheck {
      */
     constructor(config: RequestedThirdPartyIdentityConfig);
 }
-import RequestedCheck = require("./requested.check");
-import RequestedThirdPartyIdentityConfig = require("./requested.third.party.identity.config");
+import RequestedCheck from './requested.check.js';
+import RequestedThirdPartyIdentityConfig from './requested.third.party.identity.config.js';

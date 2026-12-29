@@ -1,6 +1,7 @@
-export = WatchlistScreeningCheckResponse;
+export default WatchlistScreeningCheckResponse;
+export type ReportResponse = import("./report.response.js").default;
 /**
- * @typedef {import('./report.response')} ReportResponse
+ * @typedef {import('./report.response.js').default} ReportResponse
  */
 declare class WatchlistScreeningCheckResponse extends WatchlistCheckResponse {
     /**
@@ -9,9 +10,5 @@ declare class WatchlistScreeningCheckResponse extends WatchlistCheckResponse {
      */
     getReport(): ReportResponse | WatchlistScreeningReportResponse;
 }
-declare namespace WatchlistScreeningCheckResponse {
-    export { ReportResponse };
-}
-import WatchlistCheckResponse = require("./watchlist.check.response");
-import WatchlistScreeningReportResponse = require("./watchlist.screening.report.response");
-type ReportResponse = import('./report.response');
+import WatchlistCheckResponse from './watchlist.check.response.js';
+import WatchlistScreeningReportResponse from './watchlist.screening.report.response.js';

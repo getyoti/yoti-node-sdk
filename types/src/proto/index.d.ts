@@ -1,3 +1,2 @@
-import types = require("./types");
-import messages = require("./messages");
-export { types, messages };
+export { default as Messages } from "./messages/index.js";
+export { default as Types } from "./types.js";

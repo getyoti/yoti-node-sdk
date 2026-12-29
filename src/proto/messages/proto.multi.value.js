@@ -1,8 +1,6 @@
-'use strict';
+import { MultiValue } from '../types.js';
 
-const { MultiValue } = require('../types');
-
-module.exports = {
+export default {
   /**
    * @typedef {{data: Buffer, contentType: number}} Value
    *
@@ -10,6 +8,8 @@ module.exports = {
    * @returns {{values: Value[]}}
    */
   decodeMultiValue(value) {
-    return /** {{values: Value[]}} */ (/** @type {*} */(MultiValue.decode(value)));
+    return /** {{values: Value[]}} */ /** @type {*} */ (
+      MultiValue.decode(value)
+    );
   },
 };

@@ -1,9 +1,5 @@
-'use strict';
+import RequiredResourceResponse from './required.resource.response.js';
 
-const RequiredResourceResponse = require('./required.resource.response');
+class UnknownRequiredResourceResponse extends RequiredResourceResponse {}
 
-class UnknownRequiredResourceResponse extends RequiredResourceResponse {
-
-}
-
-module.exports = UnknownRequiredResourceResponse;
+export default UnknownRequiredResourceResponse;

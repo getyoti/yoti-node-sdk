@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../yoti_common/validation');
-const AttributeDefinition = require('./attribute.definition');
+import Validation from '../yoti_common/validation.js';
+import AttributeDefinition from './attribute.definition.js';
 
 class AttributeIssuanceDetails {
   /**
@@ -20,7 +18,11 @@ class AttributeIssuanceDetails {
     /** @private */
     this.expiryDate = expiryDate;
 
-    Validation.isArrayOfType(issuingAttributes, AttributeDefinition, 'issuingAttributes');
+    Validation.isArrayOfType(
+      issuingAttributes,
+      AttributeDefinition,
+      'issuingAttributes',
+    );
     /** @private */
     this.issuingAttributes = issuingAttributes;
   }
@@ -38,4 +40,4 @@ class AttributeIssuanceDetails {
   }
 }
 
-module.exports = AttributeIssuanceDetails;
+export default AttributeIssuanceDetails;

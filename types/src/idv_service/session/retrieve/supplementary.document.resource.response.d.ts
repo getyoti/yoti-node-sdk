@@ -1,4 +1,4 @@
-export = SupplementaryDocumentResourceResponse;
+export default SupplementaryDocumentResourceResponse;
 declare class SupplementaryDocumentResourceResponse extends ResourceResponse {
     /** @private */
     private documentType;
@@ -35,8 +35,8 @@ declare class SupplementaryDocumentResourceResponse extends ResourceResponse {
      */
     getDocumentFile(): FileResponse;
 }
-import ResourceResponse = require("./resource.response");
-import SupplementaryDocumentTextExtractionTaskResponse = require("./supplementary.document.text.extraction.task.response");
-import PageResponse = require("./page.response");
-import DocumentFieldsResponse = require("./document.fields.response");
-import FileResponse = require("./file.response");
+import ResourceResponse from './resource.response.js';
+import SupplementaryDocumentTextExtractionTaskResponse from './supplementary.document.text.extraction.task.response.js';
+import PageResponse from './page.response.js';
+import DocumentFieldsResponse from './document.fields.response.js';
+import FileResponse from './file.response.js';

@@ -1,6 +1,4 @@
-'use strict';
-
-module.exports = class Validation {
+export default class Validation {
   /**
    * @param {*} value
    * @param {*} type
@@ -10,7 +8,7 @@ module.exports = class Validation {
    */
   static instanceOf(value, type, name) {
     if (!(value instanceof type)) {
-      throw TypeError(`${name} must be instance of ${type.name}`);
+      throw new TypeError(`${name} must be instance of ${type.name}`);
     }
   }
 
@@ -22,11 +20,11 @@ module.exports = class Validation {
    * @throws {TypeError}
    */
   static isString(value, name, optional = false) {
-    if ((typeof value) === 'undefined' && optional) {
+    if (typeof value === 'undefined' && optional) {
       return;
     }
-    if ((typeof value) !== 'string') {
-      throw TypeError(`${name} must be a string`);
+    if (typeof value !== 'string') {
+      throw new TypeError(`${name} must be a string`);
     }
   }
 
@@ -38,14 +36,14 @@ module.exports = class Validation {
    * @throws {TypeError}
    */
   static isStringDate(value, name, optional = false) {
-    if ((typeof value) === 'undefined' && optional) {
+    if (typeof value === 'undefined' && optional) {
       return;
     }
 
     const date = new Date(value);
 
     if (date.toString() === 'Invalid Date') {
-      throw TypeError(`${name} must be a date like string`);
+      throw new TypeError(`${name} must be a date like string`);
     }
   }
 
@@ -57,11 +55,11 @@ module.exports = class Validation {
    * @throws {TypeError}
    */
   static isBoolean(value, name, optional = false) {
-    if ((typeof value) === 'undefined' && optional) {
+    if (typeof value === 'undefined' && optional) {
       return;
     }
-    if ((typeof value) !== 'boolean') {
-      throw TypeError(`${name} must be a boolean`);
+    if (typeof value !== 'boolean') {
+      throw new TypeError(`${name} must be a boolean`);
     }
   }
 
@@ -74,8 +72,8 @@ module.exports = class Validation {
   static hasOnlyStringValues(value, name) {
     this.instanceOf(value, Object, 'value');
     Object.keys(value).forEach((key) => {
-      if ((typeof value[key]) !== 'string') {
-        throw TypeError(`all values in ${name} must be a string`);
+      if (typeof value[key] !== 'string') {
+        throw new TypeError(`all values in ${name} must be a string`);
       }
     });
   }
@@ -88,7 +86,7 @@ module.exports = class Validation {
    */
   static isArray(value, name) {
     if (!Array.isArray(value)) {
-      throw TypeError(`${name} must be an array`);
+      throw new TypeError(`${name} must be an array`);
     }
   }
 
@@ -100,11 +98,11 @@ module.exports = class Validation {
    * @throws {TypeError}
    */
   static isInteger(value, name, optional = false) {
-    if ((typeof value) === 'undefined' && optional) {
+    if (typeof value === 'undefined' && optional) {
       return;
     }
     if (!Number.isInteger(value)) {
-      throw TypeError(`${name} must be an integer`);
+      throw new TypeError(`${name} must be an integer`);
     }
   }
 
@@ -116,7 +114,7 @@ module.exports = class Validation {
    */
   static isNumber(value, name) {
     if (typeof value !== 'number') {
-      throw TypeError(`${name} must be a number`);
+      throw new TypeError(`${name} must be a number`);
     }
   }
 
@@ -128,7 +126,7 @@ module.exports = class Validation {
    */
   static isPlainObject(value, name) {
     if (Object.prototype.toString.call(value) !== '[object Object]') {
-      throw TypeError(`${name} must be a plain object`);
+      throw new TypeError(`${name} must be a plain object`);
     }
   }
 
@@ -140,7 +138,7 @@ module.exports = class Validation {
    */
   static notNull(value, name) {
     if (value == null) {
-      throw TypeError(`${name} cannot be null`);
+      throw new TypeError(`${name} cannot be null`);
     }
   }
 
@@ -170,7 +168,9 @@ module.exports = class Validation {
     values.forEach((value) => {
       if (!types.some((type) => value instanceof type)) {
         const allowedTypes = types.map((type) => type.name).join(', ');
-        throw TypeError(`${name} must be an array containing any of the following types: ${allowedTypes}`);
+        throw new TypeError(
+          `${name} must be an array containing any of the following types: ${allowedTypes}`,
+        );
       }
     });
   }
@@ -211,7 +211,9 @@ module.exports = class Validation {
   static notGreaterThan(value, limit, name) {
     this.isNumber(value, name);
     if (value > limit) {
-      throw new RangeError(`'${name}' value '${value}' is greater than '${limit}'`);
+      throw new RangeError(
+        `'${name}' value '${value}' is greater than '${limit}'`,
+      );
     }
   }
 
@@ -225,7 +227,9 @@ module.exports = class Validation {
   static notLessThan(value, limit, name) {
     this.isNumber(value, name);
     if (value < limit) {
-      throw new RangeError(`'${name}' value '${value}' is less than '${limit}'`);
+      throw new RangeError(
+        `'${name}' value '${value}' is less than '${limit}'`,
+      );
     }
   }
 
@@ -239,7 +243,9 @@ module.exports = class Validation {
   static matchesPattern(value, regexp, name) {
     this.instanceOf(regexp, RegExp, 'regexp');
     if (value === null || !regexp.test(value)) {
-      throw new TypeError(`'${name}' value '${value}' does not match format '${regexp.toString()}'`);
+      throw new TypeError(
+        `'${name}' value '${value}' does not match format '${regexp.toString()}'`,
+      );
     }
   }
 
@@ -264,7 +270,7 @@ module.exports = class Validation {
    */
   static notNullOrEmpty(value, name) {
     if (value === undefined || value == null || value.length <= 0) {
-      throw TypeError(`${name} cannot be null or empty`);
+      throw new TypeError(`${name} cannot be null or empty`);
     }
   }
 
@@ -278,7 +284,7 @@ module.exports = class Validation {
   static oneOf(value, acceptedValues, name) {
     this.isArray(acceptedValues, 'acceptedValues');
     if (!acceptedValues.includes(value)) {
-      throw Error(`${name} is not an accepted value`);
+      throw new Error(`${name} is not an accepted value`);
     }
   }
-};
+}

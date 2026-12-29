@@ -1,7 +1,5 @@
-'use strict';
-
-const Validation = require('../../../../../../yoti_common/validation');
-const RequiredResourceResponse = require('../required.resource.response');
+import Validation from '../../../../../../yoti_common/validation.js';
+import RequiredResourceResponse from '../required.resource.response.js';
 
 class RequiredLivenessResourceResponse extends RequiredResourceResponse {
   /**
@@ -16,11 +14,11 @@ class RequiredLivenessResourceResponse extends RequiredResourceResponse {
   }
 
   /**
-     * @return {string | null}
-     */
+   * @return {string | null}
+   */
   getLivenessType() {
     return this.livenessType;
   }
 }
 
-module.exports = RequiredLivenessResourceResponse;
+export default RequiredLivenessResourceResponse;

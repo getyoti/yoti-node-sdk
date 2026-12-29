@@ -1,4 +1,4 @@
-export = NotificationConfigBuilder;
+export default NotificationConfigBuilder;
 /**
  * Builder to assist in the creation of {@link NotificationConfig}.
  *
@@ -77,4 +77,4 @@ declare class NotificationConfigBuilder {
      */
     build(): NotificationConfig;
 }
-import NotificationConfig = require("./notification.config");
+import NotificationConfig from './notification.config.js';

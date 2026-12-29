@@ -1,9 +1,7 @@
-'use strict';
+import AnchorProcessor from '../anchor.processor.js';
+import { AttributeConverter } from './attribute.converter.js';
 
-const { AttributeConverter } = require('./attribute.converter');
-const { AnchorProcessor } = require('../anchor.processor');
-
-module.exports.AttributeListConverter = class AttributeListConverter {
+export const AttributeListConverter = class AttributeListConverter {
   static convertAttributeList(attributes = []) {
     const convertedAttributes = [];
 
@@ -17,10 +15,16 @@ module.exports.AttributeListConverter = class AttributeListConverter {
 
       let attrData = null;
       try {
-        const convertedValueByType = AttributeConverter
-          .convertValueBasedOnContentType(attrValue, attrType);
-        const convertedValueByName = AttributeConverter
-          .convertValueBasedOnAttributeName(convertedValueByType, attrName);
+        const convertedValueByType =
+          AttributeConverter.convertValueBasedOnContentType(
+            attrValue,
+            attrType,
+          );
+        const convertedValueByName =
+          AttributeConverter.convertValueBasedOnAttributeName(
+            convertedValueByType,
+            attrName,
+          );
         attrData = {
           name: attrName,
           value: convertedValueByName,

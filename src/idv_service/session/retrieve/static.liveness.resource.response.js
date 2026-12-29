@@ -1,8 +1,6 @@
-'use strict';
-
-const LivenessResourceResponse = require('./liveness.resource.response');
-const Validation = require('../../../yoti_common/validation');
-const MediaResponse = require('./media.response');
+import Validation from '../../../yoti_common/validation.js';
+import LivenessResourceResponse from './liveness.resource.response.js';
+import MediaResponse from './media.response.js';
 
 class StaticLivenessResourceResponse extends LivenessResourceResponse {
   constructor(resource) {
@@ -39,4 +37,4 @@ class StaticLivenessResourceResponse extends LivenessResourceResponse {
   }
 }
 
-module.exports = StaticLivenessResourceResponse;
+export default StaticLivenessResourceResponse;

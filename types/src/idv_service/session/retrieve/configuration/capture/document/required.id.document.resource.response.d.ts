@@ -1,4 +1,4 @@
-export = RequiredIdDocumentResourceResponse;
+export default RequiredIdDocumentResourceResponse;
 declare class RequiredIdDocumentResourceResponse extends RequiredDocumentResourceResponse {
     /** @private */
     private supportedCountries;
@@ -28,5 +28,5 @@ declare class RequiredIdDocumentResourceResponse extends RequiredDocumentResourc
      */
     getAttemptsRemaining(): object | null;
 }
-import RequiredDocumentResourceResponse = require("./required.document.resource.response");
-import SupportedCountryResponse = require("./supported.country.response");
+import RequiredDocumentResourceResponse from './required.document.resource.response.js';
+import SupportedCountryResponse from './supported.country.response.js';

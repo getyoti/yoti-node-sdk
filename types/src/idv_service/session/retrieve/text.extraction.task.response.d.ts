@@ -1,4 +1,4 @@
-export = TextExtractionTaskResponse;
+export default TextExtractionTaskResponse;
 declare class TextExtractionTaskResponse extends TaskResponse {
 }
-import TaskResponse = require("./task.response");
+import TaskResponse from './task.response.js';

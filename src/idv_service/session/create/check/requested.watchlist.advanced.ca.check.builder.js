@@ -1,8 +1,6 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const RequestedWatchlistAdvancedCaCheck = require('./requested.watchlist.advanced.ca.check');
-const RequestedWatchlistAdvancedCaConfig = require('./requested.watchlist.advanced.ca.config');
+import Validation from '../../../../yoti_common/validation.js';
+import RequestedWatchlistAdvancedCaCheck from './requested.watchlist.advanced.ca.check.js';
+import RequestedWatchlistAdvancedCaConfig from './requested.watchlist.advanced.ca.config.js';
 
 /**
  * Builder to assist the creation of {@link RequestedWatchlistAdvancedCaCheck}.
@@ -27,4 +25,4 @@ class RequestedWatchlistAdvancedCaCheckBuilder {
   }
 }
 
-module.exports = RequestedWatchlistAdvancedCaCheckBuilder;
+export default RequestedWatchlistAdvancedCaCheckBuilder;

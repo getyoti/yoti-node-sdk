@@ -1,4 +1,5 @@
-export = RequiredDocumentResourceResponse;
+export default RequiredDocumentResourceResponse;
+export type RequestedTaskResponse = import("../task/requested.task.response.js").default;
 declare class RequiredDocumentResourceResponse extends RequiredResourceResponse {
     /** @private */
     private requestedTasks;
@@ -10,8 +11,4 @@ declare class RequiredDocumentResourceResponse extends RequiredResourceResponse 
      */
     getRequestedTasks(): RequestedTaskResponse[];
 }
-declare namespace RequiredDocumentResourceResponse {
-    export { RequestedTaskResponse };
-}
-import RequiredResourceResponse = require("../required.resource.response");
-type RequestedTaskResponse = import('../task/requested.task.response');
+import RequiredResourceResponse from '../required.resource.response.js';

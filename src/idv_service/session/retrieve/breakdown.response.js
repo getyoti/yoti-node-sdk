@@ -1,7 +1,5 @@
-'use strict';
-
-const DetailsResponse = require('./details.response');
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
+import DetailsResponse from './details.response.js';
 
 class BreakdownResponse {
   constructor(breakdown) {
@@ -20,7 +18,9 @@ class BreakdownResponse {
     if (breakdown.details) {
       Validation.isArrayOfType(breakdown.details, Object, 'details');
       /** @private */
-      this.details = breakdown.details.map((details) => new DetailsResponse(details));
+      this.details = breakdown.details.map(
+        (details) => new DetailsResponse(details),
+      );
     } else {
       /** @private */
       this.details = [];
@@ -56,4 +56,4 @@ class BreakdownResponse {
   }
 }
 
-module.exports = BreakdownResponse;
+export default BreakdownResponse;

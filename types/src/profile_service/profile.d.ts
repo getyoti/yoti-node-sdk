@@ -1,9 +1,10 @@
+export default Profile;
 /**
  * Profile of a human user with convenience methods to access well-known attributes.
  *
  * @class Profile
  */
-export class Profile extends BaseProfile {
+declare class Profile extends BaseProfile {
     /** @private */
     private ageVerifications;
     /**
@@ -125,6 +126,6 @@ export class Profile extends BaseProfile {
      */
     getIdentityProfileReport(): null | Attribute;
 }
-import { BaseProfile } from "./base.profile";
-import { Attribute } from "../data_type/attribute";
-import { AgeVerification } from "../data_type/age.verification";
+import BaseProfile from './base.profile.js';
+import Attribute from '../data_type/attribute.js';
+import AgeVerification from '../data_type/age.verification.js';

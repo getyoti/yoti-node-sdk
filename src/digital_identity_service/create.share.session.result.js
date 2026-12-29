@@ -1,13 +1,11 @@
-'use strict';
-
-const Validation = require('../yoti_common/validation');
+import Validation from '../yoti_common/validation.js';
 
 /**
  * Defines the Share session creation result.
  *
  * @class CreateShareSessionResult
  */
-module.exports = class CreateShareSessionResult {
+export default class CreateShareSessionResult {
   /**
    * @param {Object} response
    */
@@ -51,4 +49,4 @@ module.exports = class CreateShareSessionResult {
   getExpiry() {
     return this.expiry;
   }
-};
+}

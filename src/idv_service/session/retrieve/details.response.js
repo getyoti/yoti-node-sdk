@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
 
 class DetailsResponse {
   constructor(details) {
@@ -28,4 +26,4 @@ class DetailsResponse {
   }
 }
 
-module.exports = DetailsResponse;
+export default DetailsResponse;

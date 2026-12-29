@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * @typedef {Object} ResponseBody
  * @property {string} [message]
@@ -21,24 +19,23 @@
  */
 function errorMessage(error) {
   if (
-    error.response
-    && error.response.body
-    && error.response.body.code
-    && error.response.body.message
+    error.response &&
+    error.response.body &&
+    error.response.body.code &&
+    error.response.body.message
   ) {
     const message = `${error.response.body.code} - ${error.response.body.message}`;
 
     if (error.response.body.errors) {
-      const propertyErrors = error
-        .response
-        .body
-        .errors
-        .reduce((acc, current) => {
+      const propertyErrors = error.response.body.errors.reduce(
+        (acc, current) => {
           if (current.property && current.message) {
             acc.push(`${current.property} "${current.message}"`);
           }
           return acc;
-        }, []);
+        },
+        [],
+      );
 
       if (propertyErrors.length > 0) {
         return `${message}: ${propertyErrors.join(', ')}`;
@@ -95,4 +92,4 @@ class IDVError extends Error {
   }
 }
 
-module.exports = IDVError;
+export default IDVError;

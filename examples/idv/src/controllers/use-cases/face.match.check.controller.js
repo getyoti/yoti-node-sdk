@@ -12,10 +12,7 @@ const config = require('../../../config');
  * Create an IDV session.
  */
 async function createSession() {
-  const idvClient = new IDVClient(
-    config.YOTI_CLIENT_SDK_ID,
-    config.YOTI_PEM
-  );
+  const idvClient = new IDVClient(config.YOTI_CLIENT_SDK_ID, config.YOTI_PEM);
 
   const sessionSpec = new SessionSpecificationBuilder()
     .withClientSessionTokenTtl(600) // 10 minutes
@@ -23,18 +20,12 @@ async function createSession() {
     .withUserTrackingId('some-user-tracking-id')
 
     .withRequestedCheck(
-      new RequestedLivenessCheckBuilder()
-        .forStaticLiveness()
-        .build()
+      new RequestedLivenessCheckBuilder().forStaticLiveness().build(),
     )
     .withRequestedCheck(
-      new RequestedFaceMatchCheckBuilder()
-        .withManualCheckNever()
-        .build()
+      new RequestedFaceMatchCheckBuilder().withManualCheckNever().build(),
     )
-    .withRequiredDocument(
-      (new RequiredIdDocumentBuilder()).build()
-    )
+    .withRequiredDocument(new RequiredIdDocumentBuilder().build())
     .withSdkConfig(
       new SdkConfigBuilder()
         .withAllowsCameraAndUpload()
@@ -46,7 +37,7 @@ async function createSession() {
         .withEarlyBiometricConsentFlow() // or withJustInTimeBiometricConsentFlow()
         .withIdDocumentTextExtractionGenericRetries(3)
         .withIdDocumentTextExtractionReclassificationRetries(3)
-        .build()
+        .build(),
     )
     .build();
 

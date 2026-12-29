@@ -1,10 +1,11 @@
+export default YotiSignedTimeStamp;
 /**
  * SignedTimestamp is a timestamp associated with a message that has a
  * cryptographic signature proving that it was issued by the correct authority.
  *
  * @class YotiSignedTimeStamp
  */
-export class YotiSignedTimeStamp {
+declare class YotiSignedTimeStamp {
     /**
      * @param {number} version
      * @param {YotiDate} timestamp
@@ -27,4 +28,4 @@ export class YotiSignedTimeStamp {
      */
     getTimestamp(): YotiDate;
 }
-import { YotiDate } from "./date";
+import YotiDate from './date.js';

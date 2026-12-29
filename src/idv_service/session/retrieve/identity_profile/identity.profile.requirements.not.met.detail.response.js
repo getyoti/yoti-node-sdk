@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
 
 class IdentityProfileRequirementsNotMetDetailResponse {
   constructor(requirementsNotMetDetail) {
@@ -8,13 +6,22 @@ class IdentityProfileRequirementsNotMetDetailResponse {
     /** @private {string} */
     this.failureType = requirementsNotMetDetail.failure_type;
 
-    Validation.isString(requirementsNotMetDetail.document_type, 'document_type', true);
+    Validation.isString(
+      requirementsNotMetDetail.document_type,
+      'document_type',
+      true,
+    );
     /** @private {string|undefined} */
     this.documentType = requirementsNotMetDetail.document_type;
 
-    Validation.isString(requirementsNotMetDetail.document_country_iso_code, 'document_country_iso_code', true);
+    Validation.isString(
+      requirementsNotMetDetail.document_country_iso_code,
+      'document_country_iso_code',
+      true,
+    );
     /** @private {string|undefined} */
-    this.documentCountryIsoCode = requirementsNotMetDetail.document_country_iso_code;
+    this.documentCountryIsoCode =
+      requirementsNotMetDetail.document_country_iso_code;
 
     Validation.isString(requirementsNotMetDetail.audit_id, 'audit_id', true);
     /** @private {string|undefined} */
@@ -61,4 +68,4 @@ class IdentityProfileRequirementsNotMetDetailResponse {
   }
 }
 
-module.exports = IdentityProfileRequirementsNotMetDetailResponse;
+export default IdentityProfileRequirementsNotMetDetailResponse;

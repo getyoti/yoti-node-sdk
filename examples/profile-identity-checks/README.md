@@ -8,4 +8,4 @@
 1. Install the dependencies with `npm install`
 1. Start the server `node index.js`
 
-Visiting the `https://localhost:9445` should show the following schemes: DBS-BASIC, RTW, RTR and a Yoti Connect button. 
+Visiting the `https://localhost:9445` should show the following schemes: DBS-BASIC, RTW, RTR and a Yoti Connect button.

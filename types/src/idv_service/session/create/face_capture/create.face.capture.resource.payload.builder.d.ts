@@ -1,4 +1,4 @@
-export = CreateFaceCaptureResourcePayloadBuilder;
+export default CreateFaceCaptureResourcePayloadBuilder;
 /**
  *
  * @class CreateFaceCaptureResourcePayloadBuilder
@@ -14,4 +14,4 @@ declare class CreateFaceCaptureResourcePayloadBuilder {
     requirementId: string;
     build(): CreateFaceCaptureResourcePayload;
 }
-import CreateFaceCaptureResourcePayload = require("./create.face.capture.resource.payload");
+import CreateFaceCaptureResourcePayload from './create.face.capture.resource.payload.js';

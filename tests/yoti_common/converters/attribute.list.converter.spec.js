@@ -1,13 +1,14 @@
-const { AttributeListConverter } = require('../../../src/yoti_common/converters/attribute.list.converter');
-const { messages } = require('../../../src/proto');
+import { beforeEach, describe, expect, it } from 'vitest';
+import { Messages } from '../../../src/proto/index.js';
+import { AttributeListConverter } from '../../../src/yoti_common/converters/attribute.list.converter.js';
 
 function stringAttributeValueToBuffer(value) {
   return Buffer.from(value, 'utf8');
 }
 
 function getDecodedAttributesListMessageFromInitialPayload(payload) {
-  const encodedAttrList = messages.encodeAttributeList(payload);
-  return messages.decodeAttributeList(encodedAttrList);
+  const encodedAttrList = Messages.AttributeList.encodeAttributeList(payload);
+  return Messages.AttributeList.decodeAttributeList(encodedAttrList);
 }
 
 describe('AttributeListConverter', () => {
@@ -29,9 +30,11 @@ describe('AttributeListConverter', () => {
             contentType: 1,
           },
         ];
-        const decodedMessage = getDecodedAttributesListMessageFromInitialPayload(rawAttributesList);
+        const decodedMessage =
+          getDecodedAttributesListMessageFromInitialPayload(rawAttributesList);
         const { attributes: attributesList } = decodedMessage;
-        convertedAttributeList = AttributeListConverter.convertAttributeList(attributesList);
+        convertedAttributeList =
+          AttributeListConverter.convertAttributeList(attributesList);
       });
 
       describe('where the first item ', () => {
@@ -44,7 +47,7 @@ describe('AttributeListConverter', () => {
               sources: expect.any(Object),
               verifiers: expect.any(Object),
               anchors: expect.any(Object),
-            })
+            }),
           );
         });
       });
@@ -52,18 +55,20 @@ describe('AttributeListConverter', () => {
       describe('where the second item ', () => {
         it('should be the second attribute', () => {
           const [, secondItem] = convertedAttributeList;
-          expect(secondItem).toEqual(expect.objectContaining({
-            name: 'gender',
-            value: 'male',
-            sources: expect.any(Object),
-            verifiers: expect.any(Object),
-            anchors: expect.any(Object),
-          }));
+          expect(secondItem).toEqual(
+            expect.objectContaining({
+              name: 'gender',
+              value: 'male',
+              sources: expect.any(Object),
+              verifiers: expect.any(Object),
+              anchors: expect.any(Object),
+            }),
+          );
         });
       });
     });
 
-    describe('handles attribute\'s ephemeralId', () => {
+    describe("handles attribute's ephemeralId", () => {
       let rawAttributesList;
       let convertedAttributeList;
 
@@ -82,16 +87,15 @@ describe('AttributeListConverter', () => {
             ephemeralId: 'secondBob',
           },
         ];
-        const decodedMessage = getDecodedAttributesListMessageFromInitialPayload(rawAttributesList);
+        const decodedMessage =
+          getDecodedAttributesListMessageFromInitialPayload(rawAttributesList);
         const { attributes: attributesList } = decodedMessage;
-        convertedAttributeList = AttributeListConverter.convertAttributeList(attributesList);
+        convertedAttributeList =
+          AttributeListConverter.convertAttributeList(attributesList);
       });
 
       it('should include an id (with the ephemeralId value)', () => {
-        const [
-          firstItem,
-          secondItem,
-        ] = convertedAttributeList;
+        const [firstItem, secondItem] = convertedAttributeList;
         expect(firstItem).toEqual({
           name: 'name',
           value: 'Bob1',

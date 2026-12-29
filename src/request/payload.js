@@ -1,13 +1,13 @@
-'use strict';
-
-const FormData = require('form-data');
-const { ContentType } = require('./constants');
+import FormData from 'form-data';
+import { ContentType } from './constants.js';
 
 class Payload {
   constructor(data, type = ContentType.JSON) {
     const supportedContentTypes = [ContentType.JSON, ContentType.FORM_DATA];
     if (!supportedContentTypes.includes(type)) {
-      throw new Error(`Payload content type must be specified and one of [${supportedContentTypes.join(',')}]`);
+      throw new Error(
+        `Payload content type must be specified and one of [${supportedContentTypes.join(',')}]`,
+      );
     }
 
     if (type === ContentType.FORM_DATA) {
@@ -63,7 +63,9 @@ class Payload {
    */
   getBase64Payload() {
     let payloadData = this.getPayloadData();
-    if (!(payloadData instanceof Buffer)) payloadData = Buffer.from(payloadData);
+    if (!(payloadData instanceof Buffer)) {
+      payloadData = Buffer.from(payloadData);
+    }
     return payloadData.toString('base64');
   }
 
@@ -77,6 +79,4 @@ class Payload {
   }
 }
 
-module.exports = {
-  Payload,
-};
+export default Payload;

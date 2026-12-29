@@ -1,5 +1,9 @@
-export = ShareSession;
-declare class ShareSession {
+/**
+ * Defines the Share session.
+ *
+ * @class ShareSession
+ */
+export default class ShareSession {
     /**
      * @param {Policy} policy
      * @param {Extension[]} extensions
@@ -49,6 +53,6 @@ declare class ShareSession {
         redirectUri: string;
     };
 }
-import Policy = require("./policy/policy");
-import Extension = require("./extension/extension");
-import ShareSessionNotification = require("./share.session.notification");
+import Policy from './policy/policy.js';
+import Extension from './extension/extension.js';
+import ShareSessionNotification from './share.session.notification.js';

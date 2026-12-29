@@ -1,8 +1,6 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
-const FaceCaptureImageResponse = require('./face.capture.image.response');
-const ResourceResponse = require('./resource.response');
+import Validation from '../../../yoti_common/validation.js';
+import FaceCaptureImageResponse from './face.capture.image.response.js';
+import ResourceResponse from './resource.response.js';
 
 class FaceCaptureResourceResponse extends ResourceResponse {
   constructor(resource) {
@@ -23,4 +21,4 @@ class FaceCaptureResourceResponse extends ResourceResponse {
   }
 }
 
-module.exports = FaceCaptureResourceResponse;
+export default FaceCaptureResourceResponse;

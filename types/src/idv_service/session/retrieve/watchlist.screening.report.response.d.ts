@@ -1,4 +1,4 @@
-export = WatchlistScreeningReportResponse;
+export default WatchlistScreeningReportResponse;
 declare class WatchlistScreeningReportResponse extends WatchlistReportResponse {
     /** @private */
     private watchListSummary;
@@ -8,5 +8,5 @@ declare class WatchlistScreeningReportResponse extends WatchlistReportResponse {
      */
     getWatchlistSummary(): WatchlistScreeningSummaryResponse;
 }
-import WatchlistReportResponse = require("./watchlist.report.response");
-import WatchlistScreeningSummaryResponse = require("./watchlist.screening.summary.response");
+import WatchlistReportResponse from './watchlist.report.response.js';
+import WatchlistScreeningSummaryResponse from './watchlist.screening.summary.response.js';

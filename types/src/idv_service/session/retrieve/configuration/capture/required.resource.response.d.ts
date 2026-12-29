@@ -1,4 +1,5 @@
-export = RequiredResourceResponse;
+export default RequiredResourceResponse;
+export type AllowedSourceResponse = import("./source/allowed.source.response.js").default;
 declare class RequiredResourceResponse {
     /**
      * @param {object} requiredResource
@@ -39,7 +40,3 @@ declare class RequiredResourceResponse {
      */
     isRelyingBusinessAllowed(): boolean;
 }
-declare namespace RequiredResourceResponse {
-    export { AllowedSourceResponse };
-}
-type AllowedSourceResponse = import('./source/allowed.source.response');

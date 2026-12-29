@@ -1,4 +1,4 @@
-export = DocumentRestrictionBuilder;
+export default DocumentRestrictionBuilder;
 declare class DocumentRestrictionBuilder {
     withDocumentTypes(documentTypes: any): this;
     documentTypes: any;
@@ -6,4 +6,4 @@ declare class DocumentRestrictionBuilder {
     countryCodes: any;
     build(): DocumentRestriction;
 }
-import DocumentRestriction = require("./document.restriction");
+import DocumentRestriction from './document.restriction.js';

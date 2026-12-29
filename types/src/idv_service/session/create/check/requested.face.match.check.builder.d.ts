@@ -1,4 +1,4 @@
-export = RequestedFaceMatchCheckBuilder;
+export default RequestedFaceMatchCheckBuilder;
 /**
  * Builder to assist creation of {@link RequestedFaceMatchCheck}.
  *
@@ -33,4 +33,4 @@ declare class RequestedFaceMatchCheckBuilder {
      */
     build(): RequestedFaceMatchCheck;
 }
-import RequestedFaceMatchCheck = require("./requested.face.match.check");
+import RequestedFaceMatchCheck from './requested.face.match.check.js';

@@ -1,8 +1,6 @@
-'use strict';
-
-const IdentityProfileReportSchemesComplianceResponse = require('./identity.profile.report.schemes.compliance.response');
-const Validation = require('../../../../yoti_common/validation');
-const MediaResponse = require('../media.response');
+import Validation from '../../../../yoti_common/validation.js';
+import MediaResponse from '../media.response.js';
+import IdentityProfileReportSchemesComplianceResponse from './identity.profile.report.schemes.compliance.response.js';
 
 class IdentityProfileReportResponse {
   constructor(report) {
@@ -12,8 +10,10 @@ class IdentityProfileReportResponse {
 
     Validation.isArray(report.schemes_compliance, 'schemes_compliance');
     /** @private {IdentityProfileReportSchemesComplianceResponse[]} */
-    this.schemesCompliance = report.schemes_compliance
-      .map((schemeCompliance) => new IdentityProfileReportSchemesComplianceResponse(schemeCompliance));
+    this.schemesCompliance = report.schemes_compliance.map(
+      (schemeCompliance) =>
+        new IdentityProfileReportSchemesComplianceResponse(schemeCompliance),
+    );
 
     Validation.isPlainObject(report.media, 'media');
     /** @private {MediaResponse} */
@@ -42,4 +42,4 @@ class IdentityProfileReportResponse {
   }
 }
 
-module.exports = IdentityProfileReportResponse;
+export default IdentityProfileReportResponse;

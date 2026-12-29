@@ -1,12 +1,10 @@
-'use strict';
-
-const ResourceResponse = require('./resource.response');
-const DocumentFieldsResponse = require('./document.fields.response');
-const DocumentIdPhotoResponse = require('./document.id.photo.response');
-const TextExtractionTaskResponse = require('./text.extraction.task.response');
-const ExpandedDocumentFieldsResponse = require('./expanded.document.fields.response');
-const PageResponse = require('./page.response');
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
+import DocumentFieldsResponse from './document.fields.response.js';
+import DocumentIdPhotoResponse from './document.id.photo.response.js';
+import ExpandedDocumentFieldsResponse from './expanded.document.fields.response.js';
+import PageResponse from './page.response.js';
+import ResourceResponse from './resource.response.js';
+import TextExtractionTaskResponse from './text.extraction.task.response.js';
 
 class IdDocumentResourceResponse extends ResourceResponse {
   constructor(resource) {
@@ -35,18 +33,22 @@ class IdDocumentResourceResponse extends ResourceResponse {
 
     if (resource.document_fields) {
       /** @private */
-      this.documentFields = new DocumentFieldsResponse(resource.document_fields);
+      this.documentFields = new DocumentFieldsResponse(
+        resource.document_fields,
+      );
     }
 
     if (resource.document_id_photo) {
       /** @private */
-      this.documentIdPhoto = new DocumentIdPhotoResponse(resource.document_id_photo);
+      this.documentIdPhoto = new DocumentIdPhotoResponse(
+        resource.document_id_photo,
+      );
     }
 
     if (resource.expanded_document_fields) {
       /** @private */
       this.expandedDocumentFields = new ExpandedDocumentFieldsResponse(
-        resource.expanded_document_fields
+        resource.expanded_document_fields,
       );
     }
   }
@@ -104,8 +106,10 @@ class IdDocumentResourceResponse extends ResourceResponse {
    * @returns {TextExtractionTaskResponse[]}
    */
   getTextExtractionTasks() {
-    return this.getTasks().filter((task) => task instanceof TextExtractionTaskResponse);
+    return this.getTasks().filter(
+      (task) => task instanceof TextExtractionTaskResponse,
+    );
   }
 }
 
-module.exports = IdDocumentResourceResponse;
+export default IdDocumentResourceResponse;

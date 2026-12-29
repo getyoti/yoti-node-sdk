@@ -1,4 +1,4 @@
-export = RequestedWatchlistAdvancedCaCheck;
+export default RequestedWatchlistAdvancedCaCheck;
 /**
  * @class RequestedWatchlistAdvancedCaCheck
  */
@@ -8,5 +8,5 @@ declare class RequestedWatchlistAdvancedCaCheck extends RequestedCheck {
      */
     constructor(config: RequestedWatchlistAdvancedCaConfig);
 }
-import RequestedCheck = require("./requested.check");
-import RequestedWatchlistAdvancedCaConfig = require("./requested.watchlist.advanced.ca.config");
+import RequestedCheck from './requested.check.js';
+import RequestedWatchlistAdvancedCaConfig from './requested.watchlist.advanced.ca.config.js';

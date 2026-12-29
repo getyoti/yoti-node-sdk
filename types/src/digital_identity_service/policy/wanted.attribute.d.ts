@@ -1,5 +1,9 @@
-export = WantedAttribute;
-declare class WantedAttribute {
+/**
+ * Defines the wanted attribute name and derivation.
+ *
+ * @class WantedAttribute
+ */
+export default class WantedAttribute {
     /**
      * @param {string} name
      * @param {string|null} derivation
@@ -72,4 +76,4 @@ declare class WantedAttribute {
         optional: boolean;
     };
 }
-import Constraints = require("./constraints");
+import Constraints from './constraints.js';

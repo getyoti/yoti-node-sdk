@@ -1,4 +1,4 @@
-export = DocumentFilter;
+export default DocumentFilter;
 declare class DocumentFilter {
     /**
      * @param {string} type
@@ -46,4 +46,4 @@ declare class DocumentFilter {
         type: string;
     };
 }
-import AllowedProvider = require("./allowed.provider");
+import AllowedProvider from './allowed.provider.js';

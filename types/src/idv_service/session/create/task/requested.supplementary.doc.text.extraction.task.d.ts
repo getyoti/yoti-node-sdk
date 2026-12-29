@@ -1,4 +1,4 @@
-export = RequestedSupplementaryDocTextExtractionTask;
+export default RequestedSupplementaryDocTextExtractionTask;
 /**
  * Requests that a SupplementaryTextExtractionTask be applied to each Document
  *
@@ -10,5 +10,5 @@ declare class RequestedSupplementaryDocTextExtractionTask extends RequestedTask 
      */
     constructor(config: RequestedSupplementaryTextExtractionConfig);
 }
-import RequestedTask = require("./requested.task");
-import RequestedSupplementaryTextExtractionConfig = require("./requested.supplementary.doc.text.extraction.config");
+import RequestedTask from './requested.task.js';
+import RequestedSupplementaryTextExtractionConfig from './requested.supplementary.doc.text.extraction.config.js';

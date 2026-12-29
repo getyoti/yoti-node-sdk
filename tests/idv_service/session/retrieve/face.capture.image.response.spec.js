@@ -1,5 +1,6 @@
-const FaceCaptureImageResponse = require('../../../../src/idv_service/session/retrieve/face.capture.image.response');
-const MediaResponse = require('../../../../src/idv_service/session/retrieve/media.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import FaceCaptureImageResponse from '../../../../src/idv_service/session/retrieve/face.capture.image.response.js';
+import MediaResponse from '../../../../src/idv_service/session/retrieve/media.response.js';
 
 describe('FaceCaptureImageResponse', () => {
   let faceCaptureImageResponse;

@@ -1,12 +1,10 @@
-'use strict';
-
-const ProofOfAddressObjective = require('./proof.of.address.objective');
+import ProofOfAddressObjective from './proof.of.address.objective.js';
 
 class ProofOfAddressObjectiveBuilder {
-  // eslint-disable-next-line class-methods-use-this
+  // biome-ignore lint/style/useThisInClassMethods: acceptable
   build() {
     return new ProofOfAddressObjective();
   }
 }
 
-module.exports = ProofOfAddressObjectiveBuilder;
+export default ProofOfAddressObjectiveBuilder;

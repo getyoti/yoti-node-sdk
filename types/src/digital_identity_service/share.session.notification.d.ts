@@ -1,5 +1,9 @@
-export = ShareSessionNotification;
-declare class ShareSessionNotification {
+/**
+ * Defines the Notification config for Share session.
+ *
+ * @class ShareSessionNotification
+ */
+export default class ShareSessionNotification {
     /**
      * @param {string} url
      * @param {string} method

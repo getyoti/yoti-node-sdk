@@ -1,8 +1,6 @@
-'use strict';
-
-const { PROFILE } = require('../../../idv.constants');
-const Validation = require('../../../../yoti_common/validation');
-const RequestedCaSources = require('./requested.ca.sources');
+import Validation from '../../../../yoti_common/validation.js';
+import { PROFILE } from '../../../idv.constants.js';
+import RequestedCaSources from './requested.ca.sources.js';
 
 /**
  *
@@ -32,4 +30,4 @@ class RequestedSearchProfileSources extends RequestedCaSources {
   }
 }
 
-module.exports = RequestedSearchProfileSources;
+export default RequestedSearchProfileSources;

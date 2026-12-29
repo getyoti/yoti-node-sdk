@@ -1,5 +1,9 @@
-export = SourceConstraint;
-declare class SourceConstraint {
+/**
+ * Defines a contraint for wanted attributes.
+ *
+ * @class SourceConstraint
+ */
+export default class SourceConstraint {
     /**
      * @param {WantedAnchor[]} anchors
      * @param {boolean} softPreference
@@ -14,4 +18,4 @@ declare class SourceConstraint {
      */
     toJSON(): any;
 }
-import WantedAnchor = require("./wanted.anchor");
+import WantedAnchor from './wanted.anchor.js';

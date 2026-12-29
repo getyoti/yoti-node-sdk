@@ -1,4 +1,4 @@
-export = FaceComparisonCheckResponse;
+export default FaceComparisonCheckResponse;
 declare class FaceComparisonCheckResponse extends CheckResponse {
 }
-import CheckResponse = require("./check.response");
+import CheckResponse from './check.response.js';

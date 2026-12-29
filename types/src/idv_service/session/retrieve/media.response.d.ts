@@ -1,4 +1,4 @@
-export = MediaResponse;
+export default MediaResponse;
 declare class MediaResponse {
     constructor(media: any);
     /** @private */
@@ -26,4 +26,4 @@ declare class MediaResponse {
      */
     getLastUpdated(): YotiDate;
 }
-import { YotiDate } from "../../../data_type/date";
+import YotiDate from '../../../data_type/date.js';

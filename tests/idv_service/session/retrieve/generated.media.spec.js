@@ -1,4 +1,5 @@
-const GeneratedMedia = require('../../../../src/idv_service/session/retrieve/generated.media');
+import { beforeEach, describe, expect, it } from 'vitest';
+import GeneratedMedia from '../../../../src/idv_service/session/retrieve/generated.media.js';
 
 describe('GeneratedMedia', () => {
   let generatedMedia;

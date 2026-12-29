@@ -1,4 +1,4 @@
-export = IDVService;
+export default IDVService;
 /**
  * Service Class to handle interactions with the IDV API
  *
@@ -16,7 +16,7 @@ declare class IDVService {
     /** @protected */
     protected sdkId: string;
     /** @protected */
-    protected pem: string | Buffer;
+    protected pem: string | Buffer<ArrayBufferLike>;
     /** @protected */
     protected apiUrl: string;
     /**
@@ -113,15 +113,106 @@ declare class IDVService {
      * @returns {Promise<Media>}
      */
     createSessionOverviewPdf(sessionId: string, createSessionOverviewPdfPayload: CreateSessionOverviewPdfPayload): Promise<Media>;
+    /**
+     * Uses the supplied applicant payload to create an applicant
+     *
+     * @param {ApplicantPayload} applicantPayload
+     *
+     * @returns {Promise<CreateApplicantResult>}
+     */
+    createApplicant(applicantPayload: ApplicantPayload): Promise<CreateApplicantResult>;
+    /**
+     * Fetches and returns an applicant
+     *
+     * @param {string} applicantId
+     *
+     * @returns {Promise<GetApplicantResult>}
+     */
+    getApplicant(applicantId: string): Promise<GetApplicantResult>;
+    /**
+     * Deletes an applicant
+     *
+     * @param {string} applicantId
+     *
+     * @returns {Promise<void>}
+     */
+    deleteApplicant(applicantId: string): Promise<void>;
+    /**
+     * Adds a face to an applicant
+     *
+     * @param {string} applicantId
+     * @param {ApplicantFace} applicantFace
+     *
+     * @returns {Promise<AddApplicantFaceResult>}
+     */
+    addApplicantFace(applicantId: string, applicantFace: ApplicantFace): Promise<AddApplicantFaceResult>;
+    /**
+     * Removes a face from an applicant
+     *
+     * @param {string} applicantId
+     * @param {string} faceId
+     *
+     * @returns {Promise<void>}
+     */
+    removeApplicantFace(applicantId: string, faceId: string): Promise<void>;
+    /**
+     * Uses a pool payload to create a pool
+     *
+     * @param {PoolPayload} poolPayload
+     *
+     * @returns {Promise<CreatePoolResult>}
+     */
+    createPool(poolPayload: PoolPayload): Promise<CreatePoolResult>;
+    /**
+     * Deletes an existing pool
+     *
+     * @param {string} poolId
+     *
+     * @returns {Promise<void>}
+     */
+    deletePool(poolId: string): Promise<void>;
+    /**
+     * Fetches and returns a pool
+     *
+     * @param {string} poolId
+     * @returns {Promise<GetPoolResult>}
+     */
+    getPool(poolId: string): Promise<GetPoolResult>;
+    /**
+     * Adds an applicant to a pool
+     *
+     * @param {string} poolId
+     * @param {string} applicantId
+     *
+     * @returns {Promise<void>}
+     */
+    addApplicantToPool(poolId: string, applicantId: string): Promise<void>;
+    /**
+     * Removes an applicant from a pool
+     *
+     * @param {string} poolId
+     * @param {string} applicantId
+     *
+     * @returns {Promise<void>}
+     */
+    removeApplicantFromPool(poolId: string, applicantId: string): Promise<void>;
 }
-import SessionSpecification = require("./session/create/session.specification");
-import CreateSessionResult = require("./session/create/create.session.result");
-import GetSessionResult = require("./session/retrieve/get.session.result");
-import Media = require("../data_type/media");
-import SupportedDocumentsResponse = require("./support/supported.documents.response");
-import CreateFaceCaptureResourcePayload = require("./session/create/face_capture/create.face.capture.resource.payload");
-import CreateFaceCaptureResourceResponse = require("./session/retrieve/create.face.capture.resource.response");
-import UploadFaceCaptureImagePayload = require("./session/create/face_capture/upload.face.capture.image.payload");
-import SessionConfigurationResponse = require("./session/retrieve/configuration/session.configuration.response");
-import SessionTrackedDevicesResponse = require("./session/retrieve/devices/session.tracked.devices.response");
-import CreateSessionOverviewPdfPayload = require("./session/create/pdf/create.session.overview.pdf.payload");
+import SessionSpecification from './session/create/session.specification.js';
+import CreateSessionResult from './session/create/create.session.result.js';
+import GetSessionResult from './session/retrieve/get.session.result.js';
+import Media from '../data_type/media.js';
+import SupportedDocumentsResponse from './support/supported.documents.response.js';
+import CreateFaceCaptureResourcePayload from './session/create/face_capture/create.face.capture.resource.payload.js';
+import CreateFaceCaptureResourceResponse from './session/retrieve/create.face.capture.resource.response.js';
+import UploadFaceCaptureImagePayload from './session/create/face_capture/upload.face.capture.image.payload.js';
+import SessionConfigurationResponse from './session/retrieve/configuration/session.configuration.response.js';
+import SessionTrackedDevicesResponse from './session/retrieve/devices/session.tracked.devices.response.js';
+import CreateSessionOverviewPdfPayload from './session/create/pdf/create.session.overview.pdf.payload.js';
+import ApplicantPayload from './applicant/create/applicant.payload.js';
+import CreateApplicantResult from './applicant/create/create.applicant.result.js';
+import GetApplicantResult from './applicant/retrieve/get.applicant.result.js';
+import ApplicantFace from './applicant/create/applicant.face.js';
+import AddApplicantFaceResult from './applicant/create/add.applicant.face.result.js';
+import PoolPayload from './applicant/create/pool.payload.js';
+import CreatePoolResult from './applicant/create/create.pool.result.js';
+import GetPoolResult from './applicant/retrieve/get.pool.result.js';

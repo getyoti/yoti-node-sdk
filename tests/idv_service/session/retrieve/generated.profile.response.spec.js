@@ -1,5 +1,6 @@
-const GeneratedProfileResponse = require('../../../../src/idv_service/session/retrieve/generated.profile.response');
-const MediaResponse = require('../../../../src/idv_service/session/retrieve/media.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import GeneratedProfileResponse from '../../../../src/idv_service/session/retrieve/generated.profile.response.js';
+import MediaResponse from '../../../../src/idv_service/session/retrieve/media.response.js';
 
 describe('GeneratedProfileResponse', () => {
   let generatedProfileResponse;

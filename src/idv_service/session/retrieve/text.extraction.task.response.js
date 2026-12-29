@@ -1,17 +1,15 @@
-'use strict';
-
-const GeneratedTextDataCheckResponse = require('./generated.text.data.check.response');
-const TaskResponse = require('./task.response');
+import GeneratedTextDataCheckResponse from './generated.text.data.check.response.js';
+import TaskResponse from './task.response.js';
 
 class TextExtractionTaskResponse extends TaskResponse {
   /**
    * @returns {GeneratedTextDataCheckResponse[]}
    */
   getGeneratedTextDataChecks() {
-    return this
-      .getGeneratedChecks()
-      .filter((check) => check instanceof GeneratedTextDataCheckResponse);
+    return this.getGeneratedChecks().filter(
+      (check) => check instanceof GeneratedTextDataCheckResponse,
+    );
   }
 }
 
-module.exports = TextExtractionTaskResponse;
+export default TextExtractionTaskResponse;

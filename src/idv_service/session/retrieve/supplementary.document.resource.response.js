@@ -1,11 +1,9 @@
-'use strict';
-
-const FileResponse = require('./file.response');
-const SupplementaryDocumentTextExtractionTaskResponse = require('./supplementary.document.text.extraction.task.response');
-const ResourceResponse = require('./resource.response');
-const PageResponse = require('./page.response');
-const DocumentFieldsResponse = require('./document.fields.response');
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
+import DocumentFieldsResponse from './document.fields.response.js';
+import FileResponse from './file.response.js';
+import PageResponse from './page.response.js';
+import ResourceResponse from './resource.response.js';
+import SupplementaryDocumentTextExtractionTaskResponse from './supplementary.document.text.extraction.task.response.js';
 
 class SupplementaryDocumentResourceResponse extends ResourceResponse {
   constructor(resource) {
@@ -30,7 +28,9 @@ class SupplementaryDocumentResourceResponse extends ResourceResponse {
 
     if (resource.document_fields) {
       /** @private */
-      this.documentFields = new DocumentFieldsResponse(resource.document_fields);
+      this.documentFields = new DocumentFieldsResponse(
+        resource.document_fields,
+      );
     }
 
     if (resource.file) {
@@ -43,9 +43,9 @@ class SupplementaryDocumentResourceResponse extends ResourceResponse {
    * @returns {SupplementaryDocumentTextExtractionTaskResponse[]}
    */
   getTextExtractionTasks() {
-    return this
-      .getTasks()
-      .filter((task) => task instanceof SupplementaryDocumentTextExtractionTaskResponse);
+    return this.getTasks().filter(
+      (task) => task instanceof SupplementaryDocumentTextExtractionTaskResponse,
+    );
   }
 
   /**
@@ -84,4 +84,4 @@ class SupplementaryDocumentResourceResponse extends ResourceResponse {
   }
 }
 
-module.exports = SupplementaryDocumentResourceResponse;
+export default SupplementaryDocumentResourceResponse;

@@ -1,4 +1,4 @@
-export = FileResponse;
+export default FileResponse;
 declare class FileResponse {
     constructor(file: any);
     /** @private */
@@ -8,4 +8,4 @@ declare class FileResponse {
      */
     getMedia(): MediaResponse;
 }
-import MediaResponse = require("./media.response");
+import MediaResponse from './media.response.js';

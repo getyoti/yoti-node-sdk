@@ -1,4 +1,4 @@
-export = AttributeDefinition;
+export default AttributeDefinition;
 declare class AttributeDefinition {
     constructor(name: any);
     /** @private */

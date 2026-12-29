@@ -1,10 +1,8 @@
-'use strict';
-
-const WatchlistCheckResponse = require('./watchlist.check.response');
-const WatchlistScreeningReportResponse = require('./watchlist.screening.report.response');
+import WatchlistCheckResponse from './watchlist.check.response.js';
+import WatchlistScreeningReportResponse from './watchlist.screening.report.response.js';
 
 /**
- * @typedef {import('./report.response')} ReportResponse
+ * @typedef {import('./report.response.js').default} ReportResponse
  */
 
 class WatchlistScreeningCheckResponse extends WatchlistCheckResponse {
@@ -25,4 +23,4 @@ class WatchlistScreeningCheckResponse extends WatchlistCheckResponse {
   }
 }
 
-module.exports = WatchlistScreeningCheckResponse;
+export default WatchlistScreeningCheckResponse;

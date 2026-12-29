@@ -1,4 +1,4 @@
-export = RequestedSupplementaryDocTextExtractionConfig;
+export default RequestedSupplementaryDocTextExtractionConfig;
 /**
  * The configuration applied when creating each RequestedSupplementaryDocTextExtraction
  *

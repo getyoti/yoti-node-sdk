@@ -1,5 +1,9 @@
-export = TransactionalFlowExtensionBuilder;
-declare class TransactionalFlowExtensionBuilder {
+/**
+ * Builds a transactional flow Extension.
+ *
+ * @class TransactionalFlowExtensionBuilder
+ */
+export default class TransactionalFlowExtensionBuilder {
     /**
      * Allows you to provide a non-null object representing the content to be submitted
      * in the TRANSACTIONAL_FLOW extension.
@@ -13,4 +17,4 @@ declare class TransactionalFlowExtensionBuilder {
      */
     build(): Extension;
 }
-import Extension = require("./extension");
+import Extension from './extension.js';

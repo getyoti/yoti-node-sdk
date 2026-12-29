@@ -1,17 +1,20 @@
-const WatchlistSearchConfigResponse = require('../../../../src/idv_service/session/retrieve/watchlist.search.config.response');
-const WatchlistAdvancedCaSearchConfigResponse = require('../../../../src/idv_service/session/retrieve/watchlist.advanced.ca.search.config.response');
+import { describe, expect, it } from 'vitest';
+import WatchlistAdvancedCaSearchConfigResponse from '../../../../src/idv_service/session/retrieve/watchlist.advanced.ca.search.config.response.js';
+import WatchlistSearchConfigResponse from '../../../../src/idv_service/session/retrieve/watchlist.search.config.response.js';
 
 describe('WatchlistAdvancedCaSearchConfigResponse', () => {
   it('is a class that extends WatchlistSearchConfigResponse', () => {
-    // eslint-disable-next-line max-len
-    expect(WatchlistAdvancedCaSearchConfigResponse.prototype).toBeInstanceOf(WatchlistSearchConfigResponse);
+    expect(WatchlistAdvancedCaSearchConfigResponse.prototype).toBeInstanceOf(
+      WatchlistSearchConfigResponse,
+    );
   });
   describe('is an abstract class', () => {
     it('should not be instantiable', () => {
       expect(() => {
-        // eslint-disable-next-line no-new
-        new WatchlistAdvancedCaSearchConfigResponse();
-      }).toThrow('WatchlistAdvancedCaSearchConfigResponse can not be instantiated');
+        const _instance = new WatchlistAdvancedCaSearchConfigResponse();
+      }).toThrow(
+        'WatchlistAdvancedCaSearchConfigResponse can not be instantiated',
+      );
     });
   });
 });

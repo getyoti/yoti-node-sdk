@@ -3,7 +3,7 @@
 }
 
 table td:first-child {
-    width: 30%;
+  width: 30%;
 }
 
 .yoti-html {
@@ -26,9 +26,9 @@ table td:first-child {
 }
 
 .yoti-main-title {
-  text-align:center;
-  font-size:25px;
-  color:#2875bc;
+  text-align: center;
+  font-size: 25px;
+  color: #2875bc;
 }
 
 .yoti-checks-section {
@@ -55,7 +55,9 @@ table td:first-child {
 
 .yoti-submit-button {
   margin: 30px;
-  font-family: GT Eesti Display, sans-serif;
+  font-family:
+    GT Eesti Display,
+    sans-serif;
   font-size: 15px;
   font-weight: bold;
   box-sizing: border-box;

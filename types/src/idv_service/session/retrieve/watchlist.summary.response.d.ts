@@ -1,4 +1,4 @@
-export = WatchlistSummaryResponse;
+export default WatchlistSummaryResponse;
 declare class WatchlistSummaryResponse {
     constructor(summary: any);
     /** @private */
@@ -20,4 +20,4 @@ declare class WatchlistSummaryResponse {
      */
     getRawResults(): RawResultsResponse;
 }
-import RawResultsResponse = require("./raw.results.response");
+import RawResultsResponse from './raw.results.response.js';

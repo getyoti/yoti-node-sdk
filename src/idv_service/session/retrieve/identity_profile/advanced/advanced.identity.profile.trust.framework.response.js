@@ -1,18 +1,24 @@
-'use strict';
-
-const Validation = require('../../../../../yoti_common/validation');
-const AdvancedIdentityProfileSchemeComplianceResponse = require('./advanced.identity.profile.report.scheme.compliance.response');
+import Validation from '../../../../../yoti_common/validation.js';
+import AdvancedIdentityProfileSchemeComplianceResponse from './advanced.identity.profile.report.scheme.compliance.response.js';
 
 class AdvancedIdentityProfileTrustFrameworkResponse {
   constructor(trustFrameworkCompliance) {
-    Validation.isString(trustFrameworkCompliance.trust_framework, 'trust_framework');
+    Validation.isString(
+      trustFrameworkCompliance.trust_framework,
+      'trust_framework',
+    );
     /** @private {string} */
     this.trustFramework = trustFrameworkCompliance.trust_framework;
 
-    Validation.isArray(trustFrameworkCompliance.schemes_compliance, 'schemes_compliance');
+    Validation.isArray(
+      trustFrameworkCompliance.schemes_compliance,
+      'schemes_compliance',
+    );
     /** @private {AdvancedIdentityProfileSchemeComplianceResponse[]} */
-    this.schemesCompliance = trustFrameworkCompliance.schemes_compliance
-      .map((schemeCompliance) => new AdvancedIdentityProfileSchemeComplianceResponse(schemeCompliance));
+    this.schemesCompliance = trustFrameworkCompliance.schemes_compliance.map(
+      (schemeCompliance) =>
+        new AdvancedIdentityProfileSchemeComplianceResponse(schemeCompliance),
+    );
   }
 
   /**
@@ -30,4 +36,4 @@ class AdvancedIdentityProfileTrustFrameworkResponse {
   }
 }
 
-module.exports = AdvancedIdentityProfileTrustFrameworkResponse;
+export default AdvancedIdentityProfileTrustFrameworkResponse;

@@ -1,5 +1,6 @@
-const { ConstraintsBuilder, SourceConstraintBuilder } = require('../../..');
-const Constraints = require('../../../src/dynamic_sharing_service/policy/constraints');
+import { describe, expect, it } from 'vitest';
+import { ConstraintsBuilder, SourceConstraintBuilder } from '../../../index.js';
+import Constraints from '../../../src/dynamic_sharing_service/policy/constraints.js';
 
 describe('ConstraintsBuilder', () => {
   it('should build a constraint', () => {

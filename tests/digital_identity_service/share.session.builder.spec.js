@@ -1,13 +1,9 @@
-const {
-  DigitalIdentityBuilders: {
-    ExtensionBuilder,
-    PolicyBuilder,
-    ShareSessionConfigurationBuilder,
-    ShareSessionNotificationBuilder,
-  },
-} = require('../..');
-
-const ShareSessionConfiguration = require('../../src/digital_identity_service/share.session.configuration');
+import { describe, expect, it } from 'vitest';
+import ExtensionBuilder from '../../src/digital_identity_service/extension/extension.builder.js';
+import PolicyBuilder from '../../src/digital_identity_service/policy/policy.builder.js';
+import ShareSessionConfigurationBuilder from '../../src/digital_identity_service/share.session.configuration.builder.js';
+import ShareSessionConfiguration from '../../src/digital_identity_service/share.session.configuration.js';
+import ShareSessionNotificationBuilder from '../../src/digital_identity_service/share.session.notification.builder.js';
 
 describe('ShareSessionConfigurationBuilder', () => {
   it('should build ShareSessionConfiguration', () => {
@@ -31,7 +27,9 @@ describe('ShareSessionConfigurationBuilder', () => {
       subject_id: 'some_subject_id_string',
     };
 
-    const notification = new ShareSessionNotificationBuilder().withUrl('/abc').build();
+    const notification = new ShareSessionNotificationBuilder()
+      .withUrl('/abc')
+      .build();
 
     const shareSessionConfig = new ShareSessionConfigurationBuilder()
       .withRedirectUri('/test-callback')
@@ -44,7 +42,10 @@ describe('ShareSessionConfigurationBuilder', () => {
 
     expect(shareSessionConfig.getRedirectUri()).toBe('/test-callback');
     expect(shareSessionConfig.getPolicy()).toBe(policy);
-    expect(shareSessionConfig.getExtensions()).toEqual([extension1, extension2]);
+    expect(shareSessionConfig.getExtensions()).toEqual([
+      extension1,
+      extension2,
+    ]);
     expect(shareSessionConfig.getSubject()).toEqual(subject);
 
     const expectedJsonData = {

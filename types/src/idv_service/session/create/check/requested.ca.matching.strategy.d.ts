@@ -1,4 +1,4 @@
-export = RequestedCaMatchingStrategy;
+export default RequestedCaMatchingStrategy;
 /**
  *
  * @class RequestedCaMatchingStrategy

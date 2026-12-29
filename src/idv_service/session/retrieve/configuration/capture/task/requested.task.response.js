@@ -25,4 +25,4 @@ class RequestedTaskResponse {
   }
 }
 
-module.exports = RequestedTaskResponse;
+export default RequestedTaskResponse;

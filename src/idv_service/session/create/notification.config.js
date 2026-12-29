@@ -1,7 +1,5 @@
-'use strict';
-
-const IDVConstants = require('../../idv.constants');
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
+import IDVConstants from '../../idv.constants.js';
 
 const acceptedAuthTypes = [IDVConstants.BASIC, IDVConstants.BEARER];
 
@@ -61,4 +59,4 @@ class NotificationConfig {
   }
 }
 
-module.exports = NotificationConfig;
+export default NotificationConfig;

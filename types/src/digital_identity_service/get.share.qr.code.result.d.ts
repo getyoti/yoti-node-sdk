@@ -1,5 +1,9 @@
-export = GetShareQrCodeResult;
-declare class GetShareQrCodeResult {
+/**
+ * The fetch share QR code result
+ *
+ * @class GetShareQrCodeResult
+ */
+export default class GetShareQrCodeResult {
     /**
      * @param {Object} response
      */

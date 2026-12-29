@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
 
 /**
  * Requests creation of a Task to be performed on each document
@@ -16,7 +14,7 @@ class RequestedTask {
    */
   constructor(type, config) {
     if (new.target === RequestedTask) {
-      throw TypeError('RequestedTask cannot be instantiated');
+      throw new TypeError('RequestedTask cannot be instantiated');
     }
 
     Validation.isString(type, 'type');
@@ -38,4 +36,4 @@ class RequestedTask {
   }
 }
 
-module.exports = RequestedTask;
+export default RequestedTask;

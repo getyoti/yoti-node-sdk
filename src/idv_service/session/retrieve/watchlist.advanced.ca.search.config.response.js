@@ -1,14 +1,12 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
-const { WITH_YOTI_ACCOUNT, WITH_CUSTOM_ACCOUNT } = require('../../idv.constants');
-const WatchlistSearchConfigResponse = require('./watchlist.search.config.response');
-const SearchProfileSourcesResponse = require('./search.profile.sources.response');
-const TypeListSourcesResponse = require('./type.list.sources.response');
-const CaSourcesResponse = require('./ca.sources.response');
-const CaMatchingStrategyResponse = require('./ca.matching.strategy.response');
-const ExactMatchingStrategyResponse = require('./exact.matching.strategy.response');
-const FuzzyMatchingStrategyResponse = require('./fuzzy.matching.strategy.response');
+import Validation from '../../../yoti_common/validation.js';
+import { WITH_CUSTOM_ACCOUNT, WITH_YOTI_ACCOUNT } from '../../idv.constants.js';
+import CaMatchingStrategyResponse from './ca.matching.strategy.response.js';
+import CaSourcesResponse from './ca.sources.response.js';
+import ExactMatchingStrategyResponse from './exact.matching.strategy.response.js';
+import FuzzyMatchingStrategyResponse from './fuzzy.matching.strategy.response.js';
+import SearchProfileSourcesResponse from './search.profile.sources.response.js';
+import TypeListSourcesResponse from './type.list.sources.response.js';
+import WatchlistSearchConfigResponse from './watchlist.search.config.response.js';
 
 const CaSourcesResponseClassesByType = {
   [CaSourcesResponse.types.PROFILE]: SearchProfileSourcesResponse,
@@ -29,7 +27,9 @@ class WatchlistAdvancedCaSearchConfigResponse extends WatchlistSearchConfigRespo
   constructor(searchConfig) {
     const currentClass = new.target;
     if (currentClass === WatchlistAdvancedCaSearchConfigResponse) {
-      throw new Error('WatchlistAdvancedCaSearchConfigResponse can not be instantiated');
+      throw new Error(
+        'WatchlistAdvancedCaSearchConfigResponse can not be instantiated',
+      );
     }
     super();
     Validation.isString(searchConfig.type, 'type');
@@ -46,7 +46,8 @@ class WatchlistAdvancedCaSearchConfigResponse extends WatchlistSearchConfigRespo
     this.shareUrl = searchConfig.share_url;
 
     if (searchConfig.sources) {
-      const CaSourcesResponseClass = CaSourcesResponseClassesByType[searchConfig.sources.type];
+      const CaSourcesResponseClass =
+        CaSourcesResponseClassesByType[searchConfig.sources.type];
       if (CaSourcesResponseClass) {
         /** @private */
         this.sources = new CaSourcesResponseClass(searchConfig.sources);
@@ -54,10 +55,15 @@ class WatchlistAdvancedCaSearchConfigResponse extends WatchlistSearchConfigRespo
     }
 
     if (searchConfig.matching_strategy) {
-      const CaMatchingStrategyResponseClass = CaMatchingStrategyResponseClassesByType[searchConfig.matching_strategy.type];
+      const CaMatchingStrategyResponseClass =
+        CaMatchingStrategyResponseClassesByType[
+          searchConfig.matching_strategy.type
+        ];
       if (CaMatchingStrategyResponseClass) {
         /** @private */
-        this.matchingStrategy = new CaMatchingStrategyResponseClass(searchConfig.matching_strategy);
+        this.matchingStrategy = new CaMatchingStrategyResponseClass(
+          searchConfig.matching_strategy,
+        );
       }
     }
   }
@@ -100,4 +106,4 @@ class WatchlistAdvancedCaSearchConfigResponse extends WatchlistSearchConfigRespo
 
 WatchlistAdvancedCaSearchConfigResponse.types = types;
 
-module.exports = WatchlistAdvancedCaSearchConfigResponse;
+export default WatchlistAdvancedCaSearchConfigResponse;

@@ -1,4 +1,4 @@
-export = ThirdPartyAttributeExtensionContent;
+export default ThirdPartyAttributeExtensionContent;
 /**
  * Defines third party attribute extension content.
  *

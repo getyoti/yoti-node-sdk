@@ -16,21 +16,21 @@ const config = require('../../../config');
  * Create an IDV session.
  */
 async function createSession() {
-  const idvClient = new IDVClient(
-    config.YOTI_CLIENT_SDK_ID,
-    config.YOTI_PEM
-  );
+  const idvClient = new IDVClient(config.YOTI_CLIENT_SDK_ID, config.YOTI_PEM);
 
-  const yotiAccountWatchListAdvancedCaConfig = new RequestedYotiAccountWatchlistAdvancedCaConfigBuilder()
-    .withRemoveDeceased(true)
-    .withShareUrl(true)
-    .withSources(new RequestedTypeListSourcesBuilder()
-      .withTypes(['pep', 'fitness-probity', 'warning'])
-      .build())
-    .withMatchingStrategy(new RequestedFuzzyMatchingStrategyBuilder()
-      .withFuzziness(0.5)
-      .build())
-    .build();
+  const yotiAccountWatchListAdvancedCaConfig =
+    new RequestedYotiAccountWatchlistAdvancedCaConfigBuilder()
+      .withRemoveDeceased(true)
+      .withShareUrl(true)
+      .withSources(
+        new RequestedTypeListSourcesBuilder()
+          .withTypes(['pep', 'fitness-probity', 'warning'])
+          .build(),
+      )
+      .withMatchingStrategy(
+        new RequestedFuzzyMatchingStrategyBuilder().withFuzziness(0.5).build(),
+      )
+      .build();
 
   /**
    * Example of setting up Watchlist Advanced Config for a custom account
@@ -66,23 +66,21 @@ async function createSession() {
       new RequestedWatchlistScreeningCheckBuilder()
         .withAdverseMediaCategory()
         .withSanctionsCategory()
-        .build()
+        .build(),
     )
     .withRequestedCheck(
       new RequestedWatchlistAdvancedCaCheckBuilder()
         .withConfig(yotiAccountWatchListAdvancedCaConfig)
-        .build()
+        .build(),
     )
     .withRequestedTask(
       new RequestedTextExtractionTaskBuilder()
         .withManualCheckFallback()
         .withChipDataDesired()
         .withCreateExpandedDocumentFields(true) // default is false
-        .build()
+        .build(),
     )
-    .withRequiredDocument(
-      (new RequiredIdDocumentBuilder()).build()
-    )
+    .withRequiredDocument(new RequiredIdDocumentBuilder().build())
     .withSdkConfig(
       new SdkConfigBuilder()
         .withAllowsCameraAndUpload()
@@ -91,7 +89,7 @@ async function createSession() {
         .withErrorUrl(`${config.YOTI_APP_BASE_URL}/error`)
         .withIdDocumentTextExtractionGenericRetries(3)
         .withIdDocumentTextExtractionReclassificationRetries(3)
-        .build()
+        .build(),
     )
     .build();
 

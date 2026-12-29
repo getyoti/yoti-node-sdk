@@ -1,6 +1,7 @@
-export = ExtraDataConverter;
+export default ExtraDataConverter;
+export type AttributeIssuanceDetails = import("./../../data_type/attribute.issuance.details.js").default;
 /**
- * @typedef {import('./../../data_type/attribute.issuance.details')} AttributeIssuanceDetails
+ * @typedef {import('./../../data_type/attribute.issuance.details.js').default} AttributeIssuanceDetails
  */
 declare class ExtraDataConverter {
     /**
@@ -9,7 +10,3 @@ declare class ExtraDataConverter {
      */
     static convertExtraData(extraDataBytes: Buffer): (AttributeIssuanceDetails | undefined)[] | undefined;
 }
-declare namespace ExtraDataConverter {
-    export { AttributeIssuanceDetails };
-}
-type AttributeIssuanceDetails = import('./../../data_type/attribute.issuance.details');

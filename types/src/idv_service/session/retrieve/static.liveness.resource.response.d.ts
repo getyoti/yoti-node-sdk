@@ -1,4 +1,4 @@
-export = StaticLivenessResourceResponse;
+export default StaticLivenessResourceResponse;
 declare class StaticLivenessResourceResponse extends LivenessResourceResponse {
     /** @private */
     private captureType;
@@ -13,5 +13,5 @@ declare class StaticLivenessResourceResponse extends LivenessResourceResponse {
      */
     getImage(): MediaResponse;
 }
-import LivenessResourceResponse = require("./liveness.resource.response");
-import MediaResponse = require("./media.response");
+import LivenessResourceResponse from './liveness.resource.response.js';
+import MediaResponse from './media.response.js';

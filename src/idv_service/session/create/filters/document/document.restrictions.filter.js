@@ -1,12 +1,10 @@
-'use strict';
-
-const Validation = require('../../../../../yoti_common/validation');
-const DocumentFilter = require('../document.filter');
-const DocumentRestriction = require('./document.restriction');
-const IDVConstants = require('../../../../idv.constants');
+import Validation from '../../../../../yoti_common/validation.js';
+import IDVConstants from '../../../../idv.constants.js';
+import DocumentFilter from '../document.filter.js';
+import DocumentRestriction from './document.restriction.js';
 
 /**
- * @typedef {import('./../allowed.provider')} AllowedProvider
+ * @typedef {import('./../allowed.provider.js').default} AllowedProvider
  */
 
 class DocumentRestrictionsFilter extends DocumentFilter {
@@ -18,8 +16,21 @@ class DocumentRestrictionsFilter extends DocumentFilter {
    * @param {boolean} allowDigitalIds
    * @param {AllowedProvider[]} allowedProviders
    */
-  constructor(inclusion, documents, allowExpiredDocuments, allowNonLatinDocuments, allowDigitalIds, allowedProviders) {
-    super(IDVConstants.DOCUMENT_RESTRICTIONS, allowExpiredDocuments, allowNonLatinDocuments, allowDigitalIds, allowedProviders);
+  constructor(
+    inclusion,
+    documents,
+    allowExpiredDocuments,
+    allowNonLatinDocuments,
+    allowDigitalIds,
+    allowedProviders,
+  ) {
+    super(
+      IDVConstants.DOCUMENT_RESTRICTIONS,
+      allowExpiredDocuments,
+      allowNonLatinDocuments,
+      allowDigitalIds,
+      allowedProviders,
+    );
 
     Validation.isString(inclusion, 'inclusion');
     /** @private */
@@ -44,4 +55,4 @@ class DocumentRestrictionsFilter extends DocumentFilter {
   }
 }
 
-module.exports = DocumentRestrictionsFilter;
+export default DocumentRestrictionsFilter;

@@ -1,18 +1,19 @@
-const {
-  RequiredIdDocumentBuilder,
-  OrthogonalRestrictionsFilterBuilder,
+import { describe, expect, it } from 'vitest';
+import {
   DocumentRestrictionsFilterBuilder,
-} = require('../../../../..');
+  OrthogonalRestrictionsFilterBuilder,
+  RequiredIdDocumentBuilder,
+} from '../../../../../index.js';
 
 describe('RequiredIdDocumentBuilder', () => {
   it('builds RequiredIdDocument without filter', () => {
-    const requiredIdDocument = new RequiredIdDocumentBuilder()
-      .build();
+    const requiredIdDocument = new RequiredIdDocumentBuilder().build();
 
-    expect(JSON.stringify(requiredIdDocument))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(requiredIdDocument)).toBe(
+      JSON.stringify({
         type: 'ID_DOCUMENT',
-      }));
+      }),
+    );
   });
 
   it('builds RequiredIdDocument with orthogonal filter', () => {
@@ -20,28 +21,32 @@ describe('RequiredIdDocumentBuilder', () => {
       .withFilter(new OrthogonalRestrictionsFilterBuilder().build())
       .build();
 
-    expect(JSON.stringify(requiredIdDocument))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(requiredIdDocument)).toBe(
+      JSON.stringify({
         type: 'ID_DOCUMENT',
         filter: {
           type: 'ORTHOGONAL_RESTRICTIONS',
         },
-      }));
+      }),
+    );
   });
 
   it('builds RequiredIdDocument with document filter', () => {
     const requiredIdDocument = new RequiredIdDocumentBuilder()
-      .withFilter(new DocumentRestrictionsFilterBuilder().forWhitelist().build())
+      .withFilter(
+        new DocumentRestrictionsFilterBuilder().forWhitelist().build(),
+      )
       .build();
 
-    expect(JSON.stringify(requiredIdDocument))
-      .toBe(JSON.stringify({
+    expect(JSON.stringify(requiredIdDocument)).toBe(
+      JSON.stringify({
         type: 'ID_DOCUMENT',
         filter: {
           type: 'DOCUMENT_RESTRICTIONS',
           inclusion: 'WHITELIST',
           documents: [],
         },
-      }));
+      }),
+    );
   });
 });

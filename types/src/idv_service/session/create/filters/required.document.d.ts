@@ -1,4 +1,4 @@
-export = RequiredDocument;
+export default RequiredDocument;
 declare class RequiredDocument {
     /**
      * @param {string} type

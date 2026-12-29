@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
 
 /**
  * The configuration applied when creating each RequestedSupplementaryDocTextExtraction
@@ -28,4 +26,4 @@ class RequestedSupplementaryDocTextExtractionConfig {
   }
 }
 
-module.exports = RequestedSupplementaryDocTextExtractionConfig;
+export default RequestedSupplementaryDocTextExtractionConfig;

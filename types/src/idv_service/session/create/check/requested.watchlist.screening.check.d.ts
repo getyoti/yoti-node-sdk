@@ -1,4 +1,4 @@
-export = RequestedWatchlistScreeningCheck;
+export default RequestedWatchlistScreeningCheck;
 /**
  * @class RequestedWatchlistScreeningCheck
  */
@@ -8,5 +8,5 @@ declare class RequestedWatchlistScreeningCheck extends RequestedCheck {
      */
     constructor(config: RequestedWatchlistScreeningConfig);
 }
-import RequestedCheck = require("./requested.check");
-import RequestedWatchlistScreeningConfig = require("./requested.watchlist.screening.config");
+import RequestedCheck from './requested.check.js';
+import RequestedWatchlistScreeningConfig from './requested.watchlist.screening.config.js';

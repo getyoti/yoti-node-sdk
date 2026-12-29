@@ -1,6 +1,7 @@
-export = RequestedWatchlistAdvancedCaConfig;
+export default RequestedWatchlistAdvancedCaConfig;
+export type RequestedWatchlistAdvancedCaCheck = import("./requested.watchlist.advanced.ca.check.js").default;
 /**
- * @typedef {import('./requested.watchlist.advanced.ca.check')} RequestedWatchlistAdvancedCaCheck
+ * @typedef {import('./requested.watchlist.advanced.ca.check.js').default} RequestedWatchlistAdvancedCaCheck
  */
 /**
  * The base configuration applied when creating a {@link RequestedWatchlistAdvancedCaCheck}
@@ -29,9 +30,5 @@ declare class RequestedWatchlistAdvancedCaConfig {
      */
     toJSON(): any;
 }
-declare namespace RequestedWatchlistAdvancedCaConfig {
-    export { RequestedWatchlistAdvancedCaCheck };
-}
-import RequestedCaSources = require("./requested.ca.sources");
-import RequestedCaMatchingStrategy = require("./requested.ca.matching.strategy");
-type RequestedWatchlistAdvancedCaCheck = import('./requested.watchlist.advanced.ca.check');
+import RequestedCaSources from './requested.ca.sources.js';
+import RequestedCaMatchingStrategy from './requested.ca.matching.strategy.js';

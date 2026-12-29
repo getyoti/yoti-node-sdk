@@ -1,14 +1,11 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
-const RequestedTypeListSources = require('./requested.type.list.sources');
+import Validation from '../../../../yoti_common/validation.js';
+import RequestedTypeListSources from './requested.type.list.sources.js';
 
 /**
  * Builder to assist the creation of {@link RequestedTypeListSources}.
  *
  * @class RequestedTypeListSourcesBuilder
  */
-/* eslint class-methods-use-this: ["error", { "exceptMethods": ["build"] }] */
 class RequestedTypeListSourcesBuilder {
   /**
    * Sets types used for sources
@@ -28,4 +25,4 @@ class RequestedTypeListSourcesBuilder {
   }
 }
 
-module.exports = RequestedTypeListSourcesBuilder;
+export default RequestedTypeListSourcesBuilder;

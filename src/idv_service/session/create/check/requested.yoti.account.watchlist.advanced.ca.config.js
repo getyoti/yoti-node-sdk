@@ -1,10 +1,8 @@
-'use strict';
-
-const { WITH_YOTI_ACCOUNT } = require('../../../idv.constants');
-const RequestedWatchlistAdvancedCaConfig = require('./requested.watchlist.advanced.ca.config');
+import { WITH_YOTI_ACCOUNT } from '../../../idv.constants.js';
+import RequestedWatchlistAdvancedCaConfig from './requested.watchlist.advanced.ca.config.js';
 
 /**
- * @typedef {import('./requested.watchlist.advanced.ca.check')} RequestedWatchlistAdvancedCaCheck
+ * @typedef {import('./requested.watchlist.advanced.ca.check.js').default} RequestedWatchlistAdvancedCaCheck
  */
 
 /**
@@ -18,10 +16,11 @@ class RequestedYotiAccountWatchlistAdvancedCaConfig extends RequestedWatchlistAd
    * @returns {Object} data for JSON.stringify()
    */
   toJSON() {
-    return Object.assign({
+    return {
       type: WITH_YOTI_ACCOUNT,
-    }, super.toJSON());
+      ...super.toJSON(),
+    };
   }
 }
 
-module.exports = RequestedYotiAccountWatchlistAdvancedCaConfig;
+export default RequestedYotiAccountWatchlistAdvancedCaConfig;

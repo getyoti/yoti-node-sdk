@@ -1,9 +1,10 @@
-const GetShareReceiptResult = require('../../src/digital_identity_service/get.share.receipt.result');
-const ExtraData = require('../../src/digital_identity_service/receipts/extra.data');
-const AttributeIssuanceDetails = require('../../src/data_type/attribute.issuance.details');
-const UserContent = require('../../src/digital_identity_service/receipts/user.content');
-const UserProfile = require('../../src/digital_identity_service/receipts/user.profile');
-const ReceiptResponse = require('../../src/digital_identity_service/receipts/receipt.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import AttributeIssuanceDetails from '../../src/data_type/attribute.issuance.details.js';
+import GetShareReceiptResult from '../../src/digital_identity_service/get.share.receipt.result.js';
+import ExtraData from '../../src/digital_identity_service/receipts/extra.data.js';
+import ReceiptResponse from '../../src/digital_identity_service/receipts/receipt.response.js';
+import UserContent from '../../src/digital_identity_service/receipts/user.content.js';
+import UserProfile from '../../src/digital_identity_service/receipts/user.profile.js';
 
 describe('GetShareReceiptResult', () => {
   let getShareReceiptResult;
@@ -45,14 +46,14 @@ describe('GetShareReceiptResult', () => {
   describe('#getRememberMeId', () => {
     it('should return rememberMeId value', () => {
       expect(getShareReceiptResult.getRememberMeId()).toBe(
-        'test_remember_me_id'
+        'test_remember_me_id',
       );
     });
   });
   describe('#getParentRememberMeId', () => {
     it('should return parentRememberMeId value', () => {
       expect(getShareReceiptResult.getParentRememberMeId()).toBe(
-        'test_parent_remember_me_id'
+        'test_parent_remember_me_id',
       );
     });
   });
@@ -65,7 +66,7 @@ describe('GetShareReceiptResult', () => {
             name: 'attr_name',
             value: 'attr_value',
           },
-        ])
+        ]),
       );
       const profile = getShareReceiptResultInstance.getProfile();
       expect(profile).toBeInstanceOf(UserProfile);
@@ -80,15 +81,15 @@ describe('GetShareReceiptResult', () => {
 
       const getShareReceiptResultInstance = new GetShareReceiptResult(
         receiptResponse,
-        new UserContent([], extraData)
+        new UserContent([], extraData),
       );
       expect(getShareReceiptResultInstance.getExtraData()).toBeInstanceOf(
-        ExtraData
+        ExtraData,
       );
       expect(
         getShareReceiptResultInstance
           .getExtraData()
-          .getAttributeIssuanceDetails()
+          .getAttributeIssuanceDetails(),
       ).toEqual(extraData[0]);
     });
   });
@@ -103,26 +104,30 @@ describe('GetShareReceiptResult', () => {
       const errorReason = getShareReceiptResult.getErrorReason();
       expect(errorReason.requirementsNotMetDetails).toHaveLength(2);
       const [firstDetail, secondDetail] = errorReason.requirementsNotMetDetails;
-      expect(firstDetail).toEqual(expect.objectContaining({
-        failureType: 'ID_DOCUMENT_EXTRACTION',
-        documentType: 'PASSPORT',
-        documentCountryIsoCode: 'GBR',
-        auditId: 'audit-123',
-        details: 'something not right',
-      }));
-      expect(secondDetail).toEqual(expect.objectContaining({
-        failureType: 'ID_DOCUMENT_AUTHENTICITY',
-        documentType: 'PASSPORT',
-        documentCountryIsoCode: 'GBR',
-        auditId: 'audit-456',
-        details: 'something still not right',
-      }));
+      expect(firstDetail).toEqual(
+        expect.objectContaining({
+          failureType: 'ID_DOCUMENT_EXTRACTION',
+          documentType: 'PASSPORT',
+          documentCountryIsoCode: 'GBR',
+          auditId: 'audit-123',
+          details: 'something not right',
+        }),
+      );
+      expect(secondDetail).toEqual(
+        expect.objectContaining({
+          failureType: 'ID_DOCUMENT_AUTHENTICITY',
+          documentType: 'PASSPORT',
+          documentCountryIsoCode: 'GBR',
+          auditId: 'audit-456',
+          details: 'something still not right',
+        }),
+      );
     });
   });
   describe('#getTimestamp', () => {
     it('should return timestamp value', () => {
       expect(getShareReceiptResult.getTimestamp().toUTCString()).toBe(
-        'Tue, 04 Nov 2003 12:51:07 GMT'
+        'Tue, 04 Nov 2003 12:51:07 GMT',
       );
     });
   });

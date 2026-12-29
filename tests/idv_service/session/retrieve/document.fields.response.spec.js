@@ -1,5 +1,6 @@
-const DocumentFieldsResponse = require('../../../../src/idv_service/session/retrieve/document.fields.response');
-const MediaResponse = require('../../../../src/idv_service/session/retrieve/media.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import DocumentFieldsResponse from '../../../../src/idv_service/session/retrieve/document.fields.response.js';
+import MediaResponse from '../../../../src/idv_service/session/retrieve/media.response.js';
 
 describe('DocumentFieldsResponse', () => {
   let documentFieldsResponse;

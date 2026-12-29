@@ -1,13 +1,11 @@
-'use strict';
-
-const WantedAttribute = require('./wanted.attribute');
+import WantedAttribute from './wanted.attribute.js';
 
 /**
  * Builder for WantedAttribute.
  *
  * @class WantedAttributeBuilder
  */
-module.exports = class WantedAttributeBuilder {
+export default class WantedAttributeBuilder {
   /**
    * @param {string} name
    */
@@ -25,7 +23,7 @@ module.exports = class WantedAttributeBuilder {
   }
 
   /**
-   * @typedef {import('./constraints')} Constraints
+   * @typedef {import('./constraints.js').default} Constraints
    *
    * @param {Constraints} constraints
    */
@@ -76,7 +74,7 @@ module.exports = class WantedAttributeBuilder {
       this.acceptSelfAsserted,
       this.constraints,
       this.alternativeNames,
-      this.optional
+      this.optional,
     );
   }
-};
+}

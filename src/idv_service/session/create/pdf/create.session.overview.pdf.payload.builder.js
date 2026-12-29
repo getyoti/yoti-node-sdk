@@ -1,7 +1,5 @@
-'use strict';
-
-const CreateSessionOverviewPdfPayload = require('./create.session.overview.pdf.payload');
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
+import CreateSessionOverviewPdfPayload from './create.session.overview.pdf.payload.js';
 
 /**
  *
@@ -48,8 +46,12 @@ class CreateSessionOverviewPdfPayloadBuilder {
   }
 
   build() {
-    return new CreateSessionOverviewPdfPayload(this.includeImages, this.includeExtractedText, this.includeDeviceTracking);
+    return new CreateSessionOverviewPdfPayload(
+      this.includeImages,
+      this.includeExtractedText,
+      this.includeDeviceTracking,
+    );
   }
 }
 
-module.exports = CreateSessionOverviewPdfPayloadBuilder;
+export default CreateSessionOverviewPdfPayloadBuilder;

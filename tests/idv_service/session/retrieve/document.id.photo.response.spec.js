@@ -1,5 +1,6 @@
-const DocumentIdPhotoResponse = require('../../../../src/idv_service/session/retrieve/document.id.photo.response');
-const MediaResponse = require('../../../../src/idv_service/session/retrieve/media.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import DocumentIdPhotoResponse from '../../../../src/idv_service/session/retrieve/document.id.photo.response.js';
+import MediaResponse from '../../../../src/idv_service/session/retrieve/media.response.js';
 
 describe('DocumentIdPhotoResponse', () => {
   let documentIdPhotoResponse;
@@ -13,7 +14,9 @@ describe('DocumentIdPhotoResponse', () => {
 
     describe('#getMedia', () => {
       it('should return media', () => {
-        expect(documentIdPhotoResponse.getMedia()).toBeInstanceOf(MediaResponse);
+        expect(documentIdPhotoResponse.getMedia()).toBeInstanceOf(
+          MediaResponse,
+        );
       });
     });
   });

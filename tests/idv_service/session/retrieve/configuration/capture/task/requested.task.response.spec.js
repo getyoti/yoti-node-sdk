@@ -1,4 +1,5 @@
-const RequestedTaskResponse = require('../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/requested.task.response');
+import { beforeEach, describe, expect, it } from 'vitest';
+import RequestedTaskResponse from '../../../../../../../src/idv_service/session/retrieve/configuration/capture/task/requested.task.response.js';
 
 class ExtendedRequestedTaskResponse extends RequestedTaskResponse {
   constructor(requestedTask) {
@@ -20,7 +21,9 @@ describe('RequestedTaskResponse', () => {
 
   describe('#getType', () => {
     it('should return type', () => {
-      expect(requestedTaskResponse.getType()).toBe('ID_DOCUMENT_TEXT_DATA_EXTRACTION');
+      expect(requestedTaskResponse.getType()).toBe(
+        'ID_DOCUMENT_TEXT_DATA_EXTRACTION',
+      );
     });
   });
 

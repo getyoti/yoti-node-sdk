@@ -1,4 +1,4 @@
-export = RequestedFaceComparisonConfig;
+export default RequestedFaceComparisonConfig;
 /**
  * The configuration applied when creating a FaceComparisonCheck
  *

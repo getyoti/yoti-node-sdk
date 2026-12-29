@@ -1,4 +1,4 @@
-export = Constraints;
+export default Constraints;
 /**
  * List of constraints to apply to a wanted attribute.
  *

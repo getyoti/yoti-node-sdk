@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../../yoti_common/validation');
+import Validation from '../../../../yoti_common/validation.js';
 
 /**
  * The configuration applied when creating a LivenessCheck
@@ -36,4 +34,4 @@ class RequestedLivenessConfig {
   }
 }
 
-module.exports = RequestedLivenessConfig;
+export default RequestedLivenessConfig;

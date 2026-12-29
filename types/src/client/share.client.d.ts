@@ -1,8 +1,8 @@
-export = YotiClient;
+export default ShareClient;
 /**
- * @class YotiClient
+ * @class ShareClient
  */
-declare class YotiClient {
+declare class ShareClient {
     /**
      * @param {string} sdkId
      * @param {string} pem
@@ -37,12 +37,12 @@ declare class YotiClient {
      * Given a dynamic scenario, get a custom QR code denoted by the dynamic policy
      * provided in the request.
      *
-     * @typedef {import('./../dynamic_sharing_service/dynamic.scenario')} DynamicScenario
-     * @typedef {import('./../dynamic_sharing_service/share.url.result')} ShareUrlResult
+     * @typedef {import('./../dynamic_sharing_service/dynamic.scenario.js').default} DynamicScenario
+     * @typedef {import('./../dynamic_sharing_service/share.url.result.js').default} ShareUrlResult
      *
      * @param {DynamicScenario} dynamicScenario - defines the wanted attribute list
      *
      * @returns {Promise<ShareUrlResult>}
      */
-    createShareUrl(dynamicScenario: import("./../dynamic_sharing_service/dynamic.scenario")): Promise<import("./../dynamic_sharing_service/share.url.result")>;
+    createShareUrl(dynamicScenario: import("./../dynamic_sharing_service/dynamic.scenario.js").default): Promise<import("./../dynamic_sharing_service/share.url.result.js").default>;
 }

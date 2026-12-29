@@ -1,4 +1,4 @@
-export = RequestedTextExtractionTask;
+export default RequestedTextExtractionTask;
 /**
  * Requests that a TextExtractionTask be applied to each Document
  *
@@ -10,5 +10,5 @@ declare class RequestedTextExtractionTask extends RequestedTask {
      */
     constructor(config: RequestedTextExtractionConfig);
 }
-import RequestedTask = require("./requested.task");
-import RequestedTextExtractionConfig = require("./requested.text.extraction.config");
+import RequestedTask from './requested.task.js';
+import RequestedTextExtractionConfig from './requested.text.extraction.config.js';

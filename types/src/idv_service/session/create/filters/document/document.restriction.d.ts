@@ -1,4 +1,4 @@
-export = DocumentRestriction;
+export default DocumentRestriction;
 declare class DocumentRestriction {
     /**
      * @param {string[]} countryCodes

@@ -1,6 +1,4 @@
-'use strict';
-
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
 
 class SdkConfig {
   /**
@@ -56,7 +54,7 @@ class SdkConfig {
     suppressedScreens,
     darkMode,
     primaryColourDarkMode,
-    enforceHandoff
+    enforceHandoff,
   ) {
     Validation.isString(allowedCaptureMethods, 'allowedCaptureMethods', true);
     /** @private */
@@ -158,4 +156,4 @@ class SdkConfig {
   }
 }
 
-module.exports = SdkConfig;
+export default SdkConfig;

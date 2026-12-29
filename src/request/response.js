@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * @class YotiResponse
  */
@@ -11,7 +9,13 @@ class YotiResponse {
    * @param {Buffer|string|null} body
    * @param {Object.<string, string>|null} headers
    */
-  constructor(parsedResponse, statusCode, receipt = null, body = null, headers = null) {
+  constructor(
+    parsedResponse,
+    statusCode,
+    receipt = null,
+    body = null,
+    headers = null,
+  ) {
     /** @private */
     this.parsedResponse = parsedResponse;
     /** @private */
@@ -60,6 +64,4 @@ class YotiResponse {
   }
 }
 
-module.exports = {
-  YotiResponse,
-};
+export default YotiResponse;

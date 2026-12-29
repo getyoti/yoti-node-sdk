@@ -1,13 +1,12 @@
-'use strict';
-
-const SupportedCountry = require('./supported.country');
+import SupportedCountry from './supported.country.js';
 
 class SupportedDocumentsResponse {
   constructor(response) {
     if (response.supported_countries) {
       /** @private */
-      this.supportedCountries = response.supported_countries
-        .map((country) => new SupportedCountry(country));
+      this.supportedCountries = response.supported_countries.map(
+        (country) => new SupportedCountry(country),
+      );
     } else {
       /** @private */
       this.supportedCountries = [];
@@ -19,4 +18,4 @@ class SupportedDocumentsResponse {
   }
 }
 
-module.exports = SupportedDocumentsResponse;
+export default SupportedDocumentsResponse;

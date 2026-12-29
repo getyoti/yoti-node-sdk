@@ -1,4 +1,4 @@
-export = AllowedProvider;
+export default AllowedProvider;
 declare class AllowedProvider {
     /**
      * @param {string} name

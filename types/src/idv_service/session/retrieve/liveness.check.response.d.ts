@@ -1,4 +1,4 @@
-export = LivenessCheckResponse;
+export default LivenessCheckResponse;
 declare class LivenessCheckResponse extends CheckResponse {
 }
-import CheckResponse = require("./check.response");
+import CheckResponse from './check.response.js';

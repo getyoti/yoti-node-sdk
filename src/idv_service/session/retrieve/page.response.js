@@ -1,8 +1,6 @@
-'use strict';
-
-const FrameResponse = require('./frame.response');
-const MediaResponse = require('./media.response');
-const Validation = require('../../../yoti_common/validation');
+import Validation from '../../../yoti_common/validation.js';
+import FrameResponse from './frame.response.js';
+import MediaResponse from './media.response.js';
 
 class PageResponse {
   constructor(page) {
@@ -63,4 +61,4 @@ class PageResponse {
   }
 }
 
-module.exports = PageResponse;
+export default PageResponse;

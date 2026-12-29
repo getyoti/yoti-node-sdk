@@ -1,8 +1,6 @@
-'use strict';
-
-const Validation = require('../../../../../yoti_common/validation');
-const DocumentFilter = require('../../filters/document.filter');
-const AdvancedIdentityProfileSchemeConfig = require('./advanced.identity.profile.scheme.config');
+import Validation from '../../../../../yoti_common/validation.js';
+import DocumentFilter from '../../filters/document.filter.js';
+import AdvancedIdentityProfileSchemeConfig from './advanced.identity.profile.scheme.config.js';
 
 class AdvancedIdentityProfileSchemeConfigBuilder {
   /**
@@ -23,4 +21,4 @@ class AdvancedIdentityProfileSchemeConfigBuilder {
   }
 }
 
-module.exports = AdvancedIdentityProfileSchemeConfigBuilder;
+export default AdvancedIdentityProfileSchemeConfigBuilder;

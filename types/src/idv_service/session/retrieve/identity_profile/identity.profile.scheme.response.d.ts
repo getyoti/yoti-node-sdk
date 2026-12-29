@@ -1,4 +1,4 @@
-export = IdentityProfileSchemeResponse;
+export default IdentityProfileSchemeResponse;
 declare class IdentityProfileSchemeResponse {
     constructor(scheme: any);
     /** @private {string} */

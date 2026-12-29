@@ -1,4 +1,4 @@
-const Validation = require('../../../../../../yoti_common/validation');
+import Validation from '../../../../../../yoti_common/validation.js';
 
 class AllowedSourceResponse {
   constructor(type) {
@@ -17,4 +17,4 @@ class AllowedSourceResponse {
   }
 }
 
-module.exports = AllowedSourceResponse;
+export default AllowedSourceResponse;

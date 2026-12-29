@@ -1,4 +1,4 @@
-export = RequiredFaceCaptureResourceResponse;
+export default RequiredFaceCaptureResourceResponse;
 declare class RequiredFaceCaptureResourceResponse extends RequiredResourceResponse {
 }
-import RequiredResourceResponse = require("../required.resource.response");
+import RequiredResourceResponse from '../required.resource.response.js';

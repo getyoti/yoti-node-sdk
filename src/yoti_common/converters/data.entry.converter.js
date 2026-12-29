@@ -1,11 +1,9 @@
-'use strict';
-
-const ThirdPartyAttributeConverter = require('./third.party.attribute.converter');
+import ThirdPartyAttributeConverter from './third.party.attribute.converter.js';
 
 const DATA_ENTRY_THIRD_PARTY_ATTRIBUTE = 6;
 
 /**
- * @typedef {import('./../../data_type/attribute.issuance.details')} AttributeIssuanceDetails
+ * @typedef {import('./../../data_type/attribute.issuance.details.js').default} AttributeIssuanceDetails
  */
 
 class DataEntryConverter {
@@ -22,13 +20,14 @@ class DataEntryConverter {
 
     switch (type) {
       case DATA_ENTRY_THIRD_PARTY_ATTRIBUTE:
-        return ThirdPartyAttributeConverter
-          .convertThirdPartyAttribute(value);
+        return ThirdPartyAttributeConverter.convertThirdPartyAttribute(value);
       default:
-        console.log("Skipping data entry, as it's currently unsupported by the SDK");
+        console.log(
+          "Skipping data entry, as it's currently unsupported by the SDK",
+        );
         return undefined;
     }
   }
 }
 
-module.exports = DataEntryConverter;
+export default DataEntryConverter;
